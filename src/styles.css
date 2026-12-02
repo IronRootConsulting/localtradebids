@@ -471,6 +471,42 @@
     border-radius: 12px;
     padding: 1.5rem;
   }
+  .sample-band .btn-primary:disabled {
+    cursor: progress;
+    opacity: 0.65;
+  }
+  .sample-confirm {
+    margin-top: 1rem;
+    padding: 1.15rem 1.1rem 1.25rem;
+    border: 2px solid var(--brand);
+    border-radius: 12px;
+    background: var(--badge);
+  }
+  .sample-confirm:focus {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .sample-confirm-next {
+    margin: 0;
+    color: var(--brand);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .sample-confirm-label {
+    margin: 1rem 0 0;
+    color: var(--slate);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .sample-confirm-email {
+    margin: 0.2rem 0 0;
+    color: var(--ink);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
   .digest-mockup { }
   .email-frame {
     background: var(--card);
