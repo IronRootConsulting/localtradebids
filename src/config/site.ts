@@ -107,9 +107,16 @@ export function buildConsentLogPayload(input: ConsentLogInput): URLSearchParams 
   return body;
 }
 
-export function submitConsentLog(input: ConsentLogInput): void {
+/**
+ * Hands the consent row to the browser as a no-cors POST.
+ * The promise resolves with an opaque response when the browser finishes the
+ * request. Status and body are unreadable, so resolution does not confirm
+ * that the Google Sheet stored the row. The promise rejects only when the
+ * browser does not finish the request. Returns undefined when the log is off.
+ */
+export function submitConsentLog(input: ConsentLogInput): Promise<Response> | undefined {
   if (!SITE.consentLogEnabled) return;
-  void fetch(SITE.consentLogUrl, {
+  return fetch(SITE.consentLogUrl, {
     method: "POST",
     mode: "no-cors",
     credentials: "omit",

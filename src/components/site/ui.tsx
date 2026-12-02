@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { SITE, sampleFilters, submitConsentLog } from "@/config/site";
 import { formatDue } from "@/data/helpers";
 import { FLORIDA_COUNTIES, TRADES, type Bid } from "@/data/ltb";
@@ -307,9 +307,18 @@ export function MoreForSubscribers({ more }: { more?: number | undefined }) {
 
 export function SampleBand() {
   const [status, setStatus] = useState<"idle" | "invalid" | "ok">("idle");
+  const [submittedEmail, setSubmittedEmail] = useState("");
+  const [pending, setPending] = useState(false);
+  const sending = useRef(false);
+  const confirmRef = useRef<HTMLDivElement>(null);
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  useEffect(() => {
+    if (status === "ok") confirmRef.current?.focus();
+  }, [status]);
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sending.current) return;
     const form = e.currentTarget;
     const email = (form.elements.namedItem("email") as HTMLInputElement | null)?.value ?? "";
     if (!email.includes("@")) {
@@ -317,7 +326,12 @@ export function SampleBand() {
       return;
     }
     const box = form.elements.namedItem("marketing_opt_in") as HTMLInputElement | null;
-    submitConsentLog({
+    // Same no-cors POST as before. A resolved promise means the browser
+    // finished the request and received an opaque response. It does not mean
+    // the consent sheet stored the row. A rejection means the browser did not
+    // finish the request. No approved sentence exists for that, so the form
+    // stays and no new message is shown.
+    const sent = submitConsentLog({
       email,
       marketingChecked: box?.checked === true,
       checkboxText: MARKETING_OPT_IN_TEXT,
@@ -329,7 +343,19 @@ export function SampleBand() {
       // state FL, county any, trades all, schema v2.
       ...sampleFilters("", ""),
     });
-    setStatus("ok");
+    if (!sent) return;
+    sending.current = true;
+    setStatus("idle");
+    setPending(true);
+    try {
+      await sent;
+      setSubmittedEmail(email);
+      setStatus("ok");
+    } catch {
+      sending.current = false;
+    } finally {
+      setPending(false);
+    }
   }
 
   return (
@@ -342,30 +368,47 @@ export function SampleBand() {
       </p>
       <p className="mt-2 text-slate">{SAMPLE_DETAILS}</p>
       <SampleConditions />
-      <form className="mt-4 grid gap-3" onSubmit={onSubmit} noValidate>
-        <label className="grid gap-1 text-sm font-medium text-ink">
-          Work email
-          <input
-            className="field"
-            type="email"
-            name="email"
-            placeholder="you@company.com"
-            autoComplete="email"
-            required
-          />
-        </label>
-        <button type="submit" className="btn-primary justify-self-start">Send me the sample</button>
-        <p className="text-sm text-slate">
-          By signing up, you agree to get the free weekly sample by email.
-          Unsubscribe anytime with the link in any email. See our{" "}
-          <Link to="/privacy" className="link">Privacy Policy</Link>.
-        </p>
-        <MarketingOptIn formId="sample-band" />
-      </form>
-      {status === "invalid" ? (
-        <p className="mt-2 text-sm text-ink">Please enter a valid email address.</p>
-      ) : null}
-      {status === "ok" ? <p className="mt-2 text-sm text-ink">{SAMPLE_SUCCESS}</p> : null}
+      {status === "ok" ? (
+        <div
+          ref={confirmRef}
+          className="sample-confirm"
+          role="status"
+          tabIndex={-1}
+          data-sample-confirm="true"
+        >
+          <p className="sample-confirm-next">{SAMPLE_SUCCESS}</p>
+          <p className="sample-confirm-label">Work email</p>
+          <p className="sample-confirm-email">{submittedEmail}</p>
+        </div>
+      ) : (
+        <>
+          <form className="mt-4 grid gap-3" onSubmit={onSubmit} noValidate aria-busy={pending}>
+            <label className="grid gap-1 text-sm font-medium text-ink">
+              Work email
+              <input
+                className="field"
+                type="email"
+                name="email"
+                placeholder="you@company.com"
+                autoComplete="email"
+                required
+              />
+            </label>
+            <button type="submit" className="btn-primary justify-self-start" disabled={pending}>
+              Send me the sample
+            </button>
+            <p className="text-sm text-slate">
+              By signing up, you agree to get the free weekly sample by email.
+              Unsubscribe anytime with the link in any email. See our{" "}
+              <Link to="/privacy" className="link">Privacy Policy</Link>.
+            </p>
+            <MarketingOptIn formId="sample-band" />
+          </form>
+          {status === "invalid" ? (
+            <p className="mt-2 text-sm text-ink" role="alert">Please enter a valid email address.</p>
+          ) : null}
+        </>
+      )}
     </section>
   );
 }
