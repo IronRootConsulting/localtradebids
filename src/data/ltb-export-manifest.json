@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-05",
   "exported_rows": 684,
-  "open": 182,
+  "open": 180,
   "statewide": 11,
-  "local": 163,
+  "local": 161,
   "unlisted": 8,
   "page_count": 481,
   "per_trade": {
@@ -11,19 +11,19 @@
     "electrical": 15,
     "plumbing-hvac": 13,
     "sitework-heavy-civil": 66,
-    "commercial-general-contracting": 67,
+    "commercial-general-contracting": 66,
     "painting": 1,
-    "landscaping": 9,
+    "landscaping": 8,
     "fire-life-safety": 2
   },
   "pages": [
     {
       "page_key": "home",
-      "open_count": 182,
+      "open_count": 180,
       "shown_count": 3,
-      "more_count": 179,
+      "more_count": 177,
       "statewide_count": 11,
-      "local_count": 163,
+      "local_count": 161,
       "local_rows": [
         {
           "opportunity_id": "d886af1bbda26b59",
@@ -450,18 +450,14 @@
     },
     {
       "page_key": "flagler",
-      "open_count": 13,
+      "open_count": 12,
       "shown_count": 3,
-      "more_count": 10,
+      "more_count": 9,
       "statewide_count": 11,
-      "local_count": 2,
+      "local_count": 1,
       "local_rows": [
         {
           "opportunity_id": "8996deb7af39cc7a",
-          "url": "https://www.palmcoast.gov/procurement"
-        },
-        {
-          "opportunity_id": "e459ca9b763837cc",
           "url": "https://www.palmcoast.gov/procurement"
         }
       ],
@@ -469,6 +465,10 @@
         {
           "opportunity_id": "d4730212bbfd1214",
           "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17561"
+        },
+        {
+          "opportunity_id": "cc77eb116b8df3c8",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17373"
         }
       ],
       "unlisted_count": 0,
@@ -1107,11 +1107,11 @@
     },
     {
       "page_key": "miami-dade",
-      "open_count": 41,
+      "open_count": 40,
       "shown_count": 3,
-      "more_count": 38,
+      "more_count": 37,
       "statewide_count": 11,
-      "local_count": 30,
+      "local_count": 29,
       "local_rows": [
         {
           "opportunity_id": "1cd41d23fd91d186",
@@ -1840,11 +1840,11 @@
     },
     {
       "page_key": "commercial-general-contracting",
-      "open_count": 67,
+      "open_count": 66,
       "shown_count": 3,
-      "more_count": 64,
+      "more_count": 63,
       "statewide_count": 3,
-      "local_count": 61,
+      "local_count": 60,
       "local_rows": [
         {
           "opportunity_id": "ea180dc6aa3391c6",
@@ -1882,11 +1882,11 @@
     },
     {
       "page_key": "landscaping",
-      "open_count": 9,
+      "open_count": 8,
       "shown_count": 3,
-      "more_count": 6,
+      "more_count": 5,
       "statewide_count": 1,
-      "local_count": 8,
+      "local_count": 7,
       "local_rows": [
         {
           "opportunity_id": "915af89a13cb79c2",
@@ -3706,11 +3706,11 @@
     },
     {
       "page_key": "flagler/landscaping",
-      "open_count": 3,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 2,
+      "more_count": 1,
       "statewide_count": 1,
-      "local_count": 2,
+      "local_count": 1,
       "local_rows": [
         {
           "opportunity_id": "8996deb7af39cc7a",
@@ -6418,11 +6418,11 @@
     },
     {
       "page_key": "miami-dade/commercial-general-contracting",
-      "open_count": 18,
+      "open_count": 17,
       "shown_count": 3,
-      "more_count": 15,
+      "more_count": 14,
       "statewide_count": 3,
-      "local_count": 15,
+      "local_count": 14,
       "local_rows": [
         {
           "opportunity_id": "16d773518108e98a",
