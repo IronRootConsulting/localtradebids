@@ -10,7 +10,7 @@ export type SignupCopyVars = {
 export const SIGNUP_COPY = {
   heading: "Set up your bid alerts",
   intro:
-    "Tell us who you are, then pick your coverage, your trades, and how often you want your email.",
+    "Tell us who you are, then pick your coverage and your trades.",
   stateLabel: "State",
   stateHelper: "{stateName} only at launch.",
   countyLabel: "County",
@@ -21,17 +21,15 @@ export const SIGNUP_COPY = {
   tradesLabel: "Trades",
   tradesHelper: "Pick all that apply.",
   tradesSelectAll: "Select all eight trades",
-  deliveryLabel: "Email delivery",
-  deliveryDaily: "Daily (weekdays, around 7:30 AM ET)",
-  deliveryWeekly: "Weekly (Mondays, around 7:30 AM ET)",
+  // Weekly-only (Andrew, Dec 8, 2026). Plain text where the Email delivery choice was.
+  weeklyOnlyLine: "Weekly (Mondays, around 7:30 AM ET)",
   errorCounty: "Choose a county to continue.",
   errorRegion: "Choose a region to continue.",
   errorTrades: "Pick at least one trade to continue.",
   errorCoverage: "Choose your coverage to continue.",
-  errorDelivery: "Choose daily or weekly to continue.",
   submit: "Continue to checkout",
   smallPrint:
-    "You'll pay on a checkout page hosted by Stripe. To switch between daily and weekly later, email us and we'll change it within 2 business days.",
+    "You'll pay on a checkout page hosted by Stripe.",
   changePlan: "Change plan",
   coverageLabel: "Coverage",
   coverageHelper: "This sets your plan and monthly price.",
