@@ -64,8 +64,7 @@ function Page() {
               delivery choice, so the "Your ... digest arrives ..." sentence is
               dropped, as the sheet directs. */}
           <p className="mt-4 text-slate">
-            To switch, email support@localtradebids.com and we'll change it within 2
-            business days. To change your area or trades within your plan, reply to
+            To change your area or trades within your plan, reply to
             any digest email or write to support@localtradebids.com. If you paid by
             bank, your digest and confirmation email start once your payment clears.
           </p>

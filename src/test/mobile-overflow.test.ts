@@ -41,7 +41,7 @@ describe("bid table: stacked cards on phones", () => {
 describe("free sample form: no Trade/County fields (Andrew Nov 18 1:48 AM ET)", () => {
   it("has no trade or county selects and always logs statewide/all trades", () => {
     const src = readFileSync(new URL("../components/site/ui.tsx", import.meta.url), "utf8");
-    const band = src.slice(src.indexOf("export function SampleBand"), src.indexOf("export function DigestMockup"));
+    const band = src.slice(src.indexOf("export function SampleBand"), src.indexOf("export function EmailPanel"));
     expect(band).not.toContain('name="trade"');
     expect(band).not.toContain('name="county"');
     expect(band).toContain('...sampleFilters("", "")');

@@ -77,7 +77,7 @@ describe("PreferencesForm resume prefill", () => {
     expect(isChecked(screen.getByRole("radio", { name: "County, one county, $39/mo" }))).toBe(false);
   });
 
-  it("preselects a full set of plan, area, trades, and delivery after hydration", () => {
+  it("preselects a full set of plan, area, and trades after hydration and ignores ?delivery=", () => {
     render(
       <PreferencesForm
         initialSearch={{
@@ -95,8 +95,9 @@ describe("PreferencesForm resume prefill", () => {
     expect(isChecked(screen.getByRole("checkbox", { name: "Roofing" }))).toBe(true);
     expect(isChecked(screen.getByRole("checkbox", { name: "Electrical" }))).toBe(true);
     expect(isChecked(screen.getByRole("checkbox", { name: "Painting" }))).toBe(false);
-    expect(isChecked(screen.getByRole("radio", { name: SIGNUP_COPY.deliveryDaily }))).toBe(true);
-    expect(isChecked(screen.getByRole("radio", { name: SIGNUP_COPY.deliveryWeekly }))).toBe(false);
+    // Weekly-only (Andrew, Dec 8, 2026): the Email delivery field is gone.
+    expect(screen.queryByText("Email delivery")).toBeNull();
+    expect(document.querySelector('[name="delivery"]')).toBeNull();
   });
 
   it("applies a partial prefill and leaves other fields empty", () => {
@@ -108,14 +109,15 @@ describe("PreferencesForm resume prefill", () => {
     ).toBe(true);
     expect((screen.getByLabelText("Region") as HTMLSelectElement).value).toBe("");
     expect(isChecked(screen.getByRole("checkbox", { name: "Roofing" }))).toBe(false);
-    expect(isChecked(screen.getByRole("radio", { name: SIGNUP_COPY.deliveryWeekly }))).toBe(true);
-    expect(isChecked(screen.getByRole("radio", { name: SIGNUP_COPY.deliveryDaily }))).toBe(false);
+    // Weekly-only (Andrew, Dec 8, 2026): the Email delivery field is gone.
+    expect(screen.queryByText("Email delivery")).toBeNull();
+    expect(document.querySelector('[name="delivery"]')).toBeNull();
     expect(inputValue("Name")).toBe("");
     expect(inputValue("Business name")).toBe("");
     expect(inputValue("Email")).toBe("");
   });
 
-  it("ignores a bad area, trade, and delivery value and keeps the valid ones", () => {
+  it("ignores a bad area or trade value and any delivery value, and keeps the valid ones", () => {
     render(
       <PreferencesForm
         initialSearch={{
@@ -130,8 +132,9 @@ describe("PreferencesForm resume prefill", () => {
     expect((screen.getByLabelText("County") as HTMLSelectElement).value).toBe("");
     expect(isChecked(screen.getByRole("checkbox", { name: "Roofing" }))).toBe(true);
     expect(isChecked(screen.getByRole("checkbox", { name: "Electrical" }))).toBe(true);
-    expect(isChecked(screen.getByRole("radio", { name: SIGNUP_COPY.deliveryDaily }))).toBe(false);
-    expect(isChecked(screen.getByRole("radio", { name: SIGNUP_COPY.deliveryWeekly }))).toBe(false);
+    // Weekly-only (Andrew, Dec 8, 2026): the Email delivery field is gone.
+    expect(screen.queryByText("Email delivery")).toBeNull();
+    expect(document.querySelector('[name="delivery"]')).toBeNull();
   });
 
   it("never fills name, business, or email from the URL", () => {
@@ -163,7 +166,7 @@ describe("PreferencesForm resume prefill", () => {
     expect(alerts).toContain(SIGNUP_COPY.errorEmail);
     expect(alerts).not.toContain(SIGNUP_COPY.errorCoverage);
     expect(alerts).toContain(SIGNUP_COPY.errorTrades);
-    expect(alerts).toContain(SIGNUP_COPY.errorDelivery);
+    expect(alerts.some((t) => /daily|delivery/i.test(t ?? ""))).toBe(false);
     expect(submitPicksFn).not.toHaveBeenCalled();
     expect(redirectTo).not.toHaveBeenCalled();
     expect(document.activeElement?.id).toBe("prefs-name");
@@ -204,7 +207,7 @@ describe("PreferencesForm resume prefill", () => {
     expect(posted[0]?.state).toBe("FL");
     expect(posted[0]?.area).toBe("collier");
     expect(posted[0]?.trades).toBe("roofing");
-    expect(posted[0]?.delivery).toBe("daily");
+    expect(posted[0]).not.toHaveProperty("delivery");
     expect(posted[0]?.name).toBe("Jane Doe");
     expect(posted[0]?.business).toBe("Doe Roofing");
     expect(posted[0]?.email).toBe("jane@doeroofing.com");
