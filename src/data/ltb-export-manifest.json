@@ -1,17 +1,17 @@
 {
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-08",
   "exported_rows": 684,
-  "open": 180,
+  "open": 177,
   "statewide": 11,
-  "local": 161,
-  "unlisted": 8,
+  "local": 159,
+  "unlisted": 7,
   "page_count": 481,
   "per_trade": {
     "roofing": 9,
-    "electrical": 15,
-    "plumbing-hvac": 13,
+    "electrical": 14,
+    "plumbing-hvac": 12,
     "sitework-heavy-civil": 66,
-    "commercial-general-contracting": 66,
+    "commercial-general-contracting": 65,
     "painting": 1,
     "landscaping": 8,
     "fire-life-safety": 2
@@ -19,11 +19,11 @@
   "pages": [
     {
       "page_key": "home",
-      "open_count": 180,
+      "open_count": 177,
       "shown_count": 3,
-      "more_count": 177,
+      "more_count": 174,
       "statewide_count": 11,
-      "local_count": 161,
+      "local_count": 159,
       "local_rows": [
         {
           "opportunity_id": "d886af1bbda26b59",
@@ -39,7 +39,7 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 8,
+      "unlisted_count": 7,
       "unlisted_rows": []
     },
     {
@@ -1233,11 +1233,11 @@
     },
     {
       "page_key": "orange",
-      "open_count": 15,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 12,
+      "more_count": 11,
       "statewide_count": 11,
-      "local_count": 4,
+      "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "940a8b86dae70b8c",
@@ -1258,25 +1258,25 @@
     },
     {
       "page_key": "osceola",
-      "open_count": 13,
+      "open_count": 12,
       "shown_count": 3,
-      "more_count": 10,
+      "more_count": 9,
       "statewide_count": 11,
-      "local_count": 2,
+      "local_count": 1,
       "local_rows": [
         {
           "opportunity_id": "940a8b86dae70b8c",
           "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17469"
-        },
-        {
-          "opportunity_id": "3fa1ec765ed4690b",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17417"
         }
       ],
       "statewide_rows": [
         {
           "opportunity_id": "d4730212bbfd1214",
           "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17561"
+        },
+        {
+          "opportunity_id": "cc77eb116b8df3c8",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17373"
         }
       ],
       "unlisted_count": 0,
@@ -1284,11 +1284,11 @@
     },
     {
       "page_key": "palm-beach",
-      "open_count": 31,
+      "open_count": 30,
       "shown_count": 3,
-      "more_count": 28,
+      "more_count": 27,
       "statewide_count": 11,
-      "local_count": 20,
+      "local_count": 19,
       "local_rows": [
         {
           "opportunity_id": "0f1445651ced50f3",
@@ -1765,16 +1765,12 @@
     },
     {
       "page_key": "electrical",
-      "open_count": 15,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 12,
+      "more_count": 11,
       "statewide_count": 1,
-      "local_count": 13,
+      "local_count": 12,
       "local_rows": [
-        {
-          "opportunity_id": "3fa1ec765ed4690b",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17417"
-        },
         {
           "opportunity_id": "0f5f9a45c48b694c",
           "url": "https://purchasingbids.charlottecountyfl.gov/ContractsCatalogs/DetailsTabs/8348"
@@ -1782,6 +1778,10 @@
         {
           "opportunity_id": "5a3bf674ea5f054f",
           "url": "https://www.keysenergy.com/bid-information"
+        },
+        {
+          "opportunity_id": "1b84cb37c301dc38",
+          "url": "https://regionalwater.org/procurement-policy-and-bidding/"
         }
       ],
       "statewide_rows": [],
@@ -1790,9 +1790,9 @@
     },
     {
       "page_key": "plumbing-hvac",
-      "open_count": 13,
+      "open_count": 12,
       "shown_count": 3,
-      "more_count": 10,
+      "more_count": 9,
       "statewide_count": 3,
       "local_count": 8,
       "local_rows": [
@@ -1810,7 +1810,7 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 2,
+      "unlisted_count": 1,
       "unlisted_rows": []
     },
     {
@@ -1840,11 +1840,11 @@
     },
     {
       "page_key": "commercial-general-contracting",
-      "open_count": 66,
+      "open_count": 65,
       "shown_count": 3,
-      "more_count": 63,
+      "more_count": 62,
       "statewide_count": 3,
-      "local_count": 60,
+      "local_count": 59,
       "local_rows": [
         {
           "opportunity_id": "ea180dc6aa3391c6",
@@ -6885,18 +6885,18 @@
     },
     {
       "page_key": "orange/electrical",
-      "open_count": 2,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 0,
       "statewide_count": 1,
-      "local_count": 1,
-      "local_rows": [
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
         {
-          "opportunity_id": "3fa1ec765ed4690b",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17417"
+          "opportunity_id": "698092c185e33e9c",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/16428"
         }
       ],
-      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -6992,18 +6992,18 @@
     },
     {
       "page_key": "osceola/electrical",
-      "open_count": 2,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 0,
       "statewide_count": 1,
-      "local_count": 1,
-      "local_rows": [
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
         {
-          "opportunity_id": "3fa1ec765ed4690b",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17417"
+          "opportunity_id": "698092c185e33e9c",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/16428"
         }
       ],
-      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -7161,11 +7161,11 @@
     },
     {
       "page_key": "palm-beach/commercial-general-contracting",
-      "open_count": 13,
+      "open_count": 12,
       "shown_count": 3,
-      "more_count": 10,
+      "more_count": 9,
       "statewide_count": 3,
-      "local_count": 10,
+      "local_count": 9,
       "local_rows": [
         {
           "opportunity_id": "2975299f7f583363",
