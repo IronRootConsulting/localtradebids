@@ -26,13 +26,17 @@ import {
 } from "@/components/site/ui";
 import { HowSteps } from "@/components/site/HowSteps";
 
+// S1 (Ignatius weekly-only copy, Dec 8, 2026). Old: "One email, daily or weekly, your choice."
+// Pending Thomas More's review of this line; to swap it, change only this one string.
+export const HERO_EMAIL_LINE = "One email every week.";
+
 export const Route = createFileRoute("/")({
   loader: () => ({ sample: getPageSample(HOME_PAGE_KEY) }),
   head: () =>
     pageHead({
       title: "LocalTradeBids | Government Bids for Your Trade, by Email",
       description:
-        "Public construction and property-services bids from Florida government agencies, matched to your trade and county and emailed to you daily or weekly.",
+        "Public construction and property-services bids from Florida government agencies, matched to your trade and county and emailed to you weekly.",
       path: "/",
     }),
   component: Home,
@@ -146,7 +150,7 @@ function Home() {
         <p className="mt-4 max-w-2xl text-lg text-slate">
           LocalTradeBids checks public bid postings from government agencies in
           Florida and sends you the ones that match your trade and coverage area.
-          One email, daily or weekly, your choice.
+          {HERO_EMAIL_LINE}
         </p>
         <div className="mt-6 flex flex-wrap items-start gap-4">
           <HomeHeroCta />

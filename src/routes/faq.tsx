@@ -10,7 +10,7 @@ export const Route = createFileRoute("/faq")({
     pageHead({
       title: "FAQ | LocalTradeBids",
       description:
-        "Answers about LocalTradeBids: where bids come from, trades and coverage, the daily or weekly email, the free weekly sample, and plans.",
+        "Answers about LocalTradeBids: where bids come from, trades and coverage, the weekly email, the free weekly sample, and plans.",
       path: "/faq",
     }),
   component: Page,
@@ -24,7 +24,7 @@ function Page() {
         <section>
           <h2 className="text-lg font-semibold text-ink">What is LocalTradeBids?</h2>
           <p className="mt-2">
-            A daily or weekly email of public government bids for construction and
+            A weekly email of public government bids for construction and
             property-services trades, matched to your trades and the area you cover.
             We start in Florida.
           </p>
@@ -73,17 +73,11 @@ function Page() {
         <section>
           <h2 className="text-lg font-semibold text-ink">When does the email arrive?</h2>
           <p className="mt-2">
-            It depends on the delivery you chose. Daily comes around 7:30 AM ET on
-            weekdays (Monday to Friday) when we've found new bids for you, with no
-            email on federal holidays. Weekly comes every Monday around 7:30 AM ET, or
+            Your email comes every Monday around 7:30 AM ET, or
             Tuesday when Monday is a federal holiday, even when there's nothing new.
-            Both cost the same. To switch, email support@localtradebids.com and we'll
-            change it within 2 business days. Your first email lists matching open
-            bids we found in the past week, or tells you if there weren't any. After
+            Your first email lists matching open bids we found in the past week, or tells you if there weren't any. After
             that, each email lists only the new bids we've found since your last one,
-            marked "New". On a weekday with no new bids, there's no daily email,
-            except your first email, which always goes out and tells you if we didn't
-            find any matching bids. The weekly email still comes, with a "No new bids
+            marked "New". When there's nothing new, it still comes, with a "No new bids
             this week" note. If you think an email is missing, write to
             support@localtradebids.com.
           </p>
