@@ -10,7 +10,6 @@ type SignupSearch = {
   state?: string;
   area?: string;
   trades?: string;
-  delivery?: string;
 };
 
 export const Route = createFileRoute("/signup")({
@@ -21,19 +20,17 @@ export const Route = createFileRoute("/signup")({
     const state = str("state");
     const area = str("area");
     const trades = str("trades");
-    const delivery = str("delivery");
     if (plan) out.plan = plan;
     if (state) out.state = state;
     if (area) out.area = area;
     if (trades) out.trades = trades;
-    if (delivery) out.delivery = delivery;
     return out;
   },
   head: () => {
     const head = pageHead({
       title: "Set up your bid alerts | LocalTradeBids",
       description:
-        "Pick your coverage, your trades, and how often you want your LocalTradeBids email, then continue to checkout.",
+        "Pick your coverage and your trades for your LocalTradeBids email, then continue to checkout.",
       path: "/signup",
     });
     return {

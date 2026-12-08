@@ -393,7 +393,7 @@ describe("Fire & Life Safety 8th trade copy v2.1 (Andrew approved 8:09 AM ET Nov
   it("statewide page SEO: 58-char title, 154-char meta; open bids match the export", () => {
     expect(statewideTradeTitle(fls!)).toBe("Florida Fire & Life Safety Bids by County | LocalTradeBids");
     expect(statewideTradeMeta(fls!)).toBe(
-      "Public fire and life safety bids from government agencies across Florida, listed by county with due dates and official links. Get a daily or weekly email.",
+      "Public fire and life safety bids from government agencies across Florida, listed by county with due dates and official links. Get a weekly email.",
     );
     expect(getPageSample(tradePageKey("fire-life-safety")).openCount).toBe(MANIFEST.per_trade["fire-life-safety"]);
   });
@@ -580,20 +580,31 @@ describe("count line grammar", () => {
   });
 });
 
-describe("legal pages: More rev3.6 Daily/Weekly sections", () => {
-  it("Terms 2.1 has daily/weekly and the switching sentence", () => {
-    expect(TERMS_HTML).toContain("daily or weekly, at the same price");
-    expect(TERMS_HTML).toContain("Switching doesn't change your price or billing date.");
+describe("legal pages: More weekly-only (Terms rev3.8.1, Privacy rev3.7.7, Refund rev3.7.6)", () => {
+  it("Terms 2.1 is weekly only, with no daily option and no switching section", () => {
+    expect(TERMS_HTML).toContain(
+      "email paid subscribers a digest <strong>once a week, every Monday at around 7:30 AM Eastern Time, or Tuesday when Monday is a federal holiday, even when there are no new bids.</strong>",
+    );
+    expect(TERMS_HTML).not.toMatch(/daily/i);
+    expect(TERMS_HTML).not.toContain("Switching delivery");
+    expect(TERMS_HTML).not.toContain("Switching doesn't change your price or billing date.");
     expect(TERMS_HTML).not.toContain("there's no lower-frequency option");
     expect(TERMS_HTML).not.toContain("past 7 days");
   });
-  it("Privacy 4 has weekly delivery and no single schedule", () => {
-    expect(PRIVACY_HTML).toContain("<strong>weekly</strong>, every Monday at around 7:30 AM Eastern Time");
+  it("Privacy 4 is weekly only and no single schedule", () => {
+    expect(PRIVACY_HTML).toContain(
+      "we send your bid digest once a week, every Monday at around 7:30 AM Eastern Time, or Tuesday when Monday is a federal holiday, even when there are no new bids.",
+    );
+    expect(PRIVACY_HTML).not.toMatch(/daily/i);
+    expect(PRIVACY_HTML).not.toContain("delivery schedule");
     expect(PRIVACY_HTML).not.toContain("There's one delivery schedule for all plans.");
     expect(PRIVACY_HTML).toContain("Google LLC (Google Forms and Google Sheets)");
   });
-  it("Refund 2 no longer says weekday digest", () => {
-    expect(REFUND_HTML).toContain("Agencies decide when to post. On a weekday with no new matching bids, we don't send a daily digest");
+  it("Refund 2 is weekly only", () => {
+    expect(REFUND_HTML).toContain(
+      "Agencies decide when to post. The weekly digest still comes, even when there are no new matching bids.",
+    );
+    expect(REFUND_HTML).not.toMatch(/daily/i);
     expect(REFUND_HTML).not.toContain("weekday digest");
   });
 });
@@ -624,9 +635,8 @@ describe("LTB copy v5.3 + Home export record", () => {
       "We cover Florida at launch, with public bids from agency sources we've cleared across the state. Some counties won't have open bids on a given day.",
     );
     expect(COVERAGE_LINE).not.toMatch(/67/);
-    expect(DELIVERY_LINE).toMatch(/^Choose daily or weekly delivery at the same price\./);
     expect(DELIVERY_LINE).toBe(
-      "Choose daily or weekly delivery at the same price. Daily comes around 7:30 AM ET on weekdays (Monday to Friday) when we've found new bids for you. Weekly comes every Monday around 7:30 AM ET, or Tuesday when Monday is a federal holiday, even when there's nothing new. To switch, email us and we'll change it within 2 business days.",
+      "Your email comes every Monday around 7:30 AM ET, or Tuesday when Monday is a federal holiday, even when there's nothing new.",
     );
   });
 });
@@ -643,7 +653,7 @@ describe("LTB copy v5.4", () => {
 
   it("Home panel line is v5.4 wording", () => {
     expect(HOME_PANEL_LINE).toBe(
-      "Get open bids for your trades and your county or region in one daily or weekly email. Plans start at $39/mo.",
+      "Get open bids for your trades and your county or region in one weekly email. Plans start at $39/mo.",
     );
   });
 
@@ -680,11 +690,13 @@ describe("legal pages: More's public rev3.7.1 text (publish date November 17, 20
   });
   it("fills the publish date November 17, 2026 with no open slots (More rev3.7.3)", () => {
     // Terms rev3.8: Last updated comes from TERMS_LAST_UPDATED (checked by "Terms rev3.8 deploy date filled").
-    expect(REFUND_HTML).toContain("Last updated: November 17, 2026");
+    // Refund rev3.7.6 weekly-only (More, Dec 8, 2026): Last updated December 8, 2026.
+    expect(REFUND_HTML).toContain("Last updated: December 8, 2026");
     expect(TERMS_HTML).toContain("<p>Last updated: " + TERMS_LAST_UPDATED + "</p>");
     // Privacy rev3.7.6 (More, Andrew 1:48 AM ET Nov 18): last updated Nov 18, effective stays Nov 17.
-    expect(PRIVACY_HTML).toContain("Last updated: November 18, 2026");
-    expect(PRIVACY_HTML).toContain("<strong>Last updated:</strong> November 18, 2026");
+    // Privacy rev3.7.7 weekly-only (More, Dec 8, 2026): Last updated December 8, 2026.
+    expect(PRIVACY_HTML).toContain("Last updated: December 8, 2026");
+    expect(PRIVACY_HTML).toContain("<strong>Last updated:</strong> December 8, 2026");
     expect(PRIVACY_HTML).toContain(
       "with their reference number. If you signed up for the free sample while our sample form briefly asked for a trade and county, those answers are stored with your response; we don't use them to choose your sample. Google also",
     );

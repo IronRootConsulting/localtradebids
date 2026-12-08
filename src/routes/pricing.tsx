@@ -18,7 +18,7 @@ export const Route = createFileRoute("/pricing")({
     pageHead({
       title: "Pricing | LocalTradeBids Florida Bid Alerts",
       description:
-        "LocalTradeBids plans for one county, a region, or all of Florida. Monthly pricing for a daily or weekly email of public bids for eight trades.",
+        "LocalTradeBids plans for one county, a region, or all of Florida. Monthly pricing for a weekly email of public bids for eight trades.",
       path: "/pricing",
     }),
   component: Page,
@@ -29,7 +29,7 @@ function Page() {
     <>
       <PageIntro title="Plans for every size of coverage">
         Pick one county, a region, or the whole state. Every plan includes the
-        daily or weekly email digest and all eight trades.
+        weekly email digest and all eight trades.
       </PageIntro>
       <PricingCards />
       <PlansOpenSoonNote />

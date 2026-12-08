@@ -26,7 +26,6 @@ export const LIVE_PICKS_FORM = {
     state: "entry.1725167983",
     area: "entry.848654876",
     trades: "entry.2076805814",
-    delivery: "entry.994699508",
     page_url: "entry.1112194196",
     ts: "entry.774732596",
     name: "entry.241923616",
@@ -38,8 +37,6 @@ export const LIVE_PICKS_FORM = {
 /** Google Form that receives preference picks (the live form on this branch). */
 export const PICKS_FORM = LIVE_PICKS_FORM;
 
-export type DeliveryKey = "daily" | "weekly";
-
 export type Picks = {
   ref: string;
   schema: typeof PICKS_SCHEMA;
@@ -47,7 +44,6 @@ export type Picks = {
   state: string;
   area: string;
   trades: string;
-  delivery: DeliveryKey;
   page_url: string;
   ts: string;
   name: string;
@@ -104,7 +100,6 @@ export function buildPicksPayload(picks: Picks): URLSearchParams {
     state: picks.state,
     area: picks.area,
     trades: picks.trades,
-    delivery: picks.delivery,
     page_url: picks.page_url,
     ts: picks.ts,
     name: picks.name,

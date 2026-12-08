@@ -8,7 +8,7 @@ const STEPS = [
     d: "Tell us the work you bid on.",
   },
   {
-    t: "Get your bids by email, daily or weekly.",
+    t: "Get your bids by email every week.",
     d: "New bids for your trades and area. Your first email covers the past week.",
   },
 ];

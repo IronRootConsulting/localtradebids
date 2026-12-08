@@ -6,9 +6,7 @@ import {
   getRegion,
   isStateEnabled,
 } from "@/data/states";
-import type { DeliveryKey } from "@/lib/submitPicks";
-
-export const PREFILL_PARAMS = ["plan", "state", "area", "trades", "delivery"] as const;
+export const PREFILL_PARAMS = ["plan", "state", "area", "trades"] as const;
 
 export type SignupPrefill = {
   plan: PlanKey | "";
@@ -16,11 +14,9 @@ export type SignupPrefill = {
   county: string;
   region: string;
   trades: string[];
-  delivery: DeliveryKey | "";
 };
 
 const PLAN_VALUES: PlanKey[] = ["county", "region", "statewide"];
-const DELIVERY_VALUES: DeliveryKey[] = ["daily", "weekly"];
 const TRADE_SLUGS = new Set(TRADES.map((t) => t.slug));
 
 function readParam(
@@ -47,7 +43,6 @@ export function parseSignupPrefill(
     county: "",
     region: "",
     trades: [],
-    delivery: "",
   };
 
   result.plan = parsePlanParam(readParam(search, "plan")) || "statewide";
@@ -75,17 +70,12 @@ export function parseSignupPrefill(
     }
   }
 
-  const delivery = readParam(search, "delivery");
-  if (DELIVERY_VALUES.includes(delivery as DeliveryKey)) {
-    result.delivery = delivery as DeliveryKey;
-  }
-
   return result;
 }
 
 export function readPrefillFromLocation(): SignupPrefill {
   if (typeof window === "undefined") {
-    return { plan: "statewide", state: "", county: "", region: "", trades: [], delivery: "" };
+    return { plan: "statewide", state: "", county: "", region: "", trades: [] };
   }
   return parseSignupPrefill(new URLSearchParams(window.location.search));
 }

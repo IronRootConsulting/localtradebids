@@ -55,7 +55,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "LocalTradeBids" },
-      { name: "description", content: "Daily email alerts of government construction bids for contractors." },
+      { name: "description", content: "Weekly email alerts of government construction bids for contractors." },
       { name: "robots", content: robotsContent() },
       { property: "og:site_name", content: "LocalTradeBids" },
       { property: "og:type", content: "website" },

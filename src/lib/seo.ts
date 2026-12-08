@@ -145,7 +145,7 @@ function fitMeta(full: string, shortForm?: string): string {
 export function countyTradeMeta(trade: Trade, countyName: string, hasStatewide = false): string {
   if (hasStatewide && trade.slug === "fire-life-safety") {
     // Ignatius 8:22 AM ET Nov 18: PENDING More's claims check + Andrew's go before shipping.
-    return `Open public fire and life safety bids in ${countyName} County, FL, plus statewide bids, with due dates and official notice links. Emailed daily or weekly.`;
+    return `Open public fire and life safety bids in ${countyName} County, FL, plus statewide bids, with due dates and official notice links. Emailed weekly.`;
   }
   if (hasStatewide) {
     // More (Nov 18, 2026): statewide bids are included on county pages and must not read as local.
@@ -158,13 +158,13 @@ export function countyTradeMeta(trade: Trade, countyName: string, hasStatewide =
   }
   const tail =
     ` bids from public agencies in ${countyName} County, FL, ` +
-    "with due dates and links to the official notice. Emailed daily or weekly.";
+    "with due dates and links to the official notice. Emailed weekly.";
   return fitMeta("Open " + trade.lc + tail, "Open " + trade.lcShort + tail);
 }
 
 export function statewideTradeMeta(trade: Trade): string {
   const tail =
     " bids from government agencies across Florida, " +
-    "listed by county with due dates and official links. Get a daily or weekly email.";
+    "listed by county with due dates and official links. Get a weekly email.";
   return fitMeta("Public " + trade.lc + tail, "Public " + trade.lcShort + tail);
 }

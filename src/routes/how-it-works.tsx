@@ -53,11 +53,10 @@ function Page() {
       </section>
 
       <section className="mt-10 max-w-3xl text-slate">
-        <h2 className="text-xl font-bold text-brand">Your bid email: daily or weekly</h2>
+        <h2 className="text-xl font-bold text-brand">Your weekly bid email</h2>
         <p className="mt-3">
-          One email on the schedule you choose, daily or weekly, with the new bids
-          that match your trades and area. Daily comes around 7:30 AM ET on weekdays
-          (Monday to Friday) when we've found new bids for you. Weekly comes every
+          One weekly email with the new bids
+          that match your trades and area. It comes every
           Monday around 7:30 AM ET, or Tuesday when Monday is a federal holiday. Your
           first email lists matching open bids we found in the past week, or tells
           you if there weren't any. After that, each email lists only the new bids
@@ -65,9 +64,7 @@ function Page() {
           title, county, due date and a link. Email only. No texts or sales calls.
         </p>
         <p className="mt-3">
-          No new bids? There's no daily email that day, except your first email,
-          which always goes out and tells you if we didn't find any matching bids.
-          The weekly email always comes, with a "No new bids this week" note when
+          No new bids? Your weekly email always comes, with a "No new bids this week" note when
           there's nothing new.
         </p>
         <p className="mt-3">

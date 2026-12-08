@@ -413,65 +413,6 @@ export function SampleBand() {
   );
 }
 
-export function DigestMockup({ bids }: { bids: Bid[] }) {
-  const rows = bids.slice(0, 4);
-  const open = bids.slice(0, 3);
-  return (
-    <section className="digest-mockup mt-14" aria-labelledby="digest-mockup">
-      <h2 id="digest-mockup" className="text-2xl font-bold text-brand">
-        Your bid email: daily or weekly
-      </h2>
-      <p className="mt-2 text-slate">
-        One email on the schedule you choose, daily or weekly, with the new bids
-        that match your trades and area. Daily comes around 7:30 AM ET on weekdays
-        (Monday to Friday) when we've found new bids for you. Weekly comes every
-        Monday around 7:30 AM ET, or Tuesday when Monday is a federal holiday. Your
-        first email lists matching open bids we found in the past week, or tells
-        you if there weren't any. After that, each email lists only the new bids
-        we've found since your last one, marked "New". Each bid shows the agency,
-        title, county, due date and a link. Email only. No texts or sales calls.
-      </p>
-      <p className="mt-2 text-slate">
-        No new bids? There's no daily email that day, except your first email,
-        which always goes out and tells you if we didn't find any matching bids.
-        The weekly email always comes, with a "No new bids this week" note when
-        there's nothing new.
-      </p>
-      <p className="mt-2 text-slate">
-        No email on federal holidays. Weekly emails move to Tuesday when Monday is
-        a federal holiday.
-      </p>
-      <p className="mt-2 text-slate">
-        Your weekly email lists the new bids we've found since your last weekly
-        email, newest first.
-      </p>
-      <div className="email-frame mt-4">
-        <ul className="grid gap-2">
-          {rows.map((b, i) => (
-            <li key={b.id} className="flex flex-wrap items-baseline gap-2">
-              {i < 2 ? <span className="badge">New</span> : null}
-              <span className="font-medium text-ink">{b.title}</span>
-              <span className="text-sm text-slate">
-                {b.agency} &middot; {b.county} &middot; Due {formatDue(b.dueDateISO)}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="email-frame mt-4">
-        <p className="font-semibold text-ink">No new bids today</p>
-        <ul className="mt-2 grid gap-2">
-          {open.map((b) => (
-            <li key={`open-${b.id}`} className="text-slate">
-              <span className="font-medium text-ink">{b.title}</span>
-              {" \u00b7 "}{b.agency} &middot; {b.county} &middot; Due {formatDue(b.dueDateISO)}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
 
 export function EmailPanel({ tradeLc, countyName }: { tradeLc?: string; countyName: string }) {
   return (
@@ -479,8 +420,8 @@ export function EmailPanel({ tradeLc, countyName }: { tradeLc?: string; countyNa
       <h2 id="email-panel" className="text-xl font-bold text-brand">Get these by email</h2>
       <p className="mt-2 text-slate">
         {tradeLc
-          ? `Get ${countyName} County ${tradeLc} bids in your daily or weekly email.`
-          : `Get ${countyName} County bids in your daily or weekly email. County plan $39/mo.`}
+          ? `Get ${countyName} County ${tradeLc} bids in your weekly email.`
+          : `Get ${countyName} County bids in your weekly email. County plan $39/mo.`}
       </p>
       <div className="mt-4 flex flex-wrap gap-3">
         <Link to="/pricing" className="btn-primary">See plans</Link>
@@ -512,7 +453,7 @@ export function StatewideEmailPanel({ tradeLc }: { tradeLc: string }) {
         Get {tradeLc} bids by email
       </h2>
       <p className="mt-2 text-slate">
-        Get Florida {tradeLc} bids in your daily or weekly email. Statewide plan $139/mo, or
+        Get Florida {tradeLc} bids in your weekly email. Statewide plan $139/mo, or
         pick one county or a region.
       </p>
       <div className="mt-4 flex flex-wrap gap-3">
@@ -528,7 +469,7 @@ export function StatewideEmailPanel({ tradeLc }: { tradeLc: string }) {
 
 /** LTB copy v5.4 Home "Get these by email" panel. */
 export const HOME_PANEL_LINE =
-  "Get open bids for your trades and your county or region in one daily or weekly email. " +
+  "Get open bids for your trades and your county or region in one weekly email. " +
   "Plans start at $39/mo.";
 
 export function HomeEmailPanel() {
