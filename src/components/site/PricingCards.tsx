@@ -26,17 +26,9 @@ export const STATE_A_PLANS_OPEN_SOON =
 
 // Delivery line, Ignatius go-live copy v2-final row 9 (S1/S2, approved v1.2). Home mini-cards + Pricing table.
 export const DELIVERY_LINE =
-  "Choose daily or weekly delivery at the same price. Daily comes around 7:30 AM ET " +
-  "on weekdays (Monday to Friday) when we've found new bids for you. Weekly comes every " +
-  "Monday around 7:30 AM ET, or Tuesday when Monday is a federal holiday, even when " +
-  "there's nothing new. To switch, email us and we'll change it within 2 business days.";
+  "Your email comes every Monday around 7:30 AM ET, or Tuesday when Monday is a federal " +
+  "holiday, even when there's nothing new.";
 
-// LTB copy v5.1 "Email delivery" helper. State A: it is the Google Form field
-// description. State B: shown on the plan card next to the button (Stripe dropdowns
-// have no helper text).
-export const EMAIL_DELIVERY_HELPER =
-  "Same price either way. To switch between daily and weekly later, email us and " +
-  "we'll change it within 2 business days.";
 
 export const STATE_A_BUTTON_HELPER =
   "Preview: checkout runs in Stripe's test mode, so nothing is charged and no subscription starts. Paid plans aren't open yet.";
@@ -140,7 +132,7 @@ export function PricingCards() {
           <p className="mt-4 text-slate">{p.coverage}.</p>
           <p className="mt-2 text-sm text-slate">{p.bestFor}</p>
           <p className="mt-2 text-sm text-slate">
-            Email delivery: Daily (weekdays) or Weekly (Mondays). All eight trades.
+            Email delivery: Weekly (Mondays). All eight trades.
           </p>
           </div>
           <PlanButton plan={p} />
@@ -148,7 +140,6 @@ export function PricingCards() {
           {SITE.checkoutLive ? (
             <>
               <p className="mt-3 text-slate">{CARD_RENEWAL_LINE}</p>
-              <p className="mt-2 text-sm text-slate">{EMAIL_DELIVERY_HELPER}</p>
               <p className="mt-2 text-sm text-slate">{STATE_B_BUTTON_HELPER}</p>
             </>
           ) : (

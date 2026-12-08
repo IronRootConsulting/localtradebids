@@ -22,7 +22,6 @@ import { parseSignupPrefill } from "@/lib/signupPrefill";
 import {
   FIELD_MAX,
   PICKS_SCHEMA,
-  type DeliveryKey,
   type Picks,
   buildCheckoutUrl,
   generateRef,
@@ -75,7 +74,6 @@ type FormErrors = {
   county?: string;
   region?: string;
   trades?: string;
-  delivery?: string;
 };
 
 const ERROR_FOCUS_IDS: { key: keyof FormErrors; id: string }[] = [
@@ -86,7 +84,6 @@ const ERROR_FOCUS_IDS: { key: keyof FormErrors; id: string }[] = [
   { key: "county", id: "prefs-county" },
   { key: "region", id: "prefs-region" },
   { key: "trades", id: "trade-roofing" },
-  { key: "delivery", id: "delivery-daily" },
 ];
 
 export function PreferencesForm({
@@ -101,7 +98,6 @@ export function PreferencesForm({
   const [county, setCounty] = useState("");
   const [region, setRegion] = useState("");
   const [trades, setTrades] = useState<string[]>([]);
-  const [delivery, setDelivery] = useState<DeliveryKey | "">("");
   const [fullName, setFullName] = useState("");
   const [business, setBusiness] = useState("");
   const [email, setEmail] = useState("");
@@ -117,7 +113,6 @@ export function PreferencesForm({
     if (prefill.county) setCounty(prefill.county);
     if (prefill.region) setRegion(prefill.region);
     if (prefill.trades.length > 0) setTrades(prefill.trades);
-    if (prefill.delivery) setDelivery(prefill.delivery);
   }, [initialSearch]);
 
   const placeName = stateName(state);
@@ -136,9 +131,8 @@ export function PreferencesForm({
     if (plan === "county" && !county) next.county = SIGNUP_COPY.errorCounty;
     if (plan === "region" && !region) next.region = SIGNUP_COPY.errorRegion;
     if (trades.length === 0) next.trades = SIGNUP_COPY.errorTrades;
-    if (delivery !== "daily" && delivery !== "weekly") next.delivery = SIGNUP_COPY.errorDelivery;
     return next;
-  }, [fullName, business, email, plan, county, region, trades, delivery]);
+  }, [fullName, business, email, plan, county, region, trades]);
 
   const show = attempted;
 
@@ -162,7 +156,7 @@ export function PreferencesForm({
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setAttempted(true);
-    if (Object.keys(errors).length > 0 || !plan || (delivery !== "daily" && delivery !== "weekly")) {
+    if (Object.keys(errors).length > 0 || !plan) {
       focusFirstError(errors);
       return;
     }
@@ -181,7 +175,6 @@ export function PreferencesForm({
       state,
       area,
       trades: joinTrades(trades),
-      delivery,
       page_url: typeof window !== "undefined" ? window.location.href : "",
       ts: (now ?? (() => new Date().toISOString()))(),
       name: normalizeName(fullName),
@@ -477,41 +470,9 @@ export function PreferencesForm({
         ) : null}
       </fieldset>
 
-      <fieldset
-        className="prefs-section"
-        aria-describedby={show && errors.delivery ? "delivery-error" : undefined}
-      >
-        <legend className="prefs-legend">{SIGNUP_COPY.deliveryLabel}</legend>
-        <div className="option-list mt-2" role="radiogroup" aria-label={SIGNUP_COPY.deliveryLabel}>
-          <label className="option-row">
-            <input
-              id="delivery-daily"
-              type="radio"
-              name="delivery"
-              value="daily"
-              checked={delivery === "daily"}
-              onChange={() => setDelivery("daily")}
-            />
-            <span>{SIGNUP_COPY.deliveryDaily}</span>
-          </label>
-          <label className="option-row">
-            <input
-              id="delivery-weekly"
-              type="radio"
-              name="delivery"
-              value="weekly"
-              checked={delivery === "weekly"}
-              onChange={() => setDelivery("weekly")}
-            />
-            <span>{SIGNUP_COPY.deliveryWeekly}</span>
-          </label>
-        </div>
-        {show && errors.delivery ? (
-          <p id="delivery-error" className="field-error" role="alert">
-            {errors.delivery}
-          </p>
-        ) : null}
-      </fieldset>
+      {/* Weekly-only (Andrew, Dec 8, 2026): the Email delivery choice is removed.
+          Plain text only, no input, and nothing is submitted for delivery. */}
+      <p className="text-slate">{SIGNUP_COPY.weeklyOnlyLine}</p>
 
       <div className="grid gap-3">
         <PreviewCheckoutNotice variant="short" className="preview-notice-compact" />
