@@ -90,7 +90,6 @@ describe("preferences step: picks payload and submit", () => {
     state: "FL",
     area: "miami-dade",
     trades: joinTrades(["roofing", "electrical"]),
-    delivery: "daily",
     page_url: "https://example.test/signup/?plan=county",
     ts: "2026-11-17T16:00:00.000Z",
     name: "Ada Lovelace",
@@ -106,7 +105,9 @@ describe("preferences step: picks payload and submit", () => {
     expect(body.get(PICKS_FORM.entries.state)).toBe("FL");
     expect(body.get(PICKS_FORM.entries.area)).toBe("miami-dade");
     expect(body.get(PICKS_FORM.entries.trades)).toBe("roofing,electrical");
-    expect(body.get(PICKS_FORM.entries.delivery)).toBe("daily");
+    // Weekly-only (Andrew, Dec 8, 2026): no delivery value is submitted, not even a default.
+    expect(body.has("entry.994699508")).toBe(false);
+    expect([...body.keys()].some((k) => /delivery/i.test(k))).toBe(false);
     expect(body.get(PICKS_FORM.entries.page_url)).toBe(picks.page_url);
     expect(body.get(PICKS_FORM.entries.ts)).toBe(picks.ts);
     expect(body.get(PICKS_FORM.entries.name)).toBe("Ada Lovelace");
@@ -186,7 +187,7 @@ function walk(dir: string, out: string[] = []): string[] {
 }
 
 describe("go-live posts only to the LIVE responder", () => {
-  it("LIVE_PICKS_FORM is the live form with all 12 entry ids", () => {
+  it("LIVE_PICKS_FORM is the live form with all 11 entry ids (delivery entry removed)", () => {
     expect(LIVE_FORM_ID).toBe("1FAIpQLSfGpq5_JW6dvdp3gZDGPHH_suwkm4Q25HoVVzcxg629I_WXFA");
     expect(PICKS_FORM).toBe(LIVE_PICKS_FORM);
     expect(PICKS_FORM.formResponseUrl).toBe(
@@ -199,7 +200,6 @@ describe("go-live posts only to the LIVE responder", () => {
       state: "entry.1725167983",
       area: "entry.848654876",
       trades: "entry.2076805814",
-      delivery: "entry.994699508",
       page_url: "entry.1112194196",
       ts: "entry.774732596",
       name: "entry.241923616",
@@ -213,7 +213,7 @@ describe("go-live posts only to the LIVE responder", () => {
     await submitPicks(
       {
         ref: "ltb_abcdefghijkl", schema: PICKS_SCHEMA, plan: "county", state: "FL",
-        area: "lee", trades: "roofing", delivery: "daily", page_url: "", ts: "",
+        area: "lee", trades: "roofing", page_url: "", ts: "",
         name: "A", business: "B", email: "a@b.example",
       },
       { fetchImpl: fetchImpl as unknown as typeof fetch, timeoutMs: 20 },
@@ -257,7 +257,7 @@ describe("preferences step: Ignatius copy and Bede data", () => {
     );
     expect(SIGNUP_COPY.heading).toBe("Set up your bid alerts");
     expect(SIGNUP_COPY.intro).toBe(
-      "Tell us who you are, then pick your coverage, your trades, and how often you want your email.",
+      "Tell us who you are, then pick your coverage and your trades.",
     );
     expect(SIGNUP_COPY.detailsHeading).toBe("Your details");
     expect(SIGNUP_COPY.nameLabel).toBe("Name");
@@ -278,9 +278,6 @@ describe("preferences step: Ignatius copy and Bede data", () => {
     );
     expect(SIGNUP_COPY.detailsNoticeLink).toBe("Privacy Policy");
     expect(SIGNUP_COPY.tradesSelectAll).toBe("Select all eight trades");
-    expect(SIGNUP_COPY.errorDelivery).toBe(
-      "Choose daily or weekly to continue.",
-    );
   });
 
   it("uses plan config prices that match the coverage labels", () => {
@@ -318,12 +315,15 @@ describe("preferences step: Ignatius copy and Bede data", () => {
   });
 });
 
-describe("preferences step: delivery starts unselected", () => {
-  it("PreferencesForm does not preselect daily or weekly", () => {
+describe("preferences step: weekly only, no Email delivery field", () => {
+  it("PreferencesForm has no delivery field, state, or validation", () => {
     const src = readFileSync(new URL("../components/site/PreferencesForm.tsx", import.meta.url), "utf8");
-    expect(src).toContain('useState<DeliveryKey | "">("")');
-    expect(src).not.toMatch(/useState<DeliveryKey>\("daily"\)/);
-    expect(SIGNUP_COPY.errorDelivery).toBe("Choose daily or weekly to continue.");
+    // Code only (comments may mention the removed field).
+    const code = src.replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/^\s*\/\/.*$/gm, "");
+    expect(code).not.toMatch(/delivery/i);
+    expect(code).not.toMatch(/type="(radio|hidden)"[^>]*name="delivery"|name="delivery"/);
+    expect(SIGNUP_COPY).not.toHaveProperty("deliveryLabel");
+    expect(SIGNUP_COPY).not.toHaveProperty("errorDelivery");
   });
 });
 
@@ -368,7 +368,7 @@ describe("canonical, og, and sitemap URLs", () => {
 });
 
 describe("preferences step: resume prefill from the URL", () => {
-  it("applies a full prefill of plan, state, area, trades, and delivery", () => {
+  it("applies a full prefill of plan, state, area, and trades, and ignores ?delivery=", () => {
     const full = parseSignupPrefill({
       plan: "county",
       state: "FL",
@@ -382,7 +382,6 @@ describe("preferences step: resume prefill from the URL", () => {
       county: "collier",
       region: "",
       trades: ["roofing", "electrical"],
-      delivery: "daily",
     });
 
     const region = parseSignupPrefill(
@@ -394,7 +393,6 @@ describe("preferences step: resume prefill from the URL", () => {
       county: "",
       region: "fl-southwest",
       trades: ["sitework-heavy-civil"],
-      delivery: "weekly",
     });
   });
 
@@ -405,7 +403,6 @@ describe("preferences step: resume prefill from the URL", () => {
     expect(partial.county).toBe("");
     expect(partial.region).toBe("");
     expect(partial.trades).toEqual(["roofing", "painting"]);
-    expect(partial.delivery).toBe("");
   });
 
   it("ignores unknown or invalid values quietly and keeps the rest", () => {
@@ -421,13 +418,12 @@ describe("preferences step: resume prefill from the URL", () => {
     expect(mixed.county).toBe("");
     expect(mixed.region).toBe("");
     expect(mixed.trades).toEqual(["roofing", "electrical"]);
-    expect(mixed.delivery).toBe("");
 
     const mismatch = parseSignupPrefill({ plan: "region", area: "collier", delivery: "daily" });
     expect(mismatch.plan).toBe("region");
     expect(mismatch.region).toBe("");
     expect(mismatch.county).toBe("");
-    expect(mismatch.delivery).toBe("daily");
+    expect(mismatch).not.toHaveProperty("delivery");
 
     const badPlan = parseSignupPrefill({ plan: "national", area: "collier", trades: "roofing" });
     expect(badPlan.plan).toBe("statewide");
@@ -438,7 +434,6 @@ describe("preferences step: resume prefill from the URL", () => {
     expect(missing.plan).toBe("statewide");
     expect(missing.county).toBe("");
     expect(missing.region).toBe("");
-    expect(missing.delivery).toBe("");
   });
 
   it("never reads name, business, or email from the URL", () => {
@@ -449,7 +444,6 @@ describe("preferences step: resume prefill from the URL", () => {
       business: "URL Construction",
       email: "stolen@example.com",
       trades: "roofing",
-      delivery: "weekly",
     });
     expect(sneaky).toEqual({
       plan: "county",
@@ -457,7 +451,6 @@ describe("preferences step: resume prefill from the URL", () => {
       county: "collier",
       region: "",
       trades: ["roofing"],
-      delivery: "weekly",
     });
     expect(JSON.stringify(sneaky)).not.toMatch(/stolen@example\.com|From the URL|URL Construction/);
     const src = readFileSync(new URL("../lib/signupPrefill.ts", import.meta.url), "utf8");
@@ -472,9 +465,9 @@ describe("preferences step: resume prefill from the URL", () => {
 
 describe("privacy policy: unfinished sign-ups and Google row", () => {
   const SUBSCRIBE_BULLET =
-    "- When you subscribe: before checkout, our site asks for your name, business name and email, plus your coverage area, trades and delivery schedule, and gives your answers a random reference number. We send that reference and your email to Stripe when you go to checkout, so we can match your answers to your payment. Your email is included in the checkout link, so it may appear in your browser history. At Stripe checkout you enter your billing details, and Stripe may also collect your name and email. If you don't finish checkout, we keep what you entered for 90 days and then delete it. During that time we may send you one email reminding you to finish signing up, with a link to unsubscribe. We don't send any other marketing to unfinished sign-ups.";
+    "- When you subscribe: before checkout, our site asks for your name, business name and email, plus your coverage area and trades, and gives your answers a random reference number. We send that reference and your email to Stripe when you go to checkout, so we can match your answers to your payment. Your email is included in the checkout link, so it may appear in your browser history. At Stripe checkout you enter your billing details, and Stripe may also collect your name and email. If you don't finish checkout, we keep what you entered for 90 days and then delete it. During that time we may send you one email reminding you to finish signing up, with a link to unsubscribe. We don't send any other marketing to unfinished sign-ups.";
   const GOOGLE_TD =
-    "Receives the sign-up and preference forms on our site and stores the responses in a private spreadsheet only we can access. Responses include your name, business name and email address, your email choices, a record of any consent you gave, and the subscription choices you make before checkout (coverage area, trades and delivery schedule) with their reference number. If you signed up for the free sample while our sample form briefly asked for a trade and county, those answers are stored with your response; we don't use them to choose your sample. Google also receives your IP address and browser information when a form is sent. https://policies.google.com/privacy";
+    "Receives the sign-up and preference forms on our site and stores the responses in a private spreadsheet only we can access. Responses include your name, business name and email address, your email choices, a record of any consent you gave, and the subscription choices you make before checkout (your coverage area and trades) with their reference number. If you signed up for the free sample while our sample form briefly asked for a trade and county, those answers are stored with your response; we don't use them to choose your sample. Google also receives your IP address and browser information when a form is sent. https://policies.google.com/privacy";
 
   it("includes More's section 1 subscribe bullet and section 3 Google row verbatim", async () => {
     const { PRIVACY_HTML } = await import("@/routes/privacy");
