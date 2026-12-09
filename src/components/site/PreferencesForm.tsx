@@ -283,7 +283,7 @@ export function PreferencesForm({
             ) : (
               <>
                 {detailsNotice.slice(0, linkAt)}
-                <Link to="/privacy" className="link">
+                <Link to="/privacy/" className="link">
                   {linkText}
                 </Link>
                 {detailsNotice.slice(linkAt + linkText.length)}
@@ -482,7 +482,7 @@ export function PreferencesForm({
           {SIGNUP_COPY.submit}
         </button>
         <p className="text-sm text-slate">{SIGNUP_COPY.smallPrint}</p>
-        <Link to="/pricing" className="link w-fit">
+        <Link to="/pricing/" className="link w-fit">
           {SIGNUP_COPY.changePlan}
         </Link>
       </div>

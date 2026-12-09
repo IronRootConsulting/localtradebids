@@ -67,7 +67,7 @@ function Page() {
               you cancel. The only exceptions are billing errors and a renewal
               charge you dispute within 7 days of that charge. Then we refund that
               renewal and cancel your plan. Details are in our{" "}
-              <Link to="/terms" hash="refund-policy" className="link">Refund Policy</Link>.
+              <Link to="/terms/" hash="refund-policy" className="link">Refund Policy</Link>.
             </p>
           </>
         ) : null}

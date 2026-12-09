@@ -36,7 +36,7 @@ export function StatewideTradeView({ trade, sample }: { trade: Trade; sample: Pa
       <Breadcrumbs
         items={[
           { name: "Home", to: <Link to="/" className="link">Home</Link> },
-          { name: "Florida", to: <Link to="/florida" className="link">Florida</Link> },
+          { name: "Florida", to: <Link to="/florida/" className="link">Florida</Link> },
           { name: trade.name },
         ]}
       />
@@ -74,11 +74,11 @@ export function CountyTradeView({
       <Breadcrumbs
         items={[
           { name: "Home", to: <Link to="/" className="link">Home</Link> },
-          { name: "Florida", to: <Link to="/florida" className="link">Florida</Link> },
+          { name: "Florida", to: <Link to="/florida/" className="link">Florida</Link> },
           {
             name: `${county.name} County`,
             to: (
-              <Link to="/florida/$county" params={{ county: county.slug }} className="link">
+              <Link to="/florida/$county/" params={{ county: county.slug }} className="link">
                 {county.name} County
               </Link>
             ),
@@ -127,7 +127,7 @@ function NearbyTradeLinks({
         <span key={c.slug}>
           {i > 0 ? ", " : ""}
           <Link
-            to="/florida/$county/$trade"
+            to="/florida/$county/$trade/"
             params={{ county: c.slug, trade: trade.slug }}
             className="link"
           >

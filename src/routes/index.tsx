@@ -76,11 +76,11 @@ function SearchCard() {
     }
     if (trade) {
       return navigate({
-        to: "/florida/$county/$trade",
+        to: "/florida/$county/$trade/",
         params: { county: county.slug, trade },
       });
     }
-    return navigate({ to: "/florida/$county", params: { county: county.slug } });
+    return navigate({ to: "/florida/$county/", params: { county: county.slug } });
   }
 
   return (
@@ -120,7 +120,7 @@ function SearchCard() {
       {message === "out-of-state" ? (
         <p className="sm:col-span-3 text-sm text-ink">
           We cover Florida right now.{" "}
-          <Link to="/coming-soon" className="link">Join the waitlist</Link>
+          <Link to="/coming-soon/" className="link">Join the waitlist</Link>
           {" "}and we'll tell you when your state opens.
         </p>
       ) : message.startsWith("no-bids:") ? (
@@ -168,7 +168,7 @@ function Home() {
         <h2 id="how" className="text-2xl font-bold text-brand">How it works</h2>
         <HowSteps />
         <p className="mt-4">
-          <Link to="/how-it-works" className="link">More about how it works &rarr;</Link>
+          <Link to="/how-it-works/" className="link">More about how it works &rarr;</Link>
         </p>
       </section>
 
@@ -181,7 +181,7 @@ function Home() {
         <PlansOpenSoonNote />
         <DeliveryNote />
         <p className="mt-6">
-          <Link to="/pricing" className="btn-primary">Compare plans</Link>
+          <Link to="/pricing/" className="btn-primary">Compare plans</Link>
         </p>
       </section>
 

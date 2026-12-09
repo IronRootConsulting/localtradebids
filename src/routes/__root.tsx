@@ -25,7 +25,7 @@ function NotFoundComponent() {
       <p className="mt-4 text-slate">That page doesn't exist or has moved.</p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <Link to="/" className="btn-primary">Go home</Link>
-        <Link to="/florida" className="btn-outline">See Florida bids</Link>
+        <Link to="/florida/" className="btn-outline">See Florida bids</Link>
       </div>
     </div>
   );

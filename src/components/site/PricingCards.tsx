@@ -4,6 +4,8 @@ import { withBase } from "@/lib/base";
 
 // More rev3.2 doc 04 A1, per-plan (hidden while SITE.checkoutLive is false).
 // sha256 3f24e628f5aa4220ec45adc499f4c6d6cceddbe3734d8966e6d4469ab1fd873d
+// The two links are raw HTML, not router <Link>s, so the trailing slash is in the href.
+// GitHub Pages 301s /terms to /terms/.
 export function autorenewHtml(price: number): string {
   return (
     "<strong>$" +
@@ -15,8 +17,8 @@ export function autorenewHtml(price: number): string {
     "takes effect at the end of the month you've paid for, and you won't be " +
     "charged again. No refunds except billing errors, or a renewal you " +
     "dispute within 7 days of the charge. By subscribing you agree to our " +
-    '<a class="link" href="' + withBase("terms") + '">Terms of Service</a> and ' +
-    '<a class="link" href="' + withBase("terms") + '#refund-policy">Refund Policy</a>.'
+    '<a class="link" href="' + withBase("terms/") + '">Terms of Service</a> and ' +
+    '<a class="link" href="' + withBase("terms/#refund-policy") + '">Refund Policy</a>.'
   );
 }
 
