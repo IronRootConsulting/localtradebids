@@ -18,7 +18,7 @@ describe("Cloudflare Web Analytics beacon", () => {
   });
   it("header signup links do a full page load so the beacon cannot follow into /signup/", () => {
     const src = readFileSync("src/components/site/Layout.tsx", "utf8");
-    const links = src.match(/<Link to="\/signup"[^>]*>/g) ?? [];
+    const links = src.match(/<Link to="\/signup\/"[^>]*>/g) ?? [];
     expect(links.length).toBeGreaterThan(0);
     for (const l of links) expect(l).toContain("reloadDocument");
   });

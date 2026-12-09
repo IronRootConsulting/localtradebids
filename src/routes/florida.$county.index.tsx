@@ -54,7 +54,7 @@ function RegionLine({ countyName, countySlug }: { countyName: string; countySlug
   return (
     <p className="mt-3 text-slate">
       {countyName} is part of the {region.name} region.{" "}
-      <Link to="/how-it-works" hash="coverage" className="link">See region coverage</Link>
+      <Link to="/how-it-works/" hash="coverage" className="link">See region coverage</Link>
     </p>
   );
 }
@@ -67,7 +67,7 @@ function Page() {
       <Breadcrumbs
         items={[
           { name: "Home", to: <Link to="/" className="link">Home</Link> },
-          { name: "Florida", to: <Link to="/florida" className="link">Florida</Link> },
+          { name: "Florida", to: <Link to="/florida/" className="link">Florida</Link> },
           { name: `${county.name} County` },
         ]}
       />
@@ -88,7 +88,7 @@ function Page() {
         {tradesWithBidsIn(county.slug).map((t) => (
           <li key={t.slug}>
             <Link
-              to="/florida/$county/$trade"
+              to="/florida/$county/$trade/"
               params={{ county: county.slug, trade: t.slug }}
               className="link"
             >

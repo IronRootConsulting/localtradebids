@@ -67,7 +67,7 @@ function Page() {
           <p className="mt-2">
             One of Florida's regional planning council areas, a group of neighboring
             counties. See the full list on the{" "}
-            <Link to="/how-it-works" hash="coverage" className="link">coverage page</Link>.
+            <Link to="/how-it-works/" hash="coverage" className="link">coverage page</Link>.
           </p>
         </section>
         <section>
@@ -145,7 +145,7 @@ function Page() {
                 until you cancel. {CANCEL_STEPS_TEXT} {CANCEL_FALLBACK_TEXT} Monthly payments aren't
                 refundable, except for billing errors or a renewal you dispute
                 within 7 days of the charge. See our{" "}
-                <Link to="/terms" hash="refund-policy" className="link">Refund Policy</Link>.
+                <Link to="/terms/" hash="refund-policy" className="link">Refund Policy</Link>.
               </p>
               <p className="mt-2">
                 Example: if you subscribed on the 21st of a month and cancel on the
@@ -165,7 +165,7 @@ function Page() {
         <section>
           <h2 className="text-lg font-semibold text-ink">Do you cover other states?</h2>
           <p className="mt-2">
-            Not yet. <Link to="/coming-soon" className="link">Join the list</Link>
+            Not yet. <Link to="/coming-soon/" className="link">Join the list</Link>
             {" "}and we'll tell you when your state opens.
           </p>
         </section>

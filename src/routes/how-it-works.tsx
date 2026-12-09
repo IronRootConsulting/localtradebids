@@ -120,7 +120,7 @@ function Page() {
       </section>
 
       <div className="mt-8 flex flex-wrap items-start gap-4">
-        <Link to="/pricing" className="btn-primary">See plans</Link>
+        <Link to="/pricing/" className="btn-primary">See plans</Link>
         <div>
           <Link to="/" hash="sample-band" className="link">Get the free weekly sample</Link>
           <SampleConditions />

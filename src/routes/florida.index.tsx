@@ -33,7 +33,7 @@ function Page() {
           {TRADES.map((t) => (
             <li key={t.slug}>
               <Link
-                to="/florida/trade/$trade"
+                to="/florida/trade/$trade/"
                 params={{ trade: t.slug }}
                 className="link"
               >
@@ -48,7 +48,7 @@ function Page() {
         <ul className="mt-3 grid gap-2 sm:grid-cols-2 md:grid-cols-3">
           {FLORIDA_COUNTIES.map((c) => (
             <li key={c.slug}>
-              <Link to="/florida/$county" params={{ county: c.slug }} className="link">
+              <Link to="/florida/$county/" params={{ county: c.slug }} className="link">
                 {c.name} County
               </Link>
             </li>

@@ -16,10 +16,10 @@ export const FOOTER_COPYRIGHT =
   "\u00A9 2026 IronRoot Consulting LLC";
 
 const NAV = [
-  { to: "/how-it-works", label: "How it works" },
-  { to: "/pricing", label: "Pricing" },
-  { to: "/florida", label: "Florida" },
-  { to: "/faq", label: "FAQ" },
+  { to: "/how-it-works/", label: "How it works" },
+  { to: "/pricing/", label: "Pricing" },
+  { to: "/florida/", label: "Florida" },
+  { to: "/faq/", label: "FAQ" },
 ] as const;
 
 export function Header() {
@@ -52,7 +52,7 @@ export function Header() {
               {n.label}
             </Link>
           ))}
-          <Link to="/signup" reloadDocument className="btn-primary ml-2">Get bid alerts</Link>
+          <Link to="/signup/" reloadDocument className="btn-primary ml-2">Get bid alerts</Link>
         </nav>
         <details className="mobile-menu md:hidden" open={menuOpen}>
           <summary
@@ -74,7 +74,7 @@ export function Header() {
             {NAV.map((n) => (
               <Link key={n.to} to={n.to} className="nav-link block">{n.label}</Link>
             ))}
-            <Link to="/signup" reloadDocument className="btn-primary mt-2 w-full">Get bid alerts</Link>
+            <Link to="/signup/" reloadDocument className="btn-primary mt-2 w-full">Get bid alerts</Link>
           </nav>
         </details>
       </div>
@@ -93,7 +93,7 @@ function BillingLink() {
       </a>
     );
   }
-  return <Link to="/manage" className="link">Manage billing</Link>;
+  return <Link to="/manage/" className="link">Manage billing</Link>;
 }
 
 export function Footer() {
@@ -102,14 +102,14 @@ export function Footer() {
       <div className="container-site grid gap-4 py-10 text-sm text-slate">
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
-            <li><Link to="/how-it-works" className="link">How it works</Link></li>
-            <li><Link to="/pricing" className="link">Pricing</Link></li>
-            <li><Link to="/faq" className="link">FAQ</Link></li>
-            <li><Link to="/coming-soon" className="link">Other states</Link></li>
-            <li><Link to="/terms" className="link">Terms of Service</Link></li>
-            <li><Link to="/privacy" className="link">Privacy Policy</Link></li>
+            <li><Link to="/how-it-works/" className="link">How it works</Link></li>
+            <li><Link to="/pricing/" className="link">Pricing</Link></li>
+            <li><Link to="/faq/" className="link">FAQ</Link></li>
+            <li><Link to="/coming-soon/" className="link">Other states</Link></li>
+            <li><Link to="/terms/" className="link">Terms of Service</Link></li>
+            <li><Link to="/privacy/" className="link">Privacy Policy</Link></li>
             <li>
-              <Link to="/terms" hash="refund-policy" className="link">
+              <Link to="/terms/" hash="refund-policy" className="link">
                 Refunds & Cancellation
               </Link>
             </li>

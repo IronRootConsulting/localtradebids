@@ -300,7 +300,7 @@ export function MoreForSubscribers({ more }: { more?: number | undefined }) {
   return (
     <p className="mt-3 font-medium text-ink">
       {moreForSubscribersText(more)}{" "}
-      <Link to="/pricing" className="link">See plans</Link>
+      <Link to="/pricing/" className="link">See plans</Link>
     </p>
   );
 }
@@ -400,7 +400,7 @@ export function SampleBand() {
             <p className="text-sm text-slate">
               By signing up, you agree to get the free weekly sample by email.
               Unsubscribe anytime with the link in any email. See our{" "}
-              <Link to="/privacy" className="link">Privacy Policy</Link>.
+              <Link to="/privacy/" className="link">Privacy Policy</Link>.
             </p>
             <MarketingOptIn formId="sample-band" />
           </form>
@@ -424,7 +424,7 @@ export function EmailPanel({ tradeLc, countyName }: { tradeLc?: string; countyNa
           : `Get ${countyName} County bids in your weekly email. County plan $39/mo.`}
       </p>
       <div className="mt-4 flex flex-wrap gap-3">
-        <Link to="/pricing" className="btn-primary">See plans</Link>
+        <Link to="/pricing/" className="btn-primary">See plans</Link>
         {tradeLc ? (
           <span>
             <Link to="/" hash="sample-band" className="link">Get the free weekly sample</Link>
@@ -457,7 +457,7 @@ export function StatewideEmailPanel({ tradeLc }: { tradeLc: string }) {
         pick one county or a region.
       </p>
       <div className="mt-4 flex flex-wrap gap-3">
-        <Link to="/pricing" className="btn-primary">See plans</Link>
+        <Link to="/pricing/" className="btn-primary">See plans</Link>
         <span>
           <Link to="/" hash="sample-band" className="link">Get the free weekly sample</Link>
           <SampleConditions />
@@ -478,7 +478,7 @@ export function HomeEmailPanel() {
       <h2 id="email-panel" className="text-xl font-bold text-brand">Get these by email</h2>
       <p className="mt-2 text-slate">{HOME_PANEL_LINE}</p>
       <div className="mt-4 flex flex-wrap gap-3">
-        <Link to="/pricing" className="btn-primary">See plans</Link>
+        <Link to="/pricing/" className="btn-primary">See plans</Link>
       </div>
     </section>
   );

@@ -74,7 +74,7 @@ function Page() {
                 Manage billing
               </a>
             ) : (
-              <Link to="/manage" className="link">Manage billing</Link>
+              <Link to="/manage/" className="link">Manage billing</Link>
             )}
           </p>
         </>
@@ -99,7 +99,7 @@ function Page() {
             contacts so it doesn't land in spam.
           </p>
           <p className="mt-6">
-            <Link to="/pricing" className="btn-primary">See plans</Link>
+            <Link to="/pricing/" className="btn-primary">See plans</Link>
           </p>
         </>
       )}

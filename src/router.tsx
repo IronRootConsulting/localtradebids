@@ -11,6 +11,9 @@ export const getRouter = () => {
     context: { queryClient },
     basepath: "/",
     scrollRestoration: true,
+    // GitHub Pages serves each prerendered page at /path/ and 301s /path to /path/.
+    // 'always' makes every <Link> href the slash URL, so crawlers don't follow that redirect.
+    trailingSlash: "always",
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
     defaultPreloadStaleTime: 0,
   });

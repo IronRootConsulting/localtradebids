@@ -113,7 +113,7 @@ function Page() {
         <p className="text-sm text-slate">
           We'll email you when LocalTradeBids opens in your state, plus occasional
           updates about our launch. Unsubscribe anytime with the link in any email.
-          See our <Link to="/privacy" className="link">Privacy Policy</Link>.
+          See our <Link to="/privacy/" className="link">Privacy Policy</Link>.
         </p>
         <MarketingOptIn formId="coming-soon-waitlist" />
       </form>
@@ -123,7 +123,7 @@ function Page() {
         <div className="mt-3 text-sm text-ink">
           <p>
             Good news: we already cover Florida.{" "}
-            <Link to="/pricing" className="link">See plans</Link>
+            <Link to="/pricing/" className="link">See plans</Link>
             {" or "}
             <Link to="/" hash="sample-band" className="link">Get the free weekly sample</Link>.
           </p>
