@@ -1,4 +1,4 @@
-import { isUnlistedLabel } from "@/data/locationLabels";
+import { isUnlistedLabel, locationBadge } from "@/data/locationLabels";
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import {
@@ -15,6 +15,7 @@ import {
   countyTradePageKey,
   getPageSample,
   hasPublicPage,
+  pageSampleFromTuple,
   pageTypeOf,
   tradePageKey,
 } from "@/data/helpers";
@@ -25,6 +26,8 @@ import {
   REGIONS,
   TRADES,
   type Bid,
+  type PublicPage,
+  type PublicRow,
 } from "@/data/ltb";
 import {
   PLANS,
@@ -390,12 +393,11 @@ describe("Fire & Life Safety 8th trade copy v2.1 (Andrew approved 8:09 AM ET Nov
     expect(fls?.sheetKey).toBe("fire_life_safety");
     expect(TRADES.indexOf(fls!)).toBe(TRADES.findIndex((t) => t.slug === "painting") + 1);
   });
-  it("statewide page SEO: 58-char title, 154-char meta; open bids match the export", () => {
+  it("statewide page SEO: 58-char title, 154-char meta", () => {
     expect(statewideTradeTitle(fls!)).toBe("Florida Fire & Life Safety Bids by County | LocalTradeBids");
     expect(statewideTradeMeta(fls!)).toBe(
       "Public fire and life safety bids from government agencies across Florida, listed by county with due dates and official links. Get a weekly email.",
     );
-    expect(getPageSample(tradePageKey("fire-life-safety")).openCount).toBe(MANIFEST.per_trade["fire-life-safety"]);
   });
   it("county+trade titles fit 60 for all 67 counties (Fire Safety short form only when needed)", () => {
     for (const c of FLORIDA_COUNTIES) {
@@ -406,16 +408,84 @@ describe("Fire & Life Safety 8th trade copy v2.1 (Andrew approved 8:09 AM ET Nov
   });
 });
 
-type ExportPage = { page_key: string; open_count: number; shown_count: number; more_count: number; statewide_count?: number; local_count?: number; rows?: unknown[]; local_rows?: { opportunity_id: string; url?: string }[]; statewide_rows?: { opportunity_id: string }[] };
-type ExportSnapshot = { as_of: string; exported_rows: number; open: number; statewide: number; page_count: number; per_trade: Record<string, number>; pages: ExportPage[] };
+type ExportRow = { opportunity_id: string; url: string };
+type ExportPage = {
+  page_key: string;
+  open_count: number;
+  shown_count: number;
+  more_count: number;
+  statewide_count?: number;
+  local_count?: number;
+  unlisted_count?: number;
+  local_rows?: ExportRow[];
+  statewide_rows?: ExportRow[];
+  unlisted_rows?: ExportRow[];
+};
+type ExportSnapshot = {
+  as_of: string;
+  exported_rows: number;
+  open: number;
+  statewide: number;
+  page_count: number;
+  per_trade: Record<string, number>;
+  pages: ExportPage[];
+};
 // In-repo snapshot written next to ltb.ts by capbuild/gen_public_pages.py. Never an absolute box path.
 const SNAPSHOT = JSON.parse(readFileSync(new URL("../data/ltb-export-manifest.json", import.meta.url), "utf8")) as ExportSnapshot;
 const EXPORT = SNAPSHOT;
 const MANIFEST = SNAPSHOT;
 const exp = (key: string) => EXPORT.pages.find((p) => p.page_key === key);
-const expOpen = (key: string) => exp(key)?.open_count ?? 0;
-const expSw = (key: string) => exp(key)?.statewide_count ?? 0;
-const plural = (n: number, w: string) => (n === 1 ? "1 " + w : n + " " + w + "s");
+const COUNTY_NAMES = new Set(FLORIDA_COUNTIES.map((c) => c.name));
+const TRADE_SLUGS = new Set(TRADES.map((t) => t.slug));
+
+/** Florida county, Statewide, an unlisted label, or a slash-joined list of Florida counties (CFTOD is Orange/Osceola). */
+function isFloridaBidCounty(county: string): boolean {
+  if (county === "Statewide" || isUnlistedLabel(county) || COUNTY_NAMES.has(county)) return true;
+  const parts = county.split("/");
+  return parts.length >= 2 && parts.every((name) => COUNTY_NAMES.has(name));
+}
+
+/** A dated bid is active on the export date. A blank due is "not listed", which the export still carries as open. */
+function isActiveListingDue(due: string, asOf: string): boolean {
+  if (due === "") return true;
+  return /^\d{4}-\d{2}-\d{2}$/.test(due) && due >= asOf;
+}
+
+function isHttpUrl(url: string): boolean {
+  try {
+    const protocol = new URL(url).protocol;
+    return protocol === "http:" || protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+const shownRows = (page: ExportPage): ExportRow[] => [
+  ...(page.local_rows ?? []),
+  ...(page.statewide_rows ?? []),
+  ...(page.unlisted_rows ?? []),
+];
+
+const EMPTY_SAMPLE = {
+  rows: [],
+  openCount: 0,
+  shownCount: 0,
+  moreCount: 0,
+  statewideCount: 0,
+  localCount: 0,
+  localRows: [],
+  statewideRows: [],
+  unlistedCount: 0,
+  unlistedRows: [],
+};
+
+const fixtureRow = (
+  title: string,
+  agency: string,
+  county: string,
+  trade: string,
+  id: string,
+): PublicRow => [title, agency, county, trade, "2027-06-01", `https://example.gov/bids/${id}`, id];
 
 describe("public pages render Bede's export as-is (checked against the export JSON and manifest, local and statewide sections)", () => {
   const keys = Object.keys(PUBLIC_PAGES);
@@ -457,15 +527,6 @@ describe("public pages render Bede's export as-is (checked against the export JS
     }
   });
 
-  it("CFTOD maps to Orange/Osceola (local there), not Statewide", () => {
-    for (const c of ["orange", "osceola"]) {
-      const s = getPageSample(countyPageKey(c));
-      const r = s.localRows.find((x) => x.agency === "Central Florida Tourism Oversight District");
-      expect(r?.county).toBe("Orange/Osceola");
-    }
-    expect(getPageSample(countyPageKey("leon")).rows.some((x) => x.agency === "Central Florida Tourism Oversight District")).toBe(false);
-  });
-
   it("page keys match route slugs", () => {
     for (const k of keys) {
       const t = pageTypeOf(k);
@@ -497,66 +558,151 @@ describe("public pages render Bede's export as-is (checked against the export JS
     }
   });
 
-  it("Brevard renders the export's open, statewide and local counts, local rows shown in Bede's order", () => {
-    const e = exp("brevard") as ExportPage & { local_rows: { opportunity_id: string }[]; statewide_rows: unknown[] };
-    const s = getPageSample(countyPageKey("brevard"));
-    expect([s.openCount, s.shownCount, s.moreCount, s.statewideCount]).toEqual([e.open_count, e.shown_count, e.more_count, e.statewide_count]);
-    expect([s.localCount, s.localRows.length, s.statewideRows.length]).toEqual([e.local_count, e.local_rows.length, e.statewide_rows.length]);
-    expect(s.rows.map((r) => r.id)).toEqual(e.local_rows.map((r) => r.opportunity_id).concat((e.statewide_rows as { opportunity_id: string }[]).map((r) => r.opportunity_id)));
-    expect(moreForSubscribersText(s.moreCount)).toBe("+" + e.more_count + " more open bids for subscribers.");
-    expect(more(s.moreCount)).not.toBeNull();
+  it("every page sample matches its export record, in Bede's order", () => {
+    expect(keys.slice().sort()).toEqual(EXPORT.pages.map((p) => p.page_key).sort());
+    for (const e of EXPORT.pages) {
+      const s = getPageSample(e.page_key);
+      const listed = shownRows(e);
+      expect([s.openCount, s.shownCount, s.moreCount], e.page_key).toEqual([
+        e.open_count,
+        e.shown_count,
+        e.more_count,
+      ]);
+      expect(s.statewideCount, e.page_key).toBe(e.statewide_count ?? 0);
+      expect(s.localCount, e.page_key).toBe(e.local_count ?? 0);
+      expect(s.unlistedCount, e.page_key).toBe(e.unlisted_count ?? 0);
+      expect(s.rows.map((r) => r.id), e.page_key).toEqual(listed.map((r) => r.opportunity_id));
+      expect(s.rows.map((r) => r.sourceUrl), e.page_key).toEqual(listed.map((r) => r.url));
+      expect(s.localRows, e.page_key).toHaveLength(e.local_rows?.length ?? 0);
+      expect(s.statewideRows, e.page_key).toHaveLength(e.statewide_rows?.length ?? 0);
+    }
   });
 
-  it("a 1-of-1 page shows its row and no more line", () => {
-    const k = keys.find((x) => getPageSample(x).openCount === 1);
-    expect(k).toBeTruthy();
-    const s = getPageSample(k ?? "");
-    expect([s.openCount, s.shownCount, s.moreCount]).toEqual([1, 1, 0]);
-    expect(s.rows).toHaveLength(1);
-    expect(more(s.moreCount)).toBeNull();
+  it("every listed bid is an active Florida notice with a valid URL", () => {
+    for (const k of keys) {
+      for (const r of getPageSample(k).rows) {
+        expect(r.title.length, k).toBeGreaterThan(0);
+        expect(r.agency.length, k).toBeGreaterThan(0);
+        expect(r.id.length, k).toBeGreaterThan(0);
+        expect(TRADE_SLUGS.has(r.trade), `${k} ${r.trade}`).toBe(true);
+        expect(isFloridaBidCounty(r.county), `${k} ${r.county}`).toBe(true);
+        expect(isActiveListingDue(r.dueDate, PUBLIC_PAGES_AS_OF), `${k} ${r.id} ${r.dueDate}`).toBe(true);
+        if (r.dueDateISO) expect(isOpenBid({ ...r }, PUBLIC_PAGES_AS_OF), `${k} ${r.id}`).toBe(true);
+        expect(isHttpUrl(r.sourceUrl), `${k} ${r.sourceUrl}`).toBe(true);
+      }
+    }
   });
 
-  it("Baker (no local bids) shows only labeled Statewide rows", () => {
-    const s = getPageSample(countyPageKey("baker"));
-    expect([s.openCount, s.statewideCount, s.localCount]).toEqual([expOpen("baker"), expSw("baker"), 0]);
-    expect(exp("baker")?.local_count).toBe(0);
-    expect(s.localRows).toHaveLength(0);
-    expect(s.statewideRows).toHaveLength(3);
-    expect(s.rows.every((r) => r.county === "Statewide")).toBe(true);
+  it("a multi-county label stays a local row, never Statewide", () => {
+    for (const k of keys) {
+      const s = getPageSample(k);
+      for (const r of s.rows) {
+        if (!r.county.includes("/") || isUnlistedLabel(r.county)) continue;
+        expect(s.localRows, `${k} ${r.id}`).toContain(r);
+        expect(r.county, k).not.toBe("Statewide");
+        expect(locationBadge(r.county), k).toBe("");
+      }
+    }
   });
 
   it("a page missing from the export has 0 open bids (no-bids text path)", () => {
-    expect(hasPublicPage("leon/painting")).toBe(false);
-    expect(getPageSample(countyTradePageKey("leon", "painting"))).toEqual({
-      rows: [],
-      openCount: 0,
-      shownCount: 0,
-      moreCount: 0,
-      statewideCount: 0,
-      localCount: 0,
-      localRows: [],
-      statewideRows: [],
-      unlistedCount: 0,
-      unlistedRows: [],
-    });
-    expect(getPageSample(countyTradePageKey("brevard", "painting")).openCount).toBe(0);
+    expect(hasPublicPage("no-such-county/no-such-trade")).toBe(false);
+    expect(getPageSample(countyTradePageKey("no-such-county", "no-such-trade"))).toEqual(EMPTY_SAMPLE);
+    expect(getPageSample(countyPageKey("no-such-county"))).toEqual(EMPTY_SAMPLE);
+    for (const c of FLORIDA_COUNTIES) {
+      const countyKey = countyPageKey(c.slug);
+      if (!hasPublicPage(countyKey)) expect(getPageSample(countyKey), countyKey).toEqual(EMPTY_SAMPLE);
+      for (const t of TRADES) {
+        const key = countyTradePageKey(c.slug, t.slug);
+        if (!hasPublicPage(key)) expect(getPageSample(key).openCount, key).toBe(0);
+      }
+    }
   });
 
-  it("trade-only pages are available for the statewide trade view", () => {
-    expect(tradesWithStatewideBids()).toHaveLength(EXPORT.pages.filter((p) => p.page_key.indexOf("/") < 0 && TRADES.some((t) => t.slug === p.page_key)).length);
-    expect(getPageSample(tradePageKey("roofing")).openCount).toBe(MANIFEST.per_trade.roofing);
+  it("statewide trade pages follow the export's per-trade counts", () => {
+    const tradePages = EXPORT.pages.filter((p) => !p.page_key.includes("/") && tradeSlugs.has(p.page_key));
+    expect(tradesWithStatewideBids().map((t) => t.slug).sort()).toEqual(tradePages.map((p) => p.page_key).sort());
+    for (const t of TRADES) {
+      const recorded = MANIFEST.per_trade[t.slug] ?? 0;
+      expect(getPageSample(tradePageKey(t.slug)).openCount, t.slug).toBe(recorded);
+      expect(tradePages.find((p) => p.page_key === t.slug)?.open_count ?? 0, t.slug).toBe(recorded);
+    }
   });
 
-  it("county trade links and county list come from the export", () => {
-    expect(tradesWithBidsIn("brevard").map((t) => t.slug).sort()).toEqual([
-      "commercial-general-contracting",
-      "electrical",
-      "landscaping",
-      "plumbing-hvac",
+  it("county trade links and the county list follow the export", () => {
+    for (const c of FLORIDA_COUNTIES) {
+      const fromExport = EXPORT.pages
+        .map((p) => p.page_key)
+        .filter((k) => k.startsWith(`${c.slug}/`))
+        .map((k) => k.slice(c.slug.length + 1))
+        .sort();
+      expect(tradesWithBidsIn(c.slug).map((t) => t.slug).sort(), c.slug).toEqual(fromExport);
+    }
+    const countyPages = EXPORT.pages.map((p) => p.page_key).filter((k) => countySlugs.has(k)).sort();
+    expect(countiesWithBids().map((c) => c.slug).sort()).toEqual(countyPages);
+  });
+});
+
+describe("listing rules with a synthetic export (no live bid required)", () => {
+  const CFTOD = "Central Florida Tourism Oversight District";
+  const CFTOD_COUNTY = "Orange/Osceola";
+
+  it("a CFTOD bid maps to the Orange and Osceola pages as a local row, not Statewide", () => {
+    const slugs = CFTOD_COUNTY.split("/").map((name) => FLORIDA_COUNTIES.find((c) => c.name === name)?.slug);
+    expect(slugs).toEqual(["orange", "osceola"]);
+    const cftod = fixtureRow("District roadway lighting", CFTOD, CFTOD_COUNTY, "electrical", "cftod-fixture");
+    const statewide = fixtureRow(
+      "Statewide roof maintenance",
+      "Florida Department of Corrections (FDC)",
+      "Statewide",
       "roofing",
-      "sitework-heavy-civil",
-    ]);
-    expect(countiesWithBids()).toHaveLength(67);
+      "sw-fixture",
+    );
+    const leonOnly = fixtureRow("Leon courthouse roof", "Leon County", "Leon", "roofing", "leon-fixture");
+    // Same shape the export writes onto each mapped county page: the shared bid, then Statewide rows.
+    const mapped: PublicPage = [2, 2, 0, [cftod, statewide], 1, 1, 1];
+    const pages: Record<string, PublicPage> = {
+      orange: mapped,
+      osceola: mapped,
+      leon: [1, 1, 0, [leonOnly], 0, 1, 1],
+    };
+    for (const slug of ["orange", "osceola"]) {
+      const page = pages[slug];
+      if (!page) throw new Error(slug);
+      const s = pageSampleFromTuple(page);
+      const hit = s.localRows.find((r) => r.agency === CFTOD);
+      expect(hit?.county, slug).toBe(CFTOD_COUNTY);
+      expect(hit?.id, slug).toBe("cftod-fixture");
+      expect(s.statewideRows.map((r) => r.id), slug).toEqual(["sw-fixture"]);
+      expect(s.localRows.some((r) => r.county === "Statewide"), slug).toBe(false);
+      expect(isUnlistedLabel(hit?.county ?? ""), slug).toBe(false);
+      expect(locationBadge(hit?.county ?? ""), slug).toBe("");
+    }
+    const leon = pages["leon"];
+    if (!leon) throw new Error("leon");
+    expect(pageSampleFromTuple(leon).rows.some((r) => r.agency === CFTOD)).toBe(false);
+  });
+
+  it("a 1-of-1 page shows its row and no more line", () => {
+    const only = fixtureRow("One roof", "Leon County", "Leon", "roofing", "one-1");
+    const s = pageSampleFromTuple([1, 1, 0, [only], 0, 1, 1]);
+    expect([s.openCount, s.shownCount, s.moreCount]).toEqual([1, 1, 0]);
+    expect(s.rows).toHaveLength(1);
+    expect(s.rows[0]?.id).toBe("one-1");
+    expect(MoreForSubscribers({ more: s.moreCount })).toBeNull();
+  });
+
+  it("a county page with no local bids shows only labeled Statewide rows", () => {
+    const rows = ["a", "b", "c"].map((id) =>
+      fixtureRow("Statewide job " + id, "Department of State (DOS)", "Statewide", "landscaping", id),
+    );
+    const s = pageSampleFromTuple([10, 3, 7, rows, 10, 0, 0]);
+    expect([s.openCount, s.statewideCount, s.localCount]).toEqual([10, 10, 0]);
+    expect(s.localRows).toHaveLength(0);
+    expect(s.statewideRows).toHaveLength(3);
+    expect(s.rows.every((r) => r.county === "Statewide")).toBe(true);
+    expect(moreForSubscribersText(s.moreCount)).toBe("+7 more open bids for subscribers.");
+    expect(MoreForSubscribers({ more: s.moreCount })).not.toBeNull();
   });
 });
 
@@ -571,11 +717,9 @@ describe("count line grammar", () => {
     expect(countLineText(7, u)).toBe("7 open bids listed as of November 17, 2026, ET.");
     expect(countLineText(20, u, "roofing")).toBe("20 open roofing bids as of November 17, 2026, ET.");
   });
-  it("DeSoto reads its open count, and the statewide note is honest", () => {
-    const s = getPageSample(countyPageKey("desoto"));
-    expect(countLineText(s.openCount, u)).toBe(plural(expOpen("desoto"), "open bid") .replace(" open bid", " open bid") + " listed as of November 17, 2026, ET.");
-    expect(statewideIncludedText(s.statewideCount)).toBe("This includes " + plural(expSw("desoto"), "statewide bid") + ", labeled Statewide.");
+  it("statewide note is singular, plural, or empty", () => {
     expect(statewideIncludedText(1)).toBe("This includes 1 statewide bid, labeled Statewide.");
+    expect(statewideIncludedText(4)).toBe("This includes 4 statewide bids, labeled Statewide.");
     expect(statewideIncludedText(0)).toBe("");
   });
 });
@@ -610,14 +754,27 @@ describe("legal pages: More weekly-only (Terms rev3.8.1, Privacy rev3.7.7, Refun
 });
 
 describe("LTB copy v5.3 + Home export record", () => {
-  it("Home renders Bede's home record: manifest open, 3 shown, +(open-3)", () => {
+  it("Home renders the export home record", () => {
     const s = getPageSample(HOME_PAGE_KEY);
-    expect([s.openCount, s.shownCount, s.moreCount]).toEqual([MANIFEST.open, 3, MANIFEST.open - 3]);
+    const eh = exp(HOME_PAGE_KEY);
+    if (!eh) {
+      expect(s).toEqual(EMPTY_SAMPLE);
+      expect(MANIFEST.open).toBe(0);
+      expect(MANIFEST.statewide).toBe(0);
+      return;
+    }
+    expect([s.openCount, s.shownCount, s.moreCount]).toEqual([eh.open_count, eh.shown_count, eh.more_count]);
+    expect(s.openCount).toBe(MANIFEST.open);
     expect(s.statewideCount).toBe(MANIFEST.statewide);
-    const eh = exp("home") as unknown as { local_rows: { opportunity_id: string; url: string }[] };
-    expect(s.rows.map((r) => r.id)).toEqual(eh.local_rows.map((r) => r.opportunity_id));
-    expect(s.rows[0]?.sourceUrl).toBe(eh.local_rows[0]?.url);
-    expect(moreForSubscribersText(s.moreCount)).toBe("+" + (MANIFEST.open - 3) + " more open bids for subscribers.");
+    expect(s.statewideCount).toBe(eh.statewide_count ?? 0);
+    const shown = shownRows(eh);
+    expect(s.rows.map((r) => r.id)).toEqual(shown.map((r) => r.opportunity_id));
+    expect(s.rows.map((r) => r.sourceUrl)).toEqual(shown.map((r) => r.url));
+    if (s.moreCount > 0) {
+      expect(moreForSubscribersText(s.moreCount)).toBe(`+${eh.more_count} more open bids for subscribers.`);
+    } else {
+      expect(MoreForSubscribers({ more: s.moreCount })).toBeNull();
+    }
   });
 
   it("no-bids text for county, county+trade and Home search", () => {
@@ -661,10 +818,10 @@ describe("LTB copy v5.4", () => {
     expect(home.match(/<MoreForSubscribers more=\{sample\.moreCount\} \/>/g)).toHaveLength(1);
     expect(county.match(/<MoreForSubscribers more=\{sample\.moreCount\} \/>/g)).toHaveLength(1);
     expect(trade.match(/<MoreForSubscribers more=\{sample\.moreCount\} \/>/g)).toHaveLength(2);
-    for (const k of ["home", "brevard", "brevard/sitework-heavy-civil", "roofing"]) {
-      const s = getPageSample(k);
-      expect(s.moreCount).toBeGreaterThan(0);
-      expect(moreForSubscribersText(s.moreCount)).toMatch(/^\+\d+ more open bids for subscribers\.$/);
+    expect(moreForSubscribersText(4)).toBe("+4 more open bids for subscribers.");
+    for (const k of Object.keys(PUBLIC_PAGES)) {
+      const n = getPageSample(k).moreCount;
+      if (n > 0) expect(moreForSubscribersText(n), k).toBe(`+${n} more open bids for subscribers.`);
     }
   });
 
