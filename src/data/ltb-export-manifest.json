@@ -1,45 +1,44 @@
 {
-  "as_of": "2026-12-16",
-  "exported_rows": 642,
-  "open": 157,
+  "as_of": "2026-12-17",
+  "exported_rows": 635,
+  "open": 132,
   "statewide": 10,
-  "local": 62,
-  "unlisted": 85,
-  "page_count": 479,
+  "local": 47,
+  "unlisted": 75,
+  "page_count": 478,
   "per_trade": {
-    "roofing": 7,
-    "electrical": 17,
-    "plumbing-hvac": 9,
-    "sitework-heavy-civil": 50,
-    "commercial-general-contracting": 59,
+    "roofing": 6,
+    "electrical": 13,
+    "plumbing-hvac": 8,
+    "sitework-heavy-civil": 42,
+    "commercial-general-contracting": 52,
     "painting": 1,
-    "landscaping": 13,
-    "fire-life-safety": 1
+    "landscaping": 10
   },
   "pages": [
     {
       "page_key": "home",
-      "open_count": 157,
+      "open_count": 132,
       "shown_count": 3,
-      "more_count": 154,
+      "more_count": 129,
       "statewide_count": 10,
-      "local_count": 62,
+      "local_count": 47,
       "local_rows": [
+        {
+          "opportunity_id": "7912a5cce4b9fbd2",
+          "url": "https://cityofpensacola.com/bids.aspx?bidID=655"
+        },
+        {
+          "opportunity_id": "6815ca6eef64526f",
+          "url": "https://www.myvendorlink.com/external/bids?a=171"
+        },
         {
           "opportunity_id": "0023ff59fdac3b8a",
           "url": "https://www.myvendorlink.com/external/bids?a=10"
-        },
-        {
-          "opportunity_id": "99b16205ea88c365",
-          "url": "https://habitatcdd.com/project-manual-habitat-cdd-lake-bank-restoration-project-for-lakes-5-and-10/"
-        },
-        {
-          "opportunity_id": "158f78213386e437",
-          "url": "https://www.myvendorlink.com/external/bids?a=55"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 85,
+      "unlisted_count": 75,
       "unlisted_rows": []
     },
     {
@@ -95,23 +94,23 @@
     },
     {
       "page_key": "bay",
-      "open_count": 15,
+      "open_count": 13,
       "shown_count": 3,
-      "more_count": 12,
+      "more_count": 10,
       "statewide_count": 10,
-      "local_count": 5,
+      "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "2ae553512525ba92",
           "url": "https://www.panamacity.gov/bids.aspx?bidID=565"
         },
         {
-          "opportunity_id": "cf5faed0849207ea",
-          "url": "https://www.cityoflynnhaven.gov/bids.aspx?bidID=167"
-        },
-        {
           "opportunity_id": "17faf4e60b5e8265",
           "url": "https://www.panamacity.gov/bids.aspx?bidID=567"
+        },
+        {
+          "opportunity_id": "b181fd861bc72828",
+          "url": "https://www.panamacity.gov/bids.aspx?bidID=562"
         }
       ],
       "statewide_rows": [],
@@ -178,8 +177,8 @@
       "local_count": 1,
       "local_rows": [
         {
-          "opportunity_id": "46278c3064ae02ad",
-          "url": "https://www.cohb.org/bids.aspx?bidID=15"
+          "opportunity_id": "c7e7bf06078e3c01",
+          "url": "https://www.hallandalebeachfl.gov/DocumentCenter/View/40646"
         }
       ],
       "statewide_rows": [
@@ -222,26 +221,27 @@
     },
     {
       "page_key": "charlotte",
-      "open_count": 13,
+      "open_count": 11,
       "shown_count": 3,
-      "more_count": 10,
+      "more_count": 8,
       "statewide_count": 10,
-      "local_count": 3,
+      "local_count": 1,
       "local_rows": [
         {
           "opportunity_id": "5ff043ea83aaac5d",
           "url": "https://purchasingbids.charlottecountyfl.gov/ContractsCatalogs"
-        },
-        {
-          "opportunity_id": "4a36cbf4e98c508a",
-          "url": "https://purchasingbids.charlottecountyfl.gov/ContractsCatalogs"
-        },
-        {
-          "opportunity_id": "bc9ee7dab465fcbc",
-          "url": "https://purchasingbids.charlottecountyfl.gov/ContractsCatalogs"
         }
       ],
-      "statewide_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "13a92b24ec50f16b",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/14026"
+        },
+        {
+          "opportunity_id": "16b03b4d716f74a9",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17498"
+        }
+      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -431,12 +431,12 @@
       "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "8e714f53a9e8867a",
-          "url": "https://www.cityofpensacola.com/bids.aspx?bidID=655"
+          "opportunity_id": "7912a5cce4b9fbd2",
+          "url": "https://cityofpensacola.com/bids.aspx?bidID=655"
         },
         {
-          "opportunity_id": "76d4b44c045dc94e",
-          "url": "https://bqa.fdot.gov/proposal"
+          "opportunity_id": "8e714f53a9e8867a",
+          "url": "https://www.cityofpensacola.com/bids.aspx?bidID=655"
         }
       ],
       "statewide_rows": [
@@ -902,26 +902,27 @@
     },
     {
       "page_key": "lee",
-      "open_count": 16,
+      "open_count": 11,
       "shown_count": 3,
-      "more_count": 13,
+      "more_count": 8,
       "statewide_count": 10,
-      "local_count": 6,
+      "local_count": 1,
       "local_rows": [
         {
           "opportunity_id": "99b16205ea88c365",
           "url": "https://habitatcdd.com/project-manual-habitat-cdd-lake-bank-restoration-project-for-lakes-5-and-10/"
-        },
-        {
-          "opportunity_id": "2fa7c3603aa6940e",
-          "url": "https://procurement.opengov.com/portal/capecoralfl/projects/322219"
-        },
-        {
-          "opportunity_id": "c5dcd264ce9f6b04",
-          "url": "https://procurement.opengov.com/portal/capecoralfl/projects/322216"
         }
       ],
-      "statewide_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "13a92b24ec50f16b",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/14026"
+        },
+        {
+          "opportunity_id": "16b03b4d716f74a9",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17498"
+        }
+      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -1180,17 +1181,12 @@
     },
     {
       "page_key": "okaloosa",
-      "open_count": 11,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 8,
+      "more_count": 7,
       "statewide_count": 10,
-      "local_count": 1,
-      "local_rows": [
-        {
-          "opportunity_id": "b6446fc07f8a1b04",
-          "url": "https://bqa.fdot.gov/proposal"
-        }
-      ],
+      "local_count": 0,
+      "local_rows": [],
       "statewide_rows": [
         {
           "opportunity_id": "13a92b24ec50f16b",
@@ -1199,6 +1195,10 @@
         {
           "opportunity_id": "16b03b4d716f74a9",
           "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17498"
+        },
+        {
+          "opportunity_id": "f6804b7cf7947f8b",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17505"
         }
       ],
       "unlisted_count": 0,
@@ -1231,12 +1231,17 @@
     },
     {
       "page_key": "orange",
-      "open_count": 10,
+      "open_count": 11,
       "shown_count": 3,
-      "more_count": 7,
+      "more_count": 8,
       "statewide_count": 10,
-      "local_count": 0,
-      "local_rows": [],
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "d40039454703d519",
+          "url": "https://www.myrtlecreekid.org/event/construction-committee-meeting-january-14-2027"
+        }
+      ],
       "statewide_rows": [
         {
           "opportunity_id": "13a92b24ec50f16b",
@@ -1245,10 +1250,6 @@
         {
           "opportunity_id": "16b03b4d716f74a9",
           "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17498"
-        },
-        {
-          "opportunity_id": "f6804b7cf7947f8b",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17505"
         }
       ],
       "unlisted_count": 0,
@@ -1281,12 +1282,17 @@
     },
     {
       "page_key": "palm-beach",
-      "open_count": 10,
+      "open_count": 11,
       "shown_count": 3,
-      "more_count": 7,
+      "more_count": 8,
       "statewide_count": 10,
-      "local_count": 0,
-      "local_rows": [],
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "330a35bf86274b57",
+          "url": "https://www.pbgfl.gov/177/Procurement-Management-Office"
+        }
+      ],
       "statewide_rows": [
         {
           "opportunity_id": "13a92b24ec50f16b",
@@ -1295,10 +1301,6 @@
         {
           "opportunity_id": "16b03b4d716f74a9",
           "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17498"
-        },
-        {
-          "opportunity_id": "f6804b7cf7947f8b",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17505"
         }
       ],
       "unlisted_count": 0,
@@ -1332,17 +1334,12 @@
     },
     {
       "page_key": "pinellas",
-      "open_count": 11,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 8,
+      "more_count": 7,
       "statewide_count": 10,
-      "local_count": 1,
-      "local_rows": [
-        {
-          "opportunity_id": "c263589d07597fc4",
-          "url": "https://procurement.opengov.com/portal/myclearwater"
-        }
-      ],
+      "local_count": 0,
+      "local_rows": [],
       "statewide_rows": [
         {
           "opportunity_id": "13a92b24ec50f16b",
@@ -1351,6 +1348,10 @@
         {
           "opportunity_id": "16b03b4d716f74a9",
           "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17498"
+        },
+        {
+          "opportunity_id": "f6804b7cf7947f8b",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17505"
         }
       ],
       "unlisted_count": 0,
@@ -1510,25 +1511,24 @@
     },
     {
       "page_key": "seminole",
-      "open_count": 12,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 9,
+      "more_count": 7,
       "statewide_count": 10,
-      "local_count": 2,
-      "local_rows": [
-        {
-          "opportunity_id": "202ab03c0323c6b6",
-          "url": "https://procurement.opengov.com/portal/seminolefl/projects/322235"
-        },
-        {
-          "opportunity_id": "fc717a32030fbc1f",
-          "url": "https://procurement.opengov.com/portal/seminolefl/projects/314861"
-        }
-      ],
+      "local_count": 0,
+      "local_rows": [],
       "statewide_rows": [
         {
           "opportunity_id": "13a92b24ec50f16b",
           "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/14026"
+        },
+        {
+          "opportunity_id": "16b03b4d716f74a9",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17498"
+        },
+        {
+          "opportunity_id": "f6804b7cf7947f8b",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17505"
         }
       ],
       "unlisted_count": 0,
@@ -1636,23 +1636,23 @@
     },
     {
       "page_key": "volusia",
-      "open_count": 16,
+      "open_count": 13,
       "shown_count": 3,
-      "more_count": 13,
+      "more_count": 10,
       "statewide_count": 10,
-      "local_count": 6,
+      "local_count": 3,
       "local_rows": [
+        {
+          "opportunity_id": "6815ca6eef64526f",
+          "url": "https://www.myvendorlink.com/external/bids?a=171"
+        },
         {
           "opportunity_id": "cc97dc7a476c03b1",
           "url": "https://procurement.opengov.com/portal/volusia/projects/317774"
         },
         {
-          "opportunity_id": "48cfa3519a36fa56",
-          "url": "https://procurement.opengov.com/portal/cityofnsb/projects/319234"
-        },
-        {
-          "opportunity_id": "c9e0db3e7e2d4bbd",
-          "url": "https://www.myvendorlink.com/external/bids?a=171"
+          "opportunity_id": "da92dea71cd8b95b",
+          "url": "https://procurement.opengov.com/portal/volusia/projects/328017"
         }
       ],
       "statewide_rows": [],
@@ -1686,17 +1686,12 @@
     },
     {
       "page_key": "walton",
-      "open_count": 11,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 8,
+      "more_count": 7,
       "statewide_count": 10,
-      "local_count": 1,
-      "local_rows": [
-        {
-          "opportunity_id": "c1bfbddb882d1dac",
-          "url": "https://bqa.fdot.gov/proposal"
-        }
-      ],
+      "local_count": 0,
+      "local_rows": [],
       "statewide_rows": [
         {
           "opportunity_id": "13a92b24ec50f16b",
@@ -1705,6 +1700,10 @@
         {
           "opportunity_id": "16b03b4d716f74a9",
           "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17498"
+        },
+        {
+          "opportunity_id": "f6804b7cf7947f8b",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17505"
         }
       ],
       "unlisted_count": 0,
@@ -1737,16 +1736,12 @@
     },
     {
       "page_key": "roofing",
-      "open_count": 7,
+      "open_count": 6,
       "shown_count": 3,
-      "more_count": 4,
+      "more_count": 3,
       "statewide_count": 1,
-      "local_count": 3,
+      "local_count": 2,
       "local_rows": [
-        {
-          "opportunity_id": "48cfa3519a36fa56",
-          "url": "https://procurement.opengov.com/portal/cityofnsb/projects/319234"
-        },
         {
           "opportunity_id": "b8126ba06ae620ae",
           "url": "https://www.myvendorlink.com/external/bids?a=70"
@@ -1756,17 +1751,22 @@
           "url": "https://procurement.opengov.com/portal/jaxportfl/projects/326362"
         }
       ],
-      "statewide_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "13a92b24ec50f16b",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/14026"
+        }
+      ],
       "unlisted_count": 3,
       "unlisted_rows": []
     },
     {
       "page_key": "electrical",
-      "open_count": 17,
+      "open_count": 13,
       "shown_count": 3,
-      "more_count": 14,
+      "more_count": 10,
       "statewide_count": 2,
-      "local_count": 4,
+      "local_count": 2,
       "local_rows": [
         {
           "opportunity_id": "2ae553512525ba92",
@@ -1775,21 +1775,22 @@
         {
           "opportunity_id": "e5be603b142f7d65",
           "url": "https://www.cityofalachua.com/bids.aspx?bidID=9"
-        },
-        {
-          "opportunity_id": "76d4b44c045dc94e",
-          "url": "https://bqa.fdot.gov/proposal"
         }
       ],
-      "statewide_rows": [],
-      "unlisted_count": 11,
+      "statewide_rows": [
+        {
+          "opportunity_id": "16b03b4d716f74a9",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17498"
+        }
+      ],
+      "unlisted_count": 9,
       "unlisted_rows": []
     },
     {
       "page_key": "plumbing-hvac",
-      "open_count": 9,
+      "open_count": 8,
       "shown_count": 3,
-      "more_count": 6,
+      "more_count": 5,
       "statewide_count": 2,
       "local_count": 5,
       "local_rows": [
@@ -1807,17 +1808,21 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 2,
+      "unlisted_count": 1,
       "unlisted_rows": []
     },
     {
       "page_key": "sitework-heavy-civil",
-      "open_count": 50,
+      "open_count": 42,
       "shown_count": 3,
-      "more_count": 47,
+      "more_count": 39,
       "statewide_count": 2,
-      "local_count": 23,
+      "local_count": 16,
       "local_rows": [
+        {
+          "opportunity_id": "6815ca6eef64526f",
+          "url": "https://www.myvendorlink.com/external/bids?a=171"
+        },
         {
           "opportunity_id": "a02db7de914890a7",
           "url": "https://www.sanantonioflorida.org/m/newsflash?cat=5"
@@ -1825,39 +1830,35 @@
         {
           "opportunity_id": "cc97dc7a476c03b1",
           "url": "https://procurement.opengov.com/portal/volusia/projects/317774"
-        },
-        {
-          "opportunity_id": "9fe4a2afbdf3e624",
-          "url": "https://tohowater.bonfirehub.com/opportunities/263850"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 25,
+      "unlisted_count": 24,
       "unlisted_rows": []
     },
     {
       "page_key": "commercial-general-contracting",
-      "open_count": 59,
+      "open_count": 52,
       "shown_count": 3,
-      "more_count": 56,
+      "more_count": 49,
       "statewide_count": 2,
-      "local_count": 23,
+      "local_count": 19,
       "local_rows": [
         {
-          "opportunity_id": "99b16205ea88c365",
-          "url": "https://habitatcdd.com/project-manual-habitat-cdd-lake-bank-restoration-project-for-lakes-5-and-10/"
+          "opportunity_id": "7912a5cce4b9fbd2",
+          "url": "https://cityofpensacola.com/bids.aspx?bidID=655"
         },
         {
-          "opportunity_id": "512fbf9c906dcad5",
-          "url": "https://www.myvendorlink.com/external/bids?a=59"
+          "opportunity_id": "c7e7bf06078e3c01",
+          "url": "https://www.hallandalebeachfl.gov/DocumentCenter/View/40646"
         },
         {
-          "opportunity_id": "1362fa299e633655",
-          "url": "https://www.bunnellcity.us/bids.aspx?bidID=1"
+          "opportunity_id": "d40039454703d519",
+          "url": "https://www.myrtlecreekid.org/event/construction-committee-meeting-january-14-2027"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 34,
+      "unlisted_count": 31,
       "unlisted_rows": []
     },
     {
@@ -1879,45 +1880,29 @@
     },
     {
       "page_key": "landscaping",
-      "open_count": 13,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 10,
+      "more_count": 7,
       "statewide_count": 1,
-      "local_count": 3,
+      "local_count": 2,
       "local_rows": [
         {
           "opportunity_id": "33f6225e9a94ef9d",
           "url": "https://www.myvendorlink.com/external/bids?a=55"
         },
         {
-          "opportunity_id": "fc717a32030fbc1f",
-          "url": "https://procurement.opengov.com/portal/seminolefl/projects/314861"
-        },
-        {
           "opportunity_id": "607032f158712205",
           "url": "https://bqa.fdot.gov/proposal"
         }
       ],
-      "statewide_rows": [],
-      "unlisted_count": 9,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "fire-life-safety",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [],
-      "unlisted_count": 1,
-      "unlisted_rows": [
+      "statewide_rows": [
         {
-          "opportunity_id": "fc288ca314d70d6f",
-          "url": "https://www.demandstar.com/app/suppliers/bids/557469/details"
+          "opportunity_id": "f6804b7cf7947f8b",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17505"
         }
-      ]
+      ],
+      "unlisted_count": 7,
+      "unlisted_rows": []
     },
     {
       "page_key": "alachua/roofing",
@@ -2176,19 +2161,15 @@
     },
     {
       "page_key": "bay/sitework-heavy-civil",
-      "open_count": 4,
-      "shown_count": 2,
+      "open_count": 3,
+      "shown_count": 1,
       "more_count": 2,
       "statewide_count": 2,
-      "local_count": 2,
+      "local_count": 1,
       "local_rows": [
         {
           "opportunity_id": "b181fd861bc72828",
           "url": "https://www.panamacity.gov/bids.aspx?bidID=562"
-        },
-        {
-          "opportunity_id": "f684a16f530d28ff",
-          "url": "https://www.panamacity.gov/bids.aspx?bidID=564"
         }
       ],
       "statewide_rows": [],
@@ -2197,19 +2178,15 @@
     },
     {
       "page_key": "bay/commercial-general-contracting",
-      "open_count": 4,
-      "shown_count": 2,
+      "open_count": 3,
+      "shown_count": 1,
       "more_count": 2,
       "statewide_count": 2,
-      "local_count": 2,
+      "local_count": 1,
       "local_rows": [
         {
           "opportunity_id": "17faf4e60b5e8265",
           "url": "https://www.panamacity.gov/bids.aspx?bidID=567"
-        },
-        {
-          "opportunity_id": "cf5faed0849207ea",
-          "url": "https://www.cityoflynnhaven.gov/bids.aspx?bidID=167"
         }
       ],
       "statewide_rows": [],
@@ -2514,8 +2491,8 @@
       "local_count": 1,
       "local_rows": [
         {
-          "opportunity_id": "46278c3064ae02ad",
-          "url": "https://www.cohb.org/bids.aspx?bidID=15"
+          "opportunity_id": "c7e7bf06078e3c01",
+          "url": "https://www.hallandalebeachfl.gov/DocumentCenter/View/40646"
         }
       ],
       "statewide_rows": [],
@@ -2694,22 +2671,18 @@
     },
     {
       "page_key": "charlotte/sitework-heavy-civil",
-      "open_count": 4,
-      "shown_count": 2,
-      "more_count": 2,
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
       "statewide_count": 2,
-      "local_count": 2,
-      "local_rows": [
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
         {
-          "opportunity_id": "4a36cbf4e98c508a",
-          "url": "https://purchasingbids.charlottecountyfl.gov/ContractsCatalogs"
-        },
-        {
-          "opportunity_id": "bc9ee7dab465fcbc",
-          "url": "https://purchasingbids.charlottecountyfl.gov/ContractsCatalogs"
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://bqa.fdot.gov/proposal"
         }
       ],
-      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -3480,18 +3453,18 @@
     },
     {
       "page_key": "escambia/electrical",
-      "open_count": 3,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 2,
+      "more_count": 1,
       "statewide_count": 2,
-      "local_count": 1,
-      "local_rows": [
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
         {
-          "opportunity_id": "76d4b44c045dc94e",
-          "url": "https://bqa.fdot.gov/proposal"
+          "opportunity_id": "16b03b4d716f74a9",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17498"
         }
       ],
-      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -3531,12 +3504,16 @@
     },
     {
       "page_key": "escambia/commercial-general-contracting",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 2,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
+        {
+          "opportunity_id": "7912a5cce4b9fbd2",
+          "url": "https://cityofpensacola.com/bids.aspx?bidID=655"
+        },
         {
           "opportunity_id": "8e714f53a9e8867a",
           "url": "https://www.cityofpensacola.com/bids.aspx?bidID=655"
@@ -5464,44 +5441,32 @@
     },
     {
       "page_key": "lee/sitework-heavy-civil",
-      "open_count": 6,
-      "shown_count": 3,
-      "more_count": 3,
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
       "statewide_count": 2,
-      "local_count": 4,
-      "local_rows": [
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
         {
-          "opportunity_id": "2fa7c3603aa6940e",
-          "url": "https://procurement.opengov.com/portal/capecoralfl/projects/322219"
-        },
-        {
-          "opportunity_id": "c5dcd264ce9f6b04",
-          "url": "https://procurement.opengov.com/portal/capecoralfl/projects/322216"
-        },
-        {
-          "opportunity_id": "06e374032f5473e6",
-          "url": "https://procurement.opengov.com/portal/capecoralfl/projects/314865"
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://bqa.fdot.gov/proposal"
         }
       ],
-      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
     {
       "page_key": "lee/commercial-general-contracting",
-      "open_count": 4,
-      "shown_count": 2,
+      "open_count": 3,
+      "shown_count": 1,
       "more_count": 2,
       "statewide_count": 2,
-      "local_count": 2,
+      "local_count": 1,
       "local_rows": [
         {
           "opportunity_id": "99b16205ea88c365",
           "url": "https://habitatcdd.com/project-manual-habitat-cdd-lake-bank-restoration-project-for-lakes-5-and-10/"
-        },
-        {
-          "opportunity_id": "ec92723246a90366",
-          "url": "https://procurement.opengov.com/portal/capecoralfl/projects/294448"
         }
       ],
       "statewide_rows": [],
@@ -6602,18 +6567,18 @@
     },
     {
       "page_key": "okaloosa/sitework-heavy-civil",
-      "open_count": 3,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 2,
+      "more_count": 1,
       "statewide_count": 2,
-      "local_count": 1,
-      "local_rows": [
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
         {
-          "opportunity_id": "b6446fc07f8a1b04",
+          "opportunity_id": "baafddf0a622b8f0",
           "url": "https://bqa.fdot.gov/proposal"
         }
       ],
-      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -6823,18 +6788,18 @@
     },
     {
       "page_key": "orange/commercial-general-contracting",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 2,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
+      "local_count": 1,
+      "local_rows": [
         {
-          "opportunity_id": "db7331997e2f4019",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17373"
+          "opportunity_id": "d40039454703d519",
+          "url": "https://www.myrtlecreekid.org/event/construction-committee-meeting-january-14-2027"
         }
       ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -7031,18 +6996,18 @@
     },
     {
       "page_key": "palm-beach/sitework-heavy-civil",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 2,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
+      "local_count": 1,
+      "local_rows": [
         {
-          "opportunity_id": "baafddf0a622b8f0",
-          "url": "https://bqa.fdot.gov/proposal"
+          "opportunity_id": "330a35bf86274b57",
+          "url": "https://www.pbgfl.gov/177/Procurement-Management-Office"
         }
       ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -7201,18 +7166,18 @@
     },
     {
       "page_key": "pinellas/electrical",
-      "open_count": 3,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 2,
+      "more_count": 1,
       "statewide_count": 2,
-      "local_count": 1,
-      "local_rows": [
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
         {
-          "opportunity_id": "c263589d07597fc4",
-          "url": "https://procurement.opengov.com/portal/myclearwater"
+          "opportunity_id": "16b03b4d716f74a9",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17498"
         }
       ],
-      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -7974,35 +7939,35 @@
     },
     {
       "page_key": "seminole/commercial-general-contracting",
-      "open_count": 3,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 2,
+      "more_count": 1,
       "statewide_count": 2,
-      "local_count": 1,
-      "local_rows": [
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
         {
-          "opportunity_id": "202ab03c0323c6b6",
-          "url": "https://procurement.opengov.com/portal/seminolefl/projects/322235"
+          "opportunity_id": "db7331997e2f4019",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17373"
         }
       ],
-      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
     {
       "page_key": "seminole/landscaping",
-      "open_count": 2,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 0,
       "statewide_count": 1,
-      "local_count": 1,
-      "local_rows": [
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
         {
-          "opportunity_id": "fc717a32030fbc1f",
-          "url": "https://procurement.opengov.com/portal/seminolefl/projects/314861"
+          "opportunity_id": "f6804b7cf7947f8b",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17505"
         }
       ],
-      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -8416,18 +8381,18 @@
     },
     {
       "page_key": "volusia/roofing",
-      "open_count": 2,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 0,
       "statewide_count": 1,
-      "local_count": 1,
-      "local_rows": [
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
         {
-          "opportunity_id": "48cfa3519a36fa56",
-          "url": "https://procurement.opengov.com/portal/cityofnsb/projects/319234"
+          "opportunity_id": "13a92b24ec50f16b",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/14026"
         }
       ],
-      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -8474,12 +8439,12 @@
       "local_count": 3,
       "local_rows": [
         {
-          "opportunity_id": "cc97dc7a476c03b1",
-          "url": "https://procurement.opengov.com/portal/volusia/projects/317774"
+          "opportunity_id": "6815ca6eef64526f",
+          "url": "https://www.myvendorlink.com/external/bids?a=171"
         },
         {
-          "opportunity_id": "afb20d032e11eae7",
-          "url": "https://procurement.opengov.com/portal/cityofnsb/projects/202297"
+          "opportunity_id": "cc97dc7a476c03b1",
+          "url": "https://procurement.opengov.com/portal/volusia/projects/317774"
         }
       ],
       "statewide_rows": [],
@@ -8488,22 +8453,18 @@
     },
     {
       "page_key": "volusia/commercial-general-contracting",
-      "open_count": 4,
-      "shown_count": 2,
-      "more_count": 2,
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
       "statewide_count": 2,
-      "local_count": 2,
-      "local_rows": [
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
         {
-          "opportunity_id": "c9e0db3e7e2d4bbd",
-          "url": "https://www.myvendorlink.com/external/bids?a=171"
-        },
-        {
-          "opportunity_id": "b2e2085ad776cd3c",
-          "url": "https://ha.internationaleprocurement.com/requests.html?company_id=76317"
+          "opportunity_id": "db7331997e2f4019",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17373"
         }
       ],
-      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -8696,18 +8657,18 @@
     },
     {
       "page_key": "walton/commercial-general-contracting",
-      "open_count": 3,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 2,
+      "more_count": 1,
       "statewide_count": 2,
-      "local_count": 1,
-      "local_rows": [
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
         {
-          "opportunity_id": "c1bfbddb882d1dac",
-          "url": "https://bqa.fdot.gov/proposal"
+          "opportunity_id": "db7331997e2f4019",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17373"
         }
       ],
-      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
