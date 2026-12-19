@@ -1,44 +1,44 @@
 {
-  "as_of": "2026-12-18",
-  "exported_rows": 644,
-  "open": 112,
+  "as_of": "2026-12-19",
+  "exported_rows": 641,
+  "open": 103,
   "statewide": 10,
-  "local": 53,
-  "unlisted": 49,
+  "local": 52,
+  "unlisted": 41,
   "page_count": 482,
   "per_trade": {
-    "roofing": 6,
-    "electrical": 10,
+    "roofing": 4,
+    "electrical": 8,
     "plumbing-hvac": 8,
-    "sitework-heavy-civil": 38,
-    "commercial-general-contracting": 40,
+    "sitework-heavy-civil": 34,
+    "commercial-general-contracting": 38,
     "painting": 3,
-    "landscaping": 7
+    "landscaping": 8
   },
   "pages": [
     {
       "page_key": "home",
-      "open_count": 112,
+      "open_count": 103,
       "shown_count": 3,
-      "more_count": 109,
+      "more_count": 100,
       "statewide_count": 10,
-      "local_count": 53,
+      "local_count": 52,
       "local_rows": [
         {
-          "opportunity_id": "0582fc07559f86bc",
-          "url": "https://cityofpensacola.com/bids.aspx?bidID=656"
+          "opportunity_id": "13d891ce2f10ecc5",
+          "url": "https://leeschools.bonfirehub.com/opportunities/260688"
         },
         {
-          "opportunity_id": "a20bf80d5cc69745",
-          "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d4/fco/f4018/f4018invitationtobid.pdf?sfvrsn=ebe0d42b_2"
+          "opportunity_id": "7b3efeadc6cefc12",
+          "url": "https://www2.monroecounty.gov/bid/list/publicsp"
         },
         {
-          "opportunity_id": "0023ff59fdac3b8a",
-          "url": "https://www.myvendorlink.com/external/bids?a=10"
+          "opportunity_id": "63a9293fd7c0bd8f",
+          "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d6/lettings/2027/jan28/d6-01-28-27bsn.pdf?sfvrsn=f0be1966_1"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 49,
+      "unlisted_count": 41,
       "unlisted_rows": []
     },
     {
@@ -422,23 +422,23 @@
     },
     {
       "page_key": "escambia",
-      "open_count": 20,
+      "open_count": 19,
       "shown_count": 3,
-      "more_count": 17,
+      "more_count": 16,
       "statewide_count": 10,
-      "local_count": 10,
+      "local_count": 9,
       "local_rows": [
+        {
+          "opportunity_id": "f3f7dafba204b0fd",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
+        },
         {
           "opportunity_id": "0582fc07559f86bc",
           "url": "https://cityofpensacola.com/bids.aspx?bidID=656"
         },
         {
-          "opportunity_id": "11cf3cfd54dbaabe",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Casselberry/0000445997?purchasingGroupId=8408751&origin=1"
-        },
-        {
-          "opportunity_id": "b83b57b32559db8a",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Lakeland/0000445998?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "28aaa554a892c996",
+          "url": "https://www.bidnetdirect.com/florida/emeraldcoastutilitiesauthority"
         }
       ],
       "statewide_rows": [],
@@ -899,27 +899,26 @@
     },
     {
       "page_key": "lee",
-      "open_count": 11,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 8,
+      "more_count": 11,
       "statewide_count": 10,
-      "local_count": 1,
+      "local_count": 4,
       "local_rows": [
+        {
+          "opportunity_id": "13d891ce2f10ecc5",
+          "url": "https://leeschools.bonfirehub.com/opportunities/260688"
+        },
         {
           "opportunity_id": "99b16205ea88c365",
           "url": "https://habitatcdd.com/project-manual-habitat-cdd-lake-bank-restoration-project-for-lakes-5-and-10/"
-        }
-      ],
-      "statewide_rows": [
-        {
-          "opportunity_id": "13a92b24ec50f16b",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/14026"
         },
         {
-          "opportunity_id": "16b03b4d716f74a9",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17498"
+          "opportunity_id": "cd6fdf7e14e96c06",
+          "url": "https://leeschools.bonfirehub.com/opportunities/260690"
         }
       ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -1101,23 +1100,23 @@
     },
     {
       "page_key": "miami-dade",
-      "open_count": 14,
+      "open_count": 15,
       "shown_count": 3,
-      "more_count": 11,
+      "more_count": 12,
       "statewide_count": 10,
-      "local_count": 4,
+      "local_count": 5,
       "local_rows": [
+        {
+          "opportunity_id": "63a9293fd7c0bd8f",
+          "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d6/lettings/2027/jan28/d6-01-28-27bsn.pdf?sfvrsn=f0be1966_1"
+        },
         {
           "opportunity_id": "08687c8191df81da",
           "url": "https://www.cutlerbay-fl.gov/publicworks/page/itb-no-26-09-old-cutler-commons-un1-un2-sub-basins-water-quality-improvement"
         },
         {
-          "opportunity_id": "9bb997e4d857e152",
-          "url": "https://www.opalockafl.gov/bids.aspx?bidID=232"
-        },
-        {
-          "opportunity_id": "28dff000e06d0c8d",
-          "url": "https://www.opalockafl.gov/bids.aspx?bidID=236"
+          "opportunity_id": "5be8420e3f638bfc",
+          "url": "https://www.opalockafl.gov/bids.aspx?bidID=233"
         }
       ],
       "statewide_rows": [],
@@ -1126,12 +1125,16 @@
     },
     {
       "page_key": "monroe",
-      "open_count": 11,
+      "open_count": 12,
       "shown_count": 3,
-      "more_count": 8,
+      "more_count": 9,
       "statewide_count": 10,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
+        {
+          "opportunity_id": "7b3efeadc6cefc12",
+          "url": "https://www2.monroecounty.gov/bid/list/publicsp"
+        },
         {
           "opportunity_id": "cd08941f378cca9f",
           "url": "https://monroecounty-fl.bonfirehub.com/opportunities/262289"
@@ -1141,10 +1144,6 @@
         {
           "opportunity_id": "13a92b24ec50f16b",
           "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/14026"
-        },
-        {
-          "opportunity_id": "16b03b4d716f74a9",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17498"
         }
       ],
       "unlisted_count": 0,
@@ -1152,17 +1151,12 @@
     },
     {
       "page_key": "nassau",
-      "open_count": 11,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 8,
+      "more_count": 7,
       "statewide_count": 10,
-      "local_count": 1,
-      "local_rows": [
-        {
-          "opportunity_id": "9d1daadf5260ec11",
-          "url": "https://www.fbfl.us/bids.aspx?bidID=396"
-        }
-      ],
+      "local_count": 0,
+      "local_rows": [],
       "statewide_rows": [
         {
           "opportunity_id": "13a92b24ec50f16b",
@@ -1171,6 +1165,10 @@
         {
           "opportunity_id": "16b03b4d716f74a9",
           "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17498"
+        },
+        {
+          "opportunity_id": "f6804b7cf7947f8b",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17505"
         }
       ],
       "unlisted_count": 0,
@@ -1178,23 +1176,23 @@
     },
     {
       "page_key": "okaloosa",
-      "open_count": 19,
+      "open_count": 17,
       "shown_count": 3,
-      "more_count": 16,
+      "more_count": 14,
       "statewide_count": 10,
-      "local_count": 9,
+      "local_count": 7,
       "local_rows": [
+        {
+          "opportunity_id": "f3f7dafba204b0fd",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
+        },
         {
           "opportunity_id": "3769157b57ab56b4",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/27-001-ITB-Golf-Course-Range-Tee-Renovation/0000444479?purchasingGroupId=8408751&origin=2"
         },
         {
-          "opportunity_id": "11cf3cfd54dbaabe",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Casselberry/0000445997?purchasingGroupId=8408751&origin=1"
-        },
-        {
-          "opportunity_id": "b83b57b32559db8a",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Lakeland/0000445998?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "b2826f442eee1f44",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Big-Cypress/0000446362?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -1278,26 +1276,26 @@
     },
     {
       "page_key": "palm-beach",
-      "open_count": 14,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 11,
+      "more_count": 7,
       "statewide_count": 10,
-      "local_count": 4,
-      "local_rows": [
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
         {
-          "opportunity_id": "330a35bf86274b57",
-          "url": "https://www.pbgfl.gov/177/Procurement-Management-Office"
+          "opportunity_id": "13a92b24ec50f16b",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/14026"
         },
         {
-          "opportunity_id": "9a3374344e76a1b8",
-          "url": "https://www.portofpalmbeach.com/bids.aspx?bidID=117"
+          "opportunity_id": "16b03b4d716f74a9",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17498"
         },
         {
-          "opportunity_id": "72469164ff2ec183",
-          "url": "https://www.portofpalmbeach.com/bids.aspx?bidID=116"
+          "opportunity_id": "f6804b7cf7947f8b",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17505"
         }
       ],
-      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -1455,23 +1453,23 @@
     },
     {
       "page_key": "santa-rosa",
-      "open_count": 20,
+      "open_count": 18,
       "shown_count": 3,
-      "more_count": 17,
+      "more_count": 15,
       "statewide_count": 10,
-      "local_count": 10,
+      "local_count": 8,
       "local_rows": [
         {
-          "opportunity_id": "11cf3cfd54dbaabe",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Casselberry/0000445997?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "f3f7dafba204b0fd",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
         },
         {
-          "opportunity_id": "118fa80b13ac6b11",
-          "url": "https://www.miltonfl.org/bids.aspx?bidID=125"
+          "opportunity_id": "5b47ec8fff3c5061",
+          "url": "https://miltonfl.org/bids.aspx?bidID=126"
         },
         {
-          "opportunity_id": "b83b57b32559db8a",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Lakeland/0000445998?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "9bf125675d7355a4",
+          "url": "https://miltonfl.org/bids.aspx?bidID=125"
         }
       ],
       "statewide_rows": [],
@@ -1641,8 +1639,8 @@
           "url": "https://procurement.opengov.com/portal/volusia/projects/317774"
         },
         {
-          "opportunity_id": "da92dea71cd8b95b",
-          "url": "https://procurement.opengov.com/portal/volusia/projects/328017"
+          "opportunity_id": "a73650b6ebb3ed9b",
+          "url": "https://debary.org/bids.aspx?bidID=23"
         }
       ],
       "statewide_rows": [
@@ -1681,23 +1679,23 @@
     },
     {
       "page_key": "walton",
-      "open_count": 18,
+      "open_count": 16,
       "shown_count": 3,
-      "more_count": 15,
+      "more_count": 13,
       "statewide_count": 10,
-      "local_count": 8,
+      "local_count": 6,
       "local_rows": [
         {
-          "opportunity_id": "11cf3cfd54dbaabe",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Casselberry/0000445997?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "f3f7dafba204b0fd",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
         },
         {
-          "opportunity_id": "b83b57b32559db8a",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Lakeland/0000445998?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "b2826f442eee1f44",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Big-Cypress/0000446362?purchasingGroupId=8408751&origin=1"
         },
         {
-          "opportunity_id": "0c6902095e683225",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Elevator-Preventative-Maintenance-Repair-Modernization/0000445989?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "c60355eda3d909e9",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Building-G-Demolition-Site-Redevelopment/0000446715?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -1731,23 +1729,19 @@
     },
     {
       "page_key": "roofing",
-      "open_count": 6,
-      "shown_count": 3,
-      "more_count": 3,
+      "open_count": 4,
+      "shown_count": 2,
+      "more_count": 2,
       "statewide_count": 1,
-      "local_count": 4,
+      "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "11cf3cfd54dbaabe",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Casselberry/0000445997?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "b2826f442eee1f44",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Big-Cypress/0000446362?purchasingGroupId=8408751&origin=1"
         },
         {
           "opportunity_id": "b8126ba06ae620ae",
           "url": "https://www.myvendorlink.com/external/bids?a=70"
-        },
-        {
-          "opportunity_id": "b83b57b32559db8a",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Lakeland/0000445998?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -1756,12 +1750,16 @@
     },
     {
       "page_key": "electrical",
-      "open_count": 10,
+      "open_count": 8,
       "shown_count": 3,
-      "more_count": 7,
+      "more_count": 5,
       "statewide_count": 2,
-      "local_count": 3,
+      "local_count": 4,
       "local_rows": [
+        {
+          "opportunity_id": "13d891ce2f10ecc5",
+          "url": "https://leeschools.bonfirehub.com/opportunities/260688"
+        },
         {
           "opportunity_id": "a20bf80d5cc69745",
           "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d4/fco/f4018/f4018invitationtobid.pdf?sfvrsn=ebe0d42b_2"
@@ -1769,14 +1767,10 @@
         {
           "opportunity_id": "2ae553512525ba92",
           "url": "https://www.panamacity.gov/bids.aspx?bidID=565"
-        },
-        {
-          "opportunity_id": "e5be603b142f7d65",
-          "url": "https://www.cityofalachua.com/bids.aspx?bidID=9"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 5,
+      "unlisted_count": 2,
       "unlisted_rows": []
     },
     {
@@ -1806,36 +1800,36 @@
     },
     {
       "page_key": "sitework-heavy-civil",
+      "open_count": 34,
+      "shown_count": 3,
+      "more_count": 31,
+      "statewide_count": 2,
+      "local_count": 18,
+      "local_rows": [
+        {
+          "opportunity_id": "cd6fdf7e14e96c06",
+          "url": "https://leeschools.bonfirehub.com/opportunities/260690"
+        },
+        {
+          "opportunity_id": "7b3efeadc6cefc12",
+          "url": "https://www2.monroecounty.gov/bid/list/publicsp"
+        },
+        {
+          "opportunity_id": "f3f7dafba204b0fd",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 14,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "commercial-general-contracting",
       "open_count": 38,
       "shown_count": 3,
       "more_count": 35,
       "statewide_count": 2,
       "local_count": 17,
-      "local_rows": [
-        {
-          "opportunity_id": "c60355eda3d909e9",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Building-G-Demolition-Site-Redevelopment/0000446715?purchasingGroupId=8408751&origin=1"
-        },
-        {
-          "opportunity_id": "a02db7de914890a7",
-          "url": "https://www.sanantonioflorida.org/m/newsflash?cat=5"
-        },
-        {
-          "opportunity_id": "50a2f3f5a6f595ca",
-          "url": "https://www.myvendorlink.com/external/bids?a=70"
-        }
-      ],
-      "statewide_rows": [],
-      "unlisted_count": 19,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "commercial-general-contracting",
-      "open_count": 40,
-      "shown_count": 3,
-      "more_count": 37,
-      "statewide_count": 2,
-      "local_count": 19,
       "local_rows": [
         {
           "opportunity_id": "0582fc07559f86bc",
@@ -1846,8 +1840,8 @@
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/27-001-ITB-Golf-Course-Range-Tee-Renovation/0000444479?purchasingGroupId=8408751&origin=2"
         },
         {
-          "opportunity_id": "0c6902095e683225",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Elevator-Preventative-Maintenance-Repair-Modernization/0000445989?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "99b16205ea88c365",
+          "url": "https://habitatcdd.com/project-manual-habitat-cdd-lake-bank-restoration-project-for-lakes-5-and-10/"
         }
       ],
       "statewide_rows": [],
@@ -1873,12 +1867,16 @@
     },
     {
       "page_key": "landscaping",
-      "open_count": 7,
+      "open_count": 8,
       "shown_count": 3,
-      "more_count": 4,
+      "more_count": 5,
       "statewide_count": 1,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
+        {
+          "opportunity_id": "63a9293fd7c0bd8f",
+          "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d6/lettings/2027/jan28/d6-01-28-27bsn.pdf?sfvrsn=f0be1966_1"
+        },
         {
           "opportunity_id": "8c4d2be60fbe5e15",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Hazardous-Tree-Trimming-Big-Cypress/0000446730?purchasingGroupId=8408751&origin=1"
@@ -1888,12 +1886,7 @@
           "url": "https://www.myvendorlink.com/external/bids?a=55"
         }
       ],
-      "statewide_rows": [
-        {
-          "opportunity_id": "f6804b7cf7947f8b",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17505"
-        }
-      ],
+      "statewide_rows": [],
       "unlisted_count": 4,
       "unlisted_rows": []
     },
@@ -3429,19 +3422,15 @@
     },
     {
       "page_key": "escambia/roofing",
-      "open_count": 4,
-      "shown_count": 2,
-      "more_count": 2,
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
       "statewide_count": 1,
-      "local_count": 3,
+      "local_count": 1,
       "local_rows": [
         {
-          "opportunity_id": "11cf3cfd54dbaabe",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Casselberry/0000445997?purchasingGroupId=8408751&origin=1"
-        },
-        {
-          "opportunity_id": "b83b57b32559db8a",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Lakeland/0000445998?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "b2826f442eee1f44",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Big-Cypress/0000446362?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -3484,15 +3473,19 @@
     },
     {
       "page_key": "escambia/sitework-heavy-civil",
-      "open_count": 3,
-      "shown_count": 1,
-      "more_count": 2,
+      "open_count": 5,
+      "shown_count": 2,
+      "more_count": 3,
       "statewide_count": 2,
-      "local_count": 1,
+      "local_count": 3,
       "local_rows": [
         {
-          "opportunity_id": "c60355eda3d909e9",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Building-G-Demolition-Site-Redevelopment/0000446715?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "f3f7dafba204b0fd",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
+        },
+        {
+          "opportunity_id": "28aaa554a892c996",
+          "url": "https://www.bidnetdirect.com/florida/emeraldcoastutilitiesauthority"
         }
       ],
       "statewide_rows": [],
@@ -3501,19 +3494,19 @@
     },
     {
       "page_key": "escambia/commercial-general-contracting",
-      "open_count": 5,
+      "open_count": 4,
       "shown_count": 2,
-      "more_count": 3,
+      "more_count": 2,
       "statewide_count": 2,
-      "local_count": 3,
+      "local_count": 2,
       "local_rows": [
         {
           "opportunity_id": "0582fc07559f86bc",
           "url": "https://cityofpensacola.com/bids.aspx?bidID=656"
         },
         {
-          "opportunity_id": "0c6902095e683225",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Elevator-Preventative-Maintenance-Repair-Modernization/0000445989?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "7912a5cce4b9fbd2",
+          "url": "https://cityofpensacola.com/bids.aspx?bidID=655"
         }
       ],
       "statewide_rows": [],
@@ -5417,18 +5410,18 @@
     },
     {
       "page_key": "lee/electrical",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 2,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
+      "local_count": 1,
+      "local_rows": [
         {
-          "opportunity_id": "16b03b4d716f74a9",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17498"
+          "opportunity_id": "13d891ce2f10ecc5",
+          "url": "https://leeschools.bonfirehub.com/opportunities/260688"
         }
       ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -5451,18 +5444,22 @@
     },
     {
       "page_key": "lee/sitework-heavy-civil",
-      "open_count": 2,
-      "shown_count": 1,
-      "more_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
+      "more_count": 2,
       "statewide_count": 2,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
+      "local_count": 2,
+      "local_rows": [
         {
-          "opportunity_id": "baafddf0a622b8f0",
-          "url": "https://bqa.fdot.gov/proposal"
+          "opportunity_id": "cd6fdf7e14e96c06",
+          "url": "https://leeschools.bonfirehub.com/opportunities/260690"
+        },
+        {
+          "opportunity_id": "f61a873fd087c063",
+          "url": "https://leeschools.bonfirehub.com/opportunities/260692"
         }
       ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -6274,12 +6271,12 @@
       "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "9bb997e4d857e152",
-          "url": "https://www.opalockafl.gov/bids.aspx?bidID=232"
+          "opportunity_id": "5be8420e3f638bfc",
+          "url": "https://www.opalockafl.gov/bids.aspx?bidID=233"
         },
         {
-          "opportunity_id": "71dcec090d3169f6",
-          "url": "https://www.opalockafl.gov/bids.aspx?bidID=233"
+          "opportunity_id": "9bb997e4d857e152",
+          "url": "https://www.opalockafl.gov/bids.aspx?bidID=232"
         }
       ],
       "statewide_rows": [],
@@ -6299,7 +6296,7 @@
           "url": "https://www.cutlerbay-fl.gov/publicworks/page/itb-no-26-09-old-cutler-commons-un1-un2-sub-basins-water-quality-improvement"
         },
         {
-          "opportunity_id": "28dff000e06d0c8d",
+          "opportunity_id": "8cc2bca45fe867f8",
           "url": "https://www.opalockafl.gov/bids.aspx?bidID=236"
         }
       ],
@@ -6309,18 +6306,18 @@
     },
     {
       "page_key": "miami-dade/landscaping",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 1,
       "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
+      "local_count": 1,
+      "local_rows": [
         {
-          "opportunity_id": "f6804b7cf7947f8b",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17505"
+          "opportunity_id": "63a9293fd7c0bd8f",
+          "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d6/lettings/2027/jan28/d6-01-28-27bsn.pdf?sfvrsn=f0be1966_1"
         }
       ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -6377,18 +6374,18 @@
     },
     {
       "page_key": "monroe/sitework-heavy-civil",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 2,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
+      "local_count": 1,
+      "local_rows": [
         {
-          "opportunity_id": "baafddf0a622b8f0",
-          "url": "https://bqa.fdot.gov/proposal"
+          "opportunity_id": "7b3efeadc6cefc12",
+          "url": "https://www2.monroecounty.gov/bid/list/publicsp"
         }
       ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -6496,18 +6493,18 @@
     },
     {
       "page_key": "nassau/commercial-general-contracting",
-      "open_count": 3,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 2,
+      "more_count": 1,
       "statewide_count": 2,
-      "local_count": 1,
-      "local_rows": [
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
         {
-          "opportunity_id": "9d1daadf5260ec11",
-          "url": "https://www.fbfl.us/bids.aspx?bidID=396"
+          "opportunity_id": "db7331997e2f4019",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17373"
         }
       ],
-      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -6530,19 +6527,15 @@
     },
     {
       "page_key": "okaloosa/roofing",
-      "open_count": 4,
-      "shown_count": 2,
-      "more_count": 2,
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
       "statewide_count": 1,
-      "local_count": 3,
+      "local_count": 1,
       "local_rows": [
         {
-          "opportunity_id": "11cf3cfd54dbaabe",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Casselberry/0000445997?purchasingGroupId=8408751&origin=1"
-        },
-        {
-          "opportunity_id": "b83b57b32559db8a",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Lakeland/0000445998?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "b2826f442eee1f44",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Big-Cypress/0000446362?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -6585,12 +6578,16 @@
     },
     {
       "page_key": "okaloosa/sitework-heavy-civil",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 2,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
+        {
+          "opportunity_id": "f3f7dafba204b0fd",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
+        },
         {
           "opportunity_id": "c60355eda3d909e9",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Building-G-Demolition-Site-Redevelopment/0000446715?purchasingGroupId=8408751&origin=1"
@@ -6602,19 +6599,15 @@
     },
     {
       "page_key": "okaloosa/commercial-general-contracting",
-      "open_count": 4,
-      "shown_count": 2,
+      "open_count": 3,
+      "shown_count": 1,
       "more_count": 2,
       "statewide_count": 2,
-      "local_count": 2,
+      "local_count": 1,
       "local_rows": [
         {
           "opportunity_id": "3769157b57ab56b4",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/27-001-ITB-Golf-Course-Range-Tee-Renovation/0000444479?purchasingGroupId=8408751&origin=2"
-        },
-        {
-          "opportunity_id": "0c6902095e683225",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Elevator-Preventative-Maintenance-Repair-Modernization/0000445989?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -7035,39 +7028,35 @@
     },
     {
       "page_key": "palm-beach/sitework-heavy-civil",
-      "open_count": 5,
-      "shown_count": 2,
-      "more_count": 3,
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
       "statewide_count": 2,
-      "local_count": 3,
-      "local_rows": [
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
         {
-          "opportunity_id": "330a35bf86274b57",
-          "url": "https://www.pbgfl.gov/177/Procurement-Management-Office"
-        },
-        {
-          "opportunity_id": "e73fbd6b52264c7b",
-          "url": "https://www.portofpalmbeach.com/bids.aspx?bidID=115"
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://bqa.fdot.gov/proposal"
         }
       ],
-      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
     {
       "page_key": "palm-beach/commercial-general-contracting",
-      "open_count": 3,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 2,
+      "more_count": 1,
       "statewide_count": 2,
-      "local_count": 1,
-      "local_rows": [
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
         {
-          "opportunity_id": "9a3374344e76a1b8",
-          "url": "https://www.portofpalmbeach.com/bids.aspx?bidID=117"
+          "opportunity_id": "db7331997e2f4019",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17373"
         }
       ],
-      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -7702,19 +7691,15 @@
     },
     {
       "page_key": "santa-rosa/roofing",
-      "open_count": 4,
-      "shown_count": 2,
-      "more_count": 2,
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
       "statewide_count": 1,
-      "local_count": 3,
+      "local_count": 1,
       "local_rows": [
         {
-          "opportunity_id": "11cf3cfd54dbaabe",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Casselberry/0000445997?purchasingGroupId=8408751&origin=1"
-        },
-        {
-          "opportunity_id": "b83b57b32559db8a",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Lakeland/0000445998?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "b2826f442eee1f44",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Big-Cypress/0000446362?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -7757,19 +7742,23 @@
     },
     {
       "page_key": "santa-rosa/sitework-heavy-civil",
-      "open_count": 5,
-      "shown_count": 2,
+      "open_count": 6,
+      "shown_count": 3,
       "more_count": 3,
       "statewide_count": 2,
-      "local_count": 3,
+      "local_count": 4,
       "local_rows": [
         {
-          "opportunity_id": "c60355eda3d909e9",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Building-G-Demolition-Site-Redevelopment/0000446715?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "f3f7dafba204b0fd",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
         },
         {
-          "opportunity_id": "118fa80b13ac6b11",
-          "url": "https://www.miltonfl.org/bids.aspx?bidID=125"
+          "opportunity_id": "5b47ec8fff3c5061",
+          "url": "https://miltonfl.org/bids.aspx?bidID=126"
+        },
+        {
+          "opportunity_id": "9bf125675d7355a4",
+          "url": "https://miltonfl.org/bids.aspx?bidID=125"
         }
       ],
       "statewide_rows": [],
@@ -7778,18 +7767,18 @@
     },
     {
       "page_key": "santa-rosa/commercial-general-contracting",
-      "open_count": 3,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 2,
+      "more_count": 1,
       "statewide_count": 2,
-      "local_count": 1,
-      "local_rows": [
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
         {
-          "opportunity_id": "0c6902095e683225",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Elevator-Preventative-Maintenance-Repair-Modernization/0000445989?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "db7331997e2f4019",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17373"
         }
       ],
-      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -8492,19 +8481,15 @@
     },
     {
       "page_key": "volusia/sitework-heavy-civil",
-      "open_count": 4,
-      "shown_count": 2,
+      "open_count": 3,
+      "shown_count": 1,
       "more_count": 2,
       "statewide_count": 2,
-      "local_count": 2,
+      "local_count": 1,
       "local_rows": [
         {
           "opportunity_id": "cc97dc7a476c03b1",
           "url": "https://procurement.opengov.com/portal/volusia/projects/317774"
-        },
-        {
-          "opportunity_id": "da92dea71cd8b95b",
-          "url": "https://procurement.opengov.com/portal/volusia/projects/328017"
         }
       ],
       "statewide_rows": [],
@@ -8513,18 +8498,18 @@
     },
     {
       "page_key": "volusia/commercial-general-contracting",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 2,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
+      "local_count": 1,
+      "local_rows": [
         {
-          "opportunity_id": "db7331997e2f4019",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17373"
+          "opportunity_id": "a73650b6ebb3ed9b",
+          "url": "https://debary.org/bids.aspx?bidID=23"
         }
       ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -8649,19 +8634,15 @@
     },
     {
       "page_key": "walton/roofing",
-      "open_count": 4,
-      "shown_count": 2,
-      "more_count": 2,
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
       "statewide_count": 1,
-      "local_count": 3,
+      "local_count": 1,
       "local_rows": [
         {
-          "opportunity_id": "11cf3cfd54dbaabe",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Casselberry/0000445997?purchasingGroupId=8408751&origin=1"
-        },
-        {
-          "opportunity_id": "b83b57b32559db8a",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Lakeland/0000445998?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "b2826f442eee1f44",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Big-Cypress/0000446362?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -8704,12 +8685,16 @@
     },
     {
       "page_key": "walton/sitework-heavy-civil",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 2,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
+        {
+          "opportunity_id": "f3f7dafba204b0fd",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
+        },
         {
           "opportunity_id": "c60355eda3d909e9",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Building-G-Demolition-Site-Redevelopment/0000446715?purchasingGroupId=8408751&origin=1"
@@ -8721,18 +8706,18 @@
     },
     {
       "page_key": "walton/commercial-general-contracting",
-      "open_count": 3,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 2,
+      "more_count": 1,
       "statewide_count": 2,
-      "local_count": 1,
-      "local_rows": [
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
         {
-          "opportunity_id": "0c6902095e683225",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Elevator-Preventative-Maintenance-Repair-Modernization/0000445989?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "db7331997e2f4019",
+          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17373"
         }
       ],
-      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
