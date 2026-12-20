@@ -1,44 +1,44 @@
 {
-  "as_of": "2026-12-19",
-  "exported_rows": 641,
-  "open": 103,
+  "as_of": "2026-12-20",
+  "exported_rows": 647,
+  "open": 134,
   "statewide": 10,
-  "local": 52,
-  "unlisted": 41,
+  "local": 66,
+  "unlisted": 58,
   "page_count": 482,
   "per_trade": {
-    "roofing": 4,
-    "electrical": 8,
+    "roofing": 5,
+    "electrical": 12,
     "plumbing-hvac": 8,
-    "sitework-heavy-civil": 34,
-    "commercial-general-contracting": 38,
+    "sitework-heavy-civil": 52,
+    "commercial-general-contracting": 46,
     "painting": 3,
     "landscaping": 8
   },
   "pages": [
     {
       "page_key": "home",
-      "open_count": 103,
+      "open_count": 134,
       "shown_count": 3,
-      "more_count": 100,
+      "more_count": 131,
       "statewide_count": 10,
-      "local_count": 52,
+      "local_count": 66,
       "local_rows": [
+        {
+          "opportunity_id": "0e5ca1cc3b28a4ea",
+          "url": "https://www.fkaa.com/bids.aspx?bidID=353"
+        },
+        {
+          "opportunity_id": "d0be5fc7b44d6c12",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=2"
+        },
         {
           "opportunity_id": "13d891ce2f10ecc5",
           "url": "https://leeschools.bonfirehub.com/opportunities/260688"
-        },
-        {
-          "opportunity_id": "7b3efeadc6cefc12",
-          "url": "https://www2.monroecounty.gov/bid/list/publicsp"
-        },
-        {
-          "opportunity_id": "63a9293fd7c0bd8f",
-          "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d6/lettings/2027/jan28/d6-01-28-27bsn.pdf?sfvrsn=f0be1966_1"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 41,
+      "unlisted_count": 58,
       "unlisted_rows": []
     },
     {
@@ -155,8 +155,8 @@
           "url": "https://www.myvendorlink.com/external/bids?a=70"
         },
         {
-          "opportunity_id": "aa50c1b067010ddd",
-          "url": "http://www.cityofcocoabeach.com/bids.aspx?bidID=117"
+          "opportunity_id": "fef86868070a6bb1",
+          "url": "https://www.cityofcocoabeach.com/bids.aspx?bidID=117"
         },
         {
           "opportunity_id": "b8126ba06ae620ae",
@@ -169,11 +169,11 @@
     },
     {
       "page_key": "broward",
-      "open_count": 12,
+      "open_count": 17,
       "shown_count": 3,
-      "more_count": 9,
+      "more_count": 14,
       "statewide_count": 10,
-      "local_count": 2,
+      "local_count": 7,
       "local_rows": [
         {
           "opportunity_id": "a20bf80d5cc69745",
@@ -182,14 +182,13 @@
         {
           "opportunity_id": "46278c3064ae02ad",
           "url": "https://www.cohb.org/bids.aspx?bidID=15"
-        }
-      ],
-      "statewide_rows": [
+        },
         {
-          "opportunity_id": "13a92b24ec50f16b",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/14026"
+          "opportunity_id": "7feb97efbe5c66a3",
+          "url": "https://www.wiltonmanors.gov/bids.aspx?bidID=165"
         }
       ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -429,12 +428,12 @@
       "local_count": 9,
       "local_rows": [
         {
-          "opportunity_id": "f3f7dafba204b0fd",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "3660990d7abef683",
+          "url": "https://www.cityofpensacola.com/bids.aspx?bidID=656"
         },
         {
-          "opportunity_id": "0582fc07559f86bc",
-          "url": "https://cityofpensacola.com/bids.aspx?bidID=656"
+          "opportunity_id": "f3f7dafba204b0fd",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
         },
         {
           "opportunity_id": "28aaa554a892c996",
@@ -1050,12 +1049,17 @@
     },
     {
       "page_key": "marion",
-      "open_count": 10,
+      "open_count": 11,
       "shown_count": 3,
-      "more_count": 7,
+      "more_count": 8,
       "statewide_count": 10,
-      "local_count": 0,
-      "local_rows": [],
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "228a05e9a7943060",
+          "url": "https://florida.prorfx.com/bids/ITB12032600000163"
+        }
+      ],
       "statewide_rows": [
         {
           "opportunity_id": "13a92b24ec50f16b",
@@ -1064,10 +1068,6 @@
         {
           "opportunity_id": "16b03b4d716f74a9",
           "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17498"
-        },
-        {
-          "opportunity_id": "f6804b7cf7947f8b",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17505"
         }
       ],
       "unlisted_count": 0,
@@ -1100,23 +1100,23 @@
     },
     {
       "page_key": "miami-dade",
-      "open_count": 15,
+      "open_count": 18,
       "shown_count": 3,
-      "more_count": 12,
+      "more_count": 15,
       "statewide_count": 10,
-      "local_count": 5,
+      "local_count": 8,
       "local_rows": [
+        {
+          "opportunity_id": "d0be5fc7b44d6c12",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=2"
+        },
         {
           "opportunity_id": "63a9293fd7c0bd8f",
           "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d6/lettings/2027/jan28/d6-01-28-27bsn.pdf?sfvrsn=f0be1966_1"
         },
         {
-          "opportunity_id": "08687c8191df81da",
-          "url": "https://www.cutlerbay-fl.gov/publicworks/page/itb-no-26-09-old-cutler-commons-un1-un2-sub-basins-water-quality-improvement"
-        },
-        {
-          "opportunity_id": "5be8420e3f638bfc",
-          "url": "https://www.opalockafl.gov/bids.aspx?bidID=233"
+          "opportunity_id": "c8d76aef57c76529",
+          "url": "https://www.coralgables.com/department/procurement/procurement-notices"
         }
       ],
       "statewide_rows": [],
@@ -1125,12 +1125,16 @@
     },
     {
       "page_key": "monroe",
-      "open_count": 12,
+      "open_count": 13,
       "shown_count": 3,
-      "more_count": 9,
+      "more_count": 10,
       "statewide_count": 10,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
+        {
+          "opportunity_id": "0e5ca1cc3b28a4ea",
+          "url": "https://www.fkaa.com/bids.aspx?bidID=353"
+        },
         {
           "opportunity_id": "7b3efeadc6cefc12",
           "url": "https://www2.monroecounty.gov/bid/list/publicsp"
@@ -1140,12 +1144,7 @@
           "url": "https://monroecounty-fl.bonfirehub.com/opportunities/262289"
         }
       ],
-      "statewide_rows": [
-        {
-          "opportunity_id": "13a92b24ec50f16b",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/14026"
-        }
-      ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -1352,12 +1351,17 @@
     },
     {
       "page_key": "polk",
-      "open_count": 10,
+      "open_count": 11,
       "shown_count": 3,
-      "more_count": 7,
+      "more_count": 8,
       "statewide_count": 10,
-      "local_count": 0,
-      "local_rows": [],
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "e0c8edb72b37e4fe",
+          "url": "https://auburndalefl.com/rfps/"
+        }
+      ],
       "statewide_rows": [
         {
           "opportunity_id": "13a92b24ec50f16b",
@@ -1366,10 +1370,6 @@
         {
           "opportunity_id": "16b03b4d716f74a9",
           "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17498"
-        },
-        {
-          "opportunity_id": "f6804b7cf7947f8b",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17505"
         }
       ],
       "unlisted_count": 0,
@@ -1377,27 +1377,26 @@
     },
     {
       "page_key": "putnam",
-      "open_count": 12,
+      "open_count": 13,
       "shown_count": 3,
-      "more_count": 9,
+      "more_count": 10,
       "statewide_count": 10,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
         {
-          "opportunity_id": "badd4b90eec770b9",
-          "url": "https://apps.putnam-fl.com/bocc/callForBidsViewer/"
+          "opportunity_id": "b9d01310918b6d99",
+          "url": "https://apps.putnam-fl.com/bocc/callForBidsViewer/main.php"
         },
         {
-          "opportunity_id": "5c57200a0e431087",
-          "url": "https://apps.putnam-fl.com/bocc/callForBidsViewer/"
-        }
-      ],
-      "statewide_rows": [
+          "opportunity_id": "68a5856472271670",
+          "url": "https://palatka-fl.gov/bids.aspx?bidID=225"
+        },
         {
-          "opportunity_id": "13a92b24ec50f16b",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/14026"
+          "opportunity_id": "cc8fc6fbab667489",
+          "url": "https://apps.putnam-fl.com/bocc/callForBidsViewer/main.php"
         }
       ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -1464,12 +1463,12 @@
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
         },
         {
-          "opportunity_id": "5b47ec8fff3c5061",
-          "url": "https://miltonfl.org/bids.aspx?bidID=126"
+          "opportunity_id": "118fa80b13ac6b11",
+          "url": "https://www.miltonfl.org/bids.aspx?bidID=125"
         },
         {
-          "opportunity_id": "9bf125675d7355a4",
-          "url": "https://miltonfl.org/bids.aspx?bidID=125"
+          "opportunity_id": "b2826f442eee1f44",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Big-Cypress/0000446362?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -1628,27 +1627,26 @@
     },
     {
       "page_key": "volusia",
-      "open_count": 12,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 9,
+      "more_count": 11,
       "statewide_count": 10,
-      "local_count": 2,
+      "local_count": 4,
       "local_rows": [
         {
           "opportunity_id": "cc97dc7a476c03b1",
           "url": "https://procurement.opengov.com/portal/volusia/projects/317774"
         },
         {
+          "opportunity_id": "e939fa304a6f42b1",
+          "url": "https://www.ormondbeach.org/Calendar.aspx?EID=8785"
+        },
+        {
           "opportunity_id": "a73650b6ebb3ed9b",
           "url": "https://debary.org/bids.aspx?bidID=23"
         }
       ],
-      "statewide_rows": [
-        {
-          "opportunity_id": "13a92b24ec50f16b",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/14026"
-        }
-      ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -1729,19 +1727,19 @@
     },
     {
       "page_key": "roofing",
-      "open_count": 4,
+      "open_count": 5,
       "shown_count": 2,
-      "more_count": 2,
+      "more_count": 3,
       "statewide_count": 1,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "b2826f442eee1f44",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Big-Cypress/0000446362?purchasingGroupId=8408751&origin=1"
         },
         {
-          "opportunity_id": "b8126ba06ae620ae",
-          "url": "https://www.myvendorlink.com/external/bids?a=70"
+          "opportunity_id": "c8d76aef57c76529",
+          "url": "https://www.coralgables.com/department/procurement/procurement-notices"
         }
       ],
       "statewide_rows": [],
@@ -1750,11 +1748,11 @@
     },
     {
       "page_key": "electrical",
-      "open_count": 8,
+      "open_count": 12,
       "shown_count": 3,
-      "more_count": 5,
+      "more_count": 9,
       "statewide_count": 2,
-      "local_count": 4,
+      "local_count": 5,
       "local_rows": [
         {
           "opportunity_id": "13d891ce2f10ecc5",
@@ -1770,7 +1768,7 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 2,
+      "unlisted_count": 5,
       "unlisted_rows": []
     },
     {
@@ -1800,12 +1798,16 @@
     },
     {
       "page_key": "sitework-heavy-civil",
-      "open_count": 34,
+      "open_count": 52,
       "shown_count": 3,
-      "more_count": 31,
+      "more_count": 49,
       "statewide_count": 2,
-      "local_count": 18,
+      "local_count": 25,
       "local_rows": [
+        {
+          "opportunity_id": "d0be5fc7b44d6c12",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=2"
+        },
         {
           "opportunity_id": "cd6fdf7e14e96c06",
           "url": "https://leeschools.bonfirehub.com/opportunities/260690"
@@ -1813,39 +1815,35 @@
         {
           "opportunity_id": "7b3efeadc6cefc12",
           "url": "https://www2.monroecounty.gov/bid/list/publicsp"
-        },
-        {
-          "opportunity_id": "f3f7dafba204b0fd",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 14,
+      "unlisted_count": 25,
       "unlisted_rows": []
     },
     {
       "page_key": "commercial-general-contracting",
-      "open_count": 38,
+      "open_count": 46,
       "shown_count": 3,
-      "more_count": 35,
+      "more_count": 43,
       "statewide_count": 2,
-      "local_count": 17,
+      "local_count": 22,
       "local_rows": [
         {
-          "opportunity_id": "0582fc07559f86bc",
-          "url": "https://cityofpensacola.com/bids.aspx?bidID=656"
+          "opportunity_id": "0e5ca1cc3b28a4ea",
+          "url": "https://www.fkaa.com/bids.aspx?bidID=353"
         },
         {
-          "opportunity_id": "3769157b57ab56b4",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/27-001-ITB-Golf-Course-Range-Tee-Renovation/0000444479?purchasingGroupId=8408751&origin=2"
+          "opportunity_id": "3660990d7abef683",
+          "url": "https://www.cityofpensacola.com/bids.aspx?bidID=656"
         },
         {
-          "opportunity_id": "99b16205ea88c365",
-          "url": "https://habitatcdd.com/project-manual-habitat-cdd-lake-bank-restoration-project-for-lakes-5-and-10/"
+          "opportunity_id": "e0c8edb72b37e4fe",
+          "url": "https://auburndalefl.com/rfps/"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 19,
+      "unlisted_count": 22,
       "unlisted_rows": []
     },
     {
@@ -2375,8 +2373,8 @@
       "local_count": 1,
       "local_rows": [
         {
-          "opportunity_id": "aa50c1b067010ddd",
-          "url": "http://www.cityofcocoabeach.com/bids.aspx?bidID=117"
+          "opportunity_id": "fef86868070a6bb1",
+          "url": "https://www.cityofcocoabeach.com/bids.aspx?bidID=117"
         }
       ],
       "statewide_rows": [],
@@ -2419,15 +2417,19 @@
     },
     {
       "page_key": "broward/electrical",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 2,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
         {
           "opportunity_id": "a20bf80d5cc69745",
           "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d4/fco/f4018/f4018invitationtobid.pdf?sfvrsn=ebe0d42b_2"
+        },
+        {
+          "opportunity_id": "7feb97efbe5c66a3",
+          "url": "https://www.wiltonmanors.gov/bids.aspx?bidID=165"
         }
       ],
       "statewide_rows": [],
@@ -2453,18 +2455,26 @@
     },
     {
       "page_key": "broward/sitework-heavy-civil",
-      "open_count": 2,
-      "shown_count": 1,
-      "more_count": 1,
+      "open_count": 6,
+      "shown_count": 3,
+      "more_count": 3,
       "statewide_count": 2,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
+      "local_count": 4,
+      "local_rows": [
         {
-          "opportunity_id": "baafddf0a622b8f0",
-          "url": "https://bqa.fdot.gov/proposal"
+          "opportunity_id": "8028996fd3ebfd7c",
+          "url": "https://www.wiltonmanors.gov/bids.aspx?bidID=167"
+        },
+        {
+          "opportunity_id": "f94f202435dfcb37",
+          "url": "https://www.wiltonmanors.gov/bids.aspx?bidID=166"
+        },
+        {
+          "opportunity_id": "ff49bbbf5d4c6bb2",
+          "url": "https://www.wiltonmanors.gov/bids.aspx?bidID=164"
         }
       ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -3501,12 +3511,12 @@
       "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "0582fc07559f86bc",
-          "url": "https://cityofpensacola.com/bids.aspx?bidID=656"
+          "opportunity_id": "3660990d7abef683",
+          "url": "https://www.cityofpensacola.com/bids.aspx?bidID=656"
         },
         {
-          "opportunity_id": "7912a5cce4b9fbd2",
-          "url": "https://cityofpensacola.com/bids.aspx?bidID=655"
+          "opportunity_id": "5f422687b68605d0",
+          "url": "https://www.cityofpensacola.com/bids.aspx?bidID=655"
         }
       ],
       "statewide_rows": [],
@@ -6077,18 +6087,18 @@
     },
     {
       "page_key": "marion/commercial-general-contracting",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 2,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
+      "local_count": 1,
+      "local_rows": [
         {
-          "opportunity_id": "db7331997e2f4019",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17373"
+          "opportunity_id": "228a05e9a7943060",
+          "url": "https://florida.prorfx.com/bids/ITB12032600000163"
         }
       ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -6213,18 +6223,18 @@
     },
     {
       "page_key": "miami-dade/roofing",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 1,
       "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
+      "local_count": 1,
+      "local_rows": [
         {
-          "opportunity_id": "13a92b24ec50f16b",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/14026"
+          "opportunity_id": "c8d76aef57c76529",
+          "url": "https://www.coralgables.com/department/procurement/procurement-notices"
         }
       ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -6264,19 +6274,19 @@
     },
     {
       "page_key": "miami-dade/sitework-heavy-civil",
-      "open_count": 4,
+      "open_count": 5,
       "shown_count": 2,
-      "more_count": 2,
+      "more_count": 3,
       "statewide_count": 2,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
+        {
+          "opportunity_id": "d0be5fc7b44d6c12",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=2"
+        },
         {
           "opportunity_id": "5be8420e3f638bfc",
           "url": "https://www.opalockafl.gov/bids.aspx?bidID=233"
-        },
-        {
-          "opportunity_id": "9bb997e4d857e152",
-          "url": "https://www.opalockafl.gov/bids.aspx?bidID=232"
         }
       ],
       "statewide_rows": [],
@@ -6285,19 +6295,19 @@
     },
     {
       "page_key": "miami-dade/commercial-general-contracting",
-      "open_count": 4,
+      "open_count": 5,
       "shown_count": 2,
-      "more_count": 2,
+      "more_count": 3,
       "statewide_count": 2,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
+        {
+          "opportunity_id": "fc5d95d5047f6f52",
+          "url": "https://www.coralgables.com/department/procurement/procurement-notices"
+        },
         {
           "opportunity_id": "08687c8191df81da",
           "url": "https://www.cutlerbay-fl.gov/publicworks/page/itb-no-26-09-old-cutler-commons-un1-un2-sub-basins-water-quality-improvement"
-        },
-        {
-          "opportunity_id": "8cc2bca45fe867f8",
-          "url": "https://www.opalockafl.gov/bids.aspx?bidID=236"
         }
       ],
       "statewide_rows": [],
@@ -6391,12 +6401,16 @@
     },
     {
       "page_key": "monroe/commercial-general-contracting",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 2,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
+        {
+          "opportunity_id": "0e5ca1cc3b28a4ea",
+          "url": "https://www.fkaa.com/bids.aspx?bidID=353"
+        },
         {
           "opportunity_id": "cd08941f378cca9f",
           "url": "https://monroecounty-fl.bonfirehub.com/opportunities/262289"
@@ -7351,18 +7365,18 @@
     },
     {
       "page_key": "polk/commercial-general-contracting",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 2,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
+      "local_count": 1,
+      "local_rows": [
         {
-          "opportunity_id": "db7331997e2f4019",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17373"
+          "opportunity_id": "e0c8edb72b37e4fe",
+          "url": "https://auburndalefl.com/rfps/"
         }
       ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -7443,8 +7457,8 @@
       "local_count": 1,
       "local_rows": [
         {
-          "opportunity_id": "badd4b90eec770b9",
-          "url": "https://apps.putnam-fl.com/bocc/callForBidsViewer/"
+          "opportunity_id": "b9d01310918b6d99",
+          "url": "https://apps.putnam-fl.com/bocc/callForBidsViewer/main.php"
         }
       ],
       "statewide_rows": [],
@@ -7453,15 +7467,19 @@
     },
     {
       "page_key": "putnam/commercial-general-contracting",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 2,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "5c57200a0e431087",
-          "url": "https://apps.putnam-fl.com/bocc/callForBidsViewer/"
+          "opportunity_id": "cc8fc6fbab667489",
+          "url": "https://apps.putnam-fl.com/bocc/callForBidsViewer/main.php"
+        },
+        {
+          "opportunity_id": "68a5856472271670",
+          "url": "https://palatka-fl.gov/bids.aspx?bidID=225"
         }
       ],
       "statewide_rows": [],
@@ -7753,12 +7771,12 @@
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
         },
         {
-          "opportunity_id": "5b47ec8fff3c5061",
-          "url": "https://miltonfl.org/bids.aspx?bidID=126"
+          "opportunity_id": "118fa80b13ac6b11",
+          "url": "https://www.miltonfl.org/bids.aspx?bidID=125"
         },
         {
-          "opportunity_id": "9bf125675d7355a4",
-          "url": "https://miltonfl.org/bids.aspx?bidID=125"
+          "opportunity_id": "c60355eda3d909e9",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Building-G-Demolition-Site-Redevelopment/0000446715?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -8481,15 +8499,19 @@
     },
     {
       "page_key": "volusia/sitework-heavy-civil",
-      "open_count": 3,
-      "shown_count": 1,
-      "more_count": 2,
+      "open_count": 5,
+      "shown_count": 2,
+      "more_count": 3,
       "statewide_count": 2,
-      "local_count": 1,
+      "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "cc97dc7a476c03b1",
           "url": "https://procurement.opengov.com/portal/volusia/projects/317774"
+        },
+        {
+          "opportunity_id": "e939fa304a6f42b1",
+          "url": "https://www.ormondbeach.org/Calendar.aspx?EID=8785"
         }
       ],
       "statewide_rows": [],
