@@ -1,32 +1,32 @@
 {
-  "as_of": "2026-12-20",
+  "as_of": "2026-12-21",
   "exported_rows": 647,
-  "open": 134,
+  "open": 130,
   "statewide": 10,
-  "local": 66,
-  "unlisted": 58,
+  "local": 67,
+  "unlisted": 53,
   "page_count": 482,
   "per_trade": {
     "roofing": 5,
     "electrical": 12,
     "plumbing-hvac": 8,
-    "sitework-heavy-civil": 52,
-    "commercial-general-contracting": 46,
+    "sitework-heavy-civil": 50,
+    "commercial-general-contracting": 45,
     "painting": 3,
-    "landscaping": 8
+    "landscaping": 7
   },
   "pages": [
     {
       "page_key": "home",
-      "open_count": 134,
+      "open_count": 130,
       "shown_count": 3,
-      "more_count": 131,
+      "more_count": 127,
       "statewide_count": 10,
-      "local_count": 66,
+      "local_count": 67,
       "local_rows": [
         {
-          "opportunity_id": "0e5ca1cc3b28a4ea",
-          "url": "https://www.fkaa.com/bids.aspx?bidID=353"
+          "opportunity_id": "f5b35906a042e95b",
+          "url": "https://www.sarasotahousing.org/business.aspx"
         },
         {
           "opportunity_id": "d0be5fc7b44d6c12",
@@ -38,7 +38,7 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 58,
+      "unlisted_count": 53,
       "unlisted_rows": []
     },
     {
@@ -155,8 +155,8 @@
           "url": "https://www.myvendorlink.com/external/bids?a=70"
         },
         {
-          "opportunity_id": "fef86868070a6bb1",
-          "url": "https://www.cityofcocoabeach.com/bids.aspx?bidID=117"
+          "opportunity_id": "aa50c1b067010ddd",
+          "url": "http://www.cityofcocoabeach.com/bids.aspx?bidID=117"
         },
         {
           "opportunity_id": "b8126ba06ae620ae",
@@ -428,12 +428,12 @@
       "local_count": 9,
       "local_rows": [
         {
-          "opportunity_id": "3660990d7abef683",
-          "url": "https://www.cityofpensacola.com/bids.aspx?bidID=656"
-        },
-        {
           "opportunity_id": "f3f7dafba204b0fd",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
+        },
+        {
+          "opportunity_id": "0582fc07559f86bc",
+          "url": "https://cityofpensacola.com/bids.aspx?bidID=656"
         },
         {
           "opportunity_id": "28aaa554a892c996",
@@ -1477,12 +1477,17 @@
     },
     {
       "page_key": "sarasota",
-      "open_count": 10,
+      "open_count": 11,
       "shown_count": 3,
-      "more_count": 7,
+      "more_count": 8,
       "statewide_count": 10,
-      "local_count": 0,
-      "local_rows": [],
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "f5b35906a042e95b",
+          "url": "https://www.sarasotahousing.org/business.aspx"
+        }
+      ],
       "statewide_rows": [
         {
           "opportunity_id": "13a92b24ec50f16b",
@@ -1491,10 +1496,6 @@
         {
           "opportunity_id": "16b03b4d716f74a9",
           "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17498"
-        },
-        {
-          "opportunity_id": "f6804b7cf7947f8b",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17505"
         }
       ],
       "unlisted_count": 0,
@@ -1798,9 +1799,9 @@
     },
     {
       "page_key": "sitework-heavy-civil",
-      "open_count": 52,
+      "open_count": 50,
       "shown_count": 3,
-      "more_count": 49,
+      "more_count": 47,
       "statewide_count": 2,
       "local_count": 25,
       "local_rows": [
@@ -1818,24 +1819,24 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 25,
+      "unlisted_count": 23,
       "unlisted_rows": []
     },
     {
       "page_key": "commercial-general-contracting",
-      "open_count": 46,
+      "open_count": 45,
       "shown_count": 3,
-      "more_count": 43,
+      "more_count": 42,
       "statewide_count": 2,
-      "local_count": 22,
+      "local_count": 23,
       "local_rows": [
+        {
+          "opportunity_id": "f5b35906a042e95b",
+          "url": "https://www.sarasotahousing.org/business.aspx"
+        },
         {
           "opportunity_id": "0e5ca1cc3b28a4ea",
           "url": "https://www.fkaa.com/bids.aspx?bidID=353"
-        },
-        {
-          "opportunity_id": "3660990d7abef683",
-          "url": "https://www.cityofpensacola.com/bids.aspx?bidID=656"
         },
         {
           "opportunity_id": "e0c8edb72b37e4fe",
@@ -1843,7 +1844,7 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 22,
+      "unlisted_count": 20,
       "unlisted_rows": []
     },
     {
@@ -1865,9 +1866,9 @@
     },
     {
       "page_key": "landscaping",
-      "open_count": 8,
+      "open_count": 7,
       "shown_count": 3,
-      "more_count": 5,
+      "more_count": 4,
       "statewide_count": 1,
       "local_count": 3,
       "local_rows": [
@@ -1885,7 +1886,7 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 4,
+      "unlisted_count": 3,
       "unlisted_rows": []
     },
     {
@@ -2373,8 +2374,8 @@
       "local_count": 1,
       "local_rows": [
         {
-          "opportunity_id": "fef86868070a6bb1",
-          "url": "https://www.cityofcocoabeach.com/bids.aspx?bidID=117"
+          "opportunity_id": "aa50c1b067010ddd",
+          "url": "http://www.cityofcocoabeach.com/bids.aspx?bidID=117"
         }
       ],
       "statewide_rows": [],
@@ -3511,12 +3512,12 @@
       "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "3660990d7abef683",
-          "url": "https://www.cityofpensacola.com/bids.aspx?bidID=656"
+          "opportunity_id": "0582fc07559f86bc",
+          "url": "https://cityofpensacola.com/bids.aspx?bidID=656"
         },
         {
-          "opportunity_id": "5f422687b68605d0",
-          "url": "https://www.cityofpensacola.com/bids.aspx?bidID=655"
+          "opportunity_id": "7912a5cce4b9fbd2",
+          "url": "https://cityofpensacola.com/bids.aspx?bidID=655"
         }
       ],
       "statewide_rows": [],
@@ -7904,18 +7905,18 @@
     },
     {
       "page_key": "sarasota/commercial-general-contracting",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 2,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
+      "local_count": 1,
+      "local_rows": [
         {
-          "opportunity_id": "db7331997e2f4019",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17373"
+          "opportunity_id": "f5b35906a042e95b",
+          "url": "https://www.sarasotahousing.org/business.aspx"
         }
       ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
