@@ -1,36 +1,36 @@
 {
-  "as_of": "2026-12-22",
-  "exported_rows": 247,
-  "open": 141,
-  "statewide": 1,
-  "local": 99,
-  "unlisted": 41,
-  "page_count": 192,
+  "as_of": "2026-12-23",
+  "exported_rows": 141,
+  "open": 121,
+  "statewide": 0,
+  "local": 91,
+  "unlisted": 30,
+  "page_count": 103,
   "per_trade": {
     "roofing": 3,
     "electrical": 10,
-    "plumbing-hvac": 6,
-    "sitework-heavy-civil": 65,
-    "commercial-general-contracting": 44,
+    "plumbing-hvac": 5,
+    "sitework-heavy-civil": 57,
+    "commercial-general-contracting": 31,
     "painting": 3,
-    "landscaping": 10
+    "landscaping": 12
   },
   "pages": [
     {
       "page_key": "home",
-      "open_count": 141,
+      "open_count": 121,
       "shown_count": 3,
-      "more_count": 138,
-      "statewide_count": 1,
-      "local_count": 99,
+      "more_count": 118,
+      "statewide_count": 0,
+      "local_count": 91,
       "local_rows": [
         {
           "opportunity_id": "091d968740191193",
           "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d2/lettings/2027/jan20/e21x8-r0.pdf?sfvrsn=1770343a_1"
         },
         {
-          "opportunity_id": "915d2561d840ee6c",
-          "url": "https://www.flyjacksonville.com/content.aspx?id=7"
+          "opportunity_id": "f5b35906a042e95b",
+          "url": "https://www.sarasotahousing.org/business.aspx"
         },
         {
           "opportunity_id": "33b9a0c9fece396a",
@@ -38,15 +38,15 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 41,
+      "unlisted_count": 30,
       "unlisted_rows": []
     },
     {
       "page_key": "alachua",
-      "open_count": 3,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 2,
-      "statewide_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
       "local_count": 2,
       "local_rows": [
         {
@@ -59,28 +59,11 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "baker",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "bay",
-      "open_count": 6,
-      "shown_count": 3,
+      "open_count": 5,
+      "shown_count": 2,
       "more_count": 3,
-      "statewide_count": 1,
+      "statewide_count": 0,
       "local_count": 5,
       "local_rows": [
         {
@@ -90,10 +73,6 @@
         {
           "opportunity_id": "e52c821643c35a32",
           "url": "https://www.cityoflynnhaven.gov/bids.aspx?bidID=169"
-        },
-        {
-          "opportunity_id": "17faf4e60b5e8265",
-          "url": "https://www.panamacity.gov/bids.aspx?bidID=567"
         }
       ],
       "statewide_rows": [],
@@ -101,28 +80,11 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "bradford",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "brevard",
-      "open_count": 5,
+      "open_count": 4,
       "shown_count": 2,
-      "more_count": 3,
-      "statewide_count": 1,
+      "more_count": 2,
+      "statewide_count": 0,
       "local_count": 4,
       "local_rows": [
         {
@@ -140,10 +102,10 @@
     },
     {
       "page_key": "broward",
-      "open_count": 7,
+      "open_count": 6,
       "shown_count": 3,
-      "more_count": 4,
-      "statewide_count": 1,
+      "more_count": 3,
+      "statewide_count": 0,
       "local_count": 6,
       "local_rows": [
         {
@@ -164,79 +126,11 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "calhoun",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "charlotte",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "citrus",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "clay",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "collier",
-      "open_count": 2,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
       "local_count": 1,
       "local_rows": [
         {
@@ -253,8 +147,8 @@
       "open_count": 3,
       "shown_count": 1,
       "more_count": 2,
-      "statewide_count": 1,
-      "local_count": 2,
+      "statewide_count": 0,
+      "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "091d968740191193",
@@ -266,54 +160,16 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "desoto",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "dixie",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "duval",
-      "open_count": 4,
-      "shown_count": 2,
-      "more_count": 2,
-      "statewide_count": 1,
-      "local_count": 3,
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
+      "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "915d2561d840ee6c",
-          "url": "https://www.flyjacksonville.com/content.aspx?id=7"
-        },
-        {
-          "opportunity_id": "99cd86907f8bba53",
-          "url": "https://www.coab.us/bids.aspx?bidID=405"
+          "opportunity_id": "c1a7567532fb86b4",
+          "url": "https://www.flyjacksonville.com/MoreInfo.aspx?id=866"
         }
       ],
       "statewide_rows": [],
@@ -322,23 +178,23 @@
     },
     {
       "page_key": "escambia",
-      "open_count": 18,
+      "open_count": 15,
       "shown_count": 3,
-      "more_count": 15,
-      "statewide_count": 1,
-      "local_count": 17,
+      "more_count": 12,
+      "statewide_count": 0,
+      "local_count": 15,
       "local_rows": [
         {
-          "opportunity_id": "f3f7dafba204b0fd",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "3660990d7abef683",
+          "url": "https://www.cityofpensacola.com/bids.aspx?bidID=656"
         },
         {
           "opportunity_id": "57a625f5b24eafc2",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Carriage-Hills-GAC-Treatment-Piping/0000446555?purchasingGroupId=8408751&origin=2"
         },
         {
-          "opportunity_id": "0582fc07559f86bc",
-          "url": "https://cityofpensacola.com/bids.aspx?bidID=656"
+          "opportunity_id": "2af4a93afac9956e",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Gate-Installations-Immokalee/0000446918?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -346,198 +202,11 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "flagler",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "franklin",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "gadsden",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "gilchrist",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "glades",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "gulf",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "hamilton",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "hardee",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "hendry",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "hernando",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "highlands",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "hillsborough",
-      "open_count": 7,
+      "open_count": 6,
       "shown_count": 3,
-      "more_count": 4,
-      "statewide_count": 1,
+      "more_count": 3,
+      "statewide_count": 0,
       "local_count": 6,
       "local_rows": [
         {
@@ -558,50 +227,16 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "holmes",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "indian-river",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "jackson",
-      "open_count": 3,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 2,
-      "statewide_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
       "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "86efb09df8fb859f",
-          "url": "https://www.cityofmarianna.com/bids.aspx?bidID=75"
+          "opportunity_id": "70cbc83b2f5aa66f",
+          "url": "https://cityofmarianna.com/bids.aspx?bidID=74"
         }
       ],
       "statewide_rows": [],
@@ -609,45 +244,11 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "jefferson",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "lafayette",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "lake",
-      "open_count": 5,
+      "open_count": 4,
       "shown_count": 2,
-      "more_count": 3,
-      "statewide_count": 1,
+      "more_count": 2,
+      "statewide_count": 0,
       "local_count": 4,
       "local_rows": [
         {
@@ -665,19 +266,15 @@
     },
     {
       "page_key": "lee",
-      "open_count": 4,
-      "shown_count": 2,
+      "open_count": 3,
+      "shown_count": 1,
       "more_count": 2,
-      "statewide_count": 1,
+      "statewide_count": 0,
       "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "13d891ce2f10ecc5",
           "url": "https://leeschools.bonfirehub.com/opportunities/260688"
-        },
-        {
-          "opportunity_id": "99b16205ea88c365",
-          "url": "https://habitatcdd.com/project-manual-habitat-cdd-lake-bank-restoration-project-for-lakes-5-and-10/"
         }
       ],
       "statewide_rows": [],
@@ -685,79 +282,11 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "leon",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "levy",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "liberty",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "madison",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "manatee",
-      "open_count": 2,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
       "local_count": 1,
       "local_rows": [
         {
@@ -771,11 +300,11 @@
     },
     {
       "page_key": "marion",
-      "open_count": 3,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 2,
-      "statewide_count": 1,
-      "local_count": 2,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
       "local_rows": [
         {
           "opportunity_id": "228a05e9a7943060",
@@ -787,28 +316,11 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "martin",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "miami-dade",
-      "open_count": 10,
+      "open_count": 9,
       "shown_count": 3,
-      "more_count": 7,
-      "statewide_count": 1,
+      "more_count": 6,
+      "statewide_count": 0,
       "local_count": 9,
       "local_rows": [
         {
@@ -830,19 +342,15 @@
     },
     {
       "page_key": "monroe",
-      "open_count": 10,
-      "shown_count": 3,
-      "more_count": 7,
-      "statewide_count": 1,
-      "local_count": 9,
+      "open_count": 5,
+      "shown_count": 2,
+      "more_count": 3,
+      "statewide_count": 0,
+      "local_count": 5,
       "local_rows": [
         {
-          "opportunity_id": "372dbe90ce00a2a2",
-          "url": "https://www.fkaa.com/bids.aspx?bidID=352"
-        },
-        {
-          "opportunity_id": "7b3efeadc6cefc12",
-          "url": "https://www2.monroecounty.gov/bid/list/publicsp"
+          "opportunity_id": "0e5ca1cc3b28a4ea",
+          "url": "https://www.fkaa.com/bids.aspx?bidID=353"
         },
         {
           "opportunity_id": "7f68ead3bd0134e0",
@@ -854,41 +362,24 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "nassau",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "okaloosa",
-      "open_count": 13,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 1,
-      "local_count": 12,
+      "more_count": 7,
+      "statewide_count": 0,
+      "local_count": 10,
       "local_rows": [
         {
-          "opportunity_id": "f3f7dafba204b0fd",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "2af4a93afac9956e",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Gate-Installations-Immokalee/0000446918?purchasingGroupId=8408751&origin=1"
         },
         {
           "opportunity_id": "3769157b57ab56b4",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/27-001-ITB-Golf-Course-Range-Tee-Renovation/0000444479?purchasingGroupId=8408751&origin=2"
         },
         {
-          "opportunity_id": "2af4a93afac9956e",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Gate-Installations-Immokalee/0000446918?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "054a08aeb1bfbb4d",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/House-Repairs-Hollywood/0000446961?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -896,45 +387,11 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "okeechobee",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "orange",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "osceola",
-      "open_count": 3,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 2,
-      "statewide_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
       "local_count": 2,
       "local_rows": [
         {
@@ -947,28 +404,11 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "palm-beach",
+      "page_key": "pasco",
       "open_count": 1,
       "shown_count": 1,
       "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "pasco",
-      "open_count": 2,
-      "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 1,
+      "statewide_count": 0,
       "local_count": 1,
       "local_rows": [
         {
@@ -981,28 +421,11 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "pinellas",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "polk",
-      "open_count": 3,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 2,
-      "statewide_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
       "local_count": 2,
       "local_rows": [
         {
@@ -1016,19 +439,15 @@
     },
     {
       "page_key": "putnam",
-      "open_count": 4,
-      "shown_count": 2,
+      "open_count": 3,
+      "shown_count": 1,
       "more_count": 2,
-      "statewide_count": 1,
+      "statewide_count": 0,
       "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "b9d01310918b6d99",
           "url": "https://apps.putnam-fl.com/bocc/callForBidsViewer/main.php"
-        },
-        {
-          "opportunity_id": "68a5856472271670",
-          "url": "https://palatka-fl.gov/bids.aspx?bidID=225"
         }
       ],
       "statewide_rows": [],
@@ -1036,58 +455,24 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "st-johns",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "st-lucie",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "santa-rosa",
-      "open_count": 14,
+      "open_count": 11,
       "shown_count": 3,
-      "more_count": 11,
-      "statewide_count": 1,
-      "local_count": 13,
+      "more_count": 8,
+      "statewide_count": 0,
+      "local_count": 11,
       "local_rows": [
         {
-          "opportunity_id": "f3f7dafba204b0fd",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "2af4a93afac9956e",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Gate-Installations-Immokalee/0000446918?purchasingGroupId=8408751&origin=1"
         },
         {
-          "opportunity_id": "5b47ec8fff3c5061",
-          "url": "https://miltonfl.org/bids.aspx?bidID=126"
+          "opportunity_id": "118fa80b13ac6b11",
+          "url": "https://www.miltonfl.org/bids.aspx?bidID=125"
         },
         {
-          "opportunity_id": "9bf125675d7355a4",
-          "url": "https://miltonfl.org/bids.aspx?bidID=125"
+          "opportunity_id": "054a08aeb1bfbb4d",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/House-Repairs-Hollywood/0000446961?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -1096,10 +481,10 @@
     },
     {
       "page_key": "sarasota",
-      "open_count": 2,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
       "local_count": 1,
       "local_rows": [
         {
@@ -1113,10 +498,10 @@
     },
     {
       "page_key": "seminole",
-      "open_count": 2,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
       "local_count": 1,
       "local_rows": [
         {
@@ -1129,88 +514,16 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "sumter",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "suwannee",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "taylor",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "union",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "volusia",
-      "open_count": 7,
-      "shown_count": 3,
-      "more_count": 4,
-      "statewide_count": 1,
-      "local_count": 6,
+      "open_count": 5,
+      "shown_count": 2,
+      "more_count": 3,
+      "statewide_count": 0,
+      "local_count": 5,
       "local_rows": [
         {
           "opportunity_id": "33b9a0c9fece396a",
           "url": "https://www.myvendorlink.com/external/bids?a=358"
-        },
-        {
-          "opportunity_id": "cc97dc7a476c03b1",
-          "url": "https://procurement.opengov.com/portal/volusia/projects/317774"
         },
         {
           "opportunity_id": "e939fa304a6f42b1",
@@ -1222,34 +535,13 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "wakulla",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "walton",
-      "open_count": 12,
+      "open_count": 9,
       "shown_count": 3,
-      "more_count": 9,
-      "statewide_count": 1,
-      "local_count": 11,
+      "more_count": 6,
+      "statewide_count": 0,
+      "local_count": 9,
       "local_rows": [
-        {
-          "opportunity_id": "f3f7dafba204b0fd",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
-        },
         {
           "opportunity_id": "2af4a93afac9956e",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Gate-Installations-Immokalee/0000446918?purchasingGroupId=8408751&origin=1"
@@ -1257,6 +549,10 @@
         {
           "opportunity_id": "054a08aeb1bfbb4d",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/House-Repairs-Hollywood/0000446961?purchasingGroupId=8408751&origin=1"
+        },
+        {
+          "opportunity_id": "d30fc1edd2b09e4c",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Hurricane-Impact-Windows-Doors-Installation-Canal-Point/0000446127?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -1265,10 +561,10 @@
     },
     {
       "page_key": "washington",
-      "open_count": 5,
+      "open_count": 4,
       "shown_count": 2,
-      "more_count": 3,
-      "statewide_count": 1,
+      "more_count": 2,
+      "statewide_count": 0,
       "local_count": 4,
       "local_rows": [
         {
@@ -1328,8 +624,8 @@
     },
     {
       "page_key": "plumbing-hvac",
-      "open_count": 6,
-      "shown_count": 3,
+      "open_count": 5,
+      "shown_count": 2,
       "more_count": 3,
       "statewide_count": 0,
       "local_count": 4,
@@ -1341,53 +637,45 @@
         {
           "opportunity_id": "9cdd3ea6484a30d3",
           "url": "https://www.myvendorlink.com/external/bids?a=427"
-        },
-        {
-          "opportunity_id": "e001cde82e6a59c0",
-          "url": "https://www.myvendorlink.com/external/bids?a=70"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 2,
+      "unlisted_count": 1,
       "unlisted_rows": []
     },
     {
       "page_key": "sitework-heavy-civil",
-      "open_count": 65,
+      "open_count": 57,
       "shown_count": 3,
-      "more_count": 62,
+      "more_count": 54,
       "statewide_count": 0,
-      "local_count": 46,
+      "local_count": 42,
       "local_rows": [
         {
           "opportunity_id": "091d968740191193",
           "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d2/lettings/2027/jan20/e21x8-r0.pdf?sfvrsn=1770343a_1"
         },
         {
-          "opportunity_id": "372dbe90ce00a2a2",
-          "url": "https://www.fkaa.com/bids.aspx?bidID=352"
+          "opportunity_id": "70cbc83b2f5aa66f",
+          "url": "https://cityofmarianna.com/bids.aspx?bidID=74"
         },
         {
-          "opportunity_id": "d0be5fc7b44d6c12",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=2"
+          "opportunity_id": "730144c3692ae359",
+          "url": "https://www.fkaa.com/bids.aspx?bidID=351"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 19,
+      "unlisted_count": 15,
       "unlisted_rows": []
     },
     {
       "page_key": "commercial-general-contracting",
-      "open_count": 44,
+      "open_count": 31,
       "shown_count": 3,
-      "more_count": 41,
-      "statewide_count": 1,
-      "local_count": 28,
+      "more_count": 28,
+      "statewide_count": 0,
+      "local_count": 22,
       "local_rows": [
-        {
-          "opportunity_id": "915d2561d840ee6c",
-          "url": "https://www.flyjacksonville.com/content.aspx?id=7"
-        },
         {
           "opportunity_id": "f5b35906a042e95b",
           "url": "https://www.sarasotahousing.org/business.aspx"
@@ -1395,10 +683,14 @@
         {
           "opportunity_id": "0e5ca1cc3b28a4ea",
           "url": "https://www.fkaa.com/bids.aspx?bidID=353"
+        },
+        {
+          "opportunity_id": "3660990d7abef683",
+          "url": "https://www.cityofpensacola.com/bids.aspx?bidID=656"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 15,
+      "unlisted_count": 9,
       "unlisted_rows": []
     },
     {
@@ -1420,11 +712,11 @@
     },
     {
       "page_key": "landscaping",
-      "open_count": 10,
+      "open_count": 12,
       "shown_count": 3,
-      "more_count": 7,
+      "more_count": 9,
       "statewide_count": 0,
-      "local_count": 9,
+      "local_count": 11,
       "local_rows": [
         {
           "opportunity_id": "9491fd4c36ff8c1d",
@@ -1462,10 +754,10 @@
     },
     {
       "page_key": "alachua/commercial-general-contracting",
-      "open_count": 2,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
       "local_count": 1,
       "local_rows": [
         {
@@ -1474,23 +766,6 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "baker/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -1530,10 +805,10 @@
     },
     {
       "page_key": "bay/commercial-general-contracting",
-      "open_count": 2,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
       "local_count": 1,
       "local_rows": [
         {
@@ -1542,23 +817,6 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "bradford/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -1614,11 +872,11 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "brevard/commercial-general-contracting",
-      "open_count": 2,
+      "page_key": "brevard/landscaping",
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
       "local_count": 1,
       "local_rows": [
         {
@@ -1669,91 +927,6 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "broward/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "calhoun/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "charlotte/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "citrus/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "clay/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "collier/plumbing-hvac",
       "open_count": 1,
       "shown_count": 1,
@@ -1767,23 +940,6 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "collier/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -1805,29 +961,12 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "columbia/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "columbia/landscaping",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 1,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
         {
           "opportunity_id": "9491fd4c36ff8c1d",
@@ -1839,50 +978,16 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "desoto/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "dixie/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "duval/commercial-general-contracting",
-      "open_count": 3,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 2,
-      "statewide_count": 1,
-      "local_count": 2,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
       "local_rows": [
         {
-          "opportunity_id": "915d2561d840ee6c",
-          "url": "https://www.flyjacksonville.com/content.aspx?id=7"
+          "opportunity_id": "c1a7567532fb86b4",
+          "url": "https://www.flyjacksonville.com/MoreInfo.aspx?id=866"
         }
       ],
       "statewide_rows": [],
@@ -1925,19 +1030,19 @@
     },
     {
       "page_key": "escambia/sitework-heavy-civil",
-      "open_count": 8,
+      "open_count": 6,
       "shown_count": 3,
-      "more_count": 5,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 8,
+      "local_count": 6,
       "local_rows": [
-        {
-          "opportunity_id": "f3f7dafba204b0fd",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
-        },
         {
           "opportunity_id": "57a625f5b24eafc2",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Carriage-Hills-GAC-Treatment-Piping/0000446555?purchasingGroupId=8408751&origin=2"
+        },
+        {
+          "opportunity_id": "e9f09f12b5e16cdd",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Allapattah-Flood-Mitigation-Phase-1-D1/0000445691?purchasingGroupId=8408751&origin=1"
         },
         {
           "opportunity_id": "3c6a56f90ba79c1d",
@@ -1950,23 +1055,19 @@
     },
     {
       "page_key": "escambia/commercial-general-contracting",
-      "open_count": 6,
-      "shown_count": 3,
+      "open_count": 5,
+      "shown_count": 2,
       "more_count": 3,
-      "statewide_count": 1,
+      "statewide_count": 0,
       "local_count": 5,
       "local_rows": [
         {
+          "opportunity_id": "3660990d7abef683",
+          "url": "https://www.cityofpensacola.com/bids.aspx?bidID=656"
+        },
+        {
           "opportunity_id": "2af4a93afac9956e",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Gate-Installations-Immokalee/0000446918?purchasingGroupId=8408751&origin=1"
-        },
-        {
-          "opportunity_id": "0582fc07559f86bc",
-          "url": "https://cityofpensacola.com/bids.aspx?bidID=656"
-        },
-        {
-          "opportunity_id": "054a08aeb1bfbb4d",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/House-Repairs-Hollywood/0000446961?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -2008,193 +1109,6 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "flagler/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "franklin/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "gadsden/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "gilchrist/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "glades/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "gulf/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "hamilton/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "hardee/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "hendry/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "hernando/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "highlands/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "hillsborough/plumbing-hvac",
       "open_count": 2,
       "shown_count": 1,
@@ -2229,23 +1143,6 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "hillsborough/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "hillsborough/landscaping",
       "open_count": 3,
       "shown_count": 1,
@@ -2263,40 +1160,6 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "holmes/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "indian-river/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "jackson/sitework-heavy-civil",
       "open_count": 2,
       "shown_count": 1,
@@ -2305,62 +1168,11 @@
       "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "86efb09df8fb859f",
-          "url": "https://www.cityofmarianna.com/bids.aspx?bidID=75"
+          "opportunity_id": "70cbc83b2f5aa66f",
+          "url": "https://cityofmarianna.com/bids.aspx?bidID=74"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "jackson/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "jefferson/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "lafayette/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -2383,10 +1195,10 @@
     },
     {
       "page_key": "lake/commercial-general-contracting",
-      "open_count": 2,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
       "local_count": 1,
       "local_rows": [
         {
@@ -2434,10 +1246,10 @@
     },
     {
       "page_key": "lee/commercial-general-contracting",
-      "open_count": 2,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
       "local_count": 1,
       "local_rows": [
         {
@@ -2450,79 +1262,11 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "leon/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "levy/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "liberty/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "madison/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "manatee/commercial-general-contracting",
-      "open_count": 2,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
       "local_count": 1,
       "local_rows": [
         {
@@ -2536,11 +1280,11 @@
     },
     {
       "page_key": "marion/commercial-general-contracting",
-      "open_count": 3,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 2,
-      "statewide_count": 1,
-      "local_count": 2,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
       "local_rows": [
         {
           "opportunity_id": "228a05e9a7943060",
@@ -2548,23 +1292,6 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "martin/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -2608,19 +1335,15 @@
     },
     {
       "page_key": "miami-dade/commercial-general-contracting",
-      "open_count": 4,
-      "shown_count": 2,
+      "open_count": 3,
+      "shown_count": 1,
       "more_count": 2,
-      "statewide_count": 1,
+      "statewide_count": 0,
       "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "fc5d95d5047f6f52",
           "url": "https://www.coralgables.com/department/procurement/procurement-notices"
-        },
-        {
-          "opportunity_id": "08687c8191df81da",
-          "url": "https://www.cutlerbay-fl.gov/publicworks/page/itb-no-26-09-old-cutler-commons-un1-un2-sub-basins-water-quality-improvement"
         }
       ],
       "statewide_rows": [],
@@ -2663,19 +1386,15 @@
     },
     {
       "page_key": "monroe/sitework-heavy-civil",
-      "open_count": 4,
-      "shown_count": 2,
+      "open_count": 3,
+      "shown_count": 1,
       "more_count": 2,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 3,
       "local_rows": [
         {
-          "opportunity_id": "372dbe90ce00a2a2",
-          "url": "https://www.fkaa.com/bids.aspx?bidID=352"
-        },
-        {
-          "opportunity_id": "7b3efeadc6cefc12",
-          "url": "https://www2.monroecounty.gov/bid/list/publicsp"
+          "opportunity_id": "730144c3692ae359",
+          "url": "https://www.fkaa.com/bids.aspx?bidID=351"
         }
       ],
       "statewide_rows": [],
@@ -2684,39 +1403,18 @@
     },
     {
       "page_key": "monroe/commercial-general-contracting",
-      "open_count": 5,
-      "shown_count": 2,
-      "more_count": 3,
-      "statewide_count": 1,
-      "local_count": 4,
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
       "local_rows": [
         {
           "opportunity_id": "0e5ca1cc3b28a4ea",
           "url": "https://www.fkaa.com/bids.aspx?bidID=353"
-        },
-        {
-          "opportunity_id": "db31814803c153aa",
-          "url": "https://www2.monroecounty.gov/bid/list/publicsp"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "nassau/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -2739,19 +1437,15 @@
     },
     {
       "page_key": "okaloosa/sitework-heavy-civil",
-      "open_count": 4,
-      "shown_count": 2,
-      "more_count": 2,
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "f3f7dafba204b0fd",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
-        },
-        {
-          "opportunity_id": "a80271f1c62661ec",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Carriage-Hills-GAC-Treatment-Piping/0000446555?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "e9f09f12b5e16cdd",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Allapattah-Flood-Mitigation-Phase-1-D1/0000445691?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -2760,10 +1454,10 @@
     },
     {
       "page_key": "okaloosa/commercial-general-contracting",
-      "open_count": 5,
+      "open_count": 4,
       "shown_count": 2,
-      "more_count": 3,
-      "statewide_count": 1,
+      "more_count": 2,
+      "statewide_count": 0,
       "local_count": 4,
       "local_rows": [
         {
@@ -2814,40 +1508,6 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "okeechobee/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "orange/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "osceola/sitework-heavy-civil",
       "open_count": 1,
       "shown_count": 1,
@@ -2856,28 +1516,11 @@
       "local_count": 1,
       "local_rows": [
         {
-          "opportunity_id": "9fe4a2afbdf3e624",
-          "url": "https://tohowater.bonfirehub.com/opportunities/263850"
+          "opportunity_id": "9bcec48c4cf60df5",
+          "url": "https://vendorlink.osceola.org/external/bids"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "osceola/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -2899,23 +1542,6 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "palm-beach/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "pasco/sitework-heavy-civil",
       "open_count": 1,
       "shown_count": 1,
@@ -2929,40 +1555,6 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "pasco/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "pinellas/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -2985,10 +1577,10 @@
     },
     {
       "page_key": "polk/commercial-general-contracting",
-      "open_count": 2,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
       "local_count": 1,
       "local_rows": [
         {
@@ -3019,10 +1611,10 @@
     },
     {
       "page_key": "putnam/commercial-general-contracting",
-      "open_count": 3,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 2,
-      "statewide_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
       "local_count": 2,
       "local_rows": [
         {
@@ -3031,40 +1623,6 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "st-johns/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "st-lucie/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -3087,23 +1645,19 @@
     },
     {
       "page_key": "santa-rosa/sitework-heavy-civil",
-      "open_count": 6,
-      "shown_count": 3,
-      "more_count": 3,
+      "open_count": 4,
+      "shown_count": 2,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 6,
+      "local_count": 4,
       "local_rows": [
         {
-          "opportunity_id": "f3f7dafba204b0fd",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "e9f09f12b5e16cdd",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Allapattah-Flood-Mitigation-Phase-1-D1/0000445691?purchasingGroupId=8408751&origin=1"
         },
         {
-          "opportunity_id": "5b47ec8fff3c5061",
-          "url": "https://miltonfl.org/bids.aspx?bidID=126"
-        },
-        {
-          "opportunity_id": "9bf125675d7355a4",
-          "url": "https://miltonfl.org/bids.aspx?bidID=125"
+          "opportunity_id": "118fa80b13ac6b11",
+          "url": "https://www.miltonfl.org/bids.aspx?bidID=125"
         }
       ],
       "statewide_rows": [],
@@ -3112,19 +1666,15 @@
     },
     {
       "page_key": "santa-rosa/commercial-general-contracting",
-      "open_count": 4,
-      "shown_count": 2,
+      "open_count": 3,
+      "shown_count": 1,
       "more_count": 2,
-      "statewide_count": 1,
+      "statewide_count": 0,
       "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "2af4a93afac9956e",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Gate-Installations-Immokalee/0000446918?purchasingGroupId=8408751&origin=1"
-        },
-        {
-          "opportunity_id": "054a08aeb1bfbb4d",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/House-Repairs-Hollywood/0000446961?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -3167,10 +1717,10 @@
     },
     {
       "page_key": "sarasota/commercial-general-contracting",
-      "open_count": 2,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
       "local_count": 1,
       "local_rows": [
         {
@@ -3179,23 +1729,6 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "seminole/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -3213,74 +1746,6 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "sumter/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "suwannee/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "taylor/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "union/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -3303,16 +1768,12 @@
     },
     {
       "page_key": "volusia/sitework-heavy-civil",
-      "open_count": 4,
-      "shown_count": 2,
+      "open_count": 3,
+      "shown_count": 1,
       "more_count": 2,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 3,
       "local_rows": [
-        {
-          "opportunity_id": "cc97dc7a476c03b1",
-          "url": "https://procurement.opengov.com/portal/volusia/projects/317774"
-        },
         {
           "opportunity_id": "e939fa304a6f42b1",
           "url": "https://www.ormondbeach.org/Calendar.aspx?EID=8785"
@@ -3324,10 +1785,10 @@
     },
     {
       "page_key": "volusia/commercial-general-contracting",
-      "open_count": 2,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
       "local_count": 1,
       "local_rows": [
         {
@@ -3336,23 +1797,6 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "wakulla/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -3375,19 +1819,15 @@
     },
     {
       "page_key": "walton/sitework-heavy-civil",
-      "open_count": 4,
-      "shown_count": 2,
-      "more_count": 2,
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "f3f7dafba204b0fd",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=1"
-        },
-        {
-          "opportunity_id": "a80271f1c62661ec",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Carriage-Hills-GAC-Treatment-Piping/0000446555?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "e9f09f12b5e16cdd",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Allapattah-Flood-Mitigation-Phase-1-D1/0000445691?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -3396,19 +1836,15 @@
     },
     {
       "page_key": "walton/commercial-general-contracting",
-      "open_count": 4,
-      "shown_count": 2,
+      "open_count": 3,
+      "shown_count": 1,
       "more_count": 2,
-      "statewide_count": 1,
+      "statewide_count": 0,
       "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "2af4a93afac9956e",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Gate-Installations-Immokalee/0000446918?purchasingGroupId=8408751&origin=1"
-        },
-        {
-          "opportunity_id": "054a08aeb1bfbb4d",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/House-Repairs-Hollywood/0000446961?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -3463,23 +1899,6 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "washington/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
-        {
-          "opportunity_id": "ebbca22a38bfc4f8",
-          "url": "https://vendor.myfloridamarketplace.com/search/bids/detail/17480"
-        }
-      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
