@@ -21,10 +21,10 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
-import { Route as FloridaIndexRouteImport } from './routes/florida.index'
-import { Route as FloridaCountyIndexRouteImport } from './routes/florida.$county.index'
-import { Route as FloridaCountyTradeRouteImport } from './routes/florida.$county.$trade'
-import { Route as FloridaTradeTradeRouteImport } from './routes/florida.trade.$trade'
+import { Route as StateIndexRouteImport } from './routes/$state.index'
+import { Route as StateCountyIndexRouteImport } from './routes/$state.$county.index'
+import { Route as StateCountyTradeRouteImport } from './routes/$state.$county.$trade'
+import { Route as StateTradeTradeRouteImport } from './routes/$state.trade.$trade'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -86,24 +86,24 @@ const UnsubscribeRoute = UnsubscribeRouteImport.update({
   path: '/unsubscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FloridaIndexRoute = FloridaIndexRouteImport.update({
-  id: '/florida/',
-  path: '/florida/',
+const StateIndexRoute = StateIndexRouteImport.update({
+  id: '/$state/',
+  path: '/$state/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FloridaCountyIndexRoute = FloridaCountyIndexRouteImport.update({
-  id: '/florida/$county/',
-  path: '/florida/$county/',
+const StateCountyIndexRoute = StateCountyIndexRouteImport.update({
+  id: '/$state/$county/',
+  path: '/$state/$county/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FloridaCountyTradeRoute = FloridaCountyTradeRouteImport.update({
-  id: '/florida/$county/$trade',
-  path: '/florida/$county/$trade',
+const StateCountyTradeRoute = StateCountyTradeRouteImport.update({
+  id: '/$state/$county/$trade',
+  path: '/$state/$county/$trade',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FloridaTradeTradeRoute = FloridaTradeTradeRouteImport.update({
-  id: '/florida/trade/$trade',
-  path: '/florida/trade/$trade',
+const StateTradeTradeRoute = StateTradeTradeRouteImport.update({
+  id: '/$state/trade/$trade',
+  path: '/$state/trade/$trade',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -120,10 +120,10 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
   '/unsubscribe': typeof UnsubscribeRoute
-  '/florida/': typeof FloridaIndexRoute
-  '/florida/$county/$trade': typeof FloridaCountyTradeRoute
-  '/florida/trade/$trade': typeof FloridaTradeTradeRoute
-  '/florida/$county/': typeof FloridaCountyIndexRoute
+  '/$state/': typeof StateIndexRoute
+  '/$state/$county/$trade': typeof StateCountyTradeRoute
+  '/$state/trade/$trade': typeof StateTradeTradeRoute
+  '/$state/$county/': typeof StateCountyIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -138,10 +138,10 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
   '/unsubscribe': typeof UnsubscribeRoute
-  '/florida': typeof FloridaIndexRoute
-  '/florida/$county/$trade': typeof FloridaCountyTradeRoute
-  '/florida/trade/$trade': typeof FloridaTradeTradeRoute
-  '/florida/$county': typeof FloridaCountyIndexRoute
+  '/$state': typeof StateIndexRoute
+  '/$state/$county/$trade': typeof StateCountyTradeRoute
+  '/$state/trade/$trade': typeof StateTradeTradeRoute
+  '/$state/$county': typeof StateCountyIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -157,10 +157,10 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
   '/unsubscribe': typeof UnsubscribeRoute
-  '/florida/': typeof FloridaIndexRoute
-  '/florida/$county/$trade': typeof FloridaCountyTradeRoute
-  '/florida/trade/$trade': typeof FloridaTradeTradeRoute
-  '/florida/$county/': typeof FloridaCountyIndexRoute
+  '/$state/': typeof StateIndexRoute
+  '/$state/$county/$trade': typeof StateCountyTradeRoute
+  '/$state/trade/$trade': typeof StateTradeTradeRoute
+  '/$state/$county/': typeof StateCountyIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -177,10 +177,10 @@ export interface FileRouteTypes {
     | '/terms'
     | '/thank-you'
     | '/unsubscribe'
-    | '/florida/'
-    | '/florida/$county/$trade'
-    | '/florida/trade/$trade'
-    | '/florida/$county/'
+    | '/$state/'
+    | '/$state/$county/$trade'
+    | '/$state/trade/$trade'
+    | '/$state/$county/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -195,10 +195,10 @@ export interface FileRouteTypes {
     | '/terms'
     | '/thank-you'
     | '/unsubscribe'
-    | '/florida'
-    | '/florida/$county/$trade'
-    | '/florida/trade/$trade'
-    | '/florida/$county'
+    | '/$state'
+    | '/$state/$county/$trade'
+    | '/$state/trade/$trade'
+    | '/$state/$county'
   id:
     | '__root__'
     | '/'
@@ -213,10 +213,10 @@ export interface FileRouteTypes {
     | '/terms'
     | '/thank-you'
     | '/unsubscribe'
-    | '/florida/'
-    | '/florida/$county/$trade'
-    | '/florida/trade/$trade'
-    | '/florida/$county/'
+    | '/$state/'
+    | '/$state/$county/$trade'
+    | '/$state/trade/$trade'
+    | '/$state/$county/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -232,10 +232,10 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   ThankYouRoute: typeof ThankYouRoute
   UnsubscribeRoute: typeof UnsubscribeRoute
-  FloridaIndexRoute: typeof FloridaIndexRoute
-  FloridaCountyTradeRoute: typeof FloridaCountyTradeRoute
-  FloridaTradeTradeRoute: typeof FloridaTradeTradeRoute
-  FloridaCountyIndexRoute: typeof FloridaCountyIndexRoute
+  StateIndexRoute: typeof StateIndexRoute
+  StateCountyTradeRoute: typeof StateCountyTradeRoute
+  StateTradeTradeRoute: typeof StateTradeTradeRoute
+  StateCountyIndexRoute: typeof StateCountyIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -324,32 +324,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/florida/': {
-      id: '/florida/'
-      path: '/florida'
-      fullPath: '/florida/'
-      preLoaderRoute: typeof FloridaIndexRouteImport
+    '/$state/': {
+      id: '/$state/'
+      path: '/$state'
+      fullPath: '/$state/'
+      preLoaderRoute: typeof StateIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/florida/$county/': {
-      id: '/florida/$county/'
-      path: '/florida/$county'
-      fullPath: '/florida/$county/'
-      preLoaderRoute: typeof FloridaCountyIndexRouteImport
+    '/$state/$county/': {
+      id: '/$state/$county/'
+      path: '/$state/$county'
+      fullPath: '/$state/$county/'
+      preLoaderRoute: typeof StateCountyIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/florida/$county/$trade': {
-      id: '/florida/$county/$trade'
-      path: '/florida/$county/$trade'
-      fullPath: '/florida/$county/$trade'
-      preLoaderRoute: typeof FloridaCountyTradeRouteImport
+    '/$state/$county/$trade': {
+      id: '/$state/$county/$trade'
+      path: '/$state/$county/$trade'
+      fullPath: '/$state/$county/$trade'
+      preLoaderRoute: typeof StateCountyTradeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/florida/trade/$trade': {
-      id: '/florida/trade/$trade'
-      path: '/florida/trade/$trade'
-      fullPath: '/florida/trade/$trade'
-      preLoaderRoute: typeof FloridaTradeTradeRouteImport
+    '/$state/trade/$trade': {
+      id: '/$state/trade/$trade'
+      path: '/$state/trade/$trade'
+      fullPath: '/$state/trade/$trade'
+      preLoaderRoute: typeof StateTradeTradeRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -368,10 +368,10 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   ThankYouRoute: ThankYouRoute,
   UnsubscribeRoute: UnsubscribeRoute,
-  FloridaIndexRoute: FloridaIndexRoute,
-  FloridaCountyTradeRoute: FloridaCountyTradeRoute,
-  FloridaTradeTradeRoute: FloridaTradeTradeRoute,
-  FloridaCountyIndexRoute: FloridaCountyIndexRoute,
+  StateIndexRoute: StateIndexRoute,
+  StateCountyTradeRoute: StateCountyTradeRoute,
+  StateTradeTradeRoute: StateTradeTradeRoute,
+  StateCountyIndexRoute: StateCountyIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

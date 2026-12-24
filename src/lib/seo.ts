@@ -102,34 +102,34 @@ export function fitTitle(fullWithSuffix: string, shortWithSuffix?: string): stri
   return (shortPlain ?? fullPlain).slice(0, TITLE_MAX);
 }
 
-export function countyTitle(countyName: string): string {
-  return fitTitle(`${countyName} County, FL Government Bids | LocalTradeBids`);
+export function countyTitle(countyName: string, stateCode = "FL"): string {
+  return fitTitle(`${countyName} County, ${stateCode} Government Bids | LocalTradeBids`);
 }
 
-export function countyTradeTitle(trade: Trade, countyName: string): string {
+export function countyTradeTitle(trade: Trade, countyName: string, stateCode = "FL"): string {
   // More (Nov 18, 2026): titles must not say bids are "in <County>", since statewide bids are included.
-  const head = `${countyName} County, FL `;
+  const head = `${countyName} County, ${stateCode} `;
   const tail = " Bids | LocalTradeBids";
   return fitTitle(head + trade.name + tail, head + trade.shortName + tail);
 }
 
-export function statewideTradeTitle(trade: Trade): string {
+export function statewideTradeTitle(trade: Trade, stateName = "Florida"): string {
   const tail = " Bids by County | LocalTradeBids";
-  return fitTitle(`Florida ${trade.name}${tail}`, `Florida ${trade.shortName}${tail}`);
+  return fitTitle(`${stateName} ${trade.name}${tail}`, `${stateName} ${trade.shortName}${tail}`);
 }
 
-export function countyMeta(countyName: string, hasStatewide = false): string {
+export function countyMeta(countyName: string, hasStatewide = false, stateCode = "FL"): string {
   if (!hasStatewide) {
     return (
       `Public construction and property-services bids from government agencies in ` +
-      `${countyName} County, FL, sorted by trade, with due dates and official links.`
+      `${countyName} County, ${stateCode}, sorted by trade, with due dates and official links.`
     );
   }
   // More (Nov 18, 2026): say statewide bids are included, so the list isn't presented as all local.
   return fitMeta(
     `Public construction and property-services bids from government agencies in ` +
-      `${countyName} County, FL, plus statewide bids, sorted by trade, with official links.`,
-    `Construction and property-services bids from agencies in ${countyName} County, FL, ` +
+      `${countyName} County, ${stateCode}, plus statewide bids, sorted by trade, with official links.`,
+    `Construction and property-services bids from agencies in ${countyName} County, ${stateCode}, ` +
       `plus statewide bids, sorted by trade.`,
   );
 }
@@ -142,14 +142,19 @@ function fitMeta(full: string, shortForm?: string): string {
   return full;
 }
 
-export function countyTradeMeta(trade: Trade, countyName: string, hasStatewide = false): string {
+export function countyTradeMeta(
+  trade: Trade,
+  countyName: string,
+  hasStatewide = false,
+  stateCode = "FL",
+): string {
   if (hasStatewide && trade.slug === "fire-life-safety") {
     // Ignatius 8:22 AM ET Nov 18: PENDING More's claims check + Andrew's go before shipping.
-    return `Open public fire and life safety bids in ${countyName} County, FL, plus statewide bids, with due dates and official notice links. Emailed weekly.`;
+    return `Open public fire and life safety bids in ${countyName} County, ${stateCode}, plus statewide bids, with due dates and official notice links. Emailed weekly.`;
   }
   if (hasStatewide) {
     // More (Nov 18, 2026): statewide bids are included on county pages and must not read as local.
-    const mid = ` bids from public agencies in ${countyName} County, FL, plus statewide `;
+    const mid = ` bids from public agencies in ${countyName} County, ${stateCode}, plus statewide `;
     const end = " bids, with due dates and links to the official notice.";
     return fitMeta(
       "Open " + trade.lc + mid + trade.lc + end,
@@ -157,14 +162,14 @@ export function countyTradeMeta(trade: Trade, countyName: string, hasStatewide =
     );
   }
   const tail =
-    ` bids from public agencies in ${countyName} County, FL, ` +
+    ` bids from public agencies in ${countyName} County, ${stateCode}, ` +
     "with due dates and links to the official notice. Emailed weekly.";
   return fitMeta("Open " + trade.lc + tail, "Open " + trade.lcShort + tail);
 }
 
-export function statewideTradeMeta(trade: Trade): string {
+export function statewideTradeMeta(trade: Trade, stateName = "Florida"): string {
   const tail =
-    " bids from government agencies across Florida, " +
+    ` bids from government agencies across ${stateName}, ` +
     "listed by county with due dates and official links. Get a weekly email.";
   return fitMeta("Public " + trade.lc + tail, "Public " + trade.lcShort + tail);
 }

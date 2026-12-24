@@ -76,11 +76,11 @@ function SearchCard() {
     }
     if (trade) {
       return navigate({
-        to: "/florida/$county/$trade/",
-        params: { county: county.slug, trade },
+        to: "/$state/$county/$trade/",
+        params: { state: "florida", county: county.slug, trade },
       });
     }
-    return navigate({ to: "/florida/$county/", params: { county: county.slug } });
+    return navigate({ to: "/$state/$county/", params: { state: "florida", county: county.slug } });
   }
 
   return (

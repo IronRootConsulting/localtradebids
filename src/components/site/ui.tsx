@@ -446,14 +446,20 @@ export function noOpenBidsText(countyName: string, trade?: string): string {
 }
 
 /** LTB copy v5.2/v5.3 4C: statewide trade page "Get these by email" panel. */
-export function StatewideEmailPanel({ tradeLc }: { tradeLc: string }) {
+export function StatewideEmailPanel({
+  tradeLc,
+  stateName = "Florida",
+}: {
+  tradeLc: string;
+  stateName?: string;
+}) {
   return (
     <section className="card mt-8 p-6" aria-labelledby="email-panel">
       <h2 id="email-panel" className="text-xl font-bold text-brand">
         Get {tradeLc} bids by email
       </h2>
       <p className="mt-2 text-slate">
-        Get Florida {tradeLc} bids in your weekly email. Statewide plan $139/mo, or
+        Get {stateName} {tradeLc} bids in your weekly email. Statewide plan $139/mo, or
         pick one county or a region.
       </p>
       <div className="mt-4 flex flex-wrap gap-3">

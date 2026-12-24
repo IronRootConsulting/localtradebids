@@ -71,6 +71,12 @@ describe("generated sitemap.xml", () => {
       const data = e.loc === SITE + "/" || e.loc.startsWith(SITE + "/florida/");
       expect(e.lastmod).toBe(data ? PUBLIC_PAGES_AS_OF : undefined);
     }
+    expect(entries.some((e) => (e.loc ?? "").includes("/georgia/"))).toBe(false);
+    expect(entries.some((e) => (e.loc ?? "").includes("/south-carolina/"))).toBe(false);
+    expect(entries.some((e) => (e.loc ?? "").includes("/north-carolina/"))).toBe(false);
+    expect(entries.some((e) => (e.loc ?? "").includes("/tennessee/"))).toBe(false);
+    expect(entries.some((e) => (e.loc ?? "").includes("/alabama/"))).toBe(false);
+    expect(entries.some((e) => (e.loc ?? "").includes("/mississippi/"))).toBe(false);
   });
   it("is listed in robots.txt", () => {
     expect(readFileSync(join(OUT, "robots.txt"), "utf8")).toContain("Sitemap: https://localtradebids.com/sitemap.xml");
