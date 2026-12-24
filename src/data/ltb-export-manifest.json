@@ -1,16 +1,16 @@
 {
-  "as_of": "2026-12-23",
-  "exported_rows": 141,
-  "open": 121,
+  "as_of": "2026-12-24",
+  "exported_rows": 144,
+  "open": 122,
   "statewide": 0,
-  "local": 91,
-  "unlisted": 30,
-  "page_count": 103,
+  "local": 94,
+  "unlisted": 28,
+  "page_count": 107,
   "per_trade": {
     "roofing": 3,
-    "electrical": 10,
+    "electrical": 9,
     "plumbing-hvac": 5,
-    "sitework-heavy-civil": 57,
+    "sitework-heavy-civil": 59,
     "commercial-general-contracting": 31,
     "painting": 3,
     "landscaping": 12
@@ -18,27 +18,27 @@
   "pages": [
     {
       "page_key": "home",
-      "open_count": 121,
+      "open_count": 122,
       "shown_count": 3,
-      "more_count": 118,
+      "more_count": 119,
       "statewide_count": 0,
-      "local_count": 91,
+      "local_count": 94,
       "local_rows": [
         {
-          "opportunity_id": "091d968740191193",
-          "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d2/lettings/2027/jan20/e21x8-r0.pdf?sfvrsn=1770343a_1"
+          "opportunity_id": "63bba8f14403fa12",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/IFB-2234387-Invitation-for-Bid-for-Street-Sweeping-Services/0000444650?purchasingGroupId=8408751&origin=2"
+        },
+        {
+          "opportunity_id": "9491fd4c36ff8c1d",
+          "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d2/lettings/2027/jan20/e22f7.pdf?sfvrsn=5abbf8db_1"
         },
         {
           "opportunity_id": "f5b35906a042e95b",
           "url": "https://www.sarasotahousing.org/business.aspx"
-        },
-        {
-          "opportunity_id": "33b9a0c9fece396a",
-          "url": "https://www.myvendorlink.com/external/bids?a=358"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 30,
+      "unlisted_count": 28,
       "unlisted_rows": []
     },
     {
@@ -67,8 +67,8 @@
       "local_count": 5,
       "local_rows": [
         {
-          "opportunity_id": "2ae553512525ba92",
-          "url": "https://www.panamacity.gov/bids.aspx?bidID=565"
+          "opportunity_id": "1d25b202ab8ad080",
+          "url": "https://www.panamacity.gov/bids.aspx?bidID=569"
         },
         {
           "opportunity_id": "e52c821643c35a32",
@@ -178,11 +178,11 @@
     },
     {
       "page_key": "escambia",
-      "open_count": 15,
+      "open_count": 13,
       "shown_count": 3,
-      "more_count": 12,
+      "more_count": 10,
       "statewide_count": 0,
-      "local_count": 15,
+      "local_count": 13,
       "local_rows": [
         {
           "opportunity_id": "3660990d7abef683",
@@ -300,15 +300,15 @@
     },
     {
       "page_key": "marion",
-      "open_count": 1,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 3,
       "local_rows": [
         {
-          "opportunity_id": "228a05e9a7943060",
-          "url": "https://florida.prorfx.com/bids/ITB12032600000163"
+          "opportunity_id": "2809f873c0e4fc39",
+          "url": "https://florida.prorfx.com/bids/RFP12082600000165"
         }
       ],
       "statewide_rows": [],
@@ -317,12 +317,16 @@
     },
     {
       "page_key": "miami-dade",
-      "open_count": 9,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 6,
+      "more_count": 7,
       "statewide_count": 0,
-      "local_count": 9,
+      "local_count": 10,
       "local_rows": [
+        {
+          "opportunity_id": "63bba8f14403fa12",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/IFB-2234387-Invitation-for-Bid-for-Street-Sweeping-Services/0000444650?purchasingGroupId=8408751&origin=2"
+        },
         {
           "opportunity_id": "d0be5fc7b44d6c12",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=2"
@@ -330,10 +334,6 @@
         {
           "opportunity_id": "63a9293fd7c0bd8f",
           "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d6/lettings/2027/jan28/d6-01-28-27bsn.pdf?sfvrsn=f0be1966_1"
-        },
-        {
-          "opportunity_id": "c8d76aef57c76529",
-          "url": "https://www.coralgables.com/department/procurement/procurement-notices"
         }
       ],
       "statewide_rows": [],
@@ -349,8 +349,8 @@
       "local_count": 5,
       "local_rows": [
         {
-          "opportunity_id": "0e5ca1cc3b28a4ea",
-          "url": "https://www.fkaa.com/bids.aspx?bidID=353"
+          "opportunity_id": "372dbe90ce00a2a2",
+          "url": "https://www.fkaa.com/bids.aspx?bidID=352"
         },
         {
           "opportunity_id": "7f68ead3bd0134e0",
@@ -363,11 +363,11 @@
     },
     {
       "page_key": "okaloosa",
-      "open_count": 10,
+      "open_count": 9,
       "shown_count": 3,
-      "more_count": 7,
+      "more_count": 6,
       "statewide_count": 0,
-      "local_count": 10,
+      "local_count": 9,
       "local_rows": [
         {
           "opportunity_id": "2af4a93afac9956e",
@@ -387,16 +387,50 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "osceola",
-      "open_count": 2,
+      "page_key": "okeechobee",
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 0,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "6b915548a65f1f86",
+          "url": "https://www.ouafl.com/state-road-78w-water-main-improvements-phase-iii"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "osceola",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
       "local_rows": [
         {
           "opportunity_id": "0023ff59fdac3b8a",
           "url": "https://www.myvendorlink.com/external/bids?a=10"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "palm-beach",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "f335e814caaefb5b",
+          "url": "https://www.swa.org/Calendar.aspx?EID=5672"
         }
       ],
       "statewide_rows": [],
@@ -456,11 +490,11 @@
     },
     {
       "page_key": "santa-rosa",
-      "open_count": 11,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 8,
+      "more_count": 7,
       "statewide_count": 0,
-      "local_count": 11,
+      "local_count": 10,
       "local_rows": [
         {
           "opportunity_id": "2af4a93afac9956e",
@@ -514,6 +548,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "taylor",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "1bfd5f82e8c4d9de",
+          "url": "https://www.taylorcountygov.com/bid_detail_T25_R194.php"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "volusia",
       "open_count": 5,
       "shown_count": 2,
@@ -536,11 +587,11 @@
     },
     {
       "page_key": "walton",
-      "open_count": 9,
+      "open_count": 8,
       "shown_count": 3,
-      "more_count": 6,
+      "more_count": 5,
       "statewide_count": 0,
-      "local_count": 9,
+      "local_count": 8,
       "local_rows": [
         {
           "opportunity_id": "2af4a93afac9956e",
@@ -551,8 +602,8 @@
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/House-Repairs-Hollywood/0000446961?purchasingGroupId=8408751&origin=1"
         },
         {
-          "opportunity_id": "d30fc1edd2b09e4c",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Hurricane-Impact-Windows-Doors-Installation-Canal-Point/0000446127?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "b2826f442eee1f44",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Big-Cypress/0000446362?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -599,9 +650,9 @@
     },
     {
       "page_key": "electrical",
-      "open_count": 10,
+      "open_count": 9,
       "shown_count": 3,
-      "more_count": 7,
+      "more_count": 6,
       "statewide_count": 0,
       "local_count": 6,
       "local_rows": [
@@ -619,7 +670,7 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 4,
+      "unlisted_count": 3,
       "unlisted_rows": []
     },
     {
@@ -645,27 +696,27 @@
     },
     {
       "page_key": "sitework-heavy-civil",
-      "open_count": 57,
+      "open_count": 59,
       "shown_count": 3,
-      "more_count": 54,
+      "more_count": 56,
       "statewide_count": 0,
-      "local_count": 42,
+      "local_count": 45,
       "local_rows": [
+        {
+          "opportunity_id": "63bba8f14403fa12",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/IFB-2234387-Invitation-for-Bid-for-Street-Sweeping-Services/0000444650?purchasingGroupId=8408751&origin=2"
+        },
+        {
+          "opportunity_id": "1d25b202ab8ad080",
+          "url": "https://www.panamacity.gov/bids.aspx?bidID=569"
+        },
         {
           "opportunity_id": "091d968740191193",
           "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d2/lettings/2027/jan20/e21x8-r0.pdf?sfvrsn=1770343a_1"
-        },
-        {
-          "opportunity_id": "70cbc83b2f5aa66f",
-          "url": "https://cityofmarianna.com/bids.aspx?bidID=74"
-        },
-        {
-          "opportunity_id": "730144c3692ae359",
-          "url": "https://www.fkaa.com/bids.aspx?bidID=351"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 15,
+      "unlisted_count": 14,
       "unlisted_rows": []
     },
     {
@@ -788,32 +839,19 @@
     },
     {
       "page_key": "bay/sitework-heavy-civil",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 4,
       "local_rows": [
         {
-          "opportunity_id": "17faf4e60b5e8265",
-          "url": "https://www.panamacity.gov/bids.aspx?bidID=567"
-        }
-      ],
-      "statewide_rows": [],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
-      "page_key": "bay/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
-      "local_count": 1,
-      "local_rows": [
+          "opportunity_id": "1d25b202ab8ad080",
+          "url": "https://www.panamacity.gov/bids.aspx?bidID=569"
+        },
         {
-          "opportunity_id": "cf5faed0849207ea",
-          "url": "https://www.cityoflynnhaven.gov/bids.aspx?bidID=167"
+          "opportunity_id": "e52c821643c35a32",
+          "url": "https://www.cityoflynnhaven.gov/bids.aspx?bidID=169"
         }
       ],
       "statewide_rows": [],
@@ -1030,11 +1068,11 @@
     },
     {
       "page_key": "escambia/sitework-heavy-civil",
-      "open_count": 6,
-      "shown_count": 3,
+      "open_count": 5,
+      "shown_count": 2,
       "more_count": 3,
       "statewide_count": 0,
-      "local_count": 6,
+      "local_count": 5,
       "local_rows": [
         {
           "opportunity_id": "57a625f5b24eafc2",
@@ -1043,10 +1081,6 @@
         {
           "opportunity_id": "e9f09f12b5e16cdd",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Allapattah-Flood-Mitigation-Phase-1-D1/0000445691?purchasingGroupId=8408751&origin=1"
-        },
-        {
-          "opportunity_id": "3c6a56f90ba79c1d",
-          "url": "https://myescambia.com/our-services/purchasing"
         }
       ],
       "statewide_rows": [],
@@ -1055,11 +1089,11 @@
     },
     {
       "page_key": "escambia/commercial-general-contracting",
-      "open_count": 5,
+      "open_count": 4,
       "shown_count": 2,
-      "more_count": 3,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 5,
+      "local_count": 4,
       "local_rows": [
         {
           "opportunity_id": "3660990d7abef683",
@@ -1280,15 +1314,15 @@
     },
     {
       "page_key": "marion/commercial-general-contracting",
-      "open_count": 1,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 3,
       "local_rows": [
         {
-          "opportunity_id": "228a05e9a7943060",
-          "url": "https://florida.prorfx.com/bids/ITB12032600000163"
+          "opportunity_id": "2809f873c0e4fc39",
+          "url": "https://florida.prorfx.com/bids/RFP12082600000165"
         }
       ],
       "statewide_rows": [],
@@ -1314,19 +1348,19 @@
     },
     {
       "page_key": "miami-dade/sitework-heavy-civil",
-      "open_count": 4,
+      "open_count": 5,
       "shown_count": 2,
-      "more_count": 2,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 5,
       "local_rows": [
+        {
+          "opportunity_id": "63bba8f14403fa12",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/IFB-2234387-Invitation-for-Bid-for-Street-Sweeping-Services/0000444650?purchasingGroupId=8408751&origin=2"
+        },
         {
           "opportunity_id": "d0be5fc7b44d6c12",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=2"
-        },
-        {
-          "opportunity_id": "ae7fc12a813f036b",
-          "url": "https://www.cutlerbay-fl.gov/publicworks/page/itb-no-26-08-cutler-bay-us-1-beautification-project-phase-1"
         }
       ],
       "statewide_rows": [],
@@ -1393,8 +1427,8 @@
       "local_count": 3,
       "local_rows": [
         {
-          "opportunity_id": "730144c3692ae359",
-          "url": "https://www.fkaa.com/bids.aspx?bidID=351"
+          "opportunity_id": "372dbe90ce00a2a2",
+          "url": "https://www.fkaa.com/bids.aspx?bidID=352"
         }
       ],
       "statewide_rows": [],
@@ -1454,19 +1488,15 @@
     },
     {
       "page_key": "okaloosa/commercial-general-contracting",
-      "open_count": 4,
-      "shown_count": 2,
+      "open_count": 3,
+      "shown_count": 1,
       "more_count": 2,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "2af4a93afac9956e",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Gate-Installations-Immokalee/0000446918?purchasingGroupId=8408751&origin=1"
-        },
-        {
-          "opportunity_id": "3769157b57ab56b4",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/27-001-ITB-Golf-Course-Range-Tee-Renovation/0000444479?purchasingGroupId=8408751&origin=2"
         }
       ],
       "statewide_rows": [],
@@ -1508,7 +1538,7 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "osceola/sitework-heavy-civil",
+      "page_key": "okeechobee/sitework-heavy-civil",
       "open_count": 1,
       "shown_count": 1,
       "more_count": 0,
@@ -1516,8 +1546,8 @@
       "local_count": 1,
       "local_rows": [
         {
-          "opportunity_id": "9bcec48c4cf60df5",
-          "url": "https://vendorlink.osceola.org/external/bids"
+          "opportunity_id": "6b915548a65f1f86",
+          "url": "https://www.ouafl.com/state-road-78w-water-main-improvements-phase-iii"
         }
       ],
       "statewide_rows": [],
@@ -1535,6 +1565,23 @@
         {
           "opportunity_id": "0023ff59fdac3b8a",
           "url": "https://www.myvendorlink.com/external/bids?a=10"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "palm-beach/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "f335e814caaefb5b",
+          "url": "https://www.swa.org/Calendar.aspx?EID=5672"
         }
       ],
       "statewide_rows": [],
@@ -1666,11 +1713,11 @@
     },
     {
       "page_key": "santa-rosa/commercial-general-contracting",
-      "open_count": 3,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 2,
+      "more_count": 1,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 2,
       "local_rows": [
         {
           "opportunity_id": "2af4a93afac9956e",
@@ -1743,6 +1790,23 @@
         {
           "opportunity_id": "6cc3405f9b2a1ac8",
           "url": "https://www.winterspringsfl.org/bids.aspx?bidID=9"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "taylor/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "1bfd5f82e8c4d9de",
+          "url": "https://www.taylorcountygov.com/bid_detail_T25_R194.php"
         }
       ],
       "statewide_rows": [],
@@ -1836,11 +1900,11 @@
     },
     {
       "page_key": "walton/commercial-general-contracting",
-      "open_count": 3,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 2,
+      "more_count": 1,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 2,
       "local_rows": [
         {
           "opportunity_id": "2af4a93afac9956e",
