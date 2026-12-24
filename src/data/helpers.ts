@@ -1,5 +1,5 @@
 import {
-  FLORIDA_COUNTIES, PUBLIC_PAGES, REGIONS, STATES, TRADES,
+  FLORIDA_COUNTIES, HOME_PUBLIC_PAGE, PUBLIC_PAGE_KEYS, REGIONS, STATES, TRADES,
   type Bid, type PublicPage, type PublicRow, type Region,
 } from "./ltb";
 import {
@@ -10,6 +10,9 @@ import {
   LISTING_STATE_SLUGS,
   stateTradePath,
 } from "./listingStates";
+import { getLoadedPublicPage } from "./statePageCache";
+
+const PUBLIC_PAGE_KEY_SET = new Set(PUBLIC_PAGE_KEYS);
 
 export const getCounty = (slug: string, stateSlug: string = HOME_STATE_SLUG) =>
   countiesForStateSlug(stateSlug).find((c) => c.slug === slug);
@@ -44,7 +47,7 @@ export const sortByDue = (bids: Bid[]) =>
 export const openBids = (bids: Bid[], asOf: string = BUILD_DATE_ISO) =>
   sortByDue(bids.filter((b) => isOpenBid(b, asOf)));
 
-/* Public listing pages render Bede's export (PUBLIC_PAGES in ltb.ts) as-is. */
+/* Public listing pages render Bede's export (per-state JSON) as-is. */
 
 export type PageType = "home" | "county" | "trade" | "county_trade";
 export type PageSample = {
@@ -109,8 +112,7 @@ export function pageTypeOf(pageKey: string): PageType {
   return "county_trade";
 }
 
-export const hasPublicPage = (pageKey: string) =>
-  Object.prototype.hasOwnProperty.call(PUBLIC_PAGES, pageKey);
+export const hasPublicPage = (pageKey: string) => PUBLIC_PAGE_KEY_SET.has(pageKey);
 
 function countyByName(name: string) {
   const florida = FLORIDA_COUNTIES.find((x) => x.name === name);
@@ -172,7 +174,12 @@ export function pageSampleFromTuple(page: PublicPage): PageSample {
  * has 0 open bids.
  */
 export function getPageSample(pageKey: string): PageSample {
-  const page = hasPublicPage(pageKey) ? PUBLIC_PAGES[pageKey] : undefined;
+  const page =
+    pageKey === HOME_PAGE_KEY
+      ? HOME_PUBLIC_PAGE
+      : hasPublicPage(pageKey)
+        ? getLoadedPublicPage(pageKey)
+        : undefined;
   if (!page) return { ...EMPTY_SAMPLE, rows: [], localRows: [], statewideRows: [], unlistedRows: [] };
   return pageSampleFromTuple(page);
 }

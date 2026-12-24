@@ -4,9 +4,13 @@ import {
   countyTradeHead,
   loadCountyTradePage,
 } from "@/components/site/listingPages";
+import { ensureStateData } from "@/data/stateData";
 
 export const Route = createFileRoute("/$state/$county/$trade")({
-  loader: ({ params }) => loadCountyTradePage(params.state, params.county, params.trade),
+  loader: async ({ params }) => {
+    await ensureStateData(params.state);
+    return loadCountyTradePage(params.state, params.county, params.trade);
+  },
   head: ({ loaderData, params }) => countyTradeHead(loaderData, params.state),
   component: Page,
 });

@@ -2,8 +2,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
-import { STATES } from "@/data/ltb";
-import { getPageSample, stateHomePageKey } from "@/data/helpers";
+import { STATE_SUMMARIES, STATES } from "@/data/ltb";
 import { countiesForStateSlug, liveListingStates } from "@/data/listingStates";
 import { listingSignupSearchFromPath } from "@/lib/listingSignup";
 import { STATIC_PRERENDER_PATHS } from "@/data/prerenderPages";
@@ -56,7 +55,7 @@ describe("states directory and discovery links", () => {
     const live = liveListingStates();
     for (const state of live) {
       expect(screen.getByRole("link", { name: new RegExp(state.name) })).toBeTruthy();
-      const openCount = getPageSample(stateHomePageKey(state.slug)).openCount;
+      const openCount = STATE_SUMMARIES[state.slug]?.openBids ?? 0;
       const countyCount = countiesForStateSlug(state.slug).length;
       expect(
         screen.getByText(new RegExp(`${openCount} open bids · ${countyCount} counties`)),

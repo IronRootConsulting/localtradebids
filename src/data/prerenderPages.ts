@@ -2,7 +2,7 @@
  * Driven by STATES[].live: only live listing states emit state/county/trade pages.
  * Florida keeps its historical county+trade URL set, unioned with current export keys.
  */
-import { PUBLIC_PAGES, TRADES } from "./ltb";
+import { STATE_SUMMARIES, TRADES } from "./ltb";
 import { FLORIDA_COUNTY_TRADE_KEYS } from "./floridaCountyTradePaths";
 import {
   countiesForStateSlug,
@@ -32,9 +32,13 @@ export const STATIC_PRERENDER_PATHS = [
   "/unsubscribe",
 ] as const;
 
+function pageKeysForState(stateSlug: string): string[] {
+  return STATE_SUMMARIES[stateSlug]?.pageKeys ?? [];
+}
+
 function floridaCountyTradeKeys(): string[] {
   const keys = new Set<string>(FLORIDA_COUNTY_TRADE_KEYS);
-  for (const key of Object.keys(PUBLIC_PAGES)) {
+  for (const key of pageKeysForState("florida")) {
     const parts = key.split("/");
     if (parts.length === 2 && parts[0] && parts[1] && !isListingStateSlug(parts[0])) {
       keys.add(key);
@@ -46,7 +50,7 @@ function floridaCountyTradeKeys(): string[] {
 function otherStateCountyTradeKeys(stateSlug: string): string[] {
   const prefix = `${stateSlug}/`;
   const keys: string[] = [];
-  for (const key of Object.keys(PUBLIC_PAGES)) {
+  for (const key of pageKeysForState(stateSlug)) {
     if (!key.startsWith(prefix)) continue;
     const rest = key.slice(prefix.length);
     if (rest.includes("/")) keys.push(rest);

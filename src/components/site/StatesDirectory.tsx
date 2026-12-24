@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { STATES } from "@/data/ltb";
-import { getPageSample, stateHomePageKey } from "@/data/helpers";
+import { STATE_SUMMARIES, STATES } from "@/data/ltb";
 import { countiesForStateSlug, liveListingStates } from "@/data/listingStates";
 import { PageIntro } from "@/components/site/ui";
 
@@ -20,7 +19,7 @@ export function StatesDirectoryPage() {
         </h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {live.map((state) => {
-            const openCount = getPageSample(stateHomePageKey(state.slug)).openCount;
+            const openCount = STATE_SUMMARIES[state.slug]?.openBids ?? 0;
             const countyCount = countiesForStateSlug(state.slug).length;
             const bidLabel = openCount === 1 ? "open bid" : "open bids";
             const countyLabel = countyCount === 1 ? "county" : "counties";

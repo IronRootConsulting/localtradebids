@@ -24,10 +24,13 @@ import {
   isUnlistedLabel,
   locationBadge,
 } from "@/data/locationLabels";
-import { FLORIDA_COUNTIES, PUBLIC_PAGES, type PublicPage, type PublicRow } from "@/data/ltb";
+import { FLORIDA_COUNTIES, type PublicPage, type PublicRow } from "@/data/ltb";
 import { getPageSample, pageSampleFromTuple, pageTypeOf, rowToBid } from "@/data/helpers";
 import { liveListingStates } from "@/data/listingStates";
 import { BidTable } from "@/components/site/ui";
+import { readAllPublicPages } from "./publicPages";
+
+const PUBLIC_PAGES = readAllPublicPages();
 
 afterEach(cleanup);
 
@@ -156,7 +159,11 @@ describe("built site: no county page or sitemap URL for an unlisted label", () =
       const dirs = readdirSync(join(out, state.slug));
       expect(dirs.some((d) => /not-listed|federal|county-not/.test(d)), state.slug).toBe(false);
     }
-    const sm = readFileSync(join(out, "sitemap.xml"), "utf8");
+    const sm = [
+      readFileSync(join(out, "sitemap.xml"), "utf8"),
+      readFileSync(join(out, "sitemap-static.xml"), "utf8"),
+      ...liveListingStates().map((s) => readFileSync(join(out, `sitemap-${s.slug}.xml`), "utf8")),
+    ].join("\n");
     expect(sm).not.toMatch(/not-listed|federal-location|county-not-listed/i);
   });
 });

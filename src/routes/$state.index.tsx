@@ -1,7 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { StateIndexPage, stateIndexHead } from "@/components/site/listingPages";
+import { requireLiveListingState, StateIndexPage, stateIndexHead } from "@/components/site/listingPages";
+import { ensureStateData } from "@/data/stateData";
 
 export const Route = createFileRoute("/$state/")({
+  loader: async ({ params }) => {
+    requireLiveListingState(params.state);
+    await ensureStateData(params.state);
+  },
   head: ({ params }) => stateIndexHead(params.state),
   component: Page,
 });
