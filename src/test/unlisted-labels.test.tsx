@@ -26,6 +26,7 @@ import {
 } from "@/data/locationLabels";
 import { FLORIDA_COUNTIES, PUBLIC_PAGES, type PublicPage, type PublicRow } from "@/data/ltb";
 import { getPageSample, pageSampleFromTuple, pageTypeOf, rowToBid } from "@/data/helpers";
+import { liveListingStates } from "@/data/listingStates";
 import { BidTable } from "@/components/site/ui";
 
 afterEach(cleanup);
@@ -150,9 +151,11 @@ describe("BidTable renders the labels (desktop table and phone cards share this 
 
 describe("built site: no county page or sitemap URL for an unlisted label", () => {
   const out = join(ROOT, ".output/public");
-  it.runIf(existsSync(out))("no /florida/<label> directory and no such URL in sitemap.xml", () => {
-    const dirs = readdirSync(join(out, "florida"));
-    expect(dirs.some((d) => /not-listed|federal|county-not/.test(d))).toBe(false);
+  it.runIf(existsSync(out))("no /<live-state>/<label> directory and no such URL in sitemap.xml", () => {
+    for (const state of liveListingStates()) {
+      const dirs = readdirSync(join(out, state.slug));
+      expect(dirs.some((d) => /not-listed|federal|county-not/.test(d)), state.slug).toBe(false);
+    }
     const sm = readFileSync(join(out, "sitemap.xml"), "utf8");
     expect(sm).not.toMatch(/not-listed|federal-location|county-not-listed/i);
   });
