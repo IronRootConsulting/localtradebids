@@ -17,6 +17,7 @@ import {
   hasPublicPage,
   pageSampleFromTuple,
   pageTypeOf,
+  stateHomePageKey,
   tradePageKey,
 } from "@/data/helpers";
 import {
@@ -29,6 +30,12 @@ import {
   type PublicPage,
   type PublicRow,
 } from "@/data/ltb";
+import {
+  countiesForStateSlug,
+  isHomeState,
+  isListingStateSlug,
+  liveListingStates,
+} from "@/data/listingStates";
 import {
   PLANS,
   STATE_A_BUTTON_HELPER,
@@ -435,14 +442,40 @@ const SNAPSHOT = JSON.parse(readFileSync(new URL("../data/ltb-export-manifest.js
 const EXPORT = SNAPSHOT;
 const MANIFEST = SNAPSHOT;
 const exp = (key: string) => EXPORT.pages.find((p) => p.page_key === key);
-const COUNTY_NAMES = new Set(FLORIDA_COUNTIES.map((c) => c.name));
 const TRADE_SLUGS = new Set(TRADES.map((t) => t.slug));
+const LIVE_LISTING_STATES = liveListingStates();
 
-/** Florida county, Statewide, an unlisted label, or a slash-joined list of Florida counties (CFTOD is Orange/Osceola). */
-function isFloridaBidCounty(county: string): boolean {
-  if (county === "Statewide" || isUnlistedLabel(county) || COUNTY_NAMES.has(county)) return true;
+/** Home stays keyed "home"; other live-state homes use the state slug. County pages follow the same split. */
+function stateSlugOfPageKey(pageKey: string): string {
+  if (pageKey === HOME_PAGE_KEY) return "florida";
+  const first = pageKey.split("/")[0] ?? "";
+  if (isListingStateSlug(first) && !isHomeState(first)) return first;
+  return "florida";
+}
+
+function liveRoutePageKeys(): Set<string> {
+  const keys = new Set<string>();
+  for (const state of LIVE_LISTING_STATES) {
+    keys.add(stateHomePageKey(state.slug));
+    for (const trade of TRADES) keys.add(tradePageKey(trade.slug, state.slug));
+    for (const county of countiesForStateSlug(state.slug)) {
+      keys.add(countyPageKey(county.slug, state.slug));
+      for (const trade of TRADES) keys.add(countyTradePageKey(county.slug, trade.slug, state.slug));
+    }
+  }
+  return keys;
+}
+
+/** Canonical county of a live listing state, Statewide, an unlisted label, or a slash-joined county list (CFTOD is Orange/Osceola). */
+function isLiveStateBidCounty(county: string, stateSlug: string): boolean {
+  const names = new Set(countiesForStateSlug(stateSlug).map((c) => c.name));
+  if (county === "Statewide" || isUnlistedLabel(county) || names.has(county)) return true;
   const parts = county.split("/");
-  return parts.length >= 2 && parts.every((name) => COUNTY_NAMES.has(name));
+  return parts.length >= 2 && parts.every((name) => names.has(name));
+}
+
+function perTradeManifestKey(stateSlug: string, tradeSlug: string): string {
+  return isHomeState(stateSlug) ? tradeSlug : `${stateSlug}/${tradeSlug}`;
 }
 
 /** A dated bid is active on the export date. A blank due is "not listed", which the export still carries as open. */
@@ -489,8 +522,8 @@ const fixtureRow = (
 
 describe("public pages render Bede's export as-is (checked against the export JSON and manifest, local and statewide sections)", () => {
   const keys = Object.keys(PUBLIC_PAGES);
-  const countySlugs = new Set(FLORIDA_COUNTIES.map((c) => c.slug));
   const tradeSlugs = new Set(TRADES.map((t) => t.slug));
+  const allowedPageKeys = liveRoutePageKeys();
   const more = (n?: number) => MoreForSubscribers({ more: n });
 
   it("has the export page count and row count as of the export date", () => {
@@ -528,15 +561,28 @@ describe("public pages render Bede's export as-is (checked against the export JS
   });
 
   it("page keys match route slugs", () => {
+    expect(LIVE_LISTING_STATES.length).toBeGreaterThan(0);
     for (const k of keys) {
+      expect(allowedPageKeys.has(k), k).toBe(true);
       const t = pageTypeOf(k);
-      if (t === "home") expect(k).toBe("home");
-      if (t === "county") expect(countySlugs.has(k)).toBe(true);
-      if (t === "trade") expect(tradeSlugs.has(k)).toBe(true);
+      const stateSlug = stateSlugOfPageKey(k);
+      expect(LIVE_LISTING_STATES.some((s) => s.slug === stateSlug), k).toBe(true);
+      const countySlugs = new Set(countiesForStateSlug(stateSlug).map((c) => c.slug));
+      if (t === "home") expect(k).toBe(stateHomePageKey(stateSlug));
+      if (t === "county") {
+        const countySlug = isHomeState(stateSlug) ? k : (k.split("/")[1] ?? "");
+        expect(countySlugs.has(countySlug), k).toBe(true);
+      }
+      if (t === "trade") {
+        const tradeSlug = isHomeState(stateSlug) ? k : (k.split("/")[1] ?? "");
+        expect(tradeSlugs.has(tradeSlug), k).toBe(true);
+      }
       if (t === "county_trade") {
-        const [c, tr] = k.split("/");
-        expect(countySlugs.has(c ?? "")).toBe(true);
-        expect(tradeSlugs.has(tr ?? "")).toBe(true);
+        const parts = k.split("/");
+        const countySlug = isHomeState(stateSlug) ? (parts[0] ?? "") : (parts[1] ?? "");
+        const tradeSlug = isHomeState(stateSlug) ? (parts[1] ?? "") : (parts[2] ?? "");
+        expect(countySlugs.has(countySlug), k).toBe(true);
+        expect(tradeSlugs.has(tradeSlug), k).toBe(true);
       }
     }
   });
@@ -578,14 +624,15 @@ describe("public pages render Bede's export as-is (checked against the export JS
     }
   });
 
-  it("every listed bid is an active Florida notice with a valid URL", () => {
+  it("every listed bid is an active notice for a live listing state with a valid URL", () => {
     for (const k of keys) {
+      const stateSlug = stateSlugOfPageKey(k);
       for (const r of getPageSample(k).rows) {
         expect(r.title.length, k).toBeGreaterThan(0);
         expect(r.agency.length, k).toBeGreaterThan(0);
         expect(r.id.length, k).toBeGreaterThan(0);
         expect(TRADE_SLUGS.has(r.trade), `${k} ${r.trade}`).toBe(true);
-        expect(isFloridaBidCounty(r.county), `${k} ${r.county}`).toBe(true);
+        expect(isLiveStateBidCounty(r.county, stateSlug), `${k} ${r.county}`).toBe(true);
         expect(isActiveListingDue(r.dueDate, PUBLIC_PAGES_AS_OF), `${k} ${r.id} ${r.dueDate}`).toBe(true);
         if (r.dueDateISO) expect(isOpenBid({ ...r }, PUBLIC_PAGES_AS_OF), `${k} ${r.id}`).toBe(true);
         expect(isHttpUrl(r.sourceUrl), `${k} ${r.sourceUrl}`).toBe(true);
@@ -609,37 +656,63 @@ describe("public pages render Bede's export as-is (checked against the export JS
     expect(hasPublicPage("no-such-county/no-such-trade")).toBe(false);
     expect(getPageSample(countyTradePageKey("no-such-county", "no-such-trade"))).toEqual(EMPTY_SAMPLE);
     expect(getPageSample(countyPageKey("no-such-county"))).toEqual(EMPTY_SAMPLE);
-    for (const c of FLORIDA_COUNTIES) {
-      const countyKey = countyPageKey(c.slug);
-      if (!hasPublicPage(countyKey)) expect(getPageSample(countyKey), countyKey).toEqual(EMPTY_SAMPLE);
-      for (const t of TRADES) {
-        const key = countyTradePageKey(c.slug, t.slug);
-        if (!hasPublicPage(key)) expect(getPageSample(key).openCount, key).toBe(0);
+    for (const state of LIVE_LISTING_STATES) {
+      for (const c of countiesForStateSlug(state.slug)) {
+        const countyKey = countyPageKey(c.slug, state.slug);
+        if (!hasPublicPage(countyKey)) expect(getPageSample(countyKey), countyKey).toEqual(EMPTY_SAMPLE);
+        for (const t of TRADES) {
+          const key = countyTradePageKey(c.slug, t.slug, state.slug);
+          if (!hasPublicPage(key)) expect(getPageSample(key).openCount, key).toBe(0);
+        }
       }
     }
   });
 
   it("statewide trade pages follow the export's per-trade counts", () => {
-    const tradePages = EXPORT.pages.filter((p) => !p.page_key.includes("/") && tradeSlugs.has(p.page_key));
-    expect(tradesWithStatewideBids().map((t) => t.slug).sort()).toEqual(tradePages.map((p) => p.page_key).sort());
-    for (const t of TRADES) {
-      const recorded = MANIFEST.per_trade[t.slug] ?? 0;
-      expect(getPageSample(tradePageKey(t.slug)).openCount, t.slug).toBe(recorded);
-      expect(tradePages.find((p) => p.page_key === t.slug)?.open_count ?? 0, t.slug).toBe(recorded);
+    for (const state of LIVE_LISTING_STATES) {
+      const tradePages = EXPORT.pages.filter((p) => {
+        if (isHomeState(state.slug)) return !p.page_key.includes("/") && tradeSlugs.has(p.page_key);
+        const prefix = `${state.slug}/`;
+        if (!p.page_key.startsWith(prefix)) return false;
+        const rest = p.page_key.slice(prefix.length);
+        return !rest.includes("/") && tradeSlugs.has(rest);
+      });
+      expect(tradesWithStatewideBids(state.slug).map((t) => t.slug).sort(), state.slug).toEqual(
+        tradePages.map((p) => (isHomeState(state.slug) ? p.page_key : p.page_key.slice(state.slug.length + 1))).sort(),
+      );
+      for (const t of TRADES) {
+        const recorded = MANIFEST.per_trade[perTradeManifestKey(state.slug, t.slug)] ?? 0;
+        expect(getPageSample(tradePageKey(t.slug, state.slug)).openCount, `${state.slug}/${t.slug}`).toBe(recorded);
+        const pageKey = tradePageKey(t.slug, state.slug);
+        expect(tradePages.find((p) => p.page_key === pageKey)?.open_count ?? 0, pageKey).toBe(recorded);
+      }
     }
   });
 
   it("county trade links and the county list follow the export", () => {
-    for (const c of FLORIDA_COUNTIES) {
-      const fromExport = EXPORT.pages
+    for (const state of LIVE_LISTING_STATES) {
+      for (const c of countiesForStateSlug(state.slug)) {
+        const prefix = `${countyPageKey(c.slug, state.slug)}/`;
+        const fromExport = EXPORT.pages
+          .map((p) => p.page_key)
+          .filter((k) => k.startsWith(prefix))
+          .map((k) => k.slice(prefix.length))
+          .sort();
+        expect(tradesWithBidsIn(c.slug, state.slug).map((t) => t.slug).sort(), `${state.slug}/${c.slug}`).toEqual(
+          fromExport,
+        );
+      }
+      const countyPages = EXPORT.pages
         .map((p) => p.page_key)
-        .filter((k) => k.startsWith(`${c.slug}/`))
-        .map((k) => k.slice(c.slug.length + 1))
+        .filter((k) => countiesForStateSlug(state.slug).some((c) => countyPageKey(c.slug, state.slug) === k))
         .sort();
-      expect(tradesWithBidsIn(c.slug).map((t) => t.slug).sort(), c.slug).toEqual(fromExport);
+      expect(
+        countiesWithBids(state.slug)
+          .map((c) => countyPageKey(c.slug, state.slug))
+          .sort(),
+        state.slug,
+      ).toEqual(countyPages);
     }
-    const countyPages = EXPORT.pages.map((p) => p.page_key).filter((k) => countySlugs.has(k)).sort();
-    expect(countiesWithBids().map((c) => c.slug).sort()).toEqual(countyPages);
   });
 });
 

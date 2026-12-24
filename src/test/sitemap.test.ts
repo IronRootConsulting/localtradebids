@@ -6,7 +6,8 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { PUBLIC_PAGES_AS_OF } from "@/data/ltb";
+import { PUBLIC_PAGES_AS_OF, STATES } from "@/data/ltb";
+import { isListingStateSlug } from "@/data/listingStates";
 import { pageHead, breadcrumbLd, pageUrl } from "@/lib/seo";
 
 const SITE = "https://localtradebids.com";
@@ -67,16 +68,20 @@ describe("generated sitemap.xml", () => {
   });
   it("uses the data export date as lastmod on data pages and none on static pages", () => {
     expect(PUBLIC_PAGES_AS_OF).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    const liveSlugs = STATES.filter((s) => s.live).map((s) => s.slug);
+    expect(liveSlugs).toContain("florida");
     for (const e of entries) {
-      const data = e.loc === SITE + "/" || e.loc.startsWith(SITE + "/florida/");
+      const data =
+        e.loc === SITE + "/" || liveSlugs.some((slug) => e.loc.startsWith(SITE + "/" + slug + "/"));
       expect(e.lastmod).toBe(data ? PUBLIC_PAGES_AS_OF : undefined);
     }
-    expect(entries.some((e) => (e.loc ?? "").includes("/georgia/"))).toBe(false);
-    expect(entries.some((e) => (e.loc ?? "").includes("/south-carolina/"))).toBe(false);
-    expect(entries.some((e) => (e.loc ?? "").includes("/north-carolina/"))).toBe(false);
-    expect(entries.some((e) => (e.loc ?? "").includes("/tennessee/"))).toBe(false);
-    expect(entries.some((e) => (e.loc ?? "").includes("/alabama/"))).toBe(false);
-    expect(entries.some((e) => (e.loc ?? "").includes("/mississippi/"))).toBe(false);
+    for (const slug of liveSlugs.filter((s) => isListingStateSlug(s))) {
+      expect(entries.some((e) => e.loc === SITE + "/" + slug + "/"), slug).toBe(true);
+    }
+    for (const s of STATES.filter((x) => !x.live && isListingStateSlug(x.slug))) {
+      expect(entries.some((e) => e.loc === SITE + "/" + s.slug + "/"), s.slug).toBe(false);
+      expect(entries.some((e) => (e.loc ?? "").startsWith(SITE + "/" + s.slug + "/")), s.slug).toBe(false);
+    }
   });
   it("is listed in robots.txt", () => {
     expect(readFileSync(join(OUT, "robots.txt"), "utf8")).toContain("Sitemap: https://localtradebids.com/sitemap.xml");
