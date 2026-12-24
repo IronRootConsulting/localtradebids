@@ -98,6 +98,7 @@ describe("multi-state listing (live flags from STATES)", () => {
 
   it("prerenders every live listing state and excludes every unpublished listing state", () => {
     const paths = prerenderPaths();
+    expect(paths).toContain("/states");
     expect(paths).toContain("/florida");
     expect(paths).toContain("/florida/leon");
     for (const s of LIVE_LISTING_STATES) {
@@ -130,6 +131,7 @@ describe("multi-state listing (live flags from STATES)", () => {
   });
 
   it.runIf(existsSync(OUT))("built output includes live listing states and omits unpublished ones", () => {
+    expect(existsSync(join(OUT, "states", "index.html"))).toBe(true);
     for (const s of LIVE_LISTING_STATES) {
       expect(existsSync(join(OUT, s.slug, "index.html")), s.slug).toBe(true);
     }

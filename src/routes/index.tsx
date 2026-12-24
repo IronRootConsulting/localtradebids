@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { FLORIDA_COUNTIES, PUBLIC_PAGES_AS_OF, TRADES } from "@/data/ltb";
+import { PUBLIC_PAGES_AS_OF, STATES, TRADES } from "@/data/ltb";
 import {
   countyPageKey,
   countyTradePageKey,
@@ -9,6 +9,8 @@ import {
   hasPublicPage,
   HOME_PAGE_KEY,
 } from "@/data/helpers";
+import { countiesForStateSlug, liveListingStates } from "@/data/listingStates";
+import { formatNameList } from "@/lib/listingSignup";
 import { pageHead } from "@/lib/seo";
 import {
   DeliveryNote,
@@ -42,11 +44,49 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-function SearchCard() {
+function defaultSearchStateSlug(): string {
+  const live = liveListingStates();
+  return live.find((s) => s.slug === "florida")?.slug ?? live[0]?.slug ?? "florida";
+}
+
+function exampleCountyName(stateSlug: string): string {
+  const counties = countiesForStateSlug(stateSlug);
+  const preferred: Record<string, string> = {
+    florida: "collier",
+    georgia: "fulton",
+    "south-carolina": "charleston",
+    "north-carolina": "wake",
+  };
+  const hit = counties.find((c) => c.slug === preferred[stateSlug]) ?? counties[0];
+  return hit?.name ?? "your county";
+}
+
+function matchStateQuery(query: string) {
+  const lower = query.trim().toLowerCase().replace(/,/g, " ").replace(/\s+/g, " ");
+  return STATES.find(
+    (s) =>
+      s.name.toLowerCase() === lower ||
+      s.slug === lower.replace(/\s+/g, "-") ||
+      s.code.toLowerCase() === lower,
+  );
+}
+
+export function SearchCard() {
   const navigate = useNavigate();
+  const liveStates = liveListingStates();
+  const liveNames = formatNameList(liveStates.map((s) => s.name));
+  const [stateSlug, setStateSlug] = useState(defaultSearchStateSlug);
   const [query, setQuery] = useState("");
   const [trade, setTrade] = useState("");
   const [message, setMessage] = useState("");
+  const selectedState = liveStates.find((s) => s.slug === stateSlug) ?? liveStates[0];
+  const counties = countiesForStateSlug(selectedState?.slug ?? stateSlug);
+
+  function onStateChange(next: string) {
+    setStateSlug(next);
+    setQuery("");
+    setMessage("");
+  }
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -56,11 +96,16 @@ function SearchCard() {
       return;
     }
     const lower = q.toLowerCase().replace(/\s+county$/, "");
-    const county = FLORIDA_COUNTIES.find(
+    const county = counties.find(
       (c) => c.name.toLowerCase() === lower || c.slug === lower.replace(/\s+/g, "-"),
     );
     if (!county) {
-      if (/,/.test(q) || /\b(al|ak|az|ga|tx|ny|ca)\b/i.test(q)) {
+      const namedState = matchStateQuery(q);
+      if (namedState?.live && liveStates.some((s) => s.slug === namedState.slug)) {
+        setMessage("pick-live-state:" + namedState.slug);
+        return;
+      }
+      if (namedState || /,/.test(q) || /\b(county,\s*[a-z]{2}|in\s+[a-z]{2})\b/i.test(q)) {
         setMessage("out-of-state");
         return;
       }
@@ -68,7 +113,10 @@ function SearchCard() {
       return;
     }
     setMessage("");
-    const key = trade ? countyTradePageKey(county.slug, trade) : countyPageKey(county.slug);
+    const activeSlug = selectedState?.slug ?? stateSlug;
+    const key = trade
+      ? countyTradePageKey(county.slug, trade, activeSlug)
+      : countyPageKey(county.slug, activeSlug);
     if (!hasPublicPage(key)) {
       const tradeName = TRADES.find((t) => t.slug === trade)?.name;
       setMessage("no-bids:" + noOpenBidsText(county.name, tradeName));
@@ -77,18 +125,30 @@ function SearchCard() {
     if (trade) {
       return navigate({
         to: "/$state/$county/$trade/",
-        params: { state: "florida", county: county.slug, trade },
+        params: { state: activeSlug, county: county.slug, trade },
       });
     }
-    return navigate({ to: "/$state/$county/", params: { state: "florida", county: county.slug } });
+    return navigate({ to: "/$state/$county/", params: { state: activeSlug, county: county.slug } });
   }
 
   return (
     <form
       onSubmit={onSubmit}
-      className="card mt-8 grid gap-4 p-5 sm:grid-cols-3 sm:items-end"
+      className="card mt-8 grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-4 lg:items-end"
       aria-label="Find bids near you"
     >
+      <label className="grid gap-1 text-sm font-medium text-ink">
+        State
+        <select
+          className="field"
+          value={selectedState?.slug ?? stateSlug}
+          onChange={(e) => onStateChange(e.target.value)}
+        >
+          {liveStates.map((s) => (
+            <option key={s.slug} value={s.slug}>{s.name}</option>
+          ))}
+        </select>
+      </label>
       <label className="grid gap-1 text-sm font-medium text-ink">
         Find bids near you
         <input
@@ -96,10 +156,10 @@ function SearchCard() {
           list="county-list"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Type a Florida county, e.g. Collier"
+          placeholder={`Type a ${selectedState?.name ?? "live"} county, e.g. ${exampleCountyName(selectedState?.slug ?? stateSlug)}`}
         />
         <datalist id="county-list">
-          {FLORIDA_COUNTIES.map((c) => (
+          {counties.map((c) => (
             <option key={c.slug} value={c.name} />
           ))}
         </datalist>
@@ -114,17 +174,24 @@ function SearchCard() {
         </select>
       </label>
       <button type="submit" className="btn-primary h-12">Search</button>
-      <p className="sm:col-span-3 text-sm text-slate">
-        Florida counties only for now. Other states are coming.
+      <p className="sm:col-span-2 lg:col-span-4 text-sm text-slate">
+        Search counties in {liveNames || "our live states"}.{" "}
+        <Link to="/coming-soon/" className="link">Join the waitlist</Link>
+        {" "}for states that are not live yet.
       </p>
-      {message === "out-of-state" ? (
-        <p className="sm:col-span-3 text-sm text-ink">
-          We cover Florida right now.{" "}
+      {message.startsWith("pick-live-state:") ? (
+        <p className="sm:col-span-2 lg:col-span-4 text-sm text-ink">
+          {liveStates.find((s) => s.slug === message.slice("pick-live-state:".length))?.name} is live.
+          Choose it in the State menu, then search for a county.
+        </p>
+      ) : message === "out-of-state" ? (
+        <p className="sm:col-span-2 lg:col-span-4 text-sm text-ink">
+          We currently list bids in {liveNames}.{" "}
           <Link to="/coming-soon/" className="link">Join the waitlist</Link>
           {" "}and we'll tell you when your state opens.
         </p>
       ) : message.startsWith("no-bids:") ? (
-        <div className="sm:col-span-3 text-sm text-ink">
+        <div className="sm:col-span-2 lg:col-span-4 text-sm text-ink">
           <p>{message.slice("no-bids:".length)}</p>
           <p className="mt-1">
             <a href="#sample-band" className="link">Get the free weekly sample</a>
@@ -132,7 +199,7 @@ function SearchCard() {
           <SampleConditions />
         </div>
       ) : message ? (
-        <p className="sm:col-span-3 text-sm text-ink">{message}</p>
+        <p className="sm:col-span-2 lg:col-span-4 text-sm text-ink">{message}</p>
       ) : null}
     </form>
   );

@@ -20,9 +20,11 @@ import {
   getListingState,
   isHomeState,
   isLiveListingState,
+  liveListingStates,
   statePath,
   stateTradePath,
 } from "@/data/listingStates";
+import { listingSignupSearch } from "@/lib/listingSignup";
 import {
   breadcrumbLd,
   countyMeta,
@@ -60,6 +62,32 @@ function StateCrumb({ state }: { state: State }) {
   );
 }
 
+export function OtherLiveStatesBar({ currentSlug }: { currentSlug: string }) {
+  const others = liveListingStates().filter((s) => s.slug !== currentSlug);
+  return (
+    <nav
+      aria-label="Browse other live states"
+      className="mb-2 rounded-xl border border-border bg-card p-4 text-sm"
+    >
+      <p className="font-medium text-ink">Browse other live states</p>
+      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+        {others.map((s) => (
+          <li key={s.slug}>
+            <Link to="/$state/" params={{ state: s.slug }} className="link">
+              {s.name}
+            </Link>
+          </li>
+        ))}
+        <li>
+          <Link to="/states/" className="link">
+            All states
+          </Link>
+        </li>
+      </ul>
+    </nav>
+  );
+}
+
 export function stateIndexHead(stateSlug: string) {
   const state = getListingState(stateSlug);
   if (!state || !isLiveListingState(stateSlug)) {
@@ -89,6 +117,7 @@ export function StateIndexPage({ stateSlug }: { stateSlug: string }) {
       <PageIntro title={`Government bids in ${state.name}`}>
         Browse by county or trade. Each listing links to the official notice.
       </PageIntro>
+      <OtherLiveStatesBar currentSlug={state.slug} />
       <section className="mt-8" aria-labelledby="trades">
         <h2 id="trades" className="text-xl font-bold text-brand">By trade</h2>
         <ul className="mt-3 flex flex-wrap gap-3">
@@ -121,6 +150,16 @@ export function StateIndexPage({ stateSlug }: { stateSlug: string }) {
           ))}
         </ul>
       </section>
+      <p className="mt-8">
+        <Link
+          to="/signup/"
+          search={listingSignupSearch({ state: state.slug })}
+          reloadDocument
+          className="btn-primary"
+        >
+          Get bid alerts
+        </Link>
+      </p>
     </>
   );
 }
@@ -233,7 +272,10 @@ export function CountyIndexPage({
           <MoreForSubscribers more={sample.moreCount} />
         </div>
       )}
-      <EmailPanel countyName={county.name} />
+      <EmailPanel
+        countyName={county.name}
+        signupSearch={listingSignupSearch({ state: state.slug, county: county.slug })}
+      />
     </>
   );
 }
@@ -307,7 +349,11 @@ export function StatewideTradeView({
           <MoreForSubscribers more={sample.moreCount} />
         </div>
       ) : null}
-      <StatewideEmailPanel tradeLc={trade.lc} stateName={state.name} />
+      <StatewideEmailPanel
+        tradeLc={trade.lc}
+        stateName={state.name}
+        signupSearch={listingSignupSearch({ state: state.slug, trade: trade.slug })}
+      />
     </>
   );
 }
@@ -403,7 +449,15 @@ export function CountyTradeView({
           <MoreForSubscribers more={sample.moreCount} />
         </div>
       )}
-      <EmailPanel countyName={county.name} tradeLc={trade.lc} />
+      <EmailPanel
+        countyName={county.name}
+        tradeLc={trade.lc}
+        signupSearch={listingSignupSearch({
+          state: state.slug,
+          county: county.slug,
+          trade: trade.slug,
+        })}
+      />
       <NearbyTradeLinks stateSlug={state.slug} countySlug={county.slug} trade={trade} />
     </>
   );

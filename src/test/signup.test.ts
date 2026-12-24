@@ -436,6 +436,41 @@ describe("preferences step: resume prefill from the URL", () => {
     expect(missing.region).toBe("");
   });
 
+  it("pre-fills listing-page state, county, and trade slugs without breaking resume params", () => {
+    const listing = parseSignupPrefill({
+      state: "georgia",
+      county: "fulton",
+      trade: "roofing",
+    });
+    expect(listing).toEqual({
+      plan: "county",
+      state: "GA",
+      county: "fulton",
+      region: "",
+      trades: ["roofing"],
+    });
+
+    const byCode = parseSignupPrefill(
+      new URLSearchParams("state=GA&county=fulton&trade=roofing"),
+    );
+    expect(byCode.state).toBe("GA");
+    expect(byCode.county).toBe("fulton");
+    expect(byCode.trades).toEqual(["roofing"]);
+
+    const invalid = parseSignupPrefill({
+      state: "georgia",
+      county: "atlantis",
+      trade: "wizardry",
+    });
+    expect(invalid.state).toBe("GA");
+    expect(invalid.county).toBe("");
+    expect(invalid.trades).toEqual([]);
+
+    const unpublished = parseSignupPrefill({ state: "tennessee", county: "davidson" });
+    expect(unpublished.state).toBe("");
+    expect(unpublished.county).toBe("");
+  });
+
   it("never reads name, business, or email from the URL", () => {
     const sneaky = parseSignupPrefill({
       plan: "county",

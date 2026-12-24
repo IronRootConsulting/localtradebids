@@ -25,6 +25,7 @@ export const STATIC_PRERENDER_PATHS = [
   "/pricing",
   "/privacy",
   "/signup",
+  "/states",
   "/terms",
   "/thank-you",
   "/manage",

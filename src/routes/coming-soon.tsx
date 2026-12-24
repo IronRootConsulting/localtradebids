@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { pageHead } from "@/lib/seo";
 import { STATES } from "@/data/ltb";
+import { liveListingStates } from "@/data/listingStates";
 import { submitConsentLog } from "@/config/site";
 import {
   MARKETING_OPT_IN_TEXT,
@@ -22,7 +23,8 @@ export const Route = createFileRoute("/coming-soon")({
   component: Page,
 });
 
-const OTHER_STATES = STATES.filter((s) => s.code !== "FL");
+const LIVE_STATES = liveListingStates();
+const OTHER_STATES = STATES.filter((s) => !s.live);
 
 // Andrew 6:19 PM ET Nov 17, 2026: save the chosen state with each waitlist signup.
 // The consent-log form has no state field, so the state rides on the logged page URL as ?state=XX.
@@ -41,14 +43,14 @@ export function pageUrlWithState(state: string, href?: string): string {
 function Page() {
   const [error, setError] = useState("");
   const [ok, setOk] = useState("");
-  const [florida, setFlorida] = useState(false);
+  const [liveHit, setLiveHit] = useState("");
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const email = (form.elements.namedItem("email") as HTMLInputElement).value;
     const state = (form.elements.namedItem("state") as HTMLSelectElement).value;
-    setFlorida(false);
+    setLiveHit("");
     setOk("");
     if (!email.includes("@")) {
       setError("Please enter a valid email address.");
@@ -58,9 +60,10 @@ function Page() {
       setError("Please choose a state.");
       return;
     }
-    if (state === "FL") {
+    const live = LIVE_STATES.find((s) => s.code === state);
+    if (live) {
       setError("");
-      setFlorida(true);
+      setLiveHit(live.slug);
       return;
     }
     const name = OTHER_STATES.find((s) => s.code === state)?.name ?? state;
@@ -84,6 +87,27 @@ function Page() {
         We cover Florida today. Tell us where you work and we'll email you when
         your state opens.
       </PageIntro>
+      <section className="mt-2" aria-labelledby="live-now">
+        <h2 id="live-now" className="text-lg font-semibold text-ink">
+          Live now
+        </h2>
+        <p className="mt-2 text-slate">
+          Browse current bids in{" "}
+          {LIVE_STATES.map((s, i) => (
+            <span key={s.slug}>
+              {i > 0 ? (i === LIVE_STATES.length - 1 ? ", and " : ", ") : ""}
+              <Link to="/$state/" params={{ state: s.slug }} className="link">
+                {s.name}
+              </Link>
+            </span>
+          ))}
+          {LIVE_STATES.length > 0 ? ", or see " : "See "}
+          <Link to="/states/" className="link">
+            all states
+          </Link>
+          .
+        </p>
+      </section>
       <form className="card mt-8 grid max-w-xl gap-4 p-5" onSubmit={onSubmit} noValidate>
         <label className="grid gap-1 text-sm font-medium text-ink">
           Work email
@@ -119,13 +143,18 @@ function Page() {
       </form>
       {error ? <p className="mt-3 text-sm text-ink">{error}</p> : null}
       {ok ? <p className="mt-3 text-sm text-ink">{ok}</p> : null}
-      {florida ? (
+      {liveHit ? (
         <div className="mt-3 text-sm text-ink">
           <p>
-            Good news: we already cover Florida.{" "}
-            <Link to="/pricing/" className="link">See plans</Link>
-            {" or "}
-            <Link to="/" hash="sample-band" className="link">Get the free weekly sample</Link>.
+            Good news: we already cover{" "}
+            {LIVE_STATES.find((s) => s.slug === liveHit)?.name ?? "that state"}.{" "}
+            <Link to="/$state/" params={{ state: liveHit }} className="link">
+              Browse {LIVE_STATES.find((s) => s.slug === liveHit)?.name ?? "bids"}
+            </Link>
+            {", "}
+            <Link to="/pricing/" className="link">see plans</Link>
+            {", or "}
+            <Link to="/" hash="sample-band" className="link">get the free weekly sample</Link>.
           </p>
           <SampleConditions />
         </div>
