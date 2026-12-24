@@ -8,16 +8,19 @@ import { TRADES } from "@/data/ltb";
 import { SIGNUP_COPY, fillCopy } from "@/data/signupCopy";
 import {
   USPS_STATES,
-  countiesForState,
   defaultStateCode,
-  getCounty,
   getRegion,
-  isStateEnabled,
   regionsForState,
   shortRegionName,
   regionCountyNames,
   stateName,
 } from "@/data/states";
+import { liveListingStates } from "@/data/listingStates";
+import {
+  formatNameList,
+  isSignupStateEnabled,
+  signupCountiesForState,
+} from "@/lib/listingSignup";
 import { parseSignupPrefill } from "@/lib/signupPrefill";
 import {
   FIELD_MAX,
@@ -116,8 +119,10 @@ export function PreferencesForm({
   }, [initialSearch]);
 
   const placeName = stateName(state);
-  const counties = countiesForState(state);
+  const counties = signupCountiesForState(state);
   const regions = regionsForState(state);
+  const planKeys = regions.length > 0 ? PLAN_KEYS : PLAN_KEYS.filter((key) => key !== "region");
+  const liveStateNames = formatNameList(liveListingStates().map((s) => s.name));
   const allTradeSlugs = TRADES.map((t) => t.slug);
   const allTradesSelected =
     allTradeSlugs.length > 0 && allTradeSlugs.every((slug) => trades.includes(slug));
@@ -163,7 +168,7 @@ export function PreferencesForm({
 
     const area =
       plan === "county"
-        ? (getCounty(state, county)?.slug ?? "")
+        ? (counties.find((c) => c.slug === county)?.slug ?? "")
         : plan === "region"
           ? (getRegion(state, region)?.id ?? "")
           : "";
@@ -299,7 +304,7 @@ export function PreferencesForm({
           {SIGNUP_COPY.coverageHelper}
         </p>
         <div className="coverage-tiles mt-3" role="radiogroup" aria-label={SIGNUP_COPY.coverageLabel}>
-          {PLAN_KEYS.map((key) => {
+          {planKeys.map((key) => {
             const parts = coverageParts(key, placeName, planPrice(key));
             const selected = plan === key;
             return (
@@ -346,20 +351,25 @@ export function PreferencesForm({
               aria-describedby="state-helper"
               onChange={(e) => {
                 const next = e.target.value;
-                if (!isStateEnabled(next)) return;
+                if (!isSignupStateEnabled(next)) return;
                 setState(next);
                 setCounty("");
                 setRegion("");
+                if (plan === "region" && regionsForState(next).length === 0) {
+                  setPlan("statewide");
+                }
               }}
             >
               {USPS_STATES.map((s) => (
-                <option key={s.code} value={s.code} disabled={!isStateEnabled(s.code)}>
+                <option key={s.code} value={s.code} disabled={!isSignupStateEnabled(s.code)}>
                   {s.name}
                 </option>
               ))}
             </select>
             <p id="state-helper" className="field-help">
-              {fillCopy(SIGNUP_COPY.stateHelper, { stateName: placeName })}
+              {liveListingStates().length <= 1
+                ? fillCopy(SIGNUP_COPY.stateHelper, { stateName: placeName })
+                : `Available in ${liveStateNames}.`}
             </p>
           </div>
 

@@ -1,6 +1,7 @@
 import { useLayoutEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { SITE } from "@/config/site";
+import { listingSignupSearchFromPath } from "@/lib/listingSignup";
 import { LogoMark } from "./ui";
 
 export const FOOTER_OPERATED_BY =
@@ -18,12 +19,13 @@ export const FOOTER_COPYRIGHT =
 const NAV = [
   { to: "/how-it-works/", label: "How it works" },
   { to: "/pricing/", label: "Pricing" },
-  { to: "/$state/", params: { state: "florida" }, label: "Florida" },
+  { to: "/states/", label: "States" },
   { to: "/faq/", label: "FAQ" },
 ] as const;
 
 export function Header() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const listingSearch = listingSignupSearchFromPath(pathname);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useLayoutEffect(() => {
@@ -46,14 +48,17 @@ export function Header() {
             <Link
               key={n.label}
               to={n.to}
-              {...("params" in n ? { params: n.params } : {})}
               className="nav-link"
               activeProps={{ "aria-current": "page" }}
             >
               {n.label}
             </Link>
           ))}
-          <Link to="/signup/" reloadDocument className="btn-primary ml-2">Get bid alerts</Link>
+          {listingSearch ? (
+            <Link to="/signup/" search={listingSearch} reloadDocument className="btn-primary ml-2">Get bid alerts</Link>
+          ) : (
+            <Link to="/signup/" reloadDocument className="btn-primary ml-2">Get bid alerts</Link>
+          )}
         </nav>
         <details className="mobile-menu md:hidden" open={menuOpen}>
           <summary
@@ -76,13 +81,16 @@ export function Header() {
               <Link
                 key={n.label}
                 to={n.to}
-                {...("params" in n ? { params: n.params } : {})}
                 className="nav-link block"
               >
                 {n.label}
               </Link>
             ))}
-            <Link to="/signup/" reloadDocument className="btn-primary mt-2 w-full">Get bid alerts</Link>
+            {listingSearch ? (
+              <Link to="/signup/" search={listingSearch} reloadDocument className="btn-primary mt-2 w-full">Get bid alerts</Link>
+            ) : (
+              <Link to="/signup/" reloadDocument className="btn-primary mt-2 w-full">Get bid alerts</Link>
+            )}
           </nav>
         </details>
       </div>
@@ -113,6 +121,7 @@ export function Footer() {
             <li><Link to="/how-it-works/" className="link">How it works</Link></li>
             <li><Link to="/pricing/" className="link">Pricing</Link></li>
             <li><Link to="/faq/" className="link">FAQ</Link></li>
+            <li><Link to="/states/" className="link">States</Link></li>
             <li><Link to="/coming-soon/" className="link">Other states</Link></li>
             <li><Link to="/terms/" className="link">Terms of Service</Link></li>
             <li><Link to="/privacy/" className="link">Privacy Policy</Link></li>

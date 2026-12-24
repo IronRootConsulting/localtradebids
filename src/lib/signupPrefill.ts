@@ -2,11 +2,13 @@ import type { PlanKey } from "@/config/site";
 import { TRADES } from "@/data/ltb";
 import {
   defaultStateCode,
-  getCounty,
   getRegion,
-  isStateEnabled,
 } from "@/data/states";
-export const PREFILL_PARAMS = ["plan", "state", "area", "trades"] as const;
+import {
+  resolveSignupStateCode,
+  signupCountyExists,
+} from "@/lib/listingSignup";
+export const PREFILL_PARAMS = ["plan", "state", "area", "county", "trades", "trade"] as const;
 
 export type SignupPrefill = {
   plan: PlanKey | "";
@@ -33,6 +35,20 @@ export function parsePlanParam(value: string | null | undefined): PlanKey | "" {
   return PLAN_VALUES.includes(v as PlanKey) ? (v as PlanKey) : "";
 }
 
+function collectTrades(raw: string): string[] {
+  const trades: string[] = [];
+  if (!raw) return trades;
+  const seen = new Set<string>();
+  for (const part of raw.split(",")) {
+    const slug = part.trim();
+    if (TRADE_SLUGS.has(slug) && !seen.has(slug)) {
+      seen.add(slug);
+      trades.push(slug);
+    }
+  }
+  return trades;
+}
+
 /** Parse resume-prefill params. Never reads name, business, or email. */
 export function parseSignupPrefill(
   search: URLSearchParams | Record<string, string | null | undefined>,
@@ -45,30 +61,26 @@ export function parseSignupPrefill(
     trades: [],
   };
 
-  result.plan = parsePlanParam(readParam(search, "plan")) || "statewide";
+  const explicitPlan = parsePlanParam(readParam(search, "plan"));
+  result.plan = explicitPlan || "statewide";
 
-  const stateRaw = readParam(search, "state").toUpperCase();
-  if (stateRaw && isStateEnabled(stateRaw)) result.state = stateRaw;
+  const stateCode = resolveSignupStateCode(readParam(search, "state"));
+  if (stateCode) result.state = stateCode;
+
+  const listingCounty = readParam(search, "county").toLowerCase();
+  if (listingCounty && !explicitPlan) result.plan = "county";
 
   const areaState = result.state || defaultStateCode();
   const area = readParam(search, "area").toLowerCase();
-  if (area && result.plan === "county" && getCounty(areaState, area)) {
-    result.county = area;
+  const countySlug = listingCounty || (result.plan === "county" ? area : "");
+  if (countySlug && result.plan === "county" && signupCountyExists(areaState, countySlug)) {
+    result.county = countySlug;
   } else if (area && result.plan === "region" && getRegion(areaState, area)) {
     result.region = area;
   }
 
-  const tradesRaw = readParam(search, "trades");
-  if (tradesRaw) {
-    const seen = new Set<string>();
-    for (const part of tradesRaw.split(",")) {
-      const slug = part.trim();
-      if (TRADE_SLUGS.has(slug) && !seen.has(slug)) {
-        seen.add(slug);
-        result.trades.push(slug);
-      }
-    }
-  }
+  const tradesRaw = readParam(search, "trades") || readParam(search, "trade");
+  result.trades = collectTrades(tradesRaw);
 
   return result;
 }

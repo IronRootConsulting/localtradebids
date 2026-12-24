@@ -414,7 +414,15 @@ export function SampleBand() {
 }
 
 
-export function EmailPanel({ tradeLc, countyName }: { tradeLc?: string; countyName: string }) {
+export function EmailPanel({
+  tradeLc,
+  countyName,
+  signupSearch,
+}: {
+  tradeLc?: string;
+  countyName: string;
+  signupSearch?: { state: string; county?: string; trade?: string };
+}) {
   return (
     <section className="card mt-8 p-6" aria-labelledby="email-panel">
       <h2 id="email-panel" className="text-xl font-bold text-brand">Get these by email</h2>
@@ -424,7 +432,12 @@ export function EmailPanel({ tradeLc, countyName }: { tradeLc?: string; countyNa
           : `Get ${countyName} County bids in your weekly email. County plan $39/mo.`}
       </p>
       <div className="mt-4 flex flex-wrap gap-3">
-        <Link to="/pricing/" className="btn-primary">See plans</Link>
+        {signupSearch ? (
+          <Link to="/signup/" search={signupSearch} reloadDocument className="btn-primary">
+            Get bid alerts
+          </Link>
+        ) : null}
+        <Link to="/pricing/" className={signupSearch ? "btn-outline" : "btn-primary"}>See plans</Link>
         {tradeLc ? (
           <span>
             <Link to="/" hash="sample-band" className="link">Get the free weekly sample</Link>
@@ -449,9 +462,11 @@ export function noOpenBidsText(countyName: string, trade?: string): string {
 export function StatewideEmailPanel({
   tradeLc,
   stateName = "Florida",
+  signupSearch,
 }: {
   tradeLc: string;
   stateName?: string;
+  signupSearch?: { state: string; county?: string; trade?: string };
 }) {
   return (
     <section className="card mt-8 p-6" aria-labelledby="email-panel">
@@ -463,7 +478,12 @@ export function StatewideEmailPanel({
         pick one county or a region.
       </p>
       <div className="mt-4 flex flex-wrap gap-3">
-        <Link to="/pricing/" className="btn-primary">See plans</Link>
+        {signupSearch ? (
+          <Link to="/signup/" search={signupSearch} reloadDocument className="btn-primary">
+            Get bid alerts
+          </Link>
+        ) : null}
+        <Link to="/pricing/" className={signupSearch ? "btn-outline" : "btn-primary"}>See plans</Link>
         <span>
           <Link to="/" hash="sample-band" className="link">Get the free weekly sample</Link>
           <SampleConditions />

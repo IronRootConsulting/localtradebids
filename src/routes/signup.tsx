@@ -9,7 +9,9 @@ type SignupSearch = {
   plan?: string;
   state?: string;
   area?: string;
+  county?: string;
   trades?: string;
+  trade?: string;
 };
 
 export const Route = createFileRoute("/signup")({
@@ -19,11 +21,15 @@ export const Route = createFileRoute("/signup")({
     const plan = str("plan");
     const state = str("state");
     const area = str("area");
+    const county = str("county");
     const trades = str("trades");
+    const trade = str("trade");
     if (plan) out.plan = plan;
     if (state) out.state = state;
     if (area) out.area = area;
+    if (county) out.county = county;
     if (trades) out.trades = trades;
+    if (trade) out.trade = trade;
     return out;
   },
   head: () => {

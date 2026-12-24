@@ -137,6 +137,23 @@ describe("PreferencesForm resume prefill", () => {
     expect(document.querySelector('[name="delivery"]')).toBeNull();
   });
 
+  it("pre-selects listing-page state, county, and trade from ?state=&county=&trade=", () => {
+    render(
+      <PreferencesForm
+        initialSearch={{
+          state: "georgia",
+          county: "fulton",
+          trade: "roofing",
+        }}
+      />,
+    );
+    expect((screen.getByLabelText("State") as HTMLSelectElement).value).toBe("GA");
+    expect(isChecked(screen.getByRole("radio", { name: "County, one county, $39/mo" }))).toBe(true);
+    expect((screen.getByLabelText("County") as HTMLSelectElement).value).toBe("fulton");
+    expect(isChecked(screen.getByRole("checkbox", { name: "Roofing" }))).toBe(true);
+    expect(isChecked(screen.getByRole("checkbox", { name: "Electrical" }))).toBe(false);
+  });
+
   it("never fills name, business, or email from the URL", () => {
     render(
       <PreferencesForm

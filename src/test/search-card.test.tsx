@@ -1,0 +1,91 @@
+/** @vitest-environment jsdom */
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { liveListingStates } from "@/data/listingStates";
+import { formatNameList } from "@/lib/listingSignup";
+
+const navigate = vi.fn();
+
+vi.mock("@tanstack/react-router", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@tanstack/react-router")>();
+  return {
+    ...actual,
+    Link: ({
+      to,
+      children,
+      className,
+    }: {
+      to: string;
+      children: React.ReactNode;
+      className?: string;
+    }) => (
+      <a href={typeof to === "string" ? to : "/"} className={className}>
+        {children}
+      </a>
+    ),
+    useNavigate: () => navigate,
+  };
+});
+
+import { SearchCard } from "@/routes/index";
+
+afterEach(() => {
+  cleanup();
+  navigate.mockReset();
+});
+
+describe("homepage SearchCard multi-state picker", () => {
+  it("lists every live state and defaults to Florida when it is live", () => {
+    render(<SearchCard />);
+    const select = screen.getByLabelText("State") as HTMLSelectElement;
+    const live = liveListingStates();
+    expect([...select.options].map((o) => o.value)).toEqual(live.map((s) => s.slug));
+    expect(select.value).toBe(live.find((s) => s.slug === "florida")?.slug ?? live[0]?.slug);
+    expect(screen.getByPlaceholderText(/Type a Florida county/)).toBeTruthy();
+    expect(
+      screen.getByText(new RegExp(`Search counties in ${formatNameList(live.map((s) => s.name))}`)),
+    ).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Join the waitlist" }).getAttribute("href")).toBe(
+      "/coming-soon/",
+    );
+  });
+
+  it("switches the county list with the selected state and clears the county field", () => {
+    render(<SearchCard />);
+    const county = screen.getByPlaceholderText(/Type a Florida county/) as HTMLInputElement;
+    fireEvent.change(county, { target: { value: "Collier" } });
+    expect(county.value).toBe("Collier");
+
+    fireEvent.change(screen.getByLabelText("State"), { target: { value: "georgia" } });
+    const next = screen.getByPlaceholderText(/Type a Georgia county/) as HTMLInputElement;
+    expect(next.value).toBe("");
+    const options = [...document.querySelectorAll("#county-list option")].map(
+      (o) => (o as HTMLOptionElement).value,
+    );
+    expect(options).toContain("Fulton");
+    expect(options).not.toContain("Collier");
+  });
+
+  it("navigates to the selected state's county page", () => {
+    render(<SearchCard />);
+    fireEvent.change(screen.getByLabelText("State"), { target: { value: "georgia" } });
+    fireEvent.change(screen.getByPlaceholderText(/Type a Georgia county/), {
+      target: { value: "Fulton" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    expect(navigate).toHaveBeenCalledWith({
+      to: "/$state/$county/",
+      params: { state: "georgia", county: "fulton" },
+    });
+  });
+
+  it("points unpublished states at the waitlist instead of rejecting live states", () => {
+    render(<SearchCard />);
+    fireEvent.change(screen.getByPlaceholderText(/Type a Florida county/), {
+      target: { value: "Tennessee" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    expect(screen.getByText(/We currently list bids in/)).toBeTruthy();
+    expect(navigate).not.toHaveBeenCalled();
+  });
+});
