@@ -2,8 +2,17 @@ import {
   FLORIDA_COUNTIES, PUBLIC_PAGES, REGIONS, STATES, TRADES,
   type Bid, type PublicPage, type PublicRow, type Region,
 } from "./ltb";
+import {
+  countiesForStateSlug,
+  HOME_STATE_SLUG,
+  isHomeState,
+  isListingStateSlug,
+  LISTING_STATE_SLUGS,
+  stateTradePath,
+} from "./listingStates";
 
-export const getCounty = (slug: string) => FLORIDA_COUNTIES.find((c) => c.slug === slug);
+export const getCounty = (slug: string, stateSlug: string = HOME_STATE_SLUG) =>
+  countiesForStateSlug(stateSlug).find((c) => c.slug === slug);
 export const getTrade = (slug: string) => TRADES.find((t) => t.slug === slug);
 export const getState = (slug: string) => STATES.find((s) => s.slug === slug);
 export const countyLabel = (name: string) => `${name} County`;
@@ -52,7 +61,7 @@ export type PageSample = {
   statewideRows: Bid[];
   /**
    * Bids inside openCount with no county listed ("Federal, location not listed" or
-   * "Florida (county not listed)", SAM.gov badge Option A). Only home and statewide
+   * "<State> (county not listed)", SAM.gov badge Option A). Only home and statewide
    * trade pages have them; always 0 on county and county+trade pages.
    */
   unlistedCount: number;
@@ -61,24 +70,63 @@ export type PageSample = {
 };
 
 export const HOME_PAGE_KEY = "home";
-export const countyPageKey = (countySlug: string) => countySlug;
-export const tradePageKey = (tradeSlug: string) => tradeSlug;
-export const countyTradePageKey = (countySlug: string, tradeSlug: string) =>
-  `${countySlug}/${tradeSlug}`;
+
+/** Florida home stays keyed "home"; other state homes use the state slug. */
+export const stateHomePageKey = (stateSlug: string = HOME_STATE_SLUG) =>
+  isHomeState(stateSlug) ? HOME_PAGE_KEY : stateSlug;
+
+export const countyPageKey = (countySlug: string, stateSlug: string = HOME_STATE_SLUG) =>
+  isHomeState(stateSlug) ? countySlug : `${stateSlug}/${countySlug}`;
+
+export const tradePageKey = (tradeSlug: string, stateSlug: string = HOME_STATE_SLUG) =>
+  isHomeState(stateSlug) ? tradeSlug : `${stateSlug}/${tradeSlug}`;
+
+export const countyTradePageKey = (
+  countySlug: string,
+  tradeSlug: string,
+  stateSlug: string = HOME_STATE_SLUG,
+) =>
+  isHomeState(stateSlug)
+    ? `${countySlug}/${tradeSlug}`
+    : `${stateSlug}/${countySlug}/${tradeSlug}`;
+
+const TRADE_SLUGS = new Set(TRADES.map((t) => t.slug));
 
 export function pageTypeOf(pageKey: string): PageType {
   if (pageKey === HOME_PAGE_KEY) return "home";
-  if (pageKey.includes("/")) return "county_trade";
-  return TRADES.some((t) => t.slug === pageKey) ? "trade" : "county";
+  if (isListingStateSlug(pageKey) && !isHomeState(pageKey)) return "home";
+  const parts = pageKey.split("/");
+  if (parts.length === 1) {
+    return TRADE_SLUGS.has(pageKey) ? "trade" : "county";
+  }
+  if (parts.length === 2) {
+    const [first, second] = parts;
+    if (first && isListingStateSlug(first) && !isHomeState(first)) {
+      return second && TRADE_SLUGS.has(second) ? "trade" : "county";
+    }
+    return "county_trade";
+  }
+  return "county_trade";
 }
 
 export const hasPublicPage = (pageKey: string) =>
   Object.prototype.hasOwnProperty.call(PUBLIC_PAGES, pageKey);
 
+function countyByName(name: string) {
+  const florida = FLORIDA_COUNTIES.find((x) => x.name === name);
+  if (florida) return florida;
+  for (const stateSlug of LISTING_STATE_SLUGS) {
+    if (isHomeState(stateSlug)) continue;
+    const hit = countiesForStateSlug(stateSlug).find((x) => x.name === name);
+    if (hit) return hit;
+  }
+  return undefined;
+}
+
 export function rowToBid(r: PublicRow): Bid {
   const [title, agency, county, trade, due, url, id] = r;
   const iso = /^\d{4}-\d{2}-\d{2}$/.test(due) ? due : "";
-  const c = FLORIDA_COUNTIES.find((x) => x.name === county);
+  const c = countyByName(county);
   return {
     id,
     title,
@@ -129,17 +177,18 @@ export function getPageSample(pageKey: string): PageSample {
   return pageSampleFromTuple(page);
 }
 
-export const countiesWithBids = () =>
-  FLORIDA_COUNTIES.filter((c) => hasPublicPage(countyPageKey(c.slug)));
+export const countiesWithBids = (stateSlug: string = HOME_STATE_SLUG) =>
+  countiesForStateSlug(stateSlug).filter((c) => hasPublicPage(countyPageKey(c.slug, stateSlug)));
 
-export const tradesWithBidsIn = (countySlug: string) =>
-  TRADES.filter((t) => hasPublicPage(countyTradePageKey(countySlug, t.slug)));
+export const tradesWithBidsIn = (countySlug: string, stateSlug: string = HOME_STATE_SLUG) =>
+  TRADES.filter((t) => hasPublicPage(countyTradePageKey(countySlug, t.slug, stateSlug)));
 
-export const tradesWithStatewideBids = () =>
-  TRADES.filter((t) => hasPublicPage(tradePageKey(t.slug)));
+export const tradesWithStatewideBids = (stateSlug: string = HOME_STATE_SLUG) =>
+  TRADES.filter((t) => hasPublicPage(tradePageKey(t.slug, stateSlug)));
 
-/** Path for a statewide trade page, served by /florida/trade/$trade. */
-export const statewideTradePath = (tradeSlug: string) => `/florida/trade/${tradeSlug}`;
+/** Path for a statewide trade page, served by /$state/trade/$trade. */
+export const statewideTradePath = (tradeSlug: string, stateSlug: string = HOME_STATE_SLUG) =>
+  stateTradePath(stateSlug, tradeSlug);
 
 export const statewideTradeParams = (tradeSlug: string) =>
   ({ county: "trade", trade: tradeSlug }) as const;
@@ -171,12 +220,18 @@ export const countiesInRegion = (region: Region) =>
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
 /** Up to 4 other counties in the same region with a public page (for a trade if given). */
-export function nearbyCounties(countySlug: string, tradeSlug?: string, limit = 4) {
+export function nearbyCounties(
+  countySlug: string,
+  tradeSlug?: string,
+  limit = 4,
+  stateSlug: string = HOME_STATE_SLUG,
+) {
+  if (!isHomeState(stateSlug)) return [];
   const region = regionForCounty(countySlug);
   if (!region) return [];
   const others = region.countySlugs.filter((s) => s !== countySlug);
   const withBids = others.filter((s) =>
-    hasPublicPage(tradeSlug ? countyTradePageKey(s, tradeSlug) : countyPageKey(s)),
+    hasPublicPage(tradeSlug ? countyTradePageKey(s, tradeSlug, stateSlug) : countyPageKey(s, stateSlug)),
   );
   return withBids
     .slice(0, limit)

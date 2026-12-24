@@ -1,0 +1,440 @@
+import { Link, notFound } from "@tanstack/react-router";
+import { PUBLIC_PAGES_AS_OF, TRADES, type County, type State, type Trade } from "@/data/ltb";
+import {
+  countyPageKey,
+  countyTradePageKey,
+  formatUpdated,
+  getCounty,
+  getPageSample,
+  getTrade,
+  nearbyCounties,
+  regionForCounty,
+  tradePageKey,
+  tradesWithBidsIn,
+  type PageSample,
+} from "@/data/helpers";
+import {
+  countiesForStateSlug,
+  countyPath,
+  countyTradePath,
+  getListingState,
+  isHomeState,
+  isLiveListingState,
+  statePath,
+  stateTradePath,
+} from "@/data/listingStates";
+import {
+  breadcrumbLd,
+  countyMeta,
+  countyTitle,
+  countyTradeMeta,
+  countyTradeTitle,
+  pageHead,
+  statewideTradeMeta,
+  statewideTradeTitle,
+} from "@/lib/seo";
+import {
+  BidTable,
+  Breadcrumbs,
+  CountLine,
+  EmailPanel,
+  LISTINGS_CAPTION,
+  MoreForSubscribers,
+  NoOpenBids,
+  PageIntro,
+  SectionedBidTables,
+  StatewideEmailPanel,
+} from "@/components/site/ui";
+
+export function requireLiveListingState(stateSlug: string): State {
+  const state = getListingState(stateSlug);
+  if (!state || !isLiveListingState(stateSlug)) throw notFound();
+  return state;
+}
+
+function StateCrumb({ state }: { state: State }) {
+  return (
+    <Link to="/$state/" params={{ state: state.slug }} className="link">
+      {state.name}
+    </Link>
+  );
+}
+
+export function stateIndexHead(stateSlug: string) {
+  const state = getListingState(stateSlug);
+  if (!state || !isLiveListingState(stateSlug)) {
+    return pageHead({ title: "Not found", description: "", path: "/", noindex: true });
+  }
+  const path = statePath(state.slug);
+  return pageHead({
+    title: `${state.name} Government Bids | LocalTradeBids`,
+    description:
+      `Public construction and property-services bids from government agencies in ${state.name}, listed by county and trade, with links to the official notice.`,
+    path,
+    jsonLd: [breadcrumbLd([{ name: "Home", path: "/" }, { name: state.name, path }])],
+  });
+}
+
+export function StateIndexPage({ stateSlug }: { stateSlug: string }) {
+  const state = requireLiveListingState(stateSlug);
+  const counties = countiesForStateSlug(state.slug);
+  return (
+    <>
+      <Breadcrumbs
+        items={[
+          { name: "Home", to: <Link to="/" className="link">Home</Link> },
+          { name: state.name },
+        ]}
+      />
+      <PageIntro title={`Government bids in ${state.name}`}>
+        Browse by county or trade. Each listing links to the official notice.
+      </PageIntro>
+      <section className="mt-8" aria-labelledby="trades">
+        <h2 id="trades" className="text-xl font-bold text-brand">By trade</h2>
+        <ul className="mt-3 flex flex-wrap gap-3">
+          {TRADES.map((t) => (
+            <li key={t.slug}>
+              <Link
+                to="/$state/trade/$trade/"
+                params={{ state: state.slug, trade: t.slug }}
+                className="link"
+              >
+                {t.name} bids across {state.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="mt-10" aria-labelledby="counties">
+        <h2 id="counties" className="text-xl font-bold text-brand">By county</h2>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2 md:grid-cols-3">
+          {counties.map((c) => (
+            <li key={c.slug}>
+              <Link
+                to="/$state/$county/"
+                params={{ state: state.slug, county: c.slug }}
+                className="link"
+              >
+                {c.name} County
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+}
+
+export function loadCountyPage(stateSlug: string, countySlug: string) {
+  const state = requireLiveListingState(stateSlug);
+  const county = getCounty(countySlug, state.slug);
+  if (!county) throw notFound();
+  const sample = getPageSample(countyPageKey(county.slug, state.slug));
+  return { state, county, sample };
+}
+
+export function countyPageHead(
+  loaderData: ReturnType<typeof loadCountyPage> | undefined,
+  stateSlug: string,
+) {
+  if (!loaderData) {
+    return pageHead({ title: "Not found", description: "", path: statePath(stateSlug), noindex: true });
+  }
+  const { state, county, sample } = loaderData;
+  const path = countyPath(state.slug, county.slug);
+  return pageHead({
+    title: countyTitle(county.name, state.code),
+    description: countyMeta(county.name, sample.statewideCount > 0, state.code),
+    path,
+    noindex: sample.openCount === 0,
+    jsonLd: [
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: state.name, path: statePath(state.slug) },
+        { name: `${county.name} County`, path },
+      ]),
+    ],
+  });
+}
+
+function RegionLine({
+  stateSlug,
+  countyName,
+  countySlug,
+}: {
+  stateSlug: string;
+  countyName: string;
+  countySlug: string;
+}) {
+  if (!isHomeState(stateSlug)) return null;
+  const region = regionForCounty(countySlug);
+  if (!region) return null;
+  return (
+    <p className="mt-3 text-slate">
+      {countyName} is part of the {region.name} region.{" "}
+      <Link to="/how-it-works/" hash="coverage" className="link">See region coverage</Link>
+    </p>
+  );
+}
+
+export function CountyIndexPage({
+  state,
+  county,
+  sample,
+}: {
+  state: State;
+  county: County;
+  sample: PageSample;
+}) {
+  const updated = formatUpdated(PUBLIC_PAGES_AS_OF);
+  return (
+    <>
+      <Breadcrumbs
+        items={[
+          { name: "Home", to: <Link to="/" className="link">Home</Link> },
+          { name: state.name, to: <StateCrumb state={state} /> },
+          { name: `${county.name} County` },
+        ]}
+      />
+      <h1 className="text-3xl font-bold tracking-tight text-brand">
+        Government bids {sample.statewideCount > 0 ? "for" : "in"} {county.name} County, {state.name}
+      </h1>
+      <p className="mt-3 max-w-3xl text-slate">
+        {sample.statewideCount > 0
+          ? `Public bid postings from agencies in ${county.name} County, plus statewide bids, sorted by trade. Statewide bids are labeled.`
+          : `Public bid postings from agencies in ${county.name} County, sorted by trade.`}{" "}
+        Each one links to the official notice.
+      </p>
+      <CountLine count={sample.openCount} updated={updated} statewide={sample.statewideCount} />
+      <RegionLine stateSlug={state.slug} countyName={county.name} countySlug={county.slug} />
+      <p className="mt-4 text-sm font-medium text-ink">Show bids for:</p>
+      <ul className="mt-2 flex flex-wrap gap-3">
+        <li><span className="font-semibold">All trades</span></li>
+        {tradesWithBidsIn(county.slug, state.slug).map((t) => (
+          <li key={t.slug}>
+            <Link
+              to="/$state/$county/$trade/"
+              params={{ state: state.slug, county: county.slug, trade: t.slug }}
+              className="link"
+            >
+              {(t.slug === "commercial-general-contracting" ? t.shortName : t.name) +
+                " bids in " +
+                county.name +
+                " County"}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {sample.openCount === 0 ? (
+        <NoOpenBids countyName={county.name} />
+      ) : (
+        <div className="mt-6">
+          <SectionedBidTables localRows={sample.localRows} statewideRows={sample.statewideRows} cols="county" />
+          <MoreForSubscribers more={sample.moreCount} />
+        </div>
+      )}
+      <EmailPanel countyName={county.name} />
+    </>
+  );
+}
+
+export function loadStatewideTradePage(stateSlug: string, tradeSlug: string) {
+  const state = requireLiveListingState(stateSlug);
+  const trade = getTrade(tradeSlug);
+  if (!trade) throw notFound();
+  return { state, trade, sample: getPageSample(tradePageKey(trade.slug, state.slug)) };
+}
+
+export function statewideTradeHead(
+  loaderData: ReturnType<typeof loadStatewideTradePage> | undefined,
+  stateSlug: string,
+) {
+  if (!loaderData) {
+    return pageHead({
+      title: "Not found",
+      description: "",
+      path: statePath(stateSlug),
+      noindex: true,
+    });
+  }
+  const { state, trade, sample } = loaderData;
+  const path = stateTradePath(state.slug, trade.slug);
+  return pageHead({
+    title: statewideTradeTitle(trade, state.name),
+    description: statewideTradeMeta(trade, state.name),
+    path,
+    noindex: sample.openCount === 0,
+    jsonLd: [
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: state.name, path: statePath(state.slug) },
+        { name: trade.name, path },
+      ]),
+    ],
+  });
+}
+
+export function StatewideTradeView({
+  state,
+  trade,
+  sample,
+}: {
+  state: State;
+  trade: Trade;
+  sample: PageSample;
+}) {
+  const updated = formatUpdated(PUBLIC_PAGES_AS_OF);
+  return (
+    <>
+      <Breadcrumbs
+        items={[
+          { name: "Home", to: <Link to="/" className="link">Home</Link> },
+          { name: state.name, to: <StateCrumb state={state} /> },
+          { name: trade.name },
+        ]}
+      />
+      <h1 className="text-3xl font-bold tracking-tight text-brand">
+        {trade.name} bids across {state.name}
+      </h1>
+      <p className="mt-3 max-w-3xl text-slate">
+        Public {trade.lc} bids from government agencies in {state.name}, listed by county.
+      </p>
+      <p className="mt-2 text-slate">{trade.scope}</p>
+      <CountLine count={sample.openCount} updated={updated} qualifier={trade.lc} />
+      {sample.openCount > 0 ? (
+        <div className="mt-6">
+          <BidTable bids={sample.rows} cols="home" caption={LISTINGS_CAPTION} />
+          <MoreForSubscribers more={sample.moreCount} />
+        </div>
+      ) : null}
+      <StatewideEmailPanel tradeLc={trade.lc} stateName={state.name} />
+    </>
+  );
+}
+
+export function loadCountyTradePage(stateSlug: string, countySlug: string, tradeSlug: string) {
+  const state = requireLiveListingState(stateSlug);
+  const trade = getTrade(tradeSlug);
+  if (!trade) throw notFound();
+  const county = getCounty(countySlug, state.slug);
+  if (!county) throw notFound();
+  return {
+    state,
+    county,
+    trade,
+    sample: getPageSample(countyTradePageKey(county.slug, trade.slug, state.slug)),
+  };
+}
+
+export function countyTradeHead(
+  loaderData: ReturnType<typeof loadCountyTradePage> | undefined,
+  stateSlug: string,
+) {
+  if (!loaderData) {
+    return pageHead({ title: "Not found", description: "", path: statePath(stateSlug), noindex: true });
+  }
+  const { state, county, trade, sample } = loaderData;
+  const path = countyTradePath(state.slug, county.slug, trade.slug);
+  return pageHead({
+    title: countyTradeTitle(trade, county.name, state.code),
+    description: countyTradeMeta(trade, county.name, sample.statewideCount > 0, state.code),
+    path,
+    noindex: sample.openCount === 0,
+    jsonLd: [
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: state.name, path: statePath(state.slug) },
+        { name: `${county.name} County`, path: countyPath(state.slug, county.slug) },
+        { name: trade.name, path },
+      ]),
+    ],
+  });
+}
+
+export function CountyTradeView({
+  state,
+  county,
+  trade,
+  sample,
+}: {
+  state: State;
+  county: County;
+  trade: Trade;
+  sample: PageSample;
+}) {
+  const updated = formatUpdated(PUBLIC_PAGES_AS_OF);
+  return (
+    <>
+      <Breadcrumbs
+        items={[
+          { name: "Home", to: <Link to="/" className="link">Home</Link> },
+          { name: state.name, to: <StateCrumb state={state} /> },
+          {
+            name: `${county.name} County`,
+            to: (
+              <Link
+                to="/$state/$county/"
+                params={{ state: state.slug, county: county.slug }}
+                className="link"
+              >
+                {county.name} County
+              </Link>
+            ),
+          },
+          { name: trade.name },
+        ]}
+      />
+      <h1 className="text-3xl font-bold tracking-tight text-brand">
+        {trade.name} bids {sample.statewideCount > 0 ? "for" : "in"} {county.name} County, {state.name}
+      </h1>
+      <p className="mt-3 max-w-3xl text-slate">
+        {sample.statewideCount > 0
+          ? `Public ${trade.lc} bids from government agencies in ${county.name} County, plus statewide ${trade.lc} bids, labeled Statewide.`
+          : `Public ${trade.lc} bids from government agencies in ${county.name} County.`}{" "}
+        We list the facts and link to the agency's notice.
+      </p>
+      <p className="mt-2 text-slate">{trade.scope}</p>
+      <CountLine count={sample.openCount} updated={updated} qualifier={trade.lc} statewide={sample.statewideCount} />
+      {sample.openCount === 0 ? (
+        <NoOpenBids countyName={county.name} tradeName={trade.lc} />
+      ) : (
+        <div className="mt-6">
+          <SectionedBidTables localRows={sample.localRows} statewideRows={sample.statewideRows} cols="trade" />
+          <MoreForSubscribers more={sample.moreCount} />
+        </div>
+      )}
+      <EmailPanel countyName={county.name} tradeLc={trade.lc} />
+      <NearbyTradeLinks stateSlug={state.slug} countySlug={county.slug} trade={trade} />
+    </>
+  );
+}
+
+function NearbyTradeLinks({
+  stateSlug,
+  countySlug,
+  trade,
+}: {
+  stateSlug: string;
+  countySlug: string;
+  trade: Trade;
+}) {
+  const nearby = nearbyCounties(countySlug, trade.slug, 4, stateSlug);
+  if (nearby.length === 0) return null;
+  return (
+    <p className="mt-6 text-slate">
+      {trade.name} bids in{" "}
+      {nearby.map((c, i) => (
+        <span key={c.slug}>
+          {i > 0 ? ", " : ""}
+          <Link
+            to="/$state/$county/$trade/"
+            params={{ state: stateSlug, county: c.slug, trade: trade.slug }}
+            className="link"
+          >
+            {c.name} County
+          </Link>
+        </span>
+      ))}
+    </p>
+  );
+}

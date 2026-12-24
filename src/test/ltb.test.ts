@@ -800,8 +800,8 @@ describe("LTB copy v5.3 + Home export record", () => {
 
 describe("LTB copy v5.4", () => {
   const home = readFileSync(new URL("../routes/index.tsx", import.meta.url), "utf8");
-  const county = readFileSync(new URL("../routes/florida.$county.index.tsx", import.meta.url), "utf8");
-  const trade = readFileSync(new URL("../routes/florida.$county.$trade.tsx", import.meta.url), "utf8");
+  const county = readFileSync(new URL("../components/site/listingPages.tsx", import.meta.url), "utf8");
+  const trade = county;
 
   it("Home shows no open count; the more line is its only number", () => {
     expect(home).not.toMatch(/CountLine|countLineText|openCount/);
@@ -816,8 +816,8 @@ describe("LTB copy v5.4", () => {
 
   it("same more line on Home, county, county+trade and statewide trade", () => {
     expect(home.match(/<MoreForSubscribers more=\{sample\.moreCount\} \/>/g)).toHaveLength(1);
-    expect(county.match(/<MoreForSubscribers more=\{sample\.moreCount\} \/>/g)).toHaveLength(1);
-    expect(trade.match(/<MoreForSubscribers more=\{sample\.moreCount\} \/>/g)).toHaveLength(2);
+    expect(county.match(/<MoreForSubscribers more=\{sample\.moreCount\} \/>/g)).toHaveLength(3);
+    expect(trade.match(/<MoreForSubscribers more=\{sample\.moreCount\} \/>/g)).toHaveLength(3);
     expect(moreForSubscribersText(4)).toBe("+4 more open bids for subscribers.");
     for (const k of Object.keys(PUBLIC_PAGES)) {
       const n = getPageSample(k).moreCount;

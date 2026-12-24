@@ -18,7 +18,7 @@ export const FOOTER_COPYRIGHT =
 const NAV = [
   { to: "/how-it-works/", label: "How it works" },
   { to: "/pricing/", label: "Pricing" },
-  { to: "/florida/", label: "Florida" },
+  { to: "/$state/", params: { state: "florida" }, label: "Florida" },
   { to: "/faq/", label: "FAQ" },
 ] as const;
 
@@ -44,8 +44,9 @@ export function Header() {
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {NAV.map((n) => (
             <Link
-              key={n.to}
+              key={n.label}
               to={n.to}
+              {...("params" in n ? { params: n.params } : {})}
               className="nav-link"
               activeProps={{ "aria-current": "page" }}
             >
@@ -72,7 +73,14 @@ export function Header() {
             }}
           >
             {NAV.map((n) => (
-              <Link key={n.to} to={n.to} className="nav-link block">{n.label}</Link>
+              <Link
+                key={n.label}
+                to={n.to}
+                {...("params" in n ? { params: n.params } : {})}
+                className="nav-link block"
+              >
+                {n.label}
+              </Link>
             ))}
             <Link to="/signup/" reloadDocument className="btn-primary mt-2 w-full">Get bid alerts</Link>
           </nav>

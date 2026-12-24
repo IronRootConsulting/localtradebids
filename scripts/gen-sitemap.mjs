@@ -8,7 +8,7 @@
 //     for that file (dir/index.html -> https://localtradebids.com/dir/), so no loc 301s;
 //   - noindex pages (zero-bid county+trade pages, /manage/, /thank-you/, 404) are left out.
 // lastmod = PUBLIC_PAGES_AS_OF from src/data/ltb.ts (the data export date) for the
-// data-driven pages (home and everything under /florida/). Static pages (pricing, faq,
+// data-driven pages (home and everything under a live listing state). Static pages (pricing, faq,
 // legal, ...) carry no lastmod, since the export date says nothing about them.
 // Nothing here is committed: sitemap.xml exists only in the build output, so the weekday
 // data refresh (which changes only src/data/ltb.ts) regenerates it on every deploy.
@@ -69,16 +69,28 @@ export function readDataAsOf(ltbTsPath) {
   return m[1];
 }
 
-export function isDataPage(loc) {
-  return loc === SITE_URL + "/" || loc.startsWith(SITE_URL + "/florida/");
+export function liveListingStateSlugs(ltbTsPath) {
+  const src = readFileSync(ltbTsPath, "utf8");
+  const block = src.match(/export const STATES: State\[\] = \[([\s\S]*?)\];/);
+  if (!block) throw new Error(`STATES not found in ${ltbTsPath}`);
+  const slugs = [];
+  for (const m of block[1].matchAll(/\{\s*slug:\s*"([^"]+)"[^}]*live:\s*(true|false)\s*\}/g)) {
+    if (m[2] === "true") slugs.push(m[1]);
+  }
+  return slugs;
+}
+
+export function isDataPage(loc, liveSlugs = ["florida"]) {
+  if (loc === SITE_URL + "/") return true;
+  return liveSlugs.some((slug) => loc.startsWith(SITE_URL + "/" + slug + "/"));
 }
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-export function buildSitemapXml(locs, dataAsOf) {
+export function buildSitemapXml(locs, dataAsOf, liveSlugs = ["florida"]) {
   const lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
   for (const loc of locs) {
-    const lm = isDataPage(loc) ? `<lastmod>${dataAsOf}</lastmod>` : "";
+    const lm = isDataPage(loc, liveSlugs) ? `<lastmod>${dataAsOf}</lastmod>` : "";
     lines.push(`  <url><loc>${esc(loc)}</loc>${lm}</url>`);
   }
   lines.push("</urlset>", "");
@@ -106,10 +118,11 @@ function main() {
   for (const l of locs) if (!l.startsWith(SITE_URL + "/") || !l.endsWith("/")) fail(`bad loc ${l}`);
   if (locs.length > 50000) fail("more than 50,000 URLs; split into a sitemap index");
   const dataAsOf = readDataAsOf(ltbTs);
-  writeFileSync(join(outDir, "sitemap.xml"), buildSitemapXml(locs, dataAsOf));
+  const liveSlugs = liveListingStateSlugs(ltbTs);
+  writeFileSync(join(outDir, "sitemap.xml"), buildSitemapXml(locs, dataAsOf, liveSlugs));
   const skipped = pages.filter((p) => !p.indexable).map((p) => p.served.slice(SITE_URL.length));
   console.log(
-    `gen-sitemap: ${locs.length} URLs (lastmod ${dataAsOf} on ${locs.filter(isDataPage).length} data pages); ` +
+    `gen-sitemap: ${locs.length} URLs (lastmod ${dataAsOf} on ${locs.filter((l) => isDataPage(l, liveSlugs)).length} data pages); ` +
       `${skipped.length} noindex pages left out: ${skipped.join(" ")}`,
   );
 }

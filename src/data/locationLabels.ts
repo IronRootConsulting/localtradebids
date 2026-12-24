@@ -16,8 +16,13 @@ export const FEDERAL_LOCATION_NOT_LISTED = "Federal, location not listed";
 export const COUNTY_NOT_LISTED = "Florida (county not listed)";
 export const UNLISTED_LABELS: readonly string[] = [COUNTY_NOT_LISTED, FEDERAL_LOCATION_NOT_LISTED];
 
+const COUNTY_NOT_LISTED_RE = /^.+ \(county not listed\)$/;
+
 export const isStatewideLabel = (county: string) => (county || "").trim() === STATEWIDE_LABEL;
-export const isUnlistedLabel = (county: string) => UNLISTED_LABELS.includes((county || "").trim());
+export const isUnlistedLabel = (county: string) => {
+  const label = (county || "").trim();
+  return UNLISTED_LABELS.includes(label) || COUNTY_NOT_LISTED_RE.test(label);
+};
 
 /** Badge next to a bid title where there is no County column: the label, or "" for a county-local bid. */
 export const locationBadge = (county: string) =>
