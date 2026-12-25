@@ -471,8 +471,8 @@ export const REGIONS: Region[] = [
 
 // BEGIN PUBLIC PAGE INDEX (generated)
 // Source: precision:~/ltb/data/out/site/ltb_public_pages.json
-// sha256 883904730818ada2b150f69fdba51c5124e78b208ed550583c167162084bcc31; as_of 2026-12-25; generated_at 2026-12-25T02:00:47-05:00
-// 1876 pages, 3350 rows. Full bid tuples live in src/data/states/<slug>.json.
+// sha256 6a3c6673cb2e5d158cd5de2eb37e00aa7667f09645a21d409254e2a8997cf58c; as_of 2026-12-25; generated_at 2026-12-25T04:39:37-05:00
+// 1986 pages, 3475 rows. Full bid tuples live in src/data/states/<slug>.json.
 // Page key: county slug, trade slug, or county/trade. Missing key = 0 open bids.
 // Page: [open_count, shown_count, more_count, rows, statewide_count, local_count, local_shown(, statewide_shown, unlisted_count)]. Rows in Bede's order, never re-sorted.
 // rows = local_rows, then statewide_rows, then unlisted_rows; the last two elements are present only when the page has unlisted bids.
@@ -484,7 +484,7 @@ export type PublicPage = [number, number, number, PublicRow[], number, number, n
 export const PUBLIC_PAGES_AS_OF = "2026-12-25";
 
 /** Compact homepage sample (Florida "home" page). Full Florida bid pages load from florida.json. */
-export const HOME_PUBLIC_PAGE: PublicPage = [237,3,234,[["ITB-26-08-0-2027/AQ - Cutler Bay US-1 Beautification Project-Phase 1","Town of Cutler Bay","Miami-Dade","sitework-heavy-civil","2027-01-13","https://www.demandstar.com/app/agencies/florida/town-of-cutler-bay/procurement-opportunities/564f5510-1742-4f6b-b19f-167c9e9b1b15/#ITB-26-08-0-2027-AQ","e89819172721cd95"],["SS-SS 3211-0-2026/LB - International Code Council 2026 FL Building Code Books Purchase","Elkton Drainage District","St. Johns","commercial-general-contracting","2027-01-14","https://www.demandstar.com/app/agencies/florida/st-johns-county-purchasing-department/procurement-opportunities/5a5c8611-ac18-4c9a-9614-284ee7adaf43/#SS-SS-3211-0-2026-LB","9be8161d2ab5a8ab"],["Bid-Bid No. 2026-15-0-2026/MPG - City Hall Roof Replacement","Weston","Broward","roofing","2027-01-14","https://www.demandstar.com/app/agencies/florida/city-of-weston/procurement-opportunities/1cdfbdef-2b42-45d0-8f9a-c8fd68135cb8/#Bid-Bid-No.-2026-15-0-2026-MPG","d6da0e09a5fbac11"]],0,170,3,0,67];
+export const HOME_PUBLIC_PAGE: PublicPage = [236,3,233,[["ITB-26-08-0-2027/AQ - Cutler Bay US-1 Beautification Project-Phase 1","Town of Cutler Bay","Miami-Dade","sitework-heavy-civil","2027-01-13","https://www.demandstar.com/app/agencies/florida/town-of-cutler-bay/procurement-opportunities/564f5510-1742-4f6b-b19f-167c9e9b1b15/#ITB-26-08-0-2027-AQ","e89819172721cd95"],["SS-SS 3211-0-2026/LB - International Code Council 2026 FL Building Code Books Purchase","Elkton Drainage District","St. Johns","commercial-general-contracting","2027-01-14","https://www.demandstar.com/app/agencies/florida/st-johns-county-purchasing-department/procurement-opportunities/5a5c8611-ac18-4c9a-9614-284ee7adaf43/#SS-SS-3211-0-2026-LB","9be8161d2ab5a8ab"],["Bid-Bid No. 2026-15-0-2026/MPG - City Hall Roof Replacement","Weston","Broward","roofing","2027-01-14","https://www.demandstar.com/app/agencies/florida/city-of-weston/procurement-opportunities/1cdfbdef-2b42-45d0-8f9a-c8fd68135cb8/#Bid-Bid-No.-2026-15-0-2026-MPG","d6da0e09a5fbac11"]],0,171,3,0,65];
 
 export type StateSummary = {
   openBids: number;
@@ -496,9 +496,9 @@ export type StateSummary = {
 /** Lean per-state metadata for /, /states/, prerender, and navigation. No bid row arrays. */
 export const STATE_SUMMARIES: Record<string, StateSummary> = {
   "florida": {
-    "openBids": 237,
-    "countiesWithBids": 39,
-    "agencies": 77,
+    "openBids": 236,
+    "countiesWithBids": 38,
+    "agencies": 75,
     "pageKeys": [
       "alachua",
       "alachua/commercial-general-contracting",
@@ -647,9 +647,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "walton/landscaping",
       "walton/painting",
       "walton/roofing",
-      "walton/sitework-heavy-civil",
-      "washington",
-      "washington/sitework-heavy-civil"
+      "walton/sitework-heavy-civil"
     ]
   },
   "georgia": {
@@ -1478,6 +1476,31 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "georgia/worth/electrical",
       "georgia/worth/landscaping",
       "georgia/worth/sitework-heavy-civil"
+    ]
+  },
+  "alabama": {
+    "openBids": 11,
+    "countiesWithBids": 7,
+    "agencies": 7,
+    "pageKeys": [
+      "alabama",
+      "alabama/coffee",
+      "alabama/coffee/commercial-general-contracting",
+      "alabama/commercial-general-contracting",
+      "alabama/elmore",
+      "alabama/elmore/sitework-heavy-civil",
+      "alabama/jefferson",
+      "alabama/jefferson/commercial-general-contracting",
+      "alabama/lee",
+      "alabama/lee/sitework-heavy-civil",
+      "alabama/montgomery",
+      "alabama/montgomery/plumbing-hvac",
+      "alabama/morgan",
+      "alabama/morgan/commercial-general-contracting",
+      "alabama/plumbing-hvac",
+      "alabama/sitework-heavy-civil",
+      "alabama/tuscaloosa",
+      "alabama/tuscaloosa/sitework-heavy-civil"
     ]
   },
   "south-carolina": {
@@ -2397,6 +2420,338 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "north-carolina/yancey/landscaping",
       "north-carolina/yancey/plumbing-hvac",
       "north-carolina/yancey/sitework-heavy-civil"
+    ]
+  },
+  "tennessee": {
+    "openBids": 18,
+    "countiesWithBids": 8,
+    "agencies": 9,
+    "pageKeys": [
+      "tennessee",
+      "tennessee/anderson",
+      "tennessee/anderson/electrical",
+      "tennessee/commercial-general-contracting",
+      "tennessee/electrical",
+      "tennessee/hamilton",
+      "tennessee/hamilton/sitework-heavy-civil",
+      "tennessee/knox",
+      "tennessee/knox/sitework-heavy-civil",
+      "tennessee/lawrence",
+      "tennessee/lawrence/sitework-heavy-civil",
+      "tennessee/maury",
+      "tennessee/maury/roofing",
+      "tennessee/roofing",
+      "tennessee/rutherford",
+      "tennessee/rutherford/sitework-heavy-civil",
+      "tennessee/sitework-heavy-civil",
+      "tennessee/trousdale",
+      "tennessee/trousdale/commercial-general-contracting",
+      "tennessee/williamson",
+      "tennessee/williamson/commercial-general-contracting",
+      "tennessee/williamson/sitework-heavy-civil"
+    ]
+  },
+  "mississippi": {
+    "openBids": 2,
+    "countiesWithBids": 2,
+    "agencies": 2,
+    "pageKeys": [
+      "mississippi",
+      "mississippi/harrison",
+      "mississippi/harrison/sitework-heavy-civil",
+      "mississippi/neshoba",
+      "mississippi/neshoba/sitework-heavy-civil",
+      "mississippi/sitework-heavy-civil"
+    ]
+  },
+  "delaware": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "maryland": {
+    "openBids": 6,
+    "countiesWithBids": 3,
+    "agencies": 3,
+    "pageKeys": [
+      "maryland",
+      "maryland/allegany",
+      "maryland/allegany/commercial-general-contracting",
+      "maryland/allegany/painting",
+      "maryland/allegany/sitework-heavy-civil",
+      "maryland/cecil",
+      "maryland/cecil/commercial-general-contracting",
+      "maryland/cecil/sitework-heavy-civil",
+      "maryland/commercial-general-contracting",
+      "maryland/painting",
+      "maryland/sitework-heavy-civil",
+      "maryland/wicomico",
+      "maryland/wicomico/commercial-general-contracting"
+    ]
+  },
+  "virginia": {
+    "openBids": 3,
+    "countiesWithBids": 3,
+    "agencies": 3,
+    "pageKeys": [
+      "virginia",
+      "virginia/commercial-general-contracting",
+      "virginia/electrical",
+      "virginia/emporia-city",
+      "virginia/emporia-city/sitework-heavy-civil",
+      "virginia/loudoun",
+      "virginia/loudoun/commercial-general-contracting",
+      "virginia/prince-william",
+      "virginia/prince-william/electrical",
+      "virginia/sitework-heavy-civil"
+    ]
+  },
+  "west-virginia": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "kentucky": {
+    "openBids": 2,
+    "countiesWithBids": 2,
+    "agencies": 2,
+    "pageKeys": [
+      "kentucky",
+      "kentucky/boyle",
+      "kentucky/boyle/commercial-general-contracting",
+      "kentucky/commercial-general-contracting",
+      "kentucky/woodford",
+      "kentucky/woodford/commercial-general-contracting"
+    ]
+  },
+  "arkansas": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "oklahoma": {
+    "openBids": 3,
+    "countiesWithBids": 2,
+    "agencies": 2,
+    "pageKeys": [
+      "oklahoma",
+      "oklahoma/grady",
+      "oklahoma/grady/plumbing-hvac",
+      "oklahoma/plumbing-hvac",
+      "oklahoma/sitework-heavy-civil",
+      "oklahoma/tulsa",
+      "oklahoma/tulsa/plumbing-hvac",
+      "oklahoma/tulsa/sitework-heavy-civil"
+    ]
+  },
+  "louisiana": {
+    "openBids": 1,
+    "countiesWithBids": 1,
+    "agencies": 1,
+    "pageKeys": [
+      "louisiana",
+      "louisiana/assumption-parish",
+      "louisiana/assumption-parish/sitework-heavy-civil",
+      "louisiana/sitework-heavy-civil"
+    ]
+  },
+  "missouri": {
+    "openBids": 5,
+    "countiesWithBids": 4,
+    "agencies": 4,
+    "pageKeys": [
+      "missouri",
+      "missouri/camden",
+      "missouri/camden/sitework-heavy-civil",
+      "missouri/commercial-general-contracting",
+      "missouri/electrical",
+      "missouri/jackson",
+      "missouri/jackson/commercial-general-contracting",
+      "missouri/newton",
+      "missouri/newton/commercial-general-contracting",
+      "missouri/newton/electrical",
+      "missouri/sitework-heavy-civil",
+      "missouri/stoddard",
+      "missouri/stoddard/sitework-heavy-civil"
+    ]
+  },
+  "alaska": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "arizona": {
+    "openBids": 3,
+    "countiesWithBids": 1,
+    "agencies": 1,
+    "pageKeys": [
+      "arizona",
+      "arizona/commercial-general-contracting",
+      "arizona/maricopa",
+      "arizona/maricopa/commercial-general-contracting",
+      "arizona/maricopa/sitework-heavy-civil",
+      "arizona/sitework-heavy-civil"
+    ]
+  },
+  "california": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "colorado": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "hawaii": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "iowa": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "idaho": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "indiana": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "kansas": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "maine": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "montana": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "north-dakota": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "nebraska": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "new-hampshire": {
+    "openBids": 2,
+    "countiesWithBids": 1,
+    "agencies": 1,
+    "pageKeys": [
+      "new-hampshire",
+      "new-hampshire/grafton",
+      "new-hampshire/grafton/sitework-heavy-civil",
+      "new-hampshire/sitework-heavy-civil"
+    ]
+  },
+  "new-mexico": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "nevada": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "oregon": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "south-dakota": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "texas": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "utah": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "vermont": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
+    ]
+  },
+  "washington": {
+    "openBids": 1,
+    "countiesWithBids": 0,
+    "agencies": 1,
+    "pageKeys": [
+      "washington",
+      "washington/sitework-heavy-civil"
+    ]
+  },
+  "wyoming": {
+    "openBids": 0,
+    "countiesWithBids": 0,
+    "agencies": 0,
+    "pageKeys": [
     ]
   }
 };
