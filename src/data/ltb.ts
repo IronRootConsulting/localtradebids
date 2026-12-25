@@ -471,8 +471,8 @@ export const REGIONS: Region[] = [
 
 // BEGIN PUBLIC PAGE INDEX (generated)
 // Source: precision:~/ltb/data/out/site/ltb_public_pages.json
-// sha256 a57d0e004d83d9a4e2d417a4aeff77ceb3e193430062d46d641e74817d34145a; as_of 2026-12-24; generated_at 2026-12-24T10:22:09-05:00
-// 1833 pages, 3271 rows. Full bid tuples live in src/data/states/<slug>.json.
+// sha256 b9eb46f9f8de0f54120bb1f2255ea83ddecb31942cd3d50845a50da652af8607; as_of 2026-12-24; generated_at 2026-12-24T19:14:04-05:00
+// 1832 pages, 3272 rows. Full bid tuples live in src/data/states/<slug>.json.
 // Page key: county slug, trade slug, or county/trade. Missing key = 0 open bids.
 // Page: [open_count, shown_count, more_count, rows, statewide_count, local_count, local_shown(, statewide_shown, unlisted_count)]. Rows in Bede's order, never re-sorted.
 // rows = local_rows, then statewide_rows, then unlisted_rows; the last two elements are present only when the page has unlisted bids.
@@ -484,7 +484,7 @@ export type PublicPage = [number, number, number, PublicRow[], number, number, n
 export const PUBLIC_PAGES_AS_OF = "2026-12-24";
 
 /** Compact homepage sample (Florida "home" page). Full Florida bid pages load from florida.json. */
-export const HOME_PUBLIC_PAGE: PublicPage = [125,3,122,[["General Electrical Services","Kissimmee Utility Authority","Osceola","electrical","2027-01-12","https://www.myvendorlink.com/external/bids?a=48","0979d319abd153e4"],["Mims Water Treatment Plant (WTP) Clarifiers and Sludge Pumping Improvements and Mims WTP Modular Filter Projects","Brevard County Board of County Commissioners","Brevard","sitework-heavy-civil","2027-02-03","https://www.myvendorlink.com/external/bids?a=70","289cd664f31a0104"],["Furnish, install and establish highway landscaping and irrigation at SR 25","FDOT District 2","Columbia","landscaping","2027-01-20","https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d2/lettings/2027/jan20/e22f7.pdf?sfvrsn=5abbf8db_1","9491fd4c36ff8c1d"]],0,97,3,0,28];
+export const HOME_PUBLIC_PAGE: PublicPage = [144,3,141,[["Fire Station #7 Apparatus Storage","City of Ocala","Marion","commercial-general-contracting","2027-01-15","https://florida.prorfx.com/bids/ITB12012600000162","3c2fcbb04df1e650"],["District Wide Mowing, Litter, and Landscape Services","FDOT District 7","Hillsborough","landscaping","2027-01-13","https://www.fdot.gov/contracts/district-offices/d7/lettings/dist-letting-project-info.shtm","09a75492000f9402"],["General Electrical Services","Kissimmee Utility Authority","Osceola","electrical","2027-01-12","https://www.myvendorlink.com/external/bids?a=48","0979d319abd153e4"]],0,95,3,0,49];
 
 export type StateSummary = {
   openBids: number;
@@ -496,9 +496,9 @@ export type StateSummary = {
 /** Lean per-state metadata for /, /states/, prerender, and navigation. No bid row arrays. */
 export const STATE_SUMMARIES: Record<string, StateSummary> = {
   "florida": {
-    "openBids": 125,
+    "openBids": 144,
     "countiesWithBids": 30,
-    "agencies": 47,
+    "agencies": 46,
     "pageKeys": [
       "alachua",
       "alachua/commercial-general-contracting",
@@ -533,7 +533,6 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "hillsborough",
       "hillsborough/landscaping",
       "hillsborough/plumbing-hvac",
-      "hillsborough/sitework-heavy-civil",
       "home",
       "jackson",
       "jackson/sitework-heavy-civil",
@@ -576,7 +575,6 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "pasco/sitework-heavy-civil",
       "plumbing-hvac",
       "polk",
-      "polk/commercial-general-contracting",
       "polk/sitework-heavy-civil",
       "putnam",
       "putnam/commercial-general-contracting",
@@ -611,9 +609,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "georgia": {
-    "openBids": 225,
+    "openBids": 227,
     "countiesWithBids": 159,
-    "agencies": 135,
+    "agencies": 136,
     "pageKeys": [
       "georgia",
       "georgia/appling",
@@ -1738,9 +1736,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "north-carolina": {
-    "openBids": 137,
+    "openBids": 147,
     "countiesWithBids": 100,
-    "agencies": 54,
+    "agencies": 58,
     "pageKeys": [
       "north-carolina",
       "north-carolina/alamance",
@@ -1949,6 +1947,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "north-carolina/forsyth/electrical",
       "north-carolina/forsyth/landscaping",
       "north-carolina/forsyth/plumbing-hvac",
+      "north-carolina/forsyth/roofing",
       "north-carolina/forsyth/sitework-heavy-civil",
       "north-carolina/franklin",
       "north-carolina/franklin/commercial-general-contracting",

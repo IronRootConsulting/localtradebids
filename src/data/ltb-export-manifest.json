@@ -1,26 +1,26 @@
 {
   "as_of": "2026-12-24",
-  "exported_rows": 3271,
-  "open": 125,
+  "exported_rows": 3272,
+  "open": 144,
   "statewide": 0,
-  "local": 97,
-  "unlisted": 28,
-  "page_count": 1833,
+  "local": 95,
+  "unlisted": 49,
+  "page_count": 1832,
   "per_trade": {
     "roofing": 3,
-    "electrical": 10,
+    "electrical": 11,
     "plumbing-hvac": 5,
-    "sitework-heavy-civil": 60,
-    "commercial-general-contracting": 31,
+    "sitework-heavy-civil": 68,
+    "commercial-general-contracting": 40,
     "painting": 3,
-    "landscaping": 13,
+    "landscaping": 14,
     "georgia/roofing": 8,
-    "georgia/electrical": 17,
-    "georgia/plumbing-hvac": 16,
-    "georgia/sitework-heavy-civil": 106,
-    "georgia/commercial-general-contracting": 69,
+    "georgia/electrical": 16,
+    "georgia/plumbing-hvac": 17,
+    "georgia/sitework-heavy-civil": 105,
+    "georgia/commercial-general-contracting": 70,
     "georgia/painting": 1,
-    "georgia/landscaping": 7,
+    "georgia/landscaping": 9,
     "georgia/fire-life-safety": 1,
     "south-carolina/roofing": 7,
     "south-carolina/electrical": 7,
@@ -30,38 +30,38 @@
     "south-carolina/painting": 1,
     "south-carolina/landscaping": 9,
     "south-carolina/fire-life-safety": 2,
-    "north-carolina/roofing": 3,
-    "north-carolina/electrical": 11,
+    "north-carolina/roofing": 4,
+    "north-carolina/electrical": 13,
     "north-carolina/plumbing-hvac": 6,
-    "north-carolina/sitework-heavy-civil": 55,
-    "north-carolina/commercial-general-contracting": 54,
+    "north-carolina/sitework-heavy-civil": 61,
+    "north-carolina/commercial-general-contracting": 55,
     "north-carolina/painting": 2,
     "north-carolina/landscaping": 6
   },
   "pages": [
     {
       "page_key": "home",
-      "open_count": 125,
+      "open_count": 144,
       "shown_count": 3,
-      "more_count": 122,
+      "more_count": 141,
       "statewide_count": 0,
-      "local_count": 97,
+      "local_count": 95,
       "local_rows": [
+        {
+          "opportunity_id": "3c2fcbb04df1e650",
+          "url": "https://florida.prorfx.com/bids/ITB12012600000162"
+        },
+        {
+          "opportunity_id": "09a75492000f9402",
+          "url": "https://www.fdot.gov/contracts/district-offices/d7/lettings/dist-letting-project-info.shtm"
+        },
         {
           "opportunity_id": "0979d319abd153e4",
           "url": "https://www.myvendorlink.com/external/bids?a=48"
-        },
-        {
-          "opportunity_id": "289cd664f31a0104",
-          "url": "https://www.myvendorlink.com/external/bids?a=70"
-        },
-        {
-          "opportunity_id": "9491fd4c36ff8c1d",
-          "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d2/lettings/2027/jan20/e22f7.pdf?sfvrsn=5abbf8db_1"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 28,
+      "unlisted_count": 49,
       "unlisted_rows": []
     },
     {
@@ -115,8 +115,8 @@
           "url": "https://www.myvendorlink.com/external/bids?a=70"
         },
         {
-          "opportunity_id": "aa50c1b067010ddd",
-          "url": "http://www.cityofcocoabeach.com/bids.aspx?bidID=117"
+          "opportunity_id": "a9b860486e3d7cba",
+          "url": "https://www.myvendorlink.com/external/bids?a=70"
         }
       ],
       "statewide_rows": [],
@@ -201,11 +201,11 @@
     },
     {
       "page_key": "escambia",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
+      "more_count": 11,
       "statewide_count": 0,
-      "local_count": 13,
+      "local_count": 14,
       "local_rows": [
         {
           "opportunity_id": "3660990d7abef683",
@@ -226,23 +226,19 @@
     },
     {
       "page_key": "hillsborough",
-      "open_count": 6,
-      "shown_count": 3,
-      "more_count": 3,
+      "open_count": 4,
+      "shown_count": 2,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 6,
+      "local_count": 4,
       "local_rows": [
         {
-          "opportunity_id": "361968b981aa189f",
-          "url": "https://ftp.fdot.gov/public/file/lricosfng0mnt5iufkfhtq/E7Q96.pdf"
+          "opportunity_id": "09a75492000f9402",
+          "url": "https://www.fdot.gov/contracts/district-offices/d7/lettings/dist-letting-project-info.shtm"
         },
         {
           "opportunity_id": "158f78213386e437",
           "url": "https://www.myvendorlink.com/external/bids?a=55"
-        },
-        {
-          "opportunity_id": "6b482bcb94f8143a",
-          "url": "https://ftp.fdot.gov/public/file/xxey3kjm80qgljs0uiprow/E7V06-R0.pdf"
         }
       ],
       "statewide_rows": [],
@@ -323,12 +319,16 @@
     },
     {
       "page_key": "marion",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 4,
       "local_rows": [
+        {
+          "opportunity_id": "3c2fcbb04df1e650",
+          "url": "https://florida.prorfx.com/bids/ITB12012600000162"
+        },
         {
           "opportunity_id": "2809f873c0e4fc39",
           "url": "https://florida.prorfx.com/bids/RFP12082600000165"
@@ -397,12 +397,12 @@
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Gate-Installations-Immokalee/0000446918?purchasingGroupId=8408751&origin=1"
         },
         {
-          "opportunity_id": "3769157b57ab56b4",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/27-001-ITB-Golf-Course-Range-Tee-Renovation/0000444479?purchasingGroupId=8408751&origin=2"
-        },
-        {
           "opportunity_id": "054a08aeb1bfbb4d",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/House-Repairs-Hollywood/0000446961?purchasingGroupId=8408751&origin=1"
+        },
+        {
+          "opportunity_id": "b2826f442eee1f44",
+          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Big-Cypress/0000446362?purchasingGroupId=8408751&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -479,15 +479,15 @@
     },
     {
       "page_key": "polk",
-      "open_count": 2,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 0,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 1,
       "local_rows": [
         {
-          "opportunity_id": "e0c8edb72b37e4fe",
-          "url": "https://auburndalefl.com/rfps/"
+          "opportunity_id": "517e961550920c10",
+          "url": "https://www.fdot.gov/contracts/district-offices/d1/lettings/dist-letting-project-info.shtm"
         }
       ],
       "statewide_rows": [],
@@ -513,11 +513,11 @@
     },
     {
       "page_key": "santa-rosa",
-      "open_count": 10,
+      "open_count": 11,
       "shown_count": 3,
-      "more_count": 7,
+      "more_count": 8,
       "statewide_count": 0,
-      "local_count": 10,
+      "local_count": 11,
       "local_rows": [
         {
           "opportunity_id": "2af4a93afac9956e",
@@ -610,11 +610,11 @@
     },
     {
       "page_key": "walton",
-      "open_count": 8,
+      "open_count": 9,
       "shown_count": 3,
-      "more_count": 5,
+      "more_count": 6,
       "statewide_count": 0,
-      "local_count": 8,
+      "local_count": 9,
       "local_rows": [
         {
           "opportunity_id": "2af4a93afac9956e",
@@ -673,9 +673,9 @@
     },
     {
       "page_key": "electrical",
-      "open_count": 10,
+      "open_count": 11,
       "shown_count": 3,
-      "more_count": 7,
+      "more_count": 8,
       "statewide_count": 0,
       "local_count": 7,
       "local_rows": [
@@ -693,7 +693,7 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 3,
+      "unlisted_count": 4,
       "unlisted_rows": []
     },
     {
@@ -719,11 +719,11 @@
     },
     {
       "page_key": "sitework-heavy-civil",
-      "open_count": 60,
+      "open_count": 68,
       "shown_count": 3,
-      "more_count": 57,
+      "more_count": 65,
       "statewide_count": 0,
-      "local_count": 46,
+      "local_count": 45,
       "local_rows": [
         {
           "opportunity_id": "289cd664f31a0104",
@@ -739,17 +739,21 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 14,
+      "unlisted_count": 23,
       "unlisted_rows": []
     },
     {
       "page_key": "commercial-general-contracting",
-      "open_count": 31,
+      "open_count": 40,
       "shown_count": 3,
-      "more_count": 28,
+      "more_count": 37,
       "statewide_count": 0,
       "local_count": 22,
       "local_rows": [
+        {
+          "opportunity_id": "3c2fcbb04df1e650",
+          "url": "https://florida.prorfx.com/bids/ITB12012600000162"
+        },
         {
           "opportunity_id": "f5b35906a042e95b",
           "url": "https://www.sarasotahousing.org/business.aspx"
@@ -757,14 +761,10 @@
         {
           "opportunity_id": "0e5ca1cc3b28a4ea",
           "url": "https://www.fkaa.com/bids.aspx?bidID=353"
-        },
-        {
-          "opportunity_id": "3660990d7abef683",
-          "url": "https://www.cityofpensacola.com/bids.aspx?bidID=656"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 9,
+      "unlisted_count": 18,
       "unlisted_rows": []
     },
     {
@@ -786,12 +786,16 @@
     },
     {
       "page_key": "landscaping",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
+      "more_count": 11,
       "statewide_count": 0,
-      "local_count": 12,
+      "local_count": 11,
       "local_rows": [
+        {
+          "opportunity_id": "09a75492000f9402",
+          "url": "https://www.fdot.gov/contracts/district-offices/d7/lettings/dist-letting-project-info.shtm"
+        },
         {
           "opportunity_id": "9491fd4c36ff8c1d",
           "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d2/lettings/2027/jan20/e22f7.pdf?sfvrsn=5abbf8db_1"
@@ -799,14 +803,10 @@
         {
           "opportunity_id": "16dbd80108444b2c",
           "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d6/lettings/2027/jan28/e6q48-r0.pdf?sfvrsn=511aaaaa_1"
-        },
-        {
-          "opportunity_id": "62a1b036e155ff7c",
-          "url": "https://www.fdot.gov/contracts/district-offices/d3/lettings/dist-letting-project-info.shtm"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 1,
+      "unlisted_count": 3,
       "unlisted_rows": []
     },
     {
@@ -890,7 +890,7 @@
       "local_count": 1,
       "local_rows": [
         {
-          "opportunity_id": "b8126ba06ae620ae",
+          "opportunity_id": "a9b860486e3d7cba",
           "url": "https://www.myvendorlink.com/external/bids?a=70"
         }
       ],
@@ -1112,11 +1112,11 @@
     },
     {
       "page_key": "escambia/commercial-general-contracting",
-      "open_count": 4,
+      "open_count": 5,
       "shown_count": 2,
-      "more_count": 2,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 5,
       "local_rows": [
         {
           "opportunity_id": "3660990d7abef683",
@@ -1183,33 +1183,16 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "hillsborough/sitework-heavy-civil",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
-      "local_count": 1,
-      "local_rows": [
-        {
-          "opportunity_id": "361968b981aa189f",
-          "url": "https://ftp.fdot.gov/public/file/lricosfng0mnt5iufkfhtq/E7Q96.pdf"
-        }
-      ],
-      "statewide_rows": [],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "hillsborough/landscaping",
-      "open_count": 3,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 2,
+      "more_count": 1,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "6b482bcb94f8143a",
-          "url": "https://ftp.fdot.gov/public/file/xxey3kjm80qgljs0uiprow/E7V06-R0.pdf"
+          "opportunity_id": "09a75492000f9402",
+          "url": "https://www.fdot.gov/contracts/district-offices/d7/lettings/dist-letting-project-info.shtm"
         }
       ],
       "statewide_rows": [],
@@ -1337,12 +1320,16 @@
     },
     {
       "page_key": "marion/commercial-general-contracting",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 4,
       "local_rows": [
+        {
+          "opportunity_id": "3c2fcbb04df1e650",
+          "url": "https://florida.prorfx.com/bids/ITB12012600000162"
+        },
         {
           "opportunity_id": "2809f873c0e4fc39",
           "url": "https://florida.prorfx.com/bids/RFP12082600000165"
@@ -1663,23 +1650,6 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "polk/commercial-general-contracting",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
-      "local_count": 1,
-      "local_rows": [
-        {
-          "opportunity_id": "e0c8edb72b37e4fe",
-          "url": "https://auburndalefl.com/rfps/"
-        }
-      ],
-      "statewide_rows": [],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "putnam/sitework-heavy-civil",
       "open_count": 1,
       "shown_count": 1,
@@ -1753,11 +1723,11 @@
     },
     {
       "page_key": "santa-rosa/commercial-general-contracting",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "2af4a93afac9956e",
@@ -1940,11 +1910,11 @@
     },
     {
       "page_key": "walton/commercial-general-contracting",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "2af4a93afac9956e",
@@ -2025,19 +1995,19 @@
     },
     {
       "page_key": "georgia",
-      "open_count": 225,
+      "open_count": 227,
       "shown_count": 3,
-      "more_count": 222,
+      "more_count": 224,
       "statewide_count": 8,
-      "local_count": 205,
+      "local_count": 206,
       "local_rows": [
+        {
+          "opportunity_id": "f1606cd2f98ca48a",
+          "url": "https://charltoncountyga.us/m/newsflash/home/detail/409"
+        },
         {
           "opportunity_id": "e112591489f57121",
           "url": "https://www.daltonga.gov/bids.aspx?bidID=20"
-        },
-        {
-          "opportunity_id": "f0d3b5aeb8ec4bf2",
-          "url": "https://columbusga.org/Portals/finance/adam/Content/2x8Zr1s_80OvrKoW447Glg/SolicitationDocument/RFB27-0027.pdf"
         },
         {
           "opportunity_id": "5f7372d51ff71dc2",
@@ -2045,7 +2015,7 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 12,
+      "unlisted_count": 13,
       "unlisted_rows": []
     },
     {
@@ -2458,25 +2428,25 @@
     },
     {
       "page_key": "georgia/burke",
-      "open_count": 10,
+      "open_count": 9,
       "shown_count": 3,
-      "more_count": 7,
+      "more_count": 6,
       "statewide_count": 8,
-      "local_count": 2,
+      "local_count": 1,
       "local_rows": [
         {
           "opportunity_id": "7cd1e862e937d308",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-61700-NONST-2027-000000083&sourceSystemType=gpr20"
-        },
-        {
-          "opportunity_id": "1f91ecce2edac345",
-          "url": "https://burkecounty-ga.gov/departments/administration/bid_opportunities.php"
         }
       ],
       "statewide_rows": [
         {
           "opportunity_id": "6fd6ad9b60c21620",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=41500-eRFQ-002257-2027&sourceSystemType=jag"
+        },
+        {
+          "opportunity_id": "6b94ea680bb98f9c",
+          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=48400-eRFQ-002272-2027&sourceSystemType=jag"
         }
       ],
       "unlisted_count": 0,
@@ -2636,12 +2606,16 @@
     },
     {
       "page_key": "georgia/charlton",
-      "open_count": 9,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 6,
+      "more_count": 7,
       "statewide_count": 8,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
+        {
+          "opportunity_id": "f1606cd2f98ca48a",
+          "url": "https://charltoncountyga.us/m/newsflash/home/detail/409"
+        },
         {
           "opportunity_id": "f3a3858378df2c85",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-62400-NONST-2027-000000014&sourceSystemType=gpr20"
@@ -2651,10 +2625,6 @@
         {
           "opportunity_id": "6fd6ad9b60c21620",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=41500-eRFQ-002257-2027&sourceSystemType=jag"
-        },
-        {
-          "opportunity_id": "6b94ea680bb98f9c",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=48400-eRFQ-002272-2027&sourceSystemType=jag"
         }
       ],
       "unlisted_count": 0,
@@ -4835,25 +4805,25 @@
     },
     {
       "page_key": "georgia/peach",
-      "open_count": 9,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 6,
+      "more_count": 7,
       "statewide_count": 8,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
         {
           "opportunity_id": "4c8ad37dbb2dee66",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-33552-NONST-2027-000000023&sourceSystemType=gpr20"
+        },
+        {
+          "opportunity_id": "42850e2a6f6ae73e",
+          "url": "https://www.bidnetdirect.com/georgia/solicitations/open-bids/PEACH-COUNTY-COURTHOUSE-UPSTAIRS-WEST-WING-RENOVATION/0000443974"
         }
       ],
       "statewide_rows": [
         {
           "opportunity_id": "6fd6ad9b60c21620",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=41500-eRFQ-002257-2027&sourceSystemType=jag"
-        },
-        {
-          "opportunity_id": "6b94ea680bb98f9c",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=48400-eRFQ-002272-2027&sourceSystemType=jag"
         }
       ],
       "unlisted_count": 0,
@@ -6106,9 +6076,9 @@
     },
     {
       "page_key": "georgia/electrical",
-      "open_count": 17,
+      "open_count": 16,
       "shown_count": 3,
-      "more_count": 14,
+      "more_count": 13,
       "statewide_count": 2,
       "local_count": 13,
       "local_rows": [
@@ -6126,14 +6096,14 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 2,
+      "unlisted_count": 1,
       "unlisted_rows": []
     },
     {
       "page_key": "georgia/plumbing-hvac",
-      "open_count": 16,
+      "open_count": 17,
       "shown_count": 3,
-      "more_count": 13,
+      "more_count": 14,
       "statewide_count": 0,
       "local_count": 15,
       "local_rows": [
@@ -6151,17 +6121,21 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 1,
+      "unlisted_count": 2,
       "unlisted_rows": []
     },
     {
       "page_key": "georgia/sitework-heavy-civil",
-      "open_count": 106,
+      "open_count": 105,
       "shown_count": 3,
-      "more_count": 103,
+      "more_count": 102,
       "statewide_count": 3,
       "local_count": 97,
       "local_rows": [
+        {
+          "opportunity_id": "f1606cd2f98ca48a",
+          "url": "https://charltoncountyga.us/m/newsflash/home/detail/409"
+        },
         {
           "opportunity_id": "f0d3b5aeb8ec4bf2",
           "url": "https://columbusga.org/Portals/finance/adam/Content/2x8Zr1s_80OvrKoW447Glg/SolicitationDocument/RFB27-0027.pdf"
@@ -6169,23 +6143,19 @@
         {
           "opportunity_id": "c494b3a9b7890efb",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-70662-NONST-2027-000000141&sourceSystemType=gpr20"
-        },
-        {
-          "opportunity_id": "4154ebf65bf9834e",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-70700-NONST-2027-000000075&sourceSystemType=gpr20"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 6,
+      "unlisted_count": 5,
       "unlisted_rows": []
     },
     {
       "page_key": "georgia/commercial-general-contracting",
-      "open_count": 69,
+      "open_count": 70,
       "shown_count": 3,
-      "more_count": 66,
+      "more_count": 67,
       "statewide_count": 1,
-      "local_count": 67,
+      "local_count": 68,
       "local_rows": [
         {
           "opportunity_id": "1a7cdbbe7f753a1d",
@@ -6223,9 +6193,9 @@
     },
     {
       "page_key": "georgia/landscaping",
-      "open_count": 7,
+      "open_count": 9,
       "shown_count": 3,
-      "more_count": 4,
+      "more_count": 6,
       "statewide_count": 2,
       "local_count": 3,
       "local_rows": [
@@ -6243,7 +6213,7 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 2,
+      "unlisted_count": 4,
       "unlisted_rows": []
     },
     {
@@ -7425,22 +7395,23 @@
     },
     {
       "page_key": "georgia/burke/sitework-heavy-civil",
-      "open_count": 5,
+      "open_count": 4,
       "shown_count": 2,
-      "more_count": 3,
+      "more_count": 2,
       "statewide_count": 3,
-      "local_count": 2,
+      "local_count": 1,
       "local_rows": [
         {
           "opportunity_id": "7cd1e862e937d308",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-61700-NONST-2027-000000083&sourceSystemType=gpr20"
-        },
-        {
-          "opportunity_id": "1f91ecce2edac345",
-          "url": "https://burkecounty-ga.gov/departments/administration/bid_opportunities.php"
         }
       ],
-      "statewide_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "7667741f810c224e",
+          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-48401-RFQ-2027-000000647&sourceSystemType=gpr20"
+        }
+      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -7927,23 +7898,22 @@
     },
     {
       "page_key": "georgia/charlton/sitework-heavy-civil",
-      "open_count": 4,
+      "open_count": 5,
       "shown_count": 2,
-      "more_count": 2,
+      "more_count": 3,
       "statewide_count": 3,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
+        {
+          "opportunity_id": "f1606cd2f98ca48a",
+          "url": "https://charltoncountyga.us/m/newsflash/home/detail/409"
+        },
         {
           "opportunity_id": "f3a3858378df2c85",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-62400-NONST-2027-000000014&sourceSystemType=gpr20"
         }
       ],
-      "statewide_rows": [
-        {
-          "opportunity_id": "7667741f810c224e",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-48401-RFQ-2027-000000647&sourceSystemType=gpr20"
-        }
-      ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -14286,18 +14256,18 @@
     },
     {
       "page_key": "georgia/peach/commercial-general-contracting",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 1,
       "statewide_count": 1,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
+      "local_count": 1,
+      "local_rows": [
         {
-          "opportunity_id": "61ee4f58352b8391",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-47200-RFQ-2027-000000165&sourceSystemType=gpr20"
+          "opportunity_id": "42850e2a6f6ae73e",
+          "url": "https://www.bidnetdirect.com/georgia/solicitations/open-bids/PEACH-COUNTY-COURTHOUSE-UPSTAIRS-WEST-WING-RENOVATION/0000443974"
         }
       ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -24230,35 +24200,35 @@
     },
     {
       "page_key": "north-carolina",
-      "open_count": 137,
+      "open_count": 147,
       "shown_count": 3,
-      "more_count": 134,
-      "statewide_count": 26,
-      "local_count": 111,
+      "more_count": 144,
+      "statewide_count": 27,
+      "local_count": 118,
       "local_rows": [
         {
-          "opportunity_id": "3e5891ac8276c950",
-          "url": "https://beaufortcountync.gov/bids.aspx?bidID=69"
+          "opportunity_id": "48fa9ee6b2d367c2",
+          "url": "https://www.cityofws.org/bids.aspx?bidID=1414"
         },
         {
-          "opportunity_id": "61bcacfe9643ff88",
-          "url": "https://evp.nc.gov/solicitations/details/?id=7806064a-16ff-f111-a2d0-001dd80fedb8"
+          "opportunity_id": "eb031e0a159fc83d",
+          "url": "https://townofranlo.org/"
         },
         {
-          "opportunity_id": "2dbad627d08a73dc",
-          "url": "https://docs.google.com/document/d/155rgqkAP8Go7ZFkYIXG_cH9UgyvPf-oEwEHzK8zQnWE/edit?usp=drive_link"
+          "opportunity_id": "81a5610e2da4d2fc",
+          "url": "https://www.bidnetdirect.com/north-carolina/solicitations/open-bids/RFB-728-734-New-River-Drive-Renovations-Project/0000446944?purchasingGroupId=6605801&origin=2"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 0,
+      "unlisted_count": 2,
       "unlisted_rows": []
     },
     {
       "page_key": "north-carolina/alamance",
-      "open_count": 28,
+      "open_count": 29,
       "shown_count": 3,
-      "more_count": 25,
-      "statewide_count": 26,
+      "more_count": 26,
+      "statewide_count": 27,
       "local_count": 2,
       "local_rows": [
         {
@@ -24281,10 +24251,10 @@
     },
     {
       "page_key": "north-carolina/alexander",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24306,10 +24276,10 @@
     },
     {
       "page_key": "north-carolina/alleghany",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24331,10 +24301,10 @@
     },
     {
       "page_key": "north-carolina/anson",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24356,10 +24326,10 @@
     },
     {
       "page_key": "north-carolina/ashe",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24381,10 +24351,10 @@
     },
     {
       "page_key": "north-carolina/avery",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24406,10 +24376,10 @@
     },
     {
       "page_key": "north-carolina/beaufort",
-      "open_count": 30,
+      "open_count": 31,
       "shown_count": 3,
-      "more_count": 27,
-      "statewide_count": 26,
+      "more_count": 28,
+      "statewide_count": 27,
       "local_count": 4,
       "local_rows": [
         {
@@ -24431,10 +24401,10 @@
     },
     {
       "page_key": "north-carolina/bertie",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24456,10 +24426,10 @@
     },
     {
       "page_key": "north-carolina/bladen",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24481,10 +24451,10 @@
     },
     {
       "page_key": "north-carolina/brunswick",
-      "open_count": 29,
+      "open_count": 30,
       "shown_count": 3,
-      "more_count": 26,
-      "statewide_count": 26,
+      "more_count": 27,
+      "statewide_count": 27,
       "local_count": 3,
       "local_rows": [
         {
@@ -24506,10 +24476,10 @@
     },
     {
       "page_key": "north-carolina/buncombe",
-      "open_count": 44,
+      "open_count": 45,
       "shown_count": 3,
-      "more_count": 41,
-      "statewide_count": 26,
+      "more_count": 42,
+      "statewide_count": 27,
       "local_count": 18,
       "local_rows": [
         {
@@ -24531,10 +24501,10 @@
     },
     {
       "page_key": "north-carolina/burke",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24556,10 +24526,10 @@
     },
     {
       "page_key": "north-carolina/cabarrus",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24581,10 +24551,10 @@
     },
     {
       "page_key": "north-carolina/caldwell",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24606,10 +24576,10 @@
     },
     {
       "page_key": "north-carolina/camden",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24631,10 +24601,10 @@
     },
     {
       "page_key": "north-carolina/carteret",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24656,10 +24626,10 @@
     },
     {
       "page_key": "north-carolina/caswell",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24681,10 +24651,10 @@
     },
     {
       "page_key": "north-carolina/catawba",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24706,10 +24676,10 @@
     },
     {
       "page_key": "north-carolina/chatham",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24731,10 +24701,10 @@
     },
     {
       "page_key": "north-carolina/cherokee",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24756,10 +24726,10 @@
     },
     {
       "page_key": "north-carolina/chowan",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24781,10 +24751,10 @@
     },
     {
       "page_key": "north-carolina/clay",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24806,10 +24776,10 @@
     },
     {
       "page_key": "north-carolina/cleveland",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24831,10 +24801,10 @@
     },
     {
       "page_key": "north-carolina/columbus",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24856,10 +24826,10 @@
     },
     {
       "page_key": "north-carolina/craven",
-      "open_count": 28,
+      "open_count": 29,
       "shown_count": 3,
-      "more_count": 25,
-      "statewide_count": 26,
+      "more_count": 26,
+      "statewide_count": 27,
       "local_count": 2,
       "local_rows": [
         {
@@ -24882,10 +24852,10 @@
     },
     {
       "page_key": "north-carolina/cumberland",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24907,10 +24877,10 @@
     },
     {
       "page_key": "north-carolina/currituck",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24932,10 +24902,10 @@
     },
     {
       "page_key": "north-carolina/dare",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24957,10 +24927,10 @@
     },
     {
       "page_key": "north-carolina/davidson",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -24982,10 +24952,10 @@
     },
     {
       "page_key": "north-carolina/davie",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25007,10 +24977,10 @@
     },
     {
       "page_key": "north-carolina/duplin",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25032,10 +25002,10 @@
     },
     {
       "page_key": "north-carolina/durham",
-      "open_count": 27,
+      "open_count": 28,
       "shown_count": 3,
-      "more_count": 24,
-      "statewide_count": 26,
+      "more_count": 25,
+      "statewide_count": 27,
       "local_count": 1,
       "local_rows": [
         {
@@ -25058,10 +25028,10 @@
     },
     {
       "page_key": "north-carolina/edgecombe",
-      "open_count": 28,
+      "open_count": 29,
       "shown_count": 3,
-      "more_count": 25,
-      "statewide_count": 26,
+      "more_count": 26,
+      "statewide_count": 27,
       "local_count": 2,
       "local_rows": [
         {
@@ -25084,12 +25054,16 @@
     },
     {
       "page_key": "north-carolina/forsyth",
-      "open_count": 31,
+      "open_count": 33,
       "shown_count": 3,
-      "more_count": 28,
-      "statewide_count": 26,
-      "local_count": 5,
+      "more_count": 30,
+      "statewide_count": 27,
+      "local_count": 6,
       "local_rows": [
+        {
+          "opportunity_id": "48fa9ee6b2d367c2",
+          "url": "https://www.cityofws.org/bids.aspx?bidID=1414"
+        },
         {
           "opportunity_id": "40217575521ac629",
           "url": "https://evp.nc.gov/solicitations/details/?id=16d8bac5-3cf3-f111-84eb-001dd80d92a5"
@@ -25097,10 +25071,6 @@
         {
           "opportunity_id": "4243d97b7b994f05",
           "url": "https://www.cityofws.org/bids.aspx?bidID=1398"
-        },
-        {
-          "opportunity_id": "7cfcd47386dcb5c6",
-          "url": "https://www.cityofws.org/bids.aspx?bidID=1406"
         }
       ],
       "statewide_rows": [],
@@ -25109,10 +25079,10 @@
     },
     {
       "page_key": "north-carolina/franklin",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25134,12 +25104,17 @@
     },
     {
       "page_key": "north-carolina/gaston",
-      "open_count": 26,
+      "open_count": 28,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
-      "local_count": 0,
-      "local_rows": [],
+      "more_count": 25,
+      "statewide_count": 27,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "eb031e0a159fc83d",
+          "url": "https://townofranlo.org/"
+        }
+      ],
       "statewide_rows": [
         {
           "opportunity_id": "2e40f154bcf005c3",
@@ -25148,10 +25123,6 @@
         {
           "opportunity_id": "90e4d72b5034b690",
           "url": "https://evp.nc.gov/solicitations/details/?id=255ce04d-adf4-f111-84eb-001dd803db57"
-        },
-        {
-          "opportunity_id": "aabd94f8c592e0d5",
-          "url": "https://evp.nc.gov/solicitations/details/?id=341102ab-e9f3-f111-84eb-001dd803db57"
         }
       ],
       "unlisted_count": 0,
@@ -25159,10 +25130,10 @@
     },
     {
       "page_key": "north-carolina/gates",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25184,10 +25155,10 @@
     },
     {
       "page_key": "north-carolina/graham",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25209,10 +25180,10 @@
     },
     {
       "page_key": "north-carolina/granville",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25234,10 +25205,10 @@
     },
     {
       "page_key": "north-carolina/greene",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25259,11 +25230,11 @@
     },
     {
       "page_key": "north-carolina/guilford",
-      "open_count": 31,
+      "open_count": 33,
       "shown_count": 3,
-      "more_count": 28,
-      "statewide_count": 26,
-      "local_count": 5,
+      "more_count": 30,
+      "statewide_count": 27,
+      "local_count": 6,
       "local_rows": [
         {
           "opportunity_id": "ca36a9613623683c",
@@ -25284,10 +25255,10 @@
     },
     {
       "page_key": "north-carolina/halifax",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25309,10 +25280,10 @@
     },
     {
       "page_key": "north-carolina/harnett",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25334,10 +25305,10 @@
     },
     {
       "page_key": "north-carolina/haywood",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25359,10 +25330,10 @@
     },
     {
       "page_key": "north-carolina/henderson",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25384,10 +25355,10 @@
     },
     {
       "page_key": "north-carolina/hertford",
-      "open_count": 27,
+      "open_count": 28,
       "shown_count": 3,
-      "more_count": 24,
-      "statewide_count": 26,
+      "more_count": 25,
+      "statewide_count": 27,
       "local_count": 1,
       "local_rows": [
         {
@@ -25410,10 +25381,10 @@
     },
     {
       "page_key": "north-carolina/hoke",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25435,10 +25406,10 @@
     },
     {
       "page_key": "north-carolina/hyde",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25460,10 +25431,10 @@
     },
     {
       "page_key": "north-carolina/iredell",
-      "open_count": 27,
+      "open_count": 28,
       "shown_count": 3,
-      "more_count": 24,
-      "statewide_count": 26,
+      "more_count": 25,
+      "statewide_count": 27,
       "local_count": 1,
       "local_rows": [
         {
@@ -25486,10 +25457,10 @@
     },
     {
       "page_key": "north-carolina/jackson",
-      "open_count": 28,
+      "open_count": 29,
       "shown_count": 3,
-      "more_count": 25,
-      "statewide_count": 26,
+      "more_count": 26,
+      "statewide_count": 27,
       "local_count": 2,
       "local_rows": [
         {
@@ -25512,10 +25483,10 @@
     },
     {
       "page_key": "north-carolina/johnston",
-      "open_count": 33,
+      "open_count": 34,
       "shown_count": 3,
-      "more_count": 30,
-      "statewide_count": 26,
+      "more_count": 31,
+      "statewide_count": 27,
       "local_count": 7,
       "local_rows": [
         {
@@ -25537,10 +25508,10 @@
     },
     {
       "page_key": "north-carolina/jones",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25562,10 +25533,10 @@
     },
     {
       "page_key": "north-carolina/lee",
-      "open_count": 28,
+      "open_count": 29,
       "shown_count": 3,
-      "more_count": 25,
-      "statewide_count": 26,
+      "more_count": 26,
+      "statewide_count": 27,
       "local_count": 2,
       "local_rows": [
         {
@@ -25588,10 +25559,10 @@
     },
     {
       "page_key": "north-carolina/lenoir",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25613,10 +25584,10 @@
     },
     {
       "page_key": "north-carolina/lincoln",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25638,10 +25609,10 @@
     },
     {
       "page_key": "north-carolina/mcdowell",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25663,10 +25634,10 @@
     },
     {
       "page_key": "north-carolina/macon",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25688,10 +25659,10 @@
     },
     {
       "page_key": "north-carolina/madison",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25713,10 +25684,10 @@
     },
     {
       "page_key": "north-carolina/martin",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25738,10 +25709,10 @@
     },
     {
       "page_key": "north-carolina/mecklenburg",
-      "open_count": 32,
+      "open_count": 33,
       "shown_count": 3,
-      "more_count": 29,
-      "statewide_count": 26,
+      "more_count": 30,
+      "statewide_count": 27,
       "local_count": 6,
       "local_rows": [
         {
@@ -25763,10 +25734,10 @@
     },
     {
       "page_key": "north-carolina/mitchell",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25788,10 +25759,10 @@
     },
     {
       "page_key": "north-carolina/montgomery",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25813,10 +25784,10 @@
     },
     {
       "page_key": "north-carolina/moore",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25838,10 +25809,10 @@
     },
     {
       "page_key": "north-carolina/nash",
-      "open_count": 28,
+      "open_count": 29,
       "shown_count": 3,
-      "more_count": 25,
-      "statewide_count": 26,
+      "more_count": 26,
+      "statewide_count": 27,
       "local_count": 2,
       "local_rows": [
         {
@@ -25864,10 +25835,10 @@
     },
     {
       "page_key": "north-carolina/new-hanover",
-      "open_count": 34,
+      "open_count": 35,
       "shown_count": 3,
-      "more_count": 31,
-      "statewide_count": 26,
+      "more_count": 32,
+      "statewide_count": 27,
       "local_count": 8,
       "local_rows": [
         {
@@ -25889,10 +25860,10 @@
     },
     {
       "page_key": "north-carolina/northampton",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -25914,12 +25885,17 @@
     },
     {
       "page_key": "north-carolina/onslow",
-      "open_count": 26,
+      "open_count": 28,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
-      "local_count": 0,
-      "local_rows": [],
+      "more_count": 25,
+      "statewide_count": 27,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "81a5610e2da4d2fc",
+          "url": "https://www.bidnetdirect.com/north-carolina/solicitations/open-bids/RFB-728-734-New-River-Drive-Renovations-Project/0000446944?purchasingGroupId=6605801&origin=2"
+        }
+      ],
       "statewide_rows": [
         {
           "opportunity_id": "2e40f154bcf005c3",
@@ -25928,10 +25904,6 @@
         {
           "opportunity_id": "90e4d72b5034b690",
           "url": "https://evp.nc.gov/solicitations/details/?id=255ce04d-adf4-f111-84eb-001dd803db57"
-        },
-        {
-          "opportunity_id": "aabd94f8c592e0d5",
-          "url": "https://evp.nc.gov/solicitations/details/?id=341102ab-e9f3-f111-84eb-001dd803db57"
         }
       ],
       "unlisted_count": 0,
@@ -25939,10 +25911,10 @@
     },
     {
       "page_key": "north-carolina/orange",
-      "open_count": 29,
+      "open_count": 30,
       "shown_count": 3,
-      "more_count": 26,
-      "statewide_count": 26,
+      "more_count": 27,
+      "statewide_count": 27,
       "local_count": 3,
       "local_rows": [
         {
@@ -25964,24 +25936,25 @@
     },
     {
       "page_key": "north-carolina/pamlico",
-      "open_count": 26,
+      "open_count": 29,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
-      "local_count": 0,
-      "local_rows": [],
+      "more_count": 26,
+      "statewide_count": 27,
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "0855e16f3e13e5ae",
+          "url": "https://www.pamlicocounty.org/_T10_R266.php"
+        },
+        {
+          "opportunity_id": "89c6d5db422b3f58",
+          "url": "https://www.pamlicocounty.org/_T10_R207.php"
+        }
+      ],
       "statewide_rows": [
         {
           "opportunity_id": "2e40f154bcf005c3",
           "url": "https://evp.nc.gov/solicitations/details/?id=df05bf27-24fa-f111-a2d0-001dd803db57"
-        },
-        {
-          "opportunity_id": "90e4d72b5034b690",
-          "url": "https://evp.nc.gov/solicitations/details/?id=255ce04d-adf4-f111-84eb-001dd803db57"
-        },
-        {
-          "opportunity_id": "aabd94f8c592e0d5",
-          "url": "https://evp.nc.gov/solicitations/details/?id=341102ab-e9f3-f111-84eb-001dd803db57"
         }
       ],
       "unlisted_count": 0,
@@ -25989,10 +25962,10 @@
     },
     {
       "page_key": "north-carolina/pasquotank",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26014,10 +25987,10 @@
     },
     {
       "page_key": "north-carolina/pender",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26039,10 +26012,10 @@
     },
     {
       "page_key": "north-carolina/perquimans",
-      "open_count": 27,
+      "open_count": 28,
       "shown_count": 3,
-      "more_count": 24,
-      "statewide_count": 26,
+      "more_count": 25,
+      "statewide_count": 27,
       "local_count": 1,
       "local_rows": [
         {
@@ -26065,10 +26038,10 @@
     },
     {
       "page_key": "north-carolina/person",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26090,10 +26063,10 @@
     },
     {
       "page_key": "north-carolina/pitt",
-      "open_count": 33,
+      "open_count": 34,
       "shown_count": 3,
-      "more_count": 30,
-      "statewide_count": 26,
+      "more_count": 31,
+      "statewide_count": 27,
       "local_count": 7,
       "local_rows": [
         {
@@ -26115,12 +26088,17 @@
     },
     {
       "page_key": "north-carolina/polk",
-      "open_count": 26,
+      "open_count": 28,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
-      "local_count": 0,
-      "local_rows": [],
+      "more_count": 25,
+      "statewide_count": 27,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "785a2b2eebda9004",
+          "url": "https://www.polknc.gov/businesses/bids.php"
+        }
+      ],
       "statewide_rows": [
         {
           "opportunity_id": "2e40f154bcf005c3",
@@ -26129,10 +26107,6 @@
         {
           "opportunity_id": "90e4d72b5034b690",
           "url": "https://evp.nc.gov/solicitations/details/?id=255ce04d-adf4-f111-84eb-001dd803db57"
-        },
-        {
-          "opportunity_id": "aabd94f8c592e0d5",
-          "url": "https://evp.nc.gov/solicitations/details/?id=341102ab-e9f3-f111-84eb-001dd803db57"
         }
       ],
       "unlisted_count": 0,
@@ -26140,10 +26114,10 @@
     },
     {
       "page_key": "north-carolina/randolph",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26165,10 +26139,10 @@
     },
     {
       "page_key": "north-carolina/richmond",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26190,10 +26164,10 @@
     },
     {
       "page_key": "north-carolina/robeson",
-      "open_count": 27,
+      "open_count": 28,
       "shown_count": 3,
-      "more_count": 24,
-      "statewide_count": 26,
+      "more_count": 25,
+      "statewide_count": 27,
       "local_count": 1,
       "local_rows": [
         {
@@ -26216,10 +26190,10 @@
     },
     {
       "page_key": "north-carolina/rockingham",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26241,10 +26215,10 @@
     },
     {
       "page_key": "north-carolina/rowan",
-      "open_count": 27,
+      "open_count": 28,
       "shown_count": 3,
-      "more_count": 24,
-      "statewide_count": 26,
+      "more_count": 25,
+      "statewide_count": 27,
       "local_count": 1,
       "local_rows": [
         {
@@ -26267,10 +26241,10 @@
     },
     {
       "page_key": "north-carolina/rutherford",
-      "open_count": 28,
+      "open_count": 29,
       "shown_count": 3,
-      "more_count": 25,
-      "statewide_count": 26,
+      "more_count": 26,
+      "statewide_count": 27,
       "local_count": 2,
       "local_rows": [
         {
@@ -26293,10 +26267,10 @@
     },
     {
       "page_key": "north-carolina/sampson",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26318,10 +26292,10 @@
     },
     {
       "page_key": "north-carolina/scotland",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26343,10 +26317,10 @@
     },
     {
       "page_key": "north-carolina/stanly",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26368,10 +26342,10 @@
     },
     {
       "page_key": "north-carolina/stokes",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26393,10 +26367,10 @@
     },
     {
       "page_key": "north-carolina/surry",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26418,10 +26392,10 @@
     },
     {
       "page_key": "north-carolina/swain",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26443,10 +26417,10 @@
     },
     {
       "page_key": "north-carolina/transylvania",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26468,10 +26442,10 @@
     },
     {
       "page_key": "north-carolina/tyrrell",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26493,10 +26467,10 @@
     },
     {
       "page_key": "north-carolina/union",
-      "open_count": 28,
+      "open_count": 29,
       "shown_count": 3,
-      "more_count": 25,
-      "statewide_count": 26,
+      "more_count": 26,
+      "statewide_count": 27,
       "local_count": 2,
       "local_rows": [
         {
@@ -26519,10 +26493,10 @@
     },
     {
       "page_key": "north-carolina/vance",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26544,10 +26518,10 @@
     },
     {
       "page_key": "north-carolina/wake",
-      "open_count": 46,
+      "open_count": 47,
       "shown_count": 3,
-      "more_count": 43,
-      "statewide_count": 26,
+      "more_count": 44,
+      "statewide_count": 27,
       "local_count": 20,
       "local_rows": [
         {
@@ -26569,10 +26543,10 @@
     },
     {
       "page_key": "north-carolina/warren",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26594,10 +26568,10 @@
     },
     {
       "page_key": "north-carolina/washington",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26619,10 +26593,10 @@
     },
     {
       "page_key": "north-carolina/watauga",
-      "open_count": 27,
+      "open_count": 28,
       "shown_count": 3,
-      "more_count": 24,
-      "statewide_count": 26,
+      "more_count": 25,
+      "statewide_count": 27,
       "local_count": 1,
       "local_rows": [
         {
@@ -26645,10 +26619,10 @@
     },
     {
       "page_key": "north-carolina/wayne",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26670,10 +26644,10 @@
     },
     {
       "page_key": "north-carolina/wilkes",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26695,10 +26669,10 @@
     },
     {
       "page_key": "north-carolina/wilson",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26720,10 +26694,10 @@
     },
     {
       "page_key": "north-carolina/yadkin",
-      "open_count": 28,
+      "open_count": 29,
       "shown_count": 3,
-      "more_count": 25,
-      "statewide_count": 26,
+      "more_count": 26,
+      "statewide_count": 27,
       "local_count": 2,
       "local_rows": [
         {
@@ -26746,10 +26720,10 @@
     },
     {
       "page_key": "north-carolina/yancey",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 26,
+      "more_count": 24,
+      "statewide_count": 27,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -26771,12 +26745,16 @@
     },
     {
       "page_key": "north-carolina/roofing",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 4,
       "local_rows": [
+        {
+          "opportunity_id": "48fa9ee6b2d367c2",
+          "url": "https://www.cityofws.org/bids.aspx?bidID=1414"
+        },
         {
           "opportunity_id": "7d45f91ca87c607f",
           "url": "https://evp.nc.gov/solicitations/details/?id=0c7e1822-0afb-f111-a2d0-001dd8084fd9"
@@ -26788,9 +26766,9 @@
     },
     {
       "page_key": "north-carolina/electrical",
-      "open_count": 11,
+      "open_count": 13,
       "shown_count": 3,
-      "more_count": 8,
+      "more_count": 10,
       "statewide_count": 1,
       "local_count": 10,
       "local_rows": [
@@ -26808,7 +26786,7 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 0,
+      "unlisted_count": 2,
       "unlisted_rows": []
     },
     {
@@ -26838,23 +26816,23 @@
     },
     {
       "page_key": "north-carolina/sitework-heavy-civil",
-      "open_count": 55,
+      "open_count": 61,
       "shown_count": 3,
-      "more_count": 52,
-      "statewide_count": 13,
-      "local_count": 42,
+      "more_count": 58,
+      "statewide_count": 14,
+      "local_count": 47,
       "local_rows": [
+        {
+          "opportunity_id": "eb031e0a159fc83d",
+          "url": "https://townofranlo.org/"
+        },
+        {
+          "opportunity_id": "785a2b2eebda9004",
+          "url": "https://www.polknc.gov/businesses/bids.php"
+        },
         {
           "opportunity_id": "3e5891ac8276c950",
           "url": "https://beaufortcountync.gov/bids.aspx?bidID=69"
-        },
-        {
-          "opportunity_id": "5b90038cd3162cec",
-          "url": "https://evp.nc.gov/solicitations/details/?id=c62f0f95-f5fe-f111-a2d0-001dd80bcb64"
-        },
-        {
-          "opportunity_id": "1fc27cd6c2658cda",
-          "url": "https://evp.nc.gov/solicitations/details/?id=901d748e-0eff-f111-a2d0-001dd80bcb64"
         }
       ],
       "statewide_rows": [],
@@ -26863,12 +26841,16 @@
     },
     {
       "page_key": "north-carolina/commercial-general-contracting",
-      "open_count": 54,
+      "open_count": 55,
       "shown_count": 3,
-      "more_count": 51,
+      "more_count": 52,
       "statewide_count": 9,
-      "local_count": 45,
+      "local_count": 46,
       "local_rows": [
+        {
+          "opportunity_id": "81a5610e2da4d2fc",
+          "url": "https://www.bidnetdirect.com/north-carolina/solicitations/open-bids/RFB-728-734-New-River-Drive-Renovations-Project/0000446944?purchasingGroupId=6605801&origin=2"
+        },
         {
           "opportunity_id": "625448689cd20ffc",
           "url": "https://beaufortcountync.gov/bids.aspx?bidID=68"
@@ -26876,10 +26858,6 @@
         {
           "opportunity_id": "61bcacfe9643ff88",
           "url": "https://evp.nc.gov/solicitations/details/?id=7806064a-16ff-f111-a2d0-001dd80fedb8"
-        },
-        {
-          "opportunity_id": "ca36a9613623683c",
-          "url": "https://evp.nc.gov/solicitations/details/?id=e35df165-66fe-f111-a2d0-001dd80db495"
         }
       ],
       "statewide_rows": [],
@@ -26964,10 +26942,10 @@
     },
     {
       "page_key": "north-carolina/alamance/sitework-heavy-civil",
-      "open_count": 14,
+      "open_count": 15,
       "shown_count": 3,
-      "more_count": 11,
-      "statewide_count": 13,
+      "more_count": 12,
+      "statewide_count": 14,
       "local_count": 1,
       "local_rows": [
         {
@@ -27067,10 +27045,10 @@
     },
     {
       "page_key": "north-carolina/alexander/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -27168,10 +27146,10 @@
     },
     {
       "page_key": "north-carolina/alleghany/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -27269,10 +27247,10 @@
     },
     {
       "page_key": "north-carolina/anson/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -27370,10 +27348,10 @@
     },
     {
       "page_key": "north-carolina/ashe/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -27471,10 +27449,10 @@
     },
     {
       "page_key": "north-carolina/avery/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -27572,10 +27550,10 @@
     },
     {
       "page_key": "north-carolina/beaufort/sitework-heavy-civil",
-      "open_count": 14,
+      "open_count": 15,
       "shown_count": 3,
-      "more_count": 11,
-      "statewide_count": 13,
+      "more_count": 12,
+      "statewide_count": 14,
       "local_count": 1,
       "local_rows": [
         {
@@ -27675,10 +27653,10 @@
     },
     {
       "page_key": "north-carolina/bertie/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -27776,10 +27754,10 @@
     },
     {
       "page_key": "north-carolina/bladen/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -27877,10 +27855,10 @@
     },
     {
       "page_key": "north-carolina/brunswick/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -27982,10 +27960,10 @@
     },
     {
       "page_key": "north-carolina/buncombe/sitework-heavy-civil",
-      "open_count": 17,
+      "open_count": 18,
       "shown_count": 3,
-      "more_count": 14,
-      "statewide_count": 13,
+      "more_count": 15,
+      "statewide_count": 14,
       "local_count": 4,
       "local_rows": [
         {
@@ -28083,10 +28061,10 @@
     },
     {
       "page_key": "north-carolina/burke/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -28184,10 +28162,10 @@
     },
     {
       "page_key": "north-carolina/cabarrus/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -28285,10 +28263,10 @@
     },
     {
       "page_key": "north-carolina/caldwell/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -28386,10 +28364,10 @@
     },
     {
       "page_key": "north-carolina/camden/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -28487,10 +28465,10 @@
     },
     {
       "page_key": "north-carolina/carteret/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -28588,10 +28566,10 @@
     },
     {
       "page_key": "north-carolina/caswell/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -28689,10 +28667,10 @@
     },
     {
       "page_key": "north-carolina/catawba/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -28790,10 +28768,10 @@
     },
     {
       "page_key": "north-carolina/chatham/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -28891,10 +28869,10 @@
     },
     {
       "page_key": "north-carolina/cherokee/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -28992,10 +28970,10 @@
     },
     {
       "page_key": "north-carolina/chowan/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -29093,10 +29071,10 @@
     },
     {
       "page_key": "north-carolina/clay/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -29194,10 +29172,10 @@
     },
     {
       "page_key": "north-carolina/cleveland/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -29295,10 +29273,10 @@
     },
     {
       "page_key": "north-carolina/columbus/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -29396,10 +29374,10 @@
     },
     {
       "page_key": "north-carolina/craven/sitework-heavy-civil",
-      "open_count": 15,
+      "open_count": 16,
       "shown_count": 3,
-      "more_count": 12,
-      "statewide_count": 13,
+      "more_count": 13,
+      "statewide_count": 14,
       "local_count": 2,
       "local_rows": [
         {
@@ -29498,10 +29476,10 @@
     },
     {
       "page_key": "north-carolina/cumberland/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -29599,10 +29577,10 @@
     },
     {
       "page_key": "north-carolina/currituck/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -29700,10 +29678,10 @@
     },
     {
       "page_key": "north-carolina/dare/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -29801,10 +29779,10 @@
     },
     {
       "page_key": "north-carolina/davidson/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -29902,10 +29880,10 @@
     },
     {
       "page_key": "north-carolina/davie/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -30003,10 +29981,10 @@
     },
     {
       "page_key": "north-carolina/duplin/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -30104,10 +30082,10 @@
     },
     {
       "page_key": "north-carolina/durham/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -30206,10 +30184,10 @@
     },
     {
       "page_key": "north-carolina/edgecombe/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -30289,6 +30267,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "north-carolina/forsyth/roofing",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "48fa9ee6b2d367c2",
+          "url": "https://www.cityofws.org/bids.aspx?bidID=1414"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "north-carolina/forsyth/electrical",
       "open_count": 1,
       "shown_count": 1,
@@ -30324,10 +30319,10 @@
     },
     {
       "page_key": "north-carolina/forsyth/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -30425,10 +30420,10 @@
     },
     {
       "page_key": "north-carolina/franklin/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -30526,12 +30521,17 @@
     },
     {
       "page_key": "north-carolina/gaston/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 15,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
-      "local_count": 0,
-      "local_rows": [],
+      "more_count": 12,
+      "statewide_count": 14,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "eb031e0a159fc83d",
+          "url": "https://townofranlo.org/"
+        }
+      ],
       "statewide_rows": [
         {
           "opportunity_id": "2e40f154bcf005c3",
@@ -30540,10 +30540,6 @@
         {
           "opportunity_id": "90e4d72b5034b690",
           "url": "https://evp.nc.gov/solicitations/details/?id=255ce04d-adf4-f111-84eb-001dd803db57"
-        },
-        {
-          "opportunity_id": "935616d6dd19eb27",
-          "url": "https://evp.nc.gov/solicitations/details/?id=0e2c1f8c-d0f3-f111-84eb-001dd80d92a5"
         }
       ],
       "unlisted_count": 0,
@@ -30627,10 +30623,10 @@
     },
     {
       "page_key": "north-carolina/gates/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -30728,10 +30724,10 @@
     },
     {
       "page_key": "north-carolina/graham/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -30829,10 +30825,10 @@
     },
     {
       "page_key": "north-carolina/granville/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -30930,10 +30926,10 @@
     },
     {
       "page_key": "north-carolina/greene/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -31031,25 +31027,25 @@
     },
     {
       "page_key": "north-carolina/guilford/sitework-heavy-civil",
-      "open_count": 14,
+      "open_count": 16,
       "shown_count": 3,
-      "more_count": 11,
-      "statewide_count": 13,
-      "local_count": 1,
+      "more_count": 13,
+      "statewide_count": 14,
+      "local_count": 2,
       "local_rows": [
         {
           "opportunity_id": "92f23a9b70584f33",
           "url": "https://www.highpointnc.gov/bids.aspx?bidID=940"
+        },
+        {
+          "opportunity_id": "4c229ff5159f7593",
+          "url": "https://www.highpointnc.gov/bids.aspx?bidID=928"
         }
       ],
       "statewide_rows": [
         {
           "opportunity_id": "2e40f154bcf005c3",
           "url": "https://evp.nc.gov/solicitations/details/?id=df05bf27-24fa-f111-a2d0-001dd803db57"
-        },
-        {
-          "opportunity_id": "90e4d72b5034b690",
-          "url": "https://evp.nc.gov/solicitations/details/?id=255ce04d-adf4-f111-84eb-001dd803db57"
         }
       ],
       "unlisted_count": 0,
@@ -31133,10 +31129,10 @@
     },
     {
       "page_key": "north-carolina/halifax/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -31234,10 +31230,10 @@
     },
     {
       "page_key": "north-carolina/harnett/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -31335,10 +31331,10 @@
     },
     {
       "page_key": "north-carolina/haywood/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -31436,10 +31432,10 @@
     },
     {
       "page_key": "north-carolina/henderson/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -31537,10 +31533,10 @@
     },
     {
       "page_key": "north-carolina/hertford/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -31639,10 +31635,10 @@
     },
     {
       "page_key": "north-carolina/hoke/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -31740,10 +31736,10 @@
     },
     {
       "page_key": "north-carolina/hyde/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -31841,10 +31837,10 @@
     },
     {
       "page_key": "north-carolina/iredell/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -31943,10 +31939,10 @@
     },
     {
       "page_key": "north-carolina/jackson/sitework-heavy-civil",
-      "open_count": 15,
+      "open_count": 16,
       "shown_count": 3,
-      "more_count": 12,
-      "statewide_count": 13,
+      "more_count": 13,
+      "statewide_count": 14,
       "local_count": 2,
       "local_rows": [
         {
@@ -32049,10 +32045,10 @@
     },
     {
       "page_key": "north-carolina/johnston/sitework-heavy-civil",
-      "open_count": 14,
+      "open_count": 15,
       "shown_count": 3,
-      "more_count": 11,
-      "statewide_count": 13,
+      "more_count": 12,
+      "statewide_count": 14,
       "local_count": 1,
       "local_rows": [
         {
@@ -32152,10 +32148,10 @@
     },
     {
       "page_key": "north-carolina/jones/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -32253,10 +32249,10 @@
     },
     {
       "page_key": "north-carolina/lee/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -32355,10 +32351,10 @@
     },
     {
       "page_key": "north-carolina/lenoir/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -32456,10 +32452,10 @@
     },
     {
       "page_key": "north-carolina/lincoln/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -32557,10 +32553,10 @@
     },
     {
       "page_key": "north-carolina/mcdowell/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -32658,10 +32654,10 @@
     },
     {
       "page_key": "north-carolina/macon/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -32759,10 +32755,10 @@
     },
     {
       "page_key": "north-carolina/madison/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -32860,10 +32856,10 @@
     },
     {
       "page_key": "north-carolina/martin/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -32978,10 +32974,10 @@
     },
     {
       "page_key": "north-carolina/mecklenburg/sitework-heavy-civil",
-      "open_count": 18,
+      "open_count": 19,
       "shown_count": 3,
-      "more_count": 15,
-      "statewide_count": 13,
+      "more_count": 16,
+      "statewide_count": 14,
       "local_count": 5,
       "local_rows": [
         {
@@ -33079,10 +33075,10 @@
     },
     {
       "page_key": "north-carolina/mitchell/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -33180,10 +33176,10 @@
     },
     {
       "page_key": "north-carolina/montgomery/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -33281,10 +33277,10 @@
     },
     {
       "page_key": "north-carolina/moore/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -33382,10 +33378,10 @@
     },
     {
       "page_key": "north-carolina/nash/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -33484,10 +33480,10 @@
     },
     {
       "page_key": "north-carolina/new-hanover/sitework-heavy-civil",
-      "open_count": 19,
+      "open_count": 20,
       "shown_count": 3,
-      "more_count": 16,
-      "statewide_count": 13,
+      "more_count": 17,
+      "statewide_count": 14,
       "local_count": 6,
       "local_rows": [
         {
@@ -33586,10 +33582,10 @@
     },
     {
       "page_key": "north-carolina/northampton/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -33687,10 +33683,10 @@
     },
     {
       "page_key": "north-carolina/onslow/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -33712,12 +33708,17 @@
     },
     {
       "page_key": "north-carolina/onslow/commercial-general-contracting",
-      "open_count": 9,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 6,
+      "more_count": 7,
       "statewide_count": 9,
-      "local_count": 0,
-      "local_rows": [],
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "81a5610e2da4d2fc",
+          "url": "https://www.bidnetdirect.com/north-carolina/solicitations/open-bids/RFB-728-734-New-River-Drive-Renovations-Project/0000446944?purchasingGroupId=6605801&origin=2"
+        }
+      ],
       "statewide_rows": [
         {
           "opportunity_id": "af178308e84a5d18",
@@ -33726,10 +33727,6 @@
         {
           "opportunity_id": "cbc94a2f29a3404b",
           "url": "https://evp.nc.gov/solicitations/details/?id=554846a7-80fa-f111-a2d0-001dd803db57"
-        },
-        {
-          "opportunity_id": "b7d9df0abd80b2de",
-          "url": "https://evp.nc.gov/solicitations/details/?id=a4822b9d-62d8-f111-a05c-001dd80bcb64"
         }
       ],
       "unlisted_count": 0,
@@ -33788,10 +33785,10 @@
     },
     {
       "page_key": "north-carolina/orange/sitework-heavy-civil",
-      "open_count": 14,
+      "open_count": 15,
       "shown_count": 3,
-      "more_count": 11,
-      "statewide_count": 13,
+      "more_count": 12,
+      "statewide_count": 14,
       "local_count": 1,
       "local_rows": [
         {
@@ -33891,24 +33888,25 @@
     },
     {
       "page_key": "north-carolina/pamlico/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 16,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
-      "local_count": 0,
-      "local_rows": [],
+      "more_count": 13,
+      "statewide_count": 14,
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "0855e16f3e13e5ae",
+          "url": "https://www.pamlicocounty.org/_T10_R266.php"
+        },
+        {
+          "opportunity_id": "89c6d5db422b3f58",
+          "url": "https://www.pamlicocounty.org/_T10_R207.php"
+        }
+      ],
       "statewide_rows": [
         {
           "opportunity_id": "2e40f154bcf005c3",
           "url": "https://evp.nc.gov/solicitations/details/?id=df05bf27-24fa-f111-a2d0-001dd803db57"
-        },
-        {
-          "opportunity_id": "90e4d72b5034b690",
-          "url": "https://evp.nc.gov/solicitations/details/?id=255ce04d-adf4-f111-84eb-001dd803db57"
-        },
-        {
-          "opportunity_id": "935616d6dd19eb27",
-          "url": "https://evp.nc.gov/solicitations/details/?id=0e2c1f8c-d0f3-f111-84eb-001dd80d92a5"
         }
       ],
       "unlisted_count": 0,
@@ -33992,10 +33990,10 @@
     },
     {
       "page_key": "north-carolina/pasquotank/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -34093,10 +34091,10 @@
     },
     {
       "page_key": "north-carolina/pender/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -34194,10 +34192,10 @@
     },
     {
       "page_key": "north-carolina/perquimans/sitework-heavy-civil",
-      "open_count": 14,
+      "open_count": 15,
       "shown_count": 3,
-      "more_count": 11,
-      "statewide_count": 13,
+      "more_count": 12,
+      "statewide_count": 14,
       "local_count": 1,
       "local_rows": [
         {
@@ -34296,10 +34294,10 @@
     },
     {
       "page_key": "north-carolina/person/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -34397,10 +34395,10 @@
     },
     {
       "page_key": "north-carolina/pitt/sitework-heavy-civil",
-      "open_count": 15,
+      "open_count": 16,
       "shown_count": 3,
-      "more_count": 12,
-      "statewide_count": 13,
+      "more_count": 13,
+      "statewide_count": 14,
       "local_count": 2,
       "local_rows": [
         {
@@ -34499,12 +34497,17 @@
     },
     {
       "page_key": "north-carolina/polk/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 15,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
-      "local_count": 0,
-      "local_rows": [],
+      "more_count": 12,
+      "statewide_count": 14,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "785a2b2eebda9004",
+          "url": "https://www.polknc.gov/businesses/bids.php"
+        }
+      ],
       "statewide_rows": [
         {
           "opportunity_id": "2e40f154bcf005c3",
@@ -34513,10 +34516,6 @@
         {
           "opportunity_id": "90e4d72b5034b690",
           "url": "https://evp.nc.gov/solicitations/details/?id=255ce04d-adf4-f111-84eb-001dd803db57"
-        },
-        {
-          "opportunity_id": "935616d6dd19eb27",
-          "url": "https://evp.nc.gov/solicitations/details/?id=0e2c1f8c-d0f3-f111-84eb-001dd80d92a5"
         }
       ],
       "unlisted_count": 0,
@@ -34600,10 +34599,10 @@
     },
     {
       "page_key": "north-carolina/randolph/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -34701,10 +34700,10 @@
     },
     {
       "page_key": "north-carolina/richmond/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -34802,10 +34801,10 @@
     },
     {
       "page_key": "north-carolina/robeson/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -34904,10 +34903,10 @@
     },
     {
       "page_key": "north-carolina/rockingham/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -35022,10 +35021,10 @@
     },
     {
       "page_key": "north-carolina/rowan/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -35123,10 +35122,10 @@
     },
     {
       "page_key": "north-carolina/rutherford/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -35225,10 +35224,10 @@
     },
     {
       "page_key": "north-carolina/sampson/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -35326,10 +35325,10 @@
     },
     {
       "page_key": "north-carolina/scotland/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -35427,10 +35426,10 @@
     },
     {
       "page_key": "north-carolina/stanly/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -35528,10 +35527,10 @@
     },
     {
       "page_key": "north-carolina/stokes/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -35629,10 +35628,10 @@
     },
     {
       "page_key": "north-carolina/surry/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -35730,10 +35729,10 @@
     },
     {
       "page_key": "north-carolina/swain/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -35831,10 +35830,10 @@
     },
     {
       "page_key": "north-carolina/transylvania/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -35932,10 +35931,10 @@
     },
     {
       "page_key": "north-carolina/tyrrell/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -36033,10 +36032,10 @@
     },
     {
       "page_key": "north-carolina/union/sitework-heavy-civil",
-      "open_count": 15,
+      "open_count": 16,
       "shown_count": 3,
-      "more_count": 12,
-      "statewide_count": 13,
+      "more_count": 13,
+      "statewide_count": 14,
       "local_count": 2,
       "local_rows": [
         {
@@ -36135,10 +36134,10 @@
     },
     {
       "page_key": "north-carolina/vance/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -36253,10 +36252,10 @@
     },
     {
       "page_key": "north-carolina/wake/sitework-heavy-civil",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
-      "statewide_count": 13,
+      "more_count": 24,
+      "statewide_count": 14,
       "local_count": 13,
       "local_rows": [
         {
@@ -36289,12 +36288,12 @@
           "url": "https://evp.nc.gov/solicitations/details/?id=92e4552f-6aee-f111-84e9-001dd80bcb64"
         },
         {
-          "opportunity_id": "88a5c157fb9789fe",
-          "url": "https://evp.nc.gov/solicitations/details/?id=34c55721-d8f3-f111-84eb-001dd80d92a5"
-        },
-        {
           "opportunity_id": "c88bd1cd233658a9",
           "url": "https://evp.nc.gov/solicitations/details/?id=ff40c327-06f0-f111-84e9-001dd80bca2d"
+        },
+        {
+          "opportunity_id": "88a5c157fb9789fe",
+          "url": "https://evp.nc.gov/solicitations/details/?id=34c55721-d8f3-f111-84eb-001dd80d92a5"
         }
       ],
       "statewide_rows": [],
@@ -36354,10 +36353,10 @@
     },
     {
       "page_key": "north-carolina/warren/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -36455,10 +36454,10 @@
     },
     {
       "page_key": "north-carolina/washington/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -36556,10 +36555,10 @@
     },
     {
       "page_key": "north-carolina/watauga/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -36658,10 +36657,10 @@
     },
     {
       "page_key": "north-carolina/wayne/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -36759,10 +36758,10 @@
     },
     {
       "page_key": "north-carolina/wilkes/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -36860,10 +36859,10 @@
     },
     {
       "page_key": "north-carolina/wilson/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -36961,10 +36960,10 @@
     },
     {
       "page_key": "north-carolina/yadkin/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -37063,10 +37062,10 @@
     },
     {
       "page_key": "north-carolina/yancey/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 13,
+      "more_count": 11,
+      "statewide_count": 14,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [
@@ -37128,5 +37127,27 @@
       "unlisted_count": 0,
       "unlisted_rows": []
     }
-  ]
+  ],
+  "state_files": {
+    "src/data/states/florida.json": {
+      "state": "florida",
+      "pages": 106,
+      "asOf": "2026-12-24"
+    },
+    "src/data/states/georgia.json": {
+      "state": "georgia",
+      "pages": 821,
+      "asOf": "2026-12-24"
+    },
+    "src/data/states/south-carolina.json": {
+      "state": "south-carolina",
+      "pages": 292,
+      "asOf": "2026-12-24"
+    },
+    "src/data/states/north-carolina.json": {
+      "state": "north-carolina",
+      "pages": 613,
+      "asOf": "2026-12-24"
+    }
+  }
 }
