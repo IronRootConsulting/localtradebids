@@ -471,7 +471,7 @@ export const REGIONS: Region[] = [
 
 // BEGIN PUBLIC PAGE INDEX (generated)
 // Source: precision:~/ltb/data/out/site/ltb_public_pages.json
-// sha256 056e82f1e60b272387ad531c243c53cfc453ef89e8fdfd36e273ad26afe72ded; as_of 2026-12-25; generated_at 2026-12-25T04:54:36-05:00
+// sha256 0a5e0353183828820a647db9e09a6500983cea0c3a0c9eac60d15dc83fbff403; as_of 2026-12-25; generated_at 2026-12-25T05:02:29-05:00
 // 1986 pages, 3475 rows. Full bid tuples live in src/data/states/<slug>.json.
 // Page key: county slug, trade slug, or county/trade. Missing key = 0 open bids.
 // Page: [open_count, shown_count, more_count, rows, statewide_count, local_count, local_shown(, statewide_shown, unlisted_count)]. Rows in Bede's order, never re-sorted.
