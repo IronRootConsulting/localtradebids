@@ -1,77 +1,81 @@
 {
-  "as_of": "2026-12-24",
-  "exported_rows": 3272,
-  "open": 144,
+  "as_of": "2026-12-25",
+  "exported_rows": 3350,
+  "open": 237,
   "statewide": 0,
-  "local": 95,
-  "unlisted": 49,
-  "page_count": 1832,
+  "local": 170,
+  "unlisted": 67,
+  "page_count": 1876,
   "per_trade": {
-    "roofing": 3,
-    "electrical": 11,
-    "plumbing-hvac": 5,
-    "sitework-heavy-civil": 68,
-    "commercial-general-contracting": 40,
+    "roofing": 7,
+    "electrical": 17,
+    "plumbing-hvac": 6,
+    "sitework-heavy-civil": 110,
+    "commercial-general-contracting": 74,
     "painting": 3,
-    "landscaping": 14,
+    "landscaping": 20,
     "georgia/roofing": 8,
     "georgia/electrical": 16,
-    "georgia/plumbing-hvac": 17,
-    "georgia/sitework-heavy-civil": 105,
-    "georgia/commercial-general-contracting": 70,
+    "georgia/plumbing-hvac": 18,
+    "georgia/sitework-heavy-civil": 107,
+    "georgia/commercial-general-contracting": 73,
     "georgia/painting": 1,
-    "georgia/landscaping": 9,
+    "georgia/landscaping": 10,
     "georgia/fire-life-safety": 1,
     "south-carolina/roofing": 7,
     "south-carolina/electrical": 7,
     "south-carolina/plumbing-hvac": 9,
-    "south-carolina/sitework-heavy-civil": 67,
-    "south-carolina/commercial-general-contracting": 50,
+    "south-carolina/sitework-heavy-civil": 68,
+    "south-carolina/commercial-general-contracting": 53,
     "south-carolina/painting": 1,
     "south-carolina/landscaping": 9,
     "south-carolina/fire-life-safety": 2,
     "north-carolina/roofing": 4,
     "north-carolina/electrical": 13,
     "north-carolina/plumbing-hvac": 6,
-    "north-carolina/sitework-heavy-civil": 61,
+    "north-carolina/sitework-heavy-civil": 60,
     "north-carolina/commercial-general-contracting": 55,
     "north-carolina/painting": 2,
-    "north-carolina/landscaping": 6
+    "north-carolina/landscaping": 7
   },
   "pages": [
     {
       "page_key": "home",
-      "open_count": 144,
+      "open_count": 237,
       "shown_count": 3,
-      "more_count": 141,
+      "more_count": 234,
       "statewide_count": 0,
-      "local_count": 95,
+      "local_count": 170,
       "local_rows": [
         {
-          "opportunity_id": "3c2fcbb04df1e650",
-          "url": "https://florida.prorfx.com/bids/ITB12012600000162"
+          "opportunity_id": "e89819172721cd95",
+          "url": "https://www.demandstar.com/app/agencies/florida/town-of-cutler-bay/procurement-opportunities/564f5510-1742-4f6b-b19f-167c9e9b1b15/#ITB-26-08-0-2027-AQ"
         },
         {
-          "opportunity_id": "09a75492000f9402",
-          "url": "https://www.fdot.gov/contracts/district-offices/d7/lettings/dist-letting-project-info.shtm"
+          "opportunity_id": "9be8161d2ab5a8ab",
+          "url": "https://www.demandstar.com/app/agencies/florida/st-johns-county-purchasing-department/procurement-opportunities/5a5c8611-ac18-4c9a-9614-284ee7adaf43/#SS-SS-3211-0-2026-LB"
         },
         {
-          "opportunity_id": "0979d319abd153e4",
-          "url": "https://www.myvendorlink.com/external/bids?a=48"
+          "opportunity_id": "d6da0e09a5fbac11",
+          "url": "https://www.demandstar.com/app/agencies/florida/city-of-weston/procurement-opportunities/1cdfbdef-2b42-45d0-8f9a-c8fd68135cb8/#Bid-Bid-No.-2026-15-0-2026-MPG"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 49,
+      "unlisted_count": 67,
       "unlisted_rows": []
     },
     {
       "page_key": "alachua",
-      "open_count": 2,
-      "shown_count": 1,
-      "more_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 4,
       "local_rows": [
+        {
+          "opportunity_id": "098f70fa0e5edef4",
+          "url": "https://procurement.opengov.com/portal/alachuacounty/projects/298814"
+        },
         {
           "opportunity_id": "1e57822b59c00f75",
           "url": "https://www.bidexpress.com/businesses/88473/home"
@@ -83,12 +87,16 @@
     },
     {
       "page_key": "bay",
-      "open_count": 5,
-      "shown_count": 2,
-      "more_count": 3,
+      "open_count": 7,
+      "shown_count": 3,
+      "more_count": 4,
       "statewide_count": 0,
-      "local_count": 5,
+      "local_count": 7,
       "local_rows": [
+        {
+          "opportunity_id": "0e8993ed05e409ab",
+          "url": "https://procurement.opengov.com/portal/baycountyfl/projects/330925"
+        },
         {
           "opportunity_id": "1d25b202ab8ad080",
           "url": "https://www.panamacity.gov/bids.aspx?bidID=569"
@@ -103,13 +111,34 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "bradford",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "29a931ce90523f94",
+          "url": "https://procurement.opengov.com/portal/clayutility/projects/330190"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "brevard",
-      "open_count": 5,
-      "shown_count": 2,
+      "open_count": 6,
+      "shown_count": 3,
       "more_count": 3,
       "statewide_count": 0,
-      "local_count": 5,
+      "local_count": 6,
       "local_rows": [
+        {
+          "opportunity_id": "04bad924f112f6dc",
+          "url": "https://procurement.opengov.com/portal/cfxway/projects/330011"
+        },
         {
           "opportunity_id": "289cd664f31a0104",
           "url": "https://www.myvendorlink.com/external/bids?a=70"
@@ -125,23 +154,57 @@
     },
     {
       "page_key": "broward",
-      "open_count": 6,
+      "open_count": 11,
       "shown_count": 3,
-      "more_count": 3,
+      "more_count": 8,
       "statewide_count": 0,
-      "local_count": 6,
+      "local_count": 11,
       "local_rows": [
         {
-          "opportunity_id": "a20bf80d5cc69745",
-          "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d4/fco/f4018/f4018invitationtobid.pdf?sfvrsn=ebe0d42b_2"
+          "opportunity_id": "d6da0e09a5fbac11",
+          "url": "https://www.demandstar.com/app/agencies/florida/city-of-weston/procurement-opportunities/1cdfbdef-2b42-45d0-8f9a-c8fd68135cb8/#Bid-Bid-No.-2026-15-0-2026-MPG"
         },
         {
-          "opportunity_id": "7feb97efbe5c66a3",
-          "url": "https://www.wiltonmanors.gov/bids.aspx?bidID=165"
+          "opportunity_id": "05f0a1aa29f13262",
+          "url": "https://www.demandstar.com/app/agencies/florida/city-of-plantation-procurement-department/procurement-opportunities/9b6d13fb-3874-4291-9605-81cf63387a40/#ITB-007-27-0-2027-AM"
         },
         {
-          "opportunity_id": "8028996fd3ebfd7c",
-          "url": "https://www.wiltonmanors.gov/bids.aspx?bidID=167"
+          "opportunity_id": "1c9c8d3d3b40667b",
+          "url": "https://procurement.opengov.com/portal/pembrokepines/projects/297429"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "citrus",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "09931ebf67f39927",
+          "url": "https://procurement.opengov.com/portal/citrusfl/projects/318919"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "clay",
+      "open_count": 3,
+      "shown_count": 1,
+      "more_count": 2,
+      "statewide_count": 0,
+      "local_count": 3,
+      "local_rows": [
+        {
+          "opportunity_id": "bb4ff3bf056b42b9",
+          "url": "https://procurement.opengov.com/portal/claycounty/projects/328641"
         }
       ],
       "statewide_rows": [],
@@ -150,15 +213,19 @@
     },
     {
       "page_key": "collier",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
+      "open_count": 4,
+      "shown_count": 2,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 4,
       "local_rows": [
         {
           "opportunity_id": "9cdd3ea6484a30d3",
           "url": "https://www.myvendorlink.com/external/bids?a=427"
+        },
+        {
+          "opportunity_id": "ed1c1d9701d4b407",
+          "url": "https://procurement.opengov.com/portal/collier-county-fl/projects/322196"
         }
       ],
       "statewide_rows": [],
@@ -167,12 +234,16 @@
     },
     {
       "page_key": "columbia",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 4,
       "local_rows": [
+        {
+          "opportunity_id": "c6d474b1e966e62d",
+          "url": "https://procurement.opengov.com/portal/lcfla/projects/328968"
+        },
         {
           "opportunity_id": "091d968740191193",
           "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d2/lettings/2027/jan20/e21x8-r0.pdf?sfvrsn=1770343a_1"
@@ -184,15 +255,19 @@
     },
     {
       "page_key": "duval",
-      "open_count": 2,
-      "shown_count": 1,
-      "more_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 4,
       "local_rows": [
         {
-          "opportunity_id": "c1a7567532fb86b4",
-          "url": "https://www.flyjacksonville.com/MoreInfo.aspx?id=866"
+          "opportunity_id": "61be2e992c63d396",
+          "url": "https://procurement.opengov.com/portal/jaxportfl/projects/334499"
+        },
+        {
+          "opportunity_id": "29a931ce90523f94",
+          "url": "https://procurement.opengov.com/portal/clayutility/projects/330190"
         }
       ],
       "statewide_rows": [],
@@ -225,20 +300,41 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "hillsborough",
-      "open_count": 4,
-      "shown_count": 2,
-      "more_count": 2,
+      "page_key": "hernando",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 1,
       "local_rows": [
+        {
+          "opportunity_id": "e6595622f03a6b09",
+          "url": "https://procurement.opengov.com/portal/hernandocounty/projects/323882"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "hillsborough",
+      "open_count": 7,
+      "shown_count": 3,
+      "more_count": 4,
+      "statewide_count": 0,
+      "local_count": 7,
+      "local_rows": [
+        {
+          "opportunity_id": "6c096627ed2b07d5",
+          "url": "https://procurement.opengov.com/portal/plantcitygov/projects/289103"
+        },
+        {
+          "opportunity_id": "c4c0e0ce0b7cb352",
+          "url": "https://procurement.opengov.com/portal/cityoftampa/projects/259861"
+        },
         {
           "opportunity_id": "09a75492000f9402",
           "url": "https://www.fdot.gov/contracts/district-offices/d7/lettings/dist-letting-project-info.shtm"
-        },
-        {
-          "opportunity_id": "158f78213386e437",
-          "url": "https://www.myvendorlink.com/external/bids?a=55"
         }
       ],
       "statewide_rows": [],
@@ -264,19 +360,23 @@
     },
     {
       "page_key": "lake",
-      "open_count": 4,
-      "shown_count": 2,
-      "more_count": 2,
+      "open_count": 6,
+      "shown_count": 3,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 6,
       "local_rows": [
+        {
+          "opportunity_id": "d4b39a5321ea92bc",
+          "url": "https://procurement.opengov.com/portal/clermontfl/projects/332481"
+        },
+        {
+          "opportunity_id": "04bad924f112f6dc",
+          "url": "https://procurement.opengov.com/portal/cfxway/projects/330011"
+        },
         {
           "opportunity_id": "972c1c120afa148b",
           "url": "https://www.fdot.gov/contracts/district-offices/d5/lettings/dist-letting-project-info.shtm"
-        },
-        {
-          "opportunity_id": "e766df128b2cb6cf",
-          "url": "https://www.myvendorlink.com/external/bids?a=21"
         }
       ],
       "statewide_rows": [],
@@ -285,15 +385,23 @@
     },
     {
       "page_key": "lee",
-      "open_count": 3,
-      "shown_count": 1,
-      "more_count": 2,
+      "open_count": 10,
+      "shown_count": 3,
+      "more_count": 7,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 10,
       "local_rows": [
+        {
+          "opportunity_id": "bd41baf7da639739",
+          "url": "https://procurement.opengov.com/portal/capecoralfl/projects/327561"
+        },
         {
           "opportunity_id": "13d891ce2f10ecc5",
           "url": "https://leeschools.bonfirehub.com/opportunities/260688"
+        },
+        {
+          "opportunity_id": "99b16205ea88c365",
+          "url": "https://habitatcdd.com/project-manual-habitat-cdd-lake-bank-restoration-project-for-lakes-5-and-10/"
         }
       ],
       "statewide_rows": [],
@@ -339,24 +447,41 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "miami-dade",
-      "open_count": 11,
-      "shown_count": 3,
-      "more_count": 8,
+      "page_key": "martin",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
       "statewide_count": 0,
-      "local_count": 11,
+      "local_count": 1,
       "local_rows": [
+        {
+          "opportunity_id": "bd9de1e20c50d3ff",
+          "url": "https://www.demandstar.com/app/agencies/florida/martin-county-purchasing/procurement-opportunities/cb5da01b-483b-42ca-aeb0-f27e5cf6e6d6/#RFB-3804-0-2027-KLB"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "miami-dade",
+      "open_count": 17,
+      "shown_count": 3,
+      "more_count": 14,
+      "statewide_count": 0,
+      "local_count": 17,
+      "local_rows": [
+        {
+          "opportunity_id": "e89819172721cd95",
+          "url": "https://www.demandstar.com/app/agencies/florida/town-of-cutler-bay/procurement-opportunities/564f5510-1742-4f6b-b19f-167c9e9b1b15/#ITB-26-08-0-2027-AQ"
+        },
+        {
+          "opportunity_id": "b2cb7cf3882e171d",
+          "url": "https://www.demandstar.com/app/agencies/florida/village-of-biscayne-park/procurement-opportunities/89aed4c1-0d25-41eb-85ec-a44fbec8a41f/#RFP-RFP-2026-013R-0-2026-KB"
+        },
         {
           "opportunity_id": "63bba8f14403fa12",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/IFB-2234387-Invitation-for-Bid-for-Street-Sweeping-Services/0000444650?purchasingGroupId=8408751&origin=2"
-        },
-        {
-          "opportunity_id": "16dbd80108444b2c",
-          "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d6/lettings/2027/jan28/e6q48-r0.pdf?sfvrsn=511aaaaa_1"
-        },
-        {
-          "opportunity_id": "d0be5fc7b44d6c12",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=2"
         }
       ],
       "statewide_rows": [],
@@ -365,12 +490,16 @@
     },
     {
       "page_key": "monroe",
-      "open_count": 5,
-      "shown_count": 2,
-      "more_count": 3,
+      "open_count": 7,
+      "shown_count": 3,
+      "more_count": 4,
       "statewide_count": 0,
-      "local_count": 5,
+      "local_count": 7,
       "local_rows": [
+        {
+          "opportunity_id": "154375f9a42201d3",
+          "url": "https://www.demandstar.com/app/agencies/florida/city-of-key-west/procurement-opportunities/7bb458f8-8673-4b93-ac44-4204a4a40aee/#ITB-ITB-26-019-0-2026-LT"
+        },
         {
           "opportunity_id": "372dbe90ce00a2a2",
           "url": "https://www.fkaa.com/bids.aspx?bidID=352"
@@ -386,23 +515,23 @@
     },
     {
       "page_key": "okaloosa",
-      "open_count": 9,
+      "open_count": 11,
       "shown_count": 3,
-      "more_count": 6,
+      "more_count": 8,
       "statewide_count": 0,
-      "local_count": 9,
+      "local_count": 11,
       "local_rows": [
+        {
+          "opportunity_id": "895e9ac6da730954",
+          "url": "https://procurement.opengov.com/portal/myokaloosa/projects/318641"
+        },
         {
           "opportunity_id": "2af4a93afac9956e",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Gate-Installations-Immokalee/0000446918?purchasingGroupId=8408751&origin=1"
         },
         {
-          "opportunity_id": "054a08aeb1bfbb4d",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/House-Repairs-Hollywood/0000446961?purchasingGroupId=8408751&origin=1"
-        },
-        {
-          "opportunity_id": "b2826f442eee1f44",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Big-Cypress/0000446362?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "81155ead93a68248",
+          "url": "https://procurement.opengov.com/portal/myokaloosa/projects/327132"
         }
       ],
       "statewide_rows": [],
@@ -427,16 +556,41 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "osceola",
-      "open_count": 2,
-      "shown_count": 1,
-      "more_count": 1,
+      "page_key": "orange",
+      "open_count": 6,
+      "shown_count": 3,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 6,
       "local_rows": [
         {
-          "opportunity_id": "0979d319abd153e4",
-          "url": "https://www.myvendorlink.com/external/bids?a=48"
+          "opportunity_id": "2233585290ef964d",
+          "url": "https://procurement.opengov.com/portal/orangecountyfl/projects/327029"
+        },
+        {
+          "opportunity_id": "04bad924f112f6dc",
+          "url": "https://procurement.opengov.com/portal/cfxway/projects/330011"
+        },
+        {
+          "opportunity_id": "009fb0b21fe3a722",
+          "url": "https://procurement.opengov.com/portal/orlando/projects/326264"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "osceola",
+      "open_count": 3,
+      "shown_count": 1,
+      "more_count": 2,
+      "statewide_count": 0,
+      "local_count": 3,
+      "local_rows": [
+        {
+          "opportunity_id": "04bad924f112f6dc",
+          "url": "https://procurement.opengov.com/portal/cfxway/projects/330011"
         }
       ],
       "statewide_rows": [],
@@ -445,12 +599,16 @@
     },
     {
       "page_key": "palm-beach",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
+      "open_count": 4,
+      "shown_count": 2,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 4,
       "local_rows": [
+        {
+          "opportunity_id": "9c801ce3a814ba62",
+          "url": "https://procurement.opengov.com/portal/palmbeachcofl/projects/336476"
+        },
         {
           "opportunity_id": "f335e814caaefb5b",
           "url": "https://www.swa.org/Calendar.aspx?EID=5672"
@@ -478,13 +636,42 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "polk",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
+      "page_key": "pinellas",
+      "open_count": 4,
+      "shown_count": 2,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 4,
       "local_rows": [
+        {
+          "opportunity_id": "9124e534767180e5",
+          "url": "https://procurement.opengov.com/portal/pinellasfl/projects/320515"
+        },
+        {
+          "opportunity_id": "55dfa76c212304d1",
+          "url": "https://procurement.opengov.com/portal/stpete/projects/320495"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "polk",
+      "open_count": 7,
+      "shown_count": 3,
+      "more_count": 4,
+      "statewide_count": 0,
+      "local_count": 7,
+      "local_rows": [
+        {
+          "opportunity_id": "949c4d5d062eb054",
+          "url": "https://procurement.opengov.com/portal/lakelandgov/projects/332659"
+        },
+        {
+          "opportunity_id": "6c912d27b66c97b7",
+          "url": "https://www.polkfl.gov/bid-form/bid-27-028/"
+        },
         {
           "opportunity_id": "517e961550920c10",
           "url": "https://www.fdot.gov/contracts/district-offices/d1/lettings/dist-letting-project-info.shtm"
@@ -505,6 +692,44 @@
         {
           "opportunity_id": "b9d01310918b6d99",
           "url": "https://apps.putnam-fl.com/bocc/callForBidsViewer/main.php"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "st-johns",
+      "open_count": 4,
+      "shown_count": 2,
+      "more_count": 2,
+      "statewide_count": 0,
+      "local_count": 4,
+      "local_rows": [
+        {
+          "opportunity_id": "9be8161d2ab5a8ab",
+          "url": "https://www.demandstar.com/app/agencies/florida/st-johns-county-purchasing-department/procurement-opportunities/5a5c8611-ac18-4c9a-9614-284ee7adaf43/#SS-SS-3211-0-2026-LB"
+        },
+        {
+          "opportunity_id": "a95d6534464b708d",
+          "url": "https://www.demandstar.com/app/agencies/florida/st-johns-county-purchasing-department/procurement-opportunities/5a5c8611-ac18-4c9a-9614-284ee7adaf43/#SB-3177-0-2027-DF"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "st-lucie",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "73b4632846d23c36",
+          "url": "https://procurement.opengov.com/portal/cityofpsl/projects/294810"
         }
       ],
       "statewide_rows": [],
@@ -538,15 +763,15 @@
     },
     {
       "page_key": "sarasota",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 1,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "f5b35906a042e95b",
-          "url": "https://www.sarasotahousing.org/business.aspx"
+          "opportunity_id": "2715e4d8294c0eaa",
+          "url": "https://www.demandstar.com/app/agencies/florida/city-of-north-port/procurement-opportunities/1bad82a4-b873-4d69-ab29-85b68ad1cf2e/#RFB-RFB-2027-08-0-2027-md"
         }
       ],
       "statewide_rows": [],
@@ -555,15 +780,19 @@
     },
     {
       "page_key": "seminole",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
+      "open_count": 5,
+      "shown_count": 2,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 5,
       "local_rows": [
         {
-          "opportunity_id": "6cc3405f9b2a1ac8",
-          "url": "https://www.winterspringsfl.org/bids.aspx?bidID=9"
+          "opportunity_id": "0cf6df89f9862d00",
+          "url": "https://procurement.opengov.com/portal/seminolefl/projects/322235"
+        },
+        {
+          "opportunity_id": "04bad924f112f6dc",
+          "url": "https://procurement.opengov.com/portal/cfxway/projects/330011"
         }
       ],
       "statewide_rows": [],
@@ -589,19 +818,23 @@
     },
     {
       "page_key": "volusia",
-      "open_count": 5,
-      "shown_count": 2,
-      "more_count": 3,
+      "open_count": 13,
+      "shown_count": 3,
+      "more_count": 10,
       "statewide_count": 0,
-      "local_count": 5,
+      "local_count": 13,
       "local_rows": [
         {
-          "opportunity_id": "33b9a0c9fece396a",
-          "url": "https://www.myvendorlink.com/external/bids?a=358"
+          "opportunity_id": "2a6d9e1ac7b20363",
+          "url": "https://www.demandstar.com/app/agencies/florida/town-of-pierson/procurement-opportunities/4e781fce-cc56-4601-907b-c0edbd883de7/#RFP-2027-01-0-2027-RS"
         },
         {
-          "opportunity_id": "e939fa304a6f42b1",
-          "url": "https://www.ormondbeach.org/Calendar.aspx?EID=8785"
+          "opportunity_id": "94547338e7fef8f6",
+          "url": "https://procurement.opengov.com/portal/volusia/projects/332617"
+        },
+        {
+          "opportunity_id": "704733c59ad05467",
+          "url": "https://procurement.opengov.com/portal/codb/projects/325628"
         }
       ],
       "statewide_rows": [],
@@ -635,18 +868,14 @@
     },
     {
       "page_key": "washington",
-      "open_count": 4,
-      "shown_count": 2,
-      "more_count": 2,
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 1,
       "local_rows": [
         {
           "opportunity_id": "2bf31d753d990010",
-          "url": "https://www.fdot.gov/contracts/district-offices/d3/lettings/dist-letting-project-info.shtm"
-        },
-        {
-          "opportunity_id": "3ea2870b6c89dc0c",
           "url": "https://www.fdot.gov/contracts/district-offices/d3/lettings/dist-letting-project-info.shtm"
         }
       ],
@@ -656,15 +885,23 @@
     },
     {
       "page_key": "roofing",
-      "open_count": 3,
-      "shown_count": 1,
-      "more_count": 2,
+      "open_count": 7,
+      "shown_count": 3,
+      "more_count": 4,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 7,
       "local_rows": [
         {
-          "opportunity_id": "b2826f442eee1f44",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Roof-Replacement-Big-Cypress/0000446362?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "d6da0e09a5fbac11",
+          "url": "https://www.demandstar.com/app/agencies/florida/city-of-weston/procurement-opportunities/1cdfbdef-2b42-45d0-8f9a-c8fd68135cb8/#Bid-Bid-No.-2026-15-0-2026-MPG"
+        },
+        {
+          "opportunity_id": "94547338e7fef8f6",
+          "url": "https://procurement.opengov.com/portal/volusia/projects/332617"
+        },
+        {
+          "opportunity_id": "c6d474b1e966e62d",
+          "url": "https://procurement.opengov.com/portal/lcfla/projects/328968"
         }
       ],
       "statewide_rows": [],
@@ -673,37 +910,41 @@
     },
     {
       "page_key": "electrical",
-      "open_count": 11,
+      "open_count": 17,
       "shown_count": 3,
-      "more_count": 8,
+      "more_count": 14,
       "statewide_count": 0,
-      "local_count": 7,
+      "local_count": 12,
       "local_rows": [
+        {
+          "opportunity_id": "94cfb908e5b5361c",
+          "url": "https://procurement.opengov.com/portal/palmbeachcofl/projects/336936"
+        },
+        {
+          "opportunity_id": "4cba7e87332a8ff8",
+          "url": "https://procurement.opengov.com/portal/lakelandgov/projects/335513"
+        },
         {
           "opportunity_id": "0979d319abd153e4",
           "url": "https://www.myvendorlink.com/external/bids?a=48"
-        },
-        {
-          "opportunity_id": "33b9a0c9fece396a",
-          "url": "https://www.myvendorlink.com/external/bids?a=358"
-        },
-        {
-          "opportunity_id": "13d891ce2f10ecc5",
-          "url": "https://leeschools.bonfirehub.com/opportunities/260688"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 4,
+      "unlisted_count": 5,
       "unlisted_rows": []
     },
     {
       "page_key": "plumbing-hvac",
-      "open_count": 5,
-      "shown_count": 2,
+      "open_count": 6,
+      "shown_count": 3,
       "more_count": 3,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 5,
       "local_rows": [
+        {
+          "opportunity_id": "9c801ce3a814ba62",
+          "url": "https://procurement.opengov.com/portal/palmbeachcofl/projects/336476"
+        },
         {
           "opportunity_id": "158f78213386e437",
           "url": "https://www.myvendorlink.com/external/bids?a=55"
@@ -719,52 +960,52 @@
     },
     {
       "page_key": "sitework-heavy-civil",
-      "open_count": 68,
+      "open_count": 110,
       "shown_count": 3,
-      "more_count": 65,
+      "more_count": 107,
       "statewide_count": 0,
-      "local_count": 45,
+      "local_count": 77,
       "local_rows": [
         {
-          "opportunity_id": "289cd664f31a0104",
-          "url": "https://www.myvendorlink.com/external/bids?a=70"
+          "opportunity_id": "e89819172721cd95",
+          "url": "https://www.demandstar.com/app/agencies/florida/town-of-cutler-bay/procurement-opportunities/564f5510-1742-4f6b-b19f-167c9e9b1b15/#ITB-26-08-0-2027-AQ"
         },
         {
-          "opportunity_id": "63bba8f14403fa12",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/IFB-2234387-Invitation-for-Bid-for-Street-Sweeping-Services/0000444650?purchasingGroupId=8408751&origin=2"
+          "opportunity_id": "bd9de1e20c50d3ff",
+          "url": "https://www.demandstar.com/app/agencies/florida/martin-county-purchasing/procurement-opportunities/cb5da01b-483b-42ca-aeb0-f27e5cf6e6d6/#RFB-3804-0-2027-KLB"
         },
         {
-          "opportunity_id": "1d25b202ab8ad080",
-          "url": "https://www.panamacity.gov/bids.aspx?bidID=569"
+          "opportunity_id": "a95d6534464b708d",
+          "url": "https://www.demandstar.com/app/agencies/florida/st-johns-county-purchasing-department/procurement-opportunities/5a5c8611-ac18-4c9a-9614-284ee7adaf43/#SB-3177-0-2027-DF"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 23,
+      "unlisted_count": 33,
       "unlisted_rows": []
     },
     {
       "page_key": "commercial-general-contracting",
-      "open_count": 40,
+      "open_count": 74,
       "shown_count": 3,
-      "more_count": 37,
+      "more_count": 71,
       "statewide_count": 0,
-      "local_count": 22,
+      "local_count": 50,
       "local_rows": [
         {
-          "opportunity_id": "3c2fcbb04df1e650",
-          "url": "https://florida.prorfx.com/bids/ITB12012600000162"
+          "opportunity_id": "9be8161d2ab5a8ab",
+          "url": "https://www.demandstar.com/app/agencies/florida/st-johns-county-purchasing-department/procurement-opportunities/5a5c8611-ac18-4c9a-9614-284ee7adaf43/#SS-SS-3211-0-2026-LB"
         },
         {
-          "opportunity_id": "f5b35906a042e95b",
-          "url": "https://www.sarasotahousing.org/business.aspx"
+          "opportunity_id": "4ecf42be9362bc00",
+          "url": "https://procurement.opengov.com/portal/volusia/projects/330034"
         },
         {
-          "opportunity_id": "0e5ca1cc3b28a4ea",
-          "url": "https://www.fkaa.com/bids.aspx?bidID=353"
+          "opportunity_id": "5a7369df693f317f",
+          "url": "https://procurement.opengov.com/portal/seminolefl/projects/328111"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 18,
+      "unlisted_count": 24,
       "unlisted_rows": []
     },
     {
@@ -786,27 +1027,27 @@
     },
     {
       "page_key": "landscaping",
-      "open_count": 14,
+      "open_count": 20,
       "shown_count": 3,
-      "more_count": 11,
+      "more_count": 17,
       "statewide_count": 0,
-      "local_count": 11,
+      "local_count": 16,
       "local_rows": [
         {
-          "opportunity_id": "09a75492000f9402",
-          "url": "https://www.fdot.gov/contracts/district-offices/d7/lettings/dist-letting-project-info.shtm"
+          "opportunity_id": "8f2c35cf26cc234f",
+          "url": "https://procurement.opengov.com/portal/volusia/projects/324187"
         },
         {
-          "opportunity_id": "9491fd4c36ff8c1d",
-          "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d2/lettings/2027/jan20/e22f7.pdf?sfvrsn=5abbf8db_1"
+          "opportunity_id": "949c4d5d062eb054",
+          "url": "https://procurement.opengov.com/portal/lakelandgov/projects/332659"
         },
         {
-          "opportunity_id": "16dbd80108444b2c",
-          "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d6/lettings/2027/jan28/e6q48-r0.pdf?sfvrsn=511aaaaa_1"
+          "opportunity_id": "e6595622f03a6b09",
+          "url": "https://procurement.opengov.com/portal/hernandocounty/projects/323882"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 3,
+      "unlisted_count": 4,
       "unlisted_rows": []
     },
     {
@@ -828,15 +1069,15 @@
     },
     {
       "page_key": "alachua/commercial-general-contracting",
-      "open_count": 1,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 3,
       "local_rows": [
         {
-          "opportunity_id": "d9af8287a5420489",
-          "url": "https://www.bidexpress.com/businesses/88473/home"
+          "opportunity_id": "098f70fa0e5edef4",
+          "url": "https://procurement.opengov.com/portal/alachuacounty/projects/298814"
         }
       ],
       "statewide_rows": [],
@@ -862,12 +1103,16 @@
     },
     {
       "page_key": "bay/sitework-heavy-civil",
-      "open_count": 4,
-      "shown_count": 2,
-      "more_count": 2,
+      "open_count": 6,
+      "shown_count": 3,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 6,
       "local_rows": [
+        {
+          "opportunity_id": "0e8993ed05e409ab",
+          "url": "https://procurement.opengov.com/portal/baycountyfl/projects/330925"
+        },
         {
           "opportunity_id": "1d25b202ab8ad080",
           "url": "https://www.panamacity.gov/bids.aspx?bidID=569"
@@ -875,6 +1120,23 @@
         {
           "opportunity_id": "e52c821643c35a32",
           "url": "https://www.cityoflynnhaven.gov/bids.aspx?bidID=169"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "bradford/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "29a931ce90523f94",
+          "url": "https://procurement.opengov.com/portal/clayutility/projects/330190"
         }
       ],
       "statewide_rows": [],
@@ -917,15 +1179,15 @@
     },
     {
       "page_key": "brevard/sitework-heavy-civil",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
         {
-          "opportunity_id": "289cd664f31a0104",
-          "url": "https://www.myvendorlink.com/external/bids?a=70"
+          "opportunity_id": "04bad924f112f6dc",
+          "url": "https://procurement.opengov.com/portal/cfxway/projects/330011"
         }
       ],
       "statewide_rows": [],
@@ -950,12 +1212,29 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "broward/electrical",
-      "open_count": 2,
+      "page_key": "broward/roofing",
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 0,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "d6da0e09a5fbac11",
+          "url": "https://www.demandstar.com/app/agencies/florida/city-of-weston/procurement-opportunities/1cdfbdef-2b42-45d0-8f9a-c8fd68135cb8/#Bid-Bid-No.-2026-15-0-2026-MPG"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "broward/electrical",
+      "open_count": 3,
+      "shown_count": 1,
+      "more_count": 2,
+      "statewide_count": 0,
+      "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "a20bf80d5cc69745",
@@ -968,19 +1247,87 @@
     },
     {
       "page_key": "broward/sitework-heavy-civil",
-      "open_count": 4,
+      "open_count": 5,
       "shown_count": 2,
-      "more_count": 2,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 5,
       "local_rows": [
+        {
+          "opportunity_id": "05f0a1aa29f13262",
+          "url": "https://www.demandstar.com/app/agencies/florida/city-of-plantation-procurement-department/procurement-opportunities/9b6d13fb-3874-4291-9605-81cf63387a40/#ITB-007-27-0-2027-AM"
+        },
         {
           "opportunity_id": "8028996fd3ebfd7c",
           "url": "https://www.wiltonmanors.gov/bids.aspx?bidID=167"
-        },
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "broward/commercial-general-contracting",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
+      "local_count": 2,
+      "local_rows": [
         {
-          "opportunity_id": "f94f202435dfcb37",
-          "url": "https://www.wiltonmanors.gov/bids.aspx?bidID=166"
+          "opportunity_id": "1c9c8d3d3b40667b",
+          "url": "https://procurement.opengov.com/portal/pembrokepines/projects/297429"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "citrus/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "4749e184ccd56f04",
+          "url": "https://procurement.opengov.com/portal/citrusfl/projects/288249"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "citrus/commercial-general-contracting",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "09931ebf67f39927",
+          "url": "https://procurement.opengov.com/portal/citrusfl/projects/318919"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "clay/sitework-heavy-civil",
+      "open_count": 3,
+      "shown_count": 1,
+      "more_count": 2,
+      "statewide_count": 0,
+      "local_count": 3,
+      "local_rows": [
+        {
+          "opportunity_id": "bb4ff3bf056b42b9",
+          "url": "https://procurement.opengov.com/portal/claycounty/projects/328641"
         }
       ],
       "statewide_rows": [],
@@ -998,6 +1345,57 @@
         {
           "opportunity_id": "9cdd3ea6484a30d3",
           "url": "https://www.myvendorlink.com/external/bids?a=427"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "collier/sitework-heavy-civil",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "ed1c1d9701d4b407",
+          "url": "https://procurement.opengov.com/portal/collier-county-fl/projects/322196"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "collier/commercial-general-contracting",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "9f0a39fc6bf5b976",
+          "url": "https://procurement.opengov.com/portal/collier-county-fl/projects/316727"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "columbia/roofing",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "c6d474b1e966e62d",
+          "url": "https://procurement.opengov.com/portal/lcfla/projects/328968"
         }
       ],
       "statewide_rows": [],
@@ -1039,7 +1437,7 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "duval/commercial-general-contracting",
+      "page_key": "duval/sitework-heavy-civil",
       "open_count": 1,
       "shown_count": 1,
       "more_count": 0,
@@ -1047,8 +1445,25 @@
       "local_count": 1,
       "local_rows": [
         {
-          "opportunity_id": "c1a7567532fb86b4",
-          "url": "https://www.flyjacksonville.com/MoreInfo.aspx?id=866"
+          "opportunity_id": "29a931ce90523f94",
+          "url": "https://procurement.opengov.com/portal/clayutility/projects/330190"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "duval/commercial-general-contracting",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "61be2e992c63d396",
+          "url": "https://procurement.opengov.com/portal/jaxportfl/projects/334499"
         }
       ],
       "statewide_rows": [],
@@ -1166,6 +1581,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "hernando/landscaping",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "e6595622f03a6b09",
+          "url": "https://procurement.opengov.com/portal/hernandocounty/projects/323882"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "hillsborough/plumbing-hvac",
       "open_count": 2,
       "shown_count": 1,
@@ -1176,6 +1608,40 @@
         {
           "opportunity_id": "158f78213386e437",
           "url": "https://www.myvendorlink.com/external/bids?a=55"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "hillsborough/sitework-heavy-civil",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "6c096627ed2b07d5",
+          "url": "https://procurement.opengov.com/portal/plantcitygov/projects/289103"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "hillsborough/commercial-general-contracting",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "9cdfce9ddeddd103",
+          "url": "https://procurement.opengov.com/portal/plantcitygov/projects/329417"
         }
       ],
       "statewide_rows": [],
@@ -1218,12 +1684,16 @@
     },
     {
       "page_key": "lake/sitework-heavy-civil",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 4,
       "local_rows": [
+        {
+          "opportunity_id": "04bad924f112f6dc",
+          "url": "https://procurement.opengov.com/portal/cfxway/projects/330011"
+        },
         {
           "opportunity_id": "972c1c120afa148b",
           "url": "https://www.fdot.gov/contracts/district-offices/d5/lettings/dist-letting-project-info.shtm"
@@ -1235,15 +1705,15 @@
     },
     {
       "page_key": "lake/commercial-general-contracting",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 1,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "f371e124c8d44ddd",
-          "url": "https://www.cityofmascotte.com/bids.aspx?bidID=16"
+          "opportunity_id": "d4b39a5321ea92bc",
+          "url": "https://procurement.opengov.com/portal/clermontfl/projects/332481"
         }
       ],
       "statewide_rows": [],
@@ -1269,12 +1739,16 @@
     },
     {
       "page_key": "lee/sitework-heavy-civil",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
+      "open_count": 4,
+      "shown_count": 2,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 4,
       "local_rows": [
+        {
+          "opportunity_id": "9077cf2c1f801467",
+          "url": "https://procurement.opengov.com/portal/capecoralfl/projects/327684"
+        },
         {
           "opportunity_id": "cd6fdf7e14e96c06",
           "url": "https://leeschools.bonfirehub.com/opportunities/260690"
@@ -1286,6 +1760,27 @@
     },
     {
       "page_key": "lee/commercial-general-contracting",
+      "open_count": 4,
+      "shown_count": 2,
+      "more_count": 2,
+      "statewide_count": 0,
+      "local_count": 4,
+      "local_rows": [
+        {
+          "opportunity_id": "742bd3cb7d963b47",
+          "url": "https://procurement.opengov.com/portal/capecoralfl/projects/302051"
+        },
+        {
+          "opportunity_id": "99b16205ea88c365",
+          "url": "https://habitatcdd.com/project-manual-habitat-cdd-lake-bank-restoration-project-for-lakes-5-and-10/"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "lee/landscaping",
       "open_count": 1,
       "shown_count": 1,
       "more_count": 0,
@@ -1293,8 +1788,8 @@
       "local_count": 1,
       "local_rows": [
         {
-          "opportunity_id": "99b16205ea88c365",
-          "url": "https://habitatcdd.com/project-manual-habitat-cdd-lake-bank-restoration-project-for-lakes-5-and-10/"
+          "opportunity_id": "bd41baf7da639739",
+          "url": "https://procurement.opengov.com/portal/capecoralfl/projects/327561"
         }
       ],
       "statewide_rows": [],
@@ -1340,6 +1835,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "martin/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "bd9de1e20c50d3ff",
+          "url": "https://www.demandstar.com/app/agencies/florida/martin-county-purchasing/procurement-opportunities/cb5da01b-483b-42ca-aeb0-f27e5cf6e6d6/#RFB-3804-0-2027-KLB"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "miami-dade/roofing",
       "open_count": 1,
       "shown_count": 1,
@@ -1357,20 +1869,41 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "miami-dade/sitework-heavy-civil",
-      "open_count": 5,
-      "shown_count": 2,
-      "more_count": 3,
+      "page_key": "miami-dade/electrical",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
       "statewide_count": 0,
-      "local_count": 5,
+      "local_count": 1,
       "local_rows": [
+        {
+          "opportunity_id": "00d1df6c73ab62bc",
+          "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d6/lettings/2027/jan28/z6228-r0.pdf?sfvrsn=818a6c55_1"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "miami-dade/sitework-heavy-civil",
+      "open_count": 8,
+      "shown_count": 3,
+      "more_count": 5,
+      "statewide_count": 0,
+      "local_count": 8,
+      "local_rows": [
+        {
+          "opportunity_id": "e89819172721cd95",
+          "url": "https://www.demandstar.com/app/agencies/florida/town-of-cutler-bay/procurement-opportunities/564f5510-1742-4f6b-b19f-167c9e9b1b15/#ITB-26-08-0-2027-AQ"
+        },
+        {
+          "opportunity_id": "b2cb7cf3882e171d",
+          "url": "https://www.demandstar.com/app/agencies/florida/village-of-biscayne-park/procurement-opportunities/89aed4c1-0d25-41eb-85ec-a44fbec8a41f/#RFP-RFP-2026-013R-0-2026-KB"
+        },
         {
           "opportunity_id": "63bba8f14403fa12",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/IFB-2234387-Invitation-for-Bid-for-Street-Sweeping-Services/0000444650?purchasingGroupId=8408751&origin=2"
-        },
-        {
-          "opportunity_id": "d0be5fc7b44d6c12",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/W-2-Water-Pump-Station-Rehabilitation/0000446970?purchasingGroupId=8408751&origin=2"
         }
       ],
       "statewide_rows": [],
@@ -1379,15 +1912,19 @@
     },
     {
       "page_key": "miami-dade/commercial-general-contracting",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 4,
       "local_rows": [
         {
           "opportunity_id": "fc5d95d5047f6f52",
           "url": "https://www.coralgables.com/department/procurement/procurement-notices"
+        },
+        {
+          "opportunity_id": "08687c8191df81da",
+          "url": "https://www.cutlerbay-fl.gov/publicworks/page/itb-no-26-09-old-cutler-commons-un1-un2-sub-basins-water-quality-improvement"
         }
       ],
       "statewide_rows": [],
@@ -1396,11 +1933,11 @@
     },
     {
       "page_key": "miami-dade/landscaping",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "16dbd80108444b2c",
@@ -1430,12 +1967,16 @@
     },
     {
       "page_key": "monroe/sitework-heavy-civil",
-      "open_count": 3,
-      "shown_count": 1,
-      "more_count": 2,
+      "open_count": 5,
+      "shown_count": 2,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 5,
       "local_rows": [
+        {
+          "opportunity_id": "154375f9a42201d3",
+          "url": "https://www.demandstar.com/app/agencies/florida/city-of-key-west/procurement-opportunities/7bb458f8-8673-4b93-ac44-4204a4a40aee/#ITB-ITB-26-019-0-2026-LT"
+        },
         {
           "opportunity_id": "372dbe90ce00a2a2",
           "url": "https://www.fkaa.com/bids.aspx?bidID=352"
@@ -1481,15 +2022,15 @@
     },
     {
       "page_key": "okaloosa/sitework-heavy-civil",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
         {
-          "opportunity_id": "e9f09f12b5e16cdd",
-          "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Allapattah-Flood-Mitigation-Phase-1-D1/0000445691?purchasingGroupId=8408751&origin=1"
+          "opportunity_id": "895e9ac6da730954",
+          "url": "https://procurement.opengov.com/portal/myokaloosa/projects/318641"
         }
       ],
       "statewide_rows": [],
@@ -1498,12 +2039,16 @@
     },
     {
       "page_key": "okaloosa/commercial-general-contracting",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 4,
       "local_rows": [
+        {
+          "opportunity_id": "81155ead93a68248",
+          "url": "https://procurement.opengov.com/portal/myokaloosa/projects/327132"
+        },
         {
           "opportunity_id": "2af4a93afac9956e",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Gate-Installations-Immokalee/0000446918?purchasingGroupId=8408751&origin=1"
@@ -1565,6 +2110,44 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "orange/sitework-heavy-civil",
+      "open_count": 5,
+      "shown_count": 2,
+      "more_count": 3,
+      "statewide_count": 0,
+      "local_count": 5,
+      "local_rows": [
+        {
+          "opportunity_id": "99e07941ca3ef8af",
+          "url": "https://procurement.opengov.com/portal/orangecountyfl/projects/323640"
+        },
+        {
+          "opportunity_id": "04bad924f112f6dc",
+          "url": "https://procurement.opengov.com/portal/cfxway/projects/330011"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "orange/commercial-general-contracting",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "2233585290ef964d",
+          "url": "https://procurement.opengov.com/portal/orangecountyfl/projects/327029"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "osceola/electrical",
       "open_count": 1,
       "shown_count": 1,
@@ -1575,6 +2158,23 @@
         {
           "opportunity_id": "0979d319abd153e4",
           "url": "https://www.myvendorlink.com/external/bids?a=48"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "osceola/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "04bad924f112f6dc",
+          "url": "https://procurement.opengov.com/portal/cfxway/projects/330011"
         }
       ],
       "statewide_rows": [],
@@ -1599,6 +2199,40 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "palm-beach/electrical",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "94cfb908e5b5361c",
+          "url": "https://procurement.opengov.com/portal/palmbeachcofl/projects/336936"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "palm-beach/plumbing-hvac",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "9c801ce3a814ba62",
+          "url": "https://procurement.opengov.com/portal/palmbeachcofl/projects/336476"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "palm-beach/sitework-heavy-civil",
       "open_count": 1,
       "shown_count": 1,
@@ -1609,6 +2243,23 @@
         {
           "opportunity_id": "f335e814caaefb5b",
           "url": "https://www.swa.org/Calendar.aspx?EID=5672"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "palm-beach/commercial-general-contracting",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "d633dc3ec1cb4e2a",
+          "url": "https://procurement.opengov.com/portal/palmbeachcofl/projects/336872"
         }
       ],
       "statewide_rows": [],
@@ -1633,7 +2284,7 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "polk/sitework-heavy-civil",
+      "page_key": "pinellas/electrical",
       "open_count": 1,
       "shown_count": 1,
       "more_count": 0,
@@ -1641,8 +2292,110 @@
       "local_count": 1,
       "local_rows": [
         {
-          "opportunity_id": "517e961550920c10",
-          "url": "https://www.fdot.gov/contracts/district-offices/d1/lettings/dist-letting-project-info.shtm"
+          "opportunity_id": "aadc811c054dd45a",
+          "url": "https://procurement.opengov.com/portal/stpete/projects/305148"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "pinellas/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "9124e534767180e5",
+          "url": "https://procurement.opengov.com/portal/pinellasfl/projects/320515"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "pinellas/commercial-general-contracting",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "aa626ffa130110d4",
+          "url": "https://procurement.opengov.com/portal/pinellasfl/projects/327210"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "polk/electrical",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "4cba7e87332a8ff8",
+          "url": "https://procurement.opengov.com/portal/lakelandgov/projects/335513"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "polk/sitework-heavy-civil",
+      "open_count": 3,
+      "shown_count": 1,
+      "more_count": 2,
+      "statewide_count": 0,
+      "local_count": 3,
+      "local_rows": [
+        {
+          "opportunity_id": "240186ca2ff354a1",
+          "url": "https://procurement.opengov.com/portal/lakelandgov/projects/334301"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "polk/commercial-general-contracting",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "b09e02b8a6c68b04",
+          "url": "https://procurement.opengov.com/portal/lakelandgov/projects/331168"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "polk/landscaping",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "949c4d5d062eb054",
+          "url": "https://procurement.opengov.com/portal/lakelandgov/projects/332659"
         }
       ],
       "statewide_rows": [],
@@ -1677,6 +2430,57 @@
         {
           "opportunity_id": "cc8fc6fbab667489",
           "url": "https://apps.putnam-fl.com/bocc/callForBidsViewer/main.php"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "st-johns/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "a95d6534464b708d",
+          "url": "https://www.demandstar.com/app/agencies/florida/st-johns-county-purchasing-department/procurement-opportunities/5a5c8611-ac18-4c9a-9614-284ee7adaf43/#SB-3177-0-2027-DF"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "st-johns/commercial-general-contracting",
+      "open_count": 3,
+      "shown_count": 1,
+      "more_count": 2,
+      "statewide_count": 0,
+      "local_count": 3,
+      "local_rows": [
+        {
+          "opportunity_id": "9be8161d2ab5a8ab",
+          "url": "https://www.demandstar.com/app/agencies/florida/st-johns-county-purchasing-department/procurement-opportunities/5a5c8611-ac18-4c9a-9614-284ee7adaf43/#SS-SS-3211-0-2026-LB"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "st-lucie/commercial-general-contracting",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "73b4632846d23c36",
+          "url": "https://procurement.opengov.com/portal/cityofpsl/projects/294810"
         }
       ],
       "statewide_rows": [],
@@ -1773,6 +2577,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "sarasota/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "2715e4d8294c0eaa",
+          "url": "https://www.demandstar.com/app/agencies/florida/city-of-north-port/procurement-opportunities/1bad82a4-b873-4d69-ab29-85b68ad1cf2e/#RFB-RFB-2027-08-0-2027-md"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "sarasota/commercial-general-contracting",
       "open_count": 1,
       "shown_count": 1,
@@ -1783,6 +2604,40 @@
         {
           "opportunity_id": "f5b35906a042e95b",
           "url": "https://www.sarasotahousing.org/business.aspx"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "seminole/sitework-heavy-civil",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "0cf6df89f9862d00",
+          "url": "https://procurement.opengov.com/portal/seminolefl/projects/322235"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "seminole/commercial-general-contracting",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "5a7369df693f317f",
+          "url": "https://procurement.opengov.com/portal/seminolefl/projects/328111"
         }
       ],
       "statewide_rows": [],
@@ -1824,6 +2679,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "volusia/roofing",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "94547338e7fef8f6",
+          "url": "https://procurement.opengov.com/portal/volusia/projects/332617"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "volusia/electrical",
       "open_count": 1,
       "shown_count": 1,
@@ -1842,15 +2714,19 @@
     },
     {
       "page_key": "volusia/sitework-heavy-civil",
-      "open_count": 3,
-      "shown_count": 1,
-      "more_count": 2,
+      "open_count": 5,
+      "shown_count": 2,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 5,
       "local_rows": [
         {
-          "opportunity_id": "e939fa304a6f42b1",
-          "url": "https://www.ormondbeach.org/Calendar.aspx?EID=8785"
+          "opportunity_id": "2a6d9e1ac7b20363",
+          "url": "https://www.demandstar.com/app/agencies/florida/town-of-pierson/procurement-opportunities/4e781fce-cc56-4601-907b-c0edbd883de7/#RFP-2027-01-0-2027-RS"
+        },
+        {
+          "opportunity_id": "afb20d032e11eae7",
+          "url": "https://procurement.opengov.com/portal/cityofnsb/projects/202297"
         }
       ],
       "statewide_rows": [],
@@ -1859,15 +2735,32 @@
     },
     {
       "page_key": "volusia/commercial-general-contracting",
-      "open_count": 1,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 3,
       "local_rows": [
         {
-          "opportunity_id": "a73650b6ebb3ed9b",
-          "url": "https://debary.org/bids.aspx?bidID=23"
+          "opportunity_id": "4ecf42be9362bc00",
+          "url": "https://procurement.opengov.com/portal/volusia/projects/330034"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "volusia/landscaping",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "8f2c35cf26cc234f",
+          "url": "https://procurement.opengov.com/portal/volusia/projects/324187"
         }
       ],
       "statewide_rows": [],
@@ -1961,11 +2854,11 @@
     },
     {
       "page_key": "washington/sitework-heavy-civil",
-      "open_count": 3,
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 2,
+      "more_count": 0,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 1,
       "local_rows": [
         {
           "opportunity_id": "2bf31d753d990010",
@@ -1977,45 +2870,28 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "washington/landscaping",
-      "open_count": 1,
-      "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
-      "local_count": 1,
-      "local_rows": [
-        {
-          "opportunity_id": "62a1b036e155ff7c",
-          "url": "https://www.fdot.gov/contracts/district-offices/d3/lettings/dist-letting-project-info.shtm"
-        }
-      ],
-      "statewide_rows": [],
-      "unlisted_count": 0,
-      "unlisted_rows": []
-    },
-    {
       "page_key": "georgia",
-      "open_count": 227,
+      "open_count": 234,
       "shown_count": 3,
-      "more_count": 224,
+      "more_count": 231,
       "statewide_count": 8,
-      "local_count": 206,
+      "local_count": 212,
       "local_rows": [
         {
-          "opportunity_id": "f1606cd2f98ca48a",
-          "url": "https://charltoncountyga.us/m/newsflash/home/detail/409"
+          "opportunity_id": "913f04a16c218e58",
+          "url": "https://www.gainesville.org/bids.aspx?bidID=189"
+        },
+        {
+          "opportunity_id": "9daff7b161534a47",
+          "url": "https://www.catoosacountyga.gov/Home/Components/RFP/RFP/237/132"
         },
         {
           "opportunity_id": "e112591489f57121",
           "url": "https://www.daltonga.gov/bids.aspx?bidID=20"
-        },
-        {
-          "opportunity_id": "5f7372d51ff71dc2",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-55645-NONST-2027-000000012&sourceSystemType=gpr20"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 13,
+      "unlisted_count": 14,
       "unlisted_rows": []
     },
     {
@@ -2580,27 +3456,26 @@
     },
     {
       "page_key": "georgia/catoosa",
-      "open_count": 10,
+      "open_count": 12,
       "shown_count": 3,
-      "more_count": 7,
+      "more_count": 9,
       "statewide_count": 8,
-      "local_count": 2,
+      "local_count": 4,
       "local_rows": [
+        {
+          "opportunity_id": "9daff7b161534a47",
+          "url": "https://www.catoosacountyga.gov/Home/Components/RFP/RFP/237/132"
+        },
         {
           "opportunity_id": "6f0a8d28bd4d1cbb",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-77598-NONST-2027-000000044&sourceSystemType=gpr20"
         },
         {
-          "opportunity_id": "67ce2be5024a4218",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-77598-NONST-2027-000000042&sourceSystemType=gpr20"
+          "opportunity_id": "09831158903975b3",
+          "url": "https://www.catoosacountyga.gov/Home/Components/RFP/RFP/241/132"
         }
       ],
-      "statewide_rows": [
-        {
-          "opportunity_id": "6fd6ad9b60c21620",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=41500-eRFQ-002257-2027&sourceSystemType=jag"
-        }
-      ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -2733,12 +3608,16 @@
     },
     {
       "page_key": "georgia/clarke",
-      "open_count": 14,
+      "open_count": 15,
       "shown_count": 3,
-      "more_count": 11,
+      "more_count": 12,
       "statewide_count": 8,
-      "local_count": 6,
+      "local_count": 7,
       "local_rows": [
+        {
+          "opportunity_id": "5fefff00879c2bf1",
+          "url": "https://procurement.opengov.com/portal/accgov/projects/327641"
+        },
         {
           "opportunity_id": "582a31a2104ebd70",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=51800-eRFQ-002241-2027&sourceSystemType=jag"
@@ -2746,10 +3625,6 @@
         {
           "opportunity_id": "2358097abedb5fde",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-62960-NONST-2027-000000142&sourceSystemType=gpr20"
-        },
-        {
-          "opportunity_id": "084fd4bc3a3eece3",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=51800-eRFQ-002255-2027&sourceSystemType=jag"
         }
       ],
       "statewide_rows": [],
@@ -2834,11 +3709,11 @@
     },
     {
       "page_key": "georgia/cobb",
-      "open_count": 21,
+      "open_count": 22,
       "shown_count": 3,
-      "more_count": 18,
+      "more_count": 19,
       "statewide_count": 8,
-      "local_count": 13,
+      "local_count": 14,
       "local_rows": [
         {
           "opportunity_id": "ae0e41bcbac9915b",
@@ -2884,25 +3759,25 @@
     },
     {
       "page_key": "georgia/colquitt",
-      "open_count": 10,
+      "open_count": 9,
       "shown_count": 3,
-      "more_count": 7,
+      "more_count": 6,
       "statewide_count": 8,
-      "local_count": 2,
+      "local_count": 1,
       "local_rows": [
         {
           "opportunity_id": "78c8dc1a75470832",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-77891-NONST-2027-000000112&sourceSystemType=gpr20"
-        },
-        {
-          "opportunity_id": "ceefe9cefaaff43a",
-          "url": "https://www.colquittcountyga.gov/departments/purchasing/bid_and_rfp_list/index.php"
         }
       ],
       "statewide_rows": [
         {
           "opportunity_id": "6fd6ad9b60c21620",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=41500-eRFQ-002257-2027&sourceSystemType=jag"
+        },
+        {
+          "opportunity_id": "6b94ea680bb98f9c",
+          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=48400-eRFQ-002272-2027&sourceSystemType=jag"
         }
       ],
       "unlisted_count": 0,
@@ -3110,27 +3985,26 @@
     },
     {
       "page_key": "georgia/dekalb",
-      "open_count": 10,
+      "open_count": 12,
       "shown_count": 3,
-      "more_count": 7,
+      "more_count": 9,
       "statewide_count": 8,
-      "local_count": 2,
+      "local_count": 4,
       "local_rows": [
         {
           "opportunity_id": "42aa3ad358b5e8e8",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-64458-NONST-2027-000000040&sourceSystemType=gpr20"
         },
         {
+          "opportunity_id": "7c4f64bb794831ea",
+          "url": "https://procurement.opengov.com/portal/dekalbcountyga/projects/210742"
+        },
+        {
           "opportunity_id": "b46a4ef8bc2d2555",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-64400-NONST-2026-000000299&sourceSystemType=gpr20"
         }
       ],
-      "statewide_rows": [
-        {
-          "opportunity_id": "6fd6ad9b60c21620",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=41500-eRFQ-002257-2027&sourceSystemType=jag"
-        }
-      ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -3742,12 +4616,16 @@
     },
     {
       "page_key": "georgia/hall",
-      "open_count": 11,
+      "open_count": 12,
       "shown_count": 3,
-      "more_count": 8,
+      "more_count": 9,
       "statewide_count": 8,
-      "local_count": 3,
+      "local_count": 4,
       "local_rows": [
+        {
+          "opportunity_id": "913f04a16c218e58",
+          "url": "https://www.gainesville.org/bids.aspx?bidID=189"
+        },
         {
           "opportunity_id": "58789306f613fff3",
           "url": "https://www.flowerybranchga.org/bid_detail_T6_R39.php"
@@ -3755,10 +4633,6 @@
         {
           "opportunity_id": "203ad163c3089693",
           "url": "https://www.hallcounty.org/bids.aspx?bidID=1134"
-        },
-        {
-          "opportunity_id": "e7bc8f084830d555",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-66241-NONST-2027-000000031&sourceSystemType=gpr20"
         }
       ],
       "statewide_rows": [],
@@ -6101,12 +6975,16 @@
     },
     {
       "page_key": "georgia/plumbing-hvac",
-      "open_count": 17,
+      "open_count": 18,
       "shown_count": 3,
-      "more_count": 14,
+      "more_count": 15,
       "statewide_count": 0,
-      "local_count": 15,
+      "local_count": 16,
       "local_rows": [
+        {
+          "opportunity_id": "09831158903975b3",
+          "url": "https://www.catoosacountyga.gov/Home/Components/RFP/RFP/241/132"
+        },
         {
           "opportunity_id": "5f7372d51ff71dc2",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-55645-NONST-2027-000000012&sourceSystemType=gpr20"
@@ -6114,10 +6992,6 @@
         {
           "opportunity_id": "e8c60df634b6aff2",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-76110-NONST-2027-000000167&sourceSystemType=gpr20"
-        },
-        {
-          "opportunity_id": "6f0a8d28bd4d1cbb",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-77598-NONST-2027-000000044&sourceSystemType=gpr20"
         }
       ],
       "statewide_rows": [],
@@ -6126,12 +7000,16 @@
     },
     {
       "page_key": "georgia/sitework-heavy-civil",
-      "open_count": 105,
+      "open_count": 107,
       "shown_count": 3,
-      "more_count": 102,
+      "more_count": 104,
       "statewide_count": 3,
-      "local_count": 97,
+      "local_count": 99,
       "local_rows": [
+        {
+          "opportunity_id": "9daff7b161534a47",
+          "url": "https://www.catoosacountyga.gov/Home/Components/RFP/RFP/237/132"
+        },
         {
           "opportunity_id": "f1606cd2f98ca48a",
           "url": "https://charltoncountyga.us/m/newsflash/home/detail/409"
@@ -6139,10 +7017,6 @@
         {
           "opportunity_id": "f0d3b5aeb8ec4bf2",
           "url": "https://columbusga.org/Portals/finance/adam/Content/2x8Zr1s_80OvrKoW447Glg/SolicitationDocument/RFB27-0027.pdf"
-        },
-        {
-          "opportunity_id": "c494b3a9b7890efb",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-70662-NONST-2027-000000141&sourceSystemType=gpr20"
         }
       ],
       "statewide_rows": [],
@@ -6151,27 +7025,27 @@
     },
     {
       "page_key": "georgia/commercial-general-contracting",
-      "open_count": 70,
+      "open_count": 73,
       "shown_count": 3,
-      "more_count": 67,
+      "more_count": 70,
       "statewide_count": 1,
-      "local_count": 68,
+      "local_count": 70,
       "local_rows": [
+        {
+          "opportunity_id": "913f04a16c218e58",
+          "url": "https://www.gainesville.org/bids.aspx?bidID=189"
+        },
+        {
+          "opportunity_id": "5fefff00879c2bf1",
+          "url": "https://procurement.opengov.com/portal/accgov/projects/327641"
+        },
         {
           "opportunity_id": "1a7cdbbe7f753a1d",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-64750-NONST-2027-000000245&sourceSystemType=gpr20"
-        },
-        {
-          "opportunity_id": "79c3345eee484b79",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-66062-NONST-2027-000000530&sourceSystemType=gpr20"
-        },
-        {
-          "opportunity_id": "7a26bd1046ce5b6f",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-66211-NONST-2027-000000014&sourceSystemType=gpr20"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 1,
+      "unlisted_count": 2,
       "unlisted_rows": []
     },
     {
@@ -6193,23 +7067,23 @@
     },
     {
       "page_key": "georgia/landscaping",
-      "open_count": 9,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 6,
+      "more_count": 7,
       "statewide_count": 2,
-      "local_count": 3,
+      "local_count": 4,
       "local_rows": [
         {
-          "opportunity_id": "d6ee4c373559c6f4",
-          "url": "https://www.lawrencevillega.org/bids.aspx?bidID=417"
+          "opportunity_id": "7c4f64bb794831ea",
+          "url": "https://procurement.opengov.com/portal/dekalbcountyga/projects/210742"
         },
         {
           "opportunity_id": "05fa1683a35443fa",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-33658-NONST-2027-000000007&sourceSystemType=gpr20"
         },
         {
-          "opportunity_id": "042b73c9ad70497d",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-66300-NONST-2027-000000139&sourceSystemType=gpr20"
+          "opportunity_id": "d6ee4c373559c6f4",
+          "url": "https://www.lawrencevillega.org/bids.aspx?bidID=417"
         }
       ],
       "statewide_rows": [],
@@ -7808,15 +8682,15 @@
     },
     {
       "page_key": "georgia/catoosa/plumbing-hvac",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 1,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "6f0a8d28bd4d1cbb",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-77598-NONST-2027-000000044&sourceSystemType=gpr20"
+          "opportunity_id": "09831158903975b3",
+          "url": "https://www.catoosacountyga.gov/Home/Components/RFP/RFP/241/132"
         }
       ],
       "statewide_rows": [],
@@ -7825,23 +8699,22 @@
     },
     {
       "page_key": "georgia/catoosa/sitework-heavy-civil",
-      "open_count": 4,
+      "open_count": 5,
       "shown_count": 2,
-      "more_count": 2,
+      "more_count": 3,
       "statewide_count": 3,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
+        {
+          "opportunity_id": "9daff7b161534a47",
+          "url": "https://www.catoosacountyga.gov/Home/Components/RFP/RFP/237/132"
+        },
         {
           "opportunity_id": "67ce2be5024a4218",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-77598-NONST-2027-000000042&sourceSystemType=gpr20"
         }
       ],
-      "statewide_rows": [
-        {
-          "opportunity_id": "7667741f810c224e",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-48401-RFQ-2027-000000647&sourceSystemType=gpr20"
-        }
-      ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -8318,15 +9191,15 @@
     },
     {
       "page_key": "georgia/clarke/commercial-general-contracting",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 1,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "8413e73f6456a30c",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-62960-NONST-2027-000000139&sourceSystemType=gpr20"
+          "opportunity_id": "5fefff00879c2bf1",
+          "url": "https://procurement.opengov.com/portal/accgov/projects/327641"
         }
       ],
       "statewide_rows": [],
@@ -8598,11 +9471,11 @@
     },
     {
       "page_key": "georgia/cobb/sitework-heavy-civil",
-      "open_count": 9,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 6,
+      "more_count": 7,
       "statewide_count": 3,
-      "local_count": 6,
+      "local_count": 7,
       "local_rows": [
         {
           "opportunity_id": "21284320528ac8a2",
@@ -8755,22 +9628,23 @@
     },
     {
       "page_key": "georgia/colquitt/sitework-heavy-civil",
-      "open_count": 5,
+      "open_count": 4,
       "shown_count": 2,
-      "more_count": 3,
+      "more_count": 2,
       "statewide_count": 3,
-      "local_count": 2,
+      "local_count": 1,
       "local_rows": [
         {
           "opportunity_id": "78c8dc1a75470832",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-77891-NONST-2027-000000112&sourceSystemType=gpr20"
-        },
-        {
-          "opportunity_id": "ceefe9cefaaff43a",
-          "url": "https://www.colquittcountyga.gov/departments/purchasing/bid_and_rfp_list/index.php"
         }
       ],
-      "statewide_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "7667741f810c224e",
+          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-48401-RFQ-2027-000000647&sourceSystemType=gpr20"
+        }
+      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -9427,15 +10301,19 @@
     },
     {
       "page_key": "georgia/dekalb/sitework-heavy-civil",
-      "open_count": 5,
-      "shown_count": 2,
+      "open_count": 6,
+      "shown_count": 3,
       "more_count": 3,
       "statewide_count": 3,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "42aa3ad358b5e8e8",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-64458-NONST-2027-000000040&sourceSystemType=gpr20"
+        },
+        {
+          "opportunity_id": "eaf43caa90270b91",
+          "url": "https://procurement.opengov.com/portal/dekalbcountyga/projects/309787"
         },
         {
           "opportunity_id": "b46a4ef8bc2d2555",
@@ -9465,18 +10343,18 @@
     },
     {
       "page_key": "georgia/dekalb/landscaping",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 2,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
+      "local_count": 1,
+      "local_rows": [
         {
-          "opportunity_id": "6b94ea680bb98f9c",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=48400-eRFQ-002272-2027&sourceSystemType=jag"
+          "opportunity_id": "7c4f64bb794831ea",
+          "url": "https://procurement.opengov.com/portal/dekalbcountyga/projects/210742"
         }
       ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -11262,15 +12140,15 @@
     },
     {
       "page_key": "georgia/hall/commercial-general-contracting",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 1,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "203ad163c3089693",
-          "url": "https://www.hallcounty.org/bids.aspx?bidID=1134"
+          "opportunity_id": "913f04a16c218e58",
+          "url": "https://www.gainesville.org/bids.aspx?bidID=189"
         }
       ],
       "statewide_rows": [],
@@ -17659,23 +18537,23 @@
     },
     {
       "page_key": "south-carolina",
-      "open_count": 152,
+      "open_count": 156,
       "shown_count": 3,
-      "more_count": 149,
+      "more_count": 153,
       "statewide_count": 24,
-      "local_count": 124,
+      "local_count": 128,
       "local_rows": [
         {
-          "opportunity_id": "08b987045e23b84b",
-          "url": "https://www.spartanburgwater.org/files/files/Upper_LF_Line_Cleaning_Ph_II_RFP_Legal_Notice.pdf"
+          "opportunity_id": "c331d3ad5b5e754d",
+          "url": "https://www.demandstar.com/app/agencies/south-carolina/lexington-county-sc/procurement-opportunities/31d39518-8744-4069-8cb6-79931865ec32/#Request-for-Proposal-2027-RFP-16"
         },
         {
-          "opportunity_id": "8b837abd5690a58c",
-          "url": "https://www.bidnetdirect.com/south-carolina/solicitations/open-bids/Single-Family-Rehabilitation-Home-5434-Figure-Eight-Rd-Myrtle-Beach-SC-29588/0000446297?purchasingGroupId=182877551&origin=2"
+          "opportunity_id": "f30b396c3d217b41",
+          "url": "https://procurement.opengov.com/portal/bcgov/projects/333017"
         },
         {
-          "opportunity_id": "3fda8b4a073cd5ce",
-          "url": "https://scbo.sc.gov/online-edition?s=63703"
+          "opportunity_id": "22fe657e4b2489b3",
+          "url": "https://scbo.sc.gov/online-edition?s=70938"
         }
       ],
       "statewide_rows": [],
@@ -17697,12 +18575,12 @@
       ],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
+        },
+        {
+          "opportunity_id": "27a6d842ff83f549",
+          "url": "https://scbo.sc.gov/online-edition?s=70823"
         }
       ],
       "unlisted_count": 0,
@@ -17752,8 +18630,8 @@
       ],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
+          "opportunity_id": "11e7543cc22f1b50",
+          "url": "https://scbo.sc.gov/online-edition?s=70994"
         }
       ],
       "unlisted_count": 0,
@@ -17769,16 +18647,16 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
         },
         {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "f33594b51a7b692a",
+          "url": "https://scbo.sc.gov/online-edition?s=70791"
         }
       ],
       "unlisted_count": 0,
@@ -17794,16 +18672,16 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
         },
         {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "f33594b51a7b692a",
+          "url": "https://scbo.sc.gov/online-edition?s=70791"
         }
       ],
       "unlisted_count": 0,
@@ -17819,16 +18697,16 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
         },
         {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "f33594b51a7b692a",
+          "url": "https://scbo.sc.gov/online-edition?s=70791"
         }
       ],
       "unlisted_count": 0,
@@ -17836,12 +18714,16 @@
     },
     {
       "page_key": "south-carolina/beaufort",
-      "open_count": 34,
+      "open_count": 37,
       "shown_count": 3,
-      "more_count": 31,
+      "more_count": 34,
       "statewide_count": 24,
-      "local_count": 10,
+      "local_count": 13,
       "local_rows": [
+        {
+          "opportunity_id": "3e4a5414f7af85dc",
+          "url": "https://procurement.opengov.com/portal/bcgov/projects/303898"
+        },
         {
           "opportunity_id": "6f738e8d6a167c6f",
           "url": "https://scbo.sc.gov/online-edition?s=70701"
@@ -17849,10 +18731,6 @@
         {
           "opportunity_id": "c5d8a940ecdc0181",
           "url": "https://scbo.sc.gov/online-edition?s=70592"
-        },
-        {
-          "opportunity_id": "645806ad28f904a4",
-          "url": "https://scbo.sc.gov/online-edition?s=70848"
         }
       ],
       "statewide_rows": [],
@@ -17874,12 +18752,12 @@
       ],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
+        },
+        {
+          "opportunity_id": "27a6d842ff83f549",
+          "url": "https://scbo.sc.gov/online-edition?s=70823"
         }
       ],
       "unlisted_count": 0,
@@ -17900,12 +18778,12 @@
       ],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
+        },
+        {
+          "opportunity_id": "27a6d842ff83f549",
+          "url": "https://scbo.sc.gov/online-edition?s=70823"
         }
       ],
       "unlisted_count": 0,
@@ -17920,16 +18798,16 @@
       "local_count": 14,
       "local_rows": [
         {
-          "opportunity_id": "1724e00c6f987b8a",
-          "url": "https://scbo.sc.gov/online-edition?s=70692"
-        },
-        {
           "opportunity_id": "22fe657e4b2489b3",
           "url": "https://scbo.sc.gov/online-edition?s=70938"
         },
         {
           "opportunity_id": "7a7ab67c08e4623f",
           "url": "https://scbo.sc.gov/online-edition?s=70943"
+        },
+        {
+          "opportunity_id": "a4966816ff56a036",
+          "url": "https://scbo.sc.gov/online-edition?s=70806"
         }
       ],
       "statewide_rows": [],
@@ -17946,16 +18824,16 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
         },
         {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "f33594b51a7b692a",
+          "url": "https://scbo.sc.gov/online-edition?s=70791"
         }
       ],
       "unlisted_count": 0,
@@ -18005,8 +18883,8 @@
       ],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
+          "opportunity_id": "11e7543cc22f1b50",
+          "url": "https://scbo.sc.gov/online-edition?s=70994"
         }
       ],
       "unlisted_count": 0,
@@ -18027,12 +18905,12 @@
       ],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
+        },
+        {
+          "opportunity_id": "27a6d842ff83f549",
+          "url": "https://scbo.sc.gov/online-edition?s=70823"
         }
       ],
       "unlisted_count": 0,
@@ -18048,16 +18926,16 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
         },
         {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "f33594b51a7b692a",
+          "url": "https://scbo.sc.gov/online-edition?s=70791"
         }
       ],
       "unlisted_count": 0,
@@ -18073,16 +18951,16 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
         },
         {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "f33594b51a7b692a",
+          "url": "https://scbo.sc.gov/online-edition?s=70791"
         }
       ],
       "unlisted_count": 0,
@@ -18103,12 +18981,12 @@
       ],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
+        },
+        {
+          "opportunity_id": "27a6d842ff83f549",
+          "url": "https://scbo.sc.gov/online-edition?s=70823"
         }
       ],
       "unlisted_count": 0,
@@ -18133,8 +19011,8 @@
       ],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
+          "opportunity_id": "11e7543cc22f1b50",
+          "url": "https://scbo.sc.gov/online-edition?s=70994"
         }
       ],
       "unlisted_count": 0,
@@ -18155,12 +19033,12 @@
       ],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
+        },
+        {
+          "opportunity_id": "27a6d842ff83f549",
+          "url": "https://scbo.sc.gov/online-edition?s=70823"
         }
       ],
       "unlisted_count": 0,
@@ -18176,16 +19054,16 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
         },
         {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "f33594b51a7b692a",
+          "url": "https://scbo.sc.gov/online-edition?s=70791"
         }
       ],
       "unlisted_count": 0,
@@ -18206,12 +19084,12 @@
       ],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
+        },
+        {
+          "opportunity_id": "27a6d842ff83f549",
+          "url": "https://scbo.sc.gov/online-edition?s=70823"
         }
       ],
       "unlisted_count": 0,
@@ -18286,8 +19164,8 @@
       ],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
+          "opportunity_id": "11e7543cc22f1b50",
+          "url": "https://scbo.sc.gov/online-edition?s=70994"
         }
       ],
       "unlisted_count": 0,
@@ -18358,12 +19236,12 @@
       ],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
+        },
+        {
+          "opportunity_id": "27a6d842ff83f549",
+          "url": "https://scbo.sc.gov/online-edition?s=70823"
         }
       ],
       "unlisted_count": 0,
@@ -18379,16 +19257,16 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
         },
         {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "f33594b51a7b692a",
+          "url": "https://scbo.sc.gov/online-edition?s=70791"
         }
       ],
       "unlisted_count": 0,
@@ -18409,12 +19287,12 @@
       ],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
+        },
+        {
+          "opportunity_id": "27a6d842ff83f549",
+          "url": "https://scbo.sc.gov/online-edition?s=70823"
         }
       ],
       "unlisted_count": 0,
@@ -18455,16 +19333,16 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
         },
         {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "f33594b51a7b692a",
+          "url": "https://scbo.sc.gov/online-edition?s=70791"
         }
       ],
       "unlisted_count": 0,
@@ -18472,15 +19350,15 @@
     },
     {
       "page_key": "south-carolina/lexington",
-      "open_count": 31,
+      "open_count": 32,
       "shown_count": 3,
-      "more_count": 28,
+      "more_count": 29,
       "statewide_count": 24,
-      "local_count": 7,
+      "local_count": 8,
       "local_rows": [
         {
-          "opportunity_id": "86442c5477dd2d49",
-          "url": "https://scbo.sc.gov/online-edition?s=70530"
+          "opportunity_id": "c331d3ad5b5e754d",
+          "url": "https://www.demandstar.com/app/agencies/south-carolina/lexington-county-sc/procurement-opportunities/31d39518-8744-4069-8cb6-79931865ec32/#Request-for-Proposal-2027-RFP-16"
         },
         {
           "opportunity_id": "49d27a7dead65192",
@@ -18505,16 +19383,16 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
         },
         {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "f33594b51a7b692a",
+          "url": "https://scbo.sc.gov/online-edition?s=70791"
         }
       ],
       "unlisted_count": 0,
@@ -18530,16 +19408,16 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
         },
         {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "f33594b51a7b692a",
+          "url": "https://scbo.sc.gov/online-edition?s=70791"
         }
       ],
       "unlisted_count": 0,
@@ -18560,12 +19438,12 @@
       ],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
+        },
+        {
+          "opportunity_id": "27a6d842ff83f549",
+          "url": "https://scbo.sc.gov/online-edition?s=70823"
         }
       ],
       "unlisted_count": 0,
@@ -18586,12 +19464,12 @@
       ],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
+        },
+        {
+          "opportunity_id": "27a6d842ff83f549",
+          "url": "https://scbo.sc.gov/online-edition?s=70823"
         }
       ],
       "unlisted_count": 0,
@@ -18641,8 +19519,8 @@
       ],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
+          "opportunity_id": "11e7543cc22f1b50",
+          "url": "https://scbo.sc.gov/online-edition?s=70994"
         }
       ],
       "unlisted_count": 0,
@@ -18661,12 +19539,12 @@
           "url": "https://www.cityofcentral.org/"
         },
         {
-          "opportunity_id": "ff4036c46919f842",
-          "url": "https://scbo.sc.gov/online-edition?s=70876"
-        },
-        {
           "opportunity_id": "417590e9c730c14d",
           "url": "https://scbo.sc.gov/online-edition?s=69593"
+        },
+        {
+          "opportunity_id": "ff4036c46919f842",
+          "url": "https://scbo.sc.gov/online-edition?s=70876"
         }
       ],
       "statewide_rows": [],
@@ -18708,16 +19586,16 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
         },
         {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "f33594b51a7b692a",
+          "url": "https://scbo.sc.gov/online-edition?s=70791"
         }
       ],
       "unlisted_count": 0,
@@ -18763,12 +19641,12 @@
       ],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
+        },
+        {
+          "opportunity_id": "27a6d842ff83f549",
+          "url": "https://scbo.sc.gov/online-edition?s=70823"
         }
       ],
       "unlisted_count": 0,
@@ -18809,16 +19687,16 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "11e7543cc22f1b50",
           "url": "https://scbo.sc.gov/online-edition?s=70994"
         },
         {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "f33594b51a7b692a",
+          "url": "https://scbo.sc.gov/online-edition?s=70791"
         }
       ],
       "unlisted_count": 0,
@@ -18883,16 +19761,16 @@
       "local_count": 6,
       "local_rows": [
         {
-          "opportunity_id": "3fda8b4a073cd5ce",
-          "url": "https://scbo.sc.gov/online-edition?s=63703"
-        },
-        {
-          "opportunity_id": "ff4036c46919f842",
-          "url": "https://scbo.sc.gov/online-edition?s=70876"
-        },
-        {
           "opportunity_id": "22fe657e4b2489b3",
           "url": "https://scbo.sc.gov/online-edition?s=70938"
+        },
+        {
+          "opportunity_id": "7a7ab67c08e4623f",
+          "url": "https://scbo.sc.gov/online-edition?s=70943"
+        },
+        {
+          "opportunity_id": "a4b24a373e83d2b5",
+          "url": "https://scbo.sc.gov/online-edition?s=70890"
         }
       ],
       "statewide_rows": [],
@@ -18918,8 +19796,8 @@
       ],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
+          "opportunity_id": "27a6d842ff83f549",
+          "url": "https://scbo.sc.gov/online-edition?s=70823"
         }
       ],
       "unlisted_count": 0,
@@ -18927,12 +19805,16 @@
     },
     {
       "page_key": "south-carolina/sitework-heavy-civil",
-      "open_count": 67,
+      "open_count": 68,
       "shown_count": 3,
-      "more_count": 64,
+      "more_count": 65,
       "statewide_count": 8,
-      "local_count": 58,
+      "local_count": 59,
       "local_rows": [
+        {
+          "opportunity_id": "f30b396c3d217b41",
+          "url": "https://procurement.opengov.com/portal/bcgov/projects/333017"
+        },
         {
           "opportunity_id": "08b987045e23b84b",
           "url": "https://www.spartanburgwater.org/files/files/Upper_LF_Line_Cleaning_Ph_II_RFP_Legal_Notice.pdf"
@@ -18940,10 +19822,6 @@
         {
           "opportunity_id": "462a93f50df0082b",
           "url": "https://scbo.sc.gov/online-edition?s=70631"
-        },
-        {
-          "opportunity_id": "1b4462b484720e56",
-          "url": "https://scbo.sc.gov/online-edition?s=70600"
         }
       ],
       "statewide_rows": [],
@@ -18952,23 +19830,23 @@
     },
     {
       "page_key": "south-carolina/commercial-general-contracting",
-      "open_count": 50,
+      "open_count": 53,
       "shown_count": 3,
-      "more_count": 47,
+      "more_count": 50,
       "statewide_count": 6,
-      "local_count": 42,
+      "local_count": 45,
       "local_rows": [
+        {
+          "opportunity_id": "c331d3ad5b5e754d",
+          "url": "https://www.demandstar.com/app/agencies/south-carolina/lexington-county-sc/procurement-opportunities/31d39518-8744-4069-8cb6-79931865ec32/#Request-for-Proposal-2027-RFP-16"
+        },
+        {
+          "opportunity_id": "3e4a5414f7af85dc",
+          "url": "https://procurement.opengov.com/portal/bcgov/projects/303898"
+        },
         {
           "opportunity_id": "8b837abd5690a58c",
           "url": "https://www.bidnetdirect.com/south-carolina/solicitations/open-bids/Single-Family-Rehabilitation-Home-5434-Figure-Eight-Rd-Myrtle-Beach-SC-29588/0000446297?purchasingGroupId=182877551&origin=2"
-        },
-        {
-          "opportunity_id": "bbf0ab118f944649",
-          "url": "https://www.cityofcentral.org/"
-        },
-        {
-          "opportunity_id": "1724e00c6f987b8a",
-          "url": "https://scbo.sc.gov/online-edition?s=70692"
         }
       ],
       "statewide_rows": [],
@@ -19078,12 +19956,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -19187,12 +20065,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -19296,12 +20174,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -19407,12 +20285,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -19516,12 +20394,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -19625,12 +20503,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -19734,12 +20612,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -19751,19 +20629,19 @@
     },
     {
       "page_key": "south-carolina/beaufort/sitework-heavy-civil",
-      "open_count": 15,
+      "open_count": 16,
       "shown_count": 3,
-      "more_count": 12,
+      "more_count": 13,
       "statewide_count": 8,
-      "local_count": 7,
+      "local_count": 8,
       "local_rows": [
+        {
+          "opportunity_id": "f30b396c3d217b41",
+          "url": "https://procurement.opengov.com/portal/bcgov/projects/333017"
+        },
         {
           "opportunity_id": "6f738e8d6a167c6f",
           "url": "https://scbo.sc.gov/online-edition?s=70701"
-        },
-        {
-          "opportunity_id": "3c98d727747dd14b",
-          "url": "https://scbo.sc.gov/online-edition?s=70849"
         },
         {
           "opportunity_id": "3184cd0190ddd419",
@@ -19776,23 +20654,23 @@
     },
     {
       "page_key": "south-carolina/beaufort/commercial-general-contracting",
-      "open_count": 9,
+      "open_count": 11,
       "shown_count": 3,
-      "more_count": 6,
+      "more_count": 8,
       "statewide_count": 6,
-      "local_count": 3,
+      "local_count": 5,
       "local_rows": [
+        {
+          "opportunity_id": "3e4a5414f7af85dc",
+          "url": "https://procurement.opengov.com/portal/bcgov/projects/303898"
+        },
         {
           "opportunity_id": "c5d8a940ecdc0181",
           "url": "https://scbo.sc.gov/online-edition?s=70592"
         },
         {
-          "opportunity_id": "645806ad28f904a4",
-          "url": "https://scbo.sc.gov/online-edition?s=70848"
-        },
-        {
-          "opportunity_id": "c276c995820f348d",
-          "url": "https://scbo.sc.gov/online-edition?s=70402"
+          "opportunity_id": "593e57a00452701f",
+          "url": "https://procurement.opengov.com/portal/bcgov/projects/326505"
         }
       ],
       "statewide_rows": [],
@@ -19843,12 +20721,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -19953,12 +20831,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -20080,12 +20958,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -20129,16 +21007,16 @@
       "local_count": 5,
       "local_rows": [
         {
-          "opportunity_id": "1724e00c6f987b8a",
-          "url": "https://scbo.sc.gov/online-edition?s=70692"
-        },
-        {
           "opportunity_id": "7ed0c595fe87d548",
           "url": "https://scbo.sc.gov/online-edition?s=70922"
         },
         {
           "opportunity_id": "76022848f620aa04",
           "url": "https://scbo.sc.gov/online-edition?s=70893"
+        },
+        {
+          "opportunity_id": "5c254dc610d1eb48",
+          "url": "https://scbo.sc.gov/online-edition?s=70755"
         }
       ],
       "statewide_rows": [],
@@ -20206,12 +21084,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -20315,12 +21193,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -20425,12 +21303,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -20536,12 +21414,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -20646,12 +21524,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -20755,12 +21633,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -20864,12 +21742,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -20974,12 +21852,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -21085,12 +21963,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -21195,12 +22073,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -21304,12 +22182,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -21414,12 +22292,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -21523,12 +22401,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -21633,12 +22511,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -21743,12 +22621,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -21853,12 +22731,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -21979,12 +22857,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -22089,12 +22967,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -22198,12 +23076,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -22308,12 +23186,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -22417,12 +23295,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -22526,12 +23404,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -22568,12 +23446,16 @@
     },
     {
       "page_key": "south-carolina/lexington/commercial-general-contracting",
-      "open_count": 9,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 6,
+      "more_count": 7,
       "statewide_count": 6,
-      "local_count": 3,
+      "local_count": 4,
       "local_rows": [
+        {
+          "opportunity_id": "c331d3ad5b5e754d",
+          "url": "https://www.demandstar.com/app/agencies/south-carolina/lexington-county-sc/procurement-opportunities/31d39518-8744-4069-8cb6-79931865ec32/#Request-for-Proposal-2027-RFP-16"
+        },
         {
           "opportunity_id": "49d27a7dead65192",
           "url": "https://scbo.sc.gov/online-edition?s=70815"
@@ -22581,10 +23463,6 @@
         {
           "opportunity_id": "9329a94ef04916d3",
           "url": "https://scbo.sc.gov/online-edition?s=70986"
-        },
-        {
-          "opportunity_id": "d7f4b433e22ebec5",
-          "url": "https://scbo.sc.gov/online-edition?s=70545"
         }
       ],
       "statewide_rows": [],
@@ -22635,12 +23513,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -22744,12 +23622,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -22853,12 +23731,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -22963,12 +23841,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -23072,12 +23950,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -23183,12 +24061,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -23310,12 +24188,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -23425,12 +24303,12 @@
       ],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         }
       ],
       "unlisted_count": 0,
@@ -23548,12 +24426,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -23674,12 +24552,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -23785,12 +24663,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -23895,12 +24773,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -24004,12 +24882,12 @@
       "local_rows": [],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         },
         {
           "opportunity_id": "1eebe0c58f5e078a",
@@ -24118,12 +24996,12 @@
       ],
       "statewide_rows": [
         {
-          "opportunity_id": "9ebf7f64008f2123",
-          "url": "https://scbo.sc.gov/online-edition?s=70888"
-        },
-        {
           "opportunity_id": "27a6d842ff83f549",
           "url": "https://scbo.sc.gov/online-edition?s=70823"
+        },
+        {
+          "opportunity_id": "2f23e27b68975642",
+          "url": "https://scbo.sc.gov/online-edition?s=70963"
         }
       ],
       "unlisted_count": 0,
@@ -24207,16 +25085,16 @@
       "local_count": 118,
       "local_rows": [
         {
+          "opportunity_id": "29159b6a1e1cac6f",
+          "url": "https://www.demandstar.com/app/agencies/north-carolina/raleigh-durham-airport-authority/procurement-opportunities/c1693097-80ba-4772-a0c7-92c52998f426/#RFP-554-2026-0029-0-2026-JH"
+        },
+        {
           "opportunity_id": "48fa9ee6b2d367c2",
           "url": "https://www.cityofws.org/bids.aspx?bidID=1414"
         },
         {
           "opportunity_id": "eb031e0a159fc83d",
           "url": "https://townofranlo.org/"
-        },
-        {
-          "opportunity_id": "81a5610e2da4d2fc",
-          "url": "https://www.bidnetdirect.com/north-carolina/solicitations/open-bids/RFB-728-734-New-River-Drive-Renovations-Project/0000446944?purchasingGroupId=6605801&origin=2"
         }
       ],
       "statewide_rows": [],
@@ -25936,25 +26814,24 @@
     },
     {
       "page_key": "north-carolina/pamlico",
-      "open_count": 29,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 26,
+      "more_count": 24,
       "statewide_count": 27,
-      "local_count": 2,
-      "local_rows": [
-        {
-          "opportunity_id": "0855e16f3e13e5ae",
-          "url": "https://www.pamlicocounty.org/_T10_R266.php"
-        },
-        {
-          "opportunity_id": "89c6d5db422b3f58",
-          "url": "https://www.pamlicocounty.org/_T10_R207.php"
-        }
-      ],
+      "local_count": 0,
+      "local_rows": [],
       "statewide_rows": [
         {
           "opportunity_id": "2e40f154bcf005c3",
           "url": "https://evp.nc.gov/solicitations/details/?id=df05bf27-24fa-f111-a2d0-001dd803db57"
+        },
+        {
+          "opportunity_id": "90e4d72b5034b690",
+          "url": "https://evp.nc.gov/solicitations/details/?id=255ce04d-adf4-f111-84eb-001dd803db57"
+        },
+        {
+          "opportunity_id": "aabd94f8c592e0d5",
+          "url": "https://evp.nc.gov/solicitations/details/?id=341102ab-e9f3-f111-84eb-001dd803db57"
         }
       ],
       "unlisted_count": 0,
@@ -26518,12 +27395,16 @@
     },
     {
       "page_key": "north-carolina/wake",
-      "open_count": 47,
+      "open_count": 48,
       "shown_count": 3,
-      "more_count": 44,
+      "more_count": 45,
       "statewide_count": 27,
-      "local_count": 20,
+      "local_count": 21,
       "local_rows": [
+        {
+          "opportunity_id": "29159b6a1e1cac6f",
+          "url": "https://www.demandstar.com/app/agencies/north-carolina/raleigh-durham-airport-authority/procurement-opportunities/c1693097-80ba-4772-a0c7-92c52998f426/#RFP-554-2026-0029-0-2026-JH"
+        },
         {
           "opportunity_id": "0eec4066fd139d8a",
           "url": "https://evp.nc.gov/solicitations/details/?id=dcfdd156-eafe-f111-a2d0-001dd80fedb8"
@@ -26531,10 +27412,6 @@
         {
           "opportunity_id": "79b9558af39ec799",
           "url": "https://evp.nc.gov/solicitations/details/?id=92e4552f-6aee-f111-84e9-001dd80bcb64"
-        },
-        {
-          "opportunity_id": "c88bd1cd233658a9",
-          "url": "https://evp.nc.gov/solicitations/details/?id=ff40c327-06f0-f111-84e9-001dd80bca2d"
         }
       ],
       "statewide_rows": [],
@@ -26593,25 +27470,25 @@
     },
     {
       "page_key": "north-carolina/watauga",
-      "open_count": 28,
+      "open_count": 29,
       "shown_count": 3,
-      "more_count": 25,
+      "more_count": 26,
       "statewide_count": 27,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
         {
           "opportunity_id": "3a9df4eee4b4df31",
           "url": "https://evp.nc.gov/solicitations/details/?id=f82a0c3e-47f3-f111-84e9-001dd80072e8"
+        },
+        {
+          "opportunity_id": "8712e9e31caf4ba6",
+          "url": "https://evp.nc.gov/solicitations/details/?id=64537b57-fee4-f111-84ea-001dd80bcb64"
         }
       ],
       "statewide_rows": [
         {
           "opportunity_id": "2e40f154bcf005c3",
           "url": "https://evp.nc.gov/solicitations/details/?id=df05bf27-24fa-f111-a2d0-001dd803db57"
-        },
-        {
-          "opportunity_id": "90e4d72b5034b690",
-          "url": "https://evp.nc.gov/solicitations/details/?id=255ce04d-adf4-f111-84eb-001dd803db57"
         }
       ],
       "unlisted_count": 0,
@@ -26816,11 +27693,11 @@
     },
     {
       "page_key": "north-carolina/sitework-heavy-civil",
-      "open_count": 61,
+      "open_count": 60,
       "shown_count": 3,
-      "more_count": 58,
+      "more_count": 57,
       "statewide_count": 14,
-      "local_count": 47,
+      "local_count": 46,
       "local_rows": [
         {
           "opportunity_id": "eb031e0a159fc83d",
@@ -26883,12 +27760,16 @@
     },
     {
       "page_key": "north-carolina/landscaping",
-      "open_count": 6,
+      "open_count": 7,
       "shown_count": 3,
-      "more_count": 3,
+      "more_count": 4,
       "statewide_count": 1,
-      "local_count": 5,
+      "local_count": 6,
       "local_rows": [
+        {
+          "opportunity_id": "29159b6a1e1cac6f",
+          "url": "https://www.demandstar.com/app/agencies/north-carolina/raleigh-durham-airport-authority/procurement-opportunities/c1693097-80ba-4772-a0c7-92c52998f426/#RFP-554-2026-0029-0-2026-JH"
+        },
         {
           "opportunity_id": "6a0b45f5b15e9ee8",
           "url": "https://evp.nc.gov/solicitations/details/?id=93cc0cbd-56fb-f111-a2d0-001dd80bcb64"
@@ -26896,10 +27777,6 @@
         {
           "opportunity_id": "54ba7728f94093f8",
           "url": "https://evp.nc.gov/solicitations/details/?id=29f15191-acf5-f111-84eb-001dd803db57"
-        },
-        {
-          "opportunity_id": "6cf44c1f709f67e4",
-          "url": "https://www.cityofws.org/bids.aspx?bidID=1399"
         }
       ],
       "statewide_rows": [],
@@ -33888,25 +34765,24 @@
     },
     {
       "page_key": "north-carolina/pamlico/sitework-heavy-civil",
-      "open_count": 16,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 13,
+      "more_count": 11,
       "statewide_count": 14,
-      "local_count": 2,
-      "local_rows": [
-        {
-          "opportunity_id": "0855e16f3e13e5ae",
-          "url": "https://www.pamlicocounty.org/_T10_R266.php"
-        },
-        {
-          "opportunity_id": "89c6d5db422b3f58",
-          "url": "https://www.pamlicocounty.org/_T10_R207.php"
-        }
-      ],
+      "local_count": 0,
+      "local_rows": [],
       "statewide_rows": [
         {
           "opportunity_id": "2e40f154bcf005c3",
           "url": "https://evp.nc.gov/solicitations/details/?id=df05bf27-24fa-f111-a2d0-001dd803db57"
+        },
+        {
+          "opportunity_id": "90e4d72b5034b690",
+          "url": "https://evp.nc.gov/solicitations/details/?id=255ce04d-adf4-f111-84eb-001dd803db57"
+        },
+        {
+          "opportunity_id": "935616d6dd19eb27",
+          "url": "https://evp.nc.gov/solicitations/details/?id=0e2c1f8c-d0f3-f111-84eb-001dd80d92a5"
         }
       ],
       "unlisted_count": 0,
@@ -36302,12 +37178,16 @@
     },
     {
       "page_key": "north-carolina/wake/landscaping",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 1,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
+        {
+          "opportunity_id": "29159b6a1e1cac6f",
+          "url": "https://www.demandstar.com/app/agencies/north-carolina/raleigh-durham-airport-authority/procurement-opportunities/c1693097-80ba-4772-a0c7-92c52998f426/#RFP-554-2026-0029-0-2026-JH"
+        },
         {
           "opportunity_id": "6a0b45f5b15e9ee8",
           "url": "https://evp.nc.gov/solicitations/details/?id=93cc0cbd-56fb-f111-a2d0-001dd80bcb64"
@@ -36555,12 +37435,17 @@
     },
     {
       "page_key": "north-carolina/watauga/sitework-heavy-civil",
-      "open_count": 14,
+      "open_count": 15,
       "shown_count": 3,
-      "more_count": 11,
+      "more_count": 12,
       "statewide_count": 14,
-      "local_count": 0,
-      "local_rows": [],
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "8712e9e31caf4ba6",
+          "url": "https://evp.nc.gov/solicitations/details/?id=64537b57-fee4-f111-84ea-001dd80bcb64"
+        }
+      ],
       "statewide_rows": [
         {
           "opportunity_id": "2e40f154bcf005c3",
@@ -36569,10 +37454,6 @@
         {
           "opportunity_id": "90e4d72b5034b690",
           "url": "https://evp.nc.gov/solicitations/details/?id=255ce04d-adf4-f111-84eb-001dd803db57"
-        },
-        {
-          "opportunity_id": "935616d6dd19eb27",
-          "url": "https://evp.nc.gov/solicitations/details/?id=0e2c1f8c-d0f3-f111-84eb-001dd80d92a5"
         }
       ],
       "unlisted_count": 0,
@@ -37131,23 +38012,23 @@
   "state_files": {
     "src/data/states/florida.json": {
       "state": "florida",
-      "pages": 106,
-      "asOf": "2026-12-24"
+      "pages": 150,
+      "asOf": "2026-12-25"
     },
     "src/data/states/georgia.json": {
       "state": "georgia",
       "pages": 821,
-      "asOf": "2026-12-24"
+      "asOf": "2026-12-25"
     },
     "src/data/states/south-carolina.json": {
       "state": "south-carolina",
       "pages": 292,
-      "asOf": "2026-12-24"
+      "asOf": "2026-12-25"
     },
     "src/data/states/north-carolina.json": {
       "state": "north-carolina",
       "pages": 613,
-      "asOf": "2026-12-24"
+      "asOf": "2026-12-25"
     }
   }
 }

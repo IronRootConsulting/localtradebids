@@ -471,8 +471,8 @@ export const REGIONS: Region[] = [
 
 // BEGIN PUBLIC PAGE INDEX (generated)
 // Source: precision:~/ltb/data/out/site/ltb_public_pages.json
-// sha256 b9eb46f9f8de0f54120bb1f2255ea83ddecb31942cd3d50845a50da652af8607; as_of 2026-12-24; generated_at 2026-12-24T19:14:04-05:00
-// 1832 pages, 3272 rows. Full bid tuples live in src/data/states/<slug>.json.
+// sha256 883904730818ada2b150f69fdba51c5124e78b208ed550583c167162084bcc31; as_of 2026-12-25; generated_at 2026-12-25T02:00:47-05:00
+// 1876 pages, 3350 rows. Full bid tuples live in src/data/states/<slug>.json.
 // Page key: county slug, trade slug, or county/trade. Missing key = 0 open bids.
 // Page: [open_count, shown_count, more_count, rows, statewide_count, local_count, local_shown(, statewide_shown, unlisted_count)]. Rows in Bede's order, never re-sorted.
 // rows = local_rows, then statewide_rows, then unlisted_rows; the last two elements are present only when the page has unlisted bids.
@@ -481,10 +481,10 @@ export const REGIONS: Region[] = [
 // Row: [title, agency, county, trade, due (YYYY-MM-DD, blank, or verbatim), url, opportunity_id]
 export type PublicRow = [string, string, string, string, string, string, string];
 export type PublicPage = [number, number, number, PublicRow[], number, number, number, number?, number?];
-export const PUBLIC_PAGES_AS_OF = "2026-12-24";
+export const PUBLIC_PAGES_AS_OF = "2026-12-25";
 
 /** Compact homepage sample (Florida "home" page). Full Florida bid pages load from florida.json. */
-export const HOME_PUBLIC_PAGE: PublicPage = [144,3,141,[["Fire Station #7 Apparatus Storage","City of Ocala","Marion","commercial-general-contracting","2027-01-15","https://florida.prorfx.com/bids/ITB12012600000162","3c2fcbb04df1e650"],["District Wide Mowing, Litter, and Landscape Services","FDOT District 7","Hillsborough","landscaping","2027-01-13","https://www.fdot.gov/contracts/district-offices/d7/lettings/dist-letting-project-info.shtm","09a75492000f9402"],["General Electrical Services","Kissimmee Utility Authority","Osceola","electrical","2027-01-12","https://www.myvendorlink.com/external/bids?a=48","0979d319abd153e4"]],0,95,3,0,49];
+export const HOME_PUBLIC_PAGE: PublicPage = [237,3,234,[["ITB-26-08-0-2027/AQ - Cutler Bay US-1 Beautification Project-Phase 1","Town of Cutler Bay","Miami-Dade","sitework-heavy-civil","2027-01-13","https://www.demandstar.com/app/agencies/florida/town-of-cutler-bay/procurement-opportunities/564f5510-1742-4f6b-b19f-167c9e9b1b15/#ITB-26-08-0-2027-AQ","e89819172721cd95"],["SS-SS 3211-0-2026/LB - International Code Council 2026 FL Building Code Books Purchase","Elkton Drainage District","St. Johns","commercial-general-contracting","2027-01-14","https://www.demandstar.com/app/agencies/florida/st-johns-county-purchasing-department/procurement-opportunities/5a5c8611-ac18-4c9a-9614-284ee7adaf43/#SS-SS-3211-0-2026-LB","9be8161d2ab5a8ab"],["Bid-Bid No. 2026-15-0-2026/MPG - City Hall Roof Replacement","Weston","Broward","roofing","2027-01-14","https://www.demandstar.com/app/agencies/florida/city-of-weston/procurement-opportunities/1cdfbdef-2b42-45d0-8f9a-c8fd68135cb8/#Bid-Bid-No.-2026-15-0-2026-MPG","d6da0e09a5fbac11"]],0,170,3,0,67];
 
 export type StateSummary = {
   openBids: number;
@@ -496,9 +496,9 @@ export type StateSummary = {
 /** Lean per-state metadata for /, /states/, prerender, and navigation. No bid row arrays. */
 export const STATE_SUMMARIES: Record<string, StateSummary> = {
   "florida": {
-    "openBids": 144,
-    "countiesWithBids": 30,
-    "agencies": 46,
+    "openBids": 237,
+    "countiesWithBids": 39,
+    "agencies": 77,
     "pageKeys": [
       "alachua",
       "alachua/commercial-general-contracting",
@@ -506,23 +506,36 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "bay",
       "bay/electrical",
       "bay/sitework-heavy-civil",
+      "bradford",
+      "bradford/sitework-heavy-civil",
       "brevard",
       "brevard/landscaping",
       "brevard/plumbing-hvac",
       "brevard/roofing",
       "brevard/sitework-heavy-civil",
       "broward",
+      "broward/commercial-general-contracting",
       "broward/electrical",
+      "broward/roofing",
       "broward/sitework-heavy-civil",
+      "citrus",
+      "citrus/commercial-general-contracting",
+      "citrus/sitework-heavy-civil",
+      "clay",
+      "clay/sitework-heavy-civil",
       "collier",
+      "collier/commercial-general-contracting",
       "collier/plumbing-hvac",
+      "collier/sitework-heavy-civil",
       "columbia",
       "columbia/landscaping",
+      "columbia/roofing",
       "columbia/sitework-heavy-civil",
       "commercial-general-contracting",
       "duval",
       "duval/commercial-general-contracting",
       "duval/landscaping",
+      "duval/sitework-heavy-civil",
       "electrical",
       "escambia",
       "escambia/commercial-general-contracting",
@@ -530,9 +543,13 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "escambia/painting",
       "escambia/roofing",
       "escambia/sitework-heavy-civil",
+      "hernando",
+      "hernando/landscaping",
       "hillsborough",
+      "hillsborough/commercial-general-contracting",
       "hillsborough/landscaping",
       "hillsborough/plumbing-hvac",
+      "hillsborough/sitework-heavy-civil",
       "home",
       "jackson",
       "jackson/sitework-heavy-civil",
@@ -543,13 +560,17 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "lee",
       "lee/commercial-general-contracting",
       "lee/electrical",
+      "lee/landscaping",
       "lee/sitework-heavy-civil",
       "manatee",
       "manatee/commercial-general-contracting",
       "marion",
       "marion/commercial-general-contracting",
+      "martin",
+      "martin/sitework-heavy-civil",
       "miami-dade",
       "miami-dade/commercial-general-contracting",
+      "miami-dade/electrical",
       "miami-dade/landscaping",
       "miami-dade/roofing",
       "miami-dade/sitework-heavy-civil",
@@ -565,16 +586,30 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "okaloosa/sitework-heavy-civil",
       "okeechobee",
       "okeechobee/sitework-heavy-civil",
+      "orange",
+      "orange/commercial-general-contracting",
+      "orange/sitework-heavy-civil",
       "osceola",
       "osceola/electrical",
       "osceola/painting",
+      "osceola/sitework-heavy-civil",
       "painting",
       "palm-beach",
+      "palm-beach/commercial-general-contracting",
+      "palm-beach/electrical",
+      "palm-beach/plumbing-hvac",
       "palm-beach/sitework-heavy-civil",
       "pasco",
       "pasco/sitework-heavy-civil",
+      "pinellas",
+      "pinellas/commercial-general-contracting",
+      "pinellas/electrical",
+      "pinellas/sitework-heavy-civil",
       "plumbing-hvac",
       "polk",
+      "polk/commercial-general-contracting",
+      "polk/electrical",
+      "polk/landscaping",
       "polk/sitework-heavy-civil",
       "putnam",
       "putnam/commercial-general-contracting",
@@ -588,14 +623,24 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "santa-rosa/sitework-heavy-civil",
       "sarasota",
       "sarasota/commercial-general-contracting",
+      "sarasota/sitework-heavy-civil",
       "seminole",
+      "seminole/commercial-general-contracting",
       "seminole/landscaping",
+      "seminole/sitework-heavy-civil",
       "sitework-heavy-civil",
+      "st-johns",
+      "st-johns/commercial-general-contracting",
+      "st-johns/sitework-heavy-civil",
+      "st-lucie",
+      "st-lucie/commercial-general-contracting",
       "taylor",
       "taylor/sitework-heavy-civil",
       "volusia",
       "volusia/commercial-general-contracting",
       "volusia/electrical",
+      "volusia/landscaping",
+      "volusia/roofing",
       "volusia/sitework-heavy-civil",
       "walton",
       "walton/commercial-general-contracting",
@@ -604,14 +649,13 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "walton/roofing",
       "walton/sitework-heavy-civil",
       "washington",
-      "washington/landscaping",
       "washington/sitework-heavy-civil"
     ]
   },
   "georgia": {
-    "openBids": 227,
+    "openBids": 234,
     "countiesWithBids": 159,
-    "agencies": 136,
+    "agencies": 139,
     "pageKeys": [
       "georgia",
       "georgia/appling",
@@ -1437,9 +1481,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "south-carolina": {
-    "openBids": 152,
+    "openBids": 156,
     "countiesWithBids": 46,
-    "agencies": 84,
+    "agencies": 83,
     "pageKeys": [
       "south-carolina",
       "south-carolina/abbeville",
@@ -1738,7 +1782,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
   "north-carolina": {
     "openBids": 147,
     "countiesWithBids": 100,
-    "agencies": 58,
+    "agencies": 59,
     "pageKeys": [
       "north-carolina",
       "north-carolina/alamance",
