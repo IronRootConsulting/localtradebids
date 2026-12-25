@@ -1,20 +1,22 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import { countiesInRegion, regionsByNumber } from "@/data/helpers";
+import { liveListingStates } from "@/data/listingStates";
 import { PLAN_CHANGES_TEXT } from "@/routes/manage";
-
-// LTB copy v5.3 HIW Coverage body (More, 9:51 AM ET). Swap this one line for a later version.
-export const COVERAGE_LINE =
-  "We cover Florida at launch, with public bids from agency sources we've cleared across the state. Some counties won't have open bids on a given day.";
-
 import { PageIntro, SampleBand, SampleConditions, TradeScopeList } from "@/components/site/ui";
+
+const LIVE_STATE_COUNT = liveListingStates().length;
+
+// Coverage body stays one exported line so copy tests can pin it. Count comes from live states.
+export const COVERAGE_LINE =
+  `We cover ${LIVE_STATE_COUNT} U.S. states today and are expanding nationwide, with public bids from agency sources we've cleared. Some counties won't have open bids on a given day.`;
 
 export const Route = createFileRoute("/how-it-works")({
   head: () =>
     pageHead({
-      title: "How LocalTradeBids Works | Florida Bid Alerts by Email",
+      title: "How LocalTradeBids Works | Bid Alerts by Email",
       description:
-        "How LocalTradeBids finds public construction and property-services bids from Florida government agencies and sends you the ones that fit your trade.",
+        "How LocalTradeBids finds public construction and property-services bids from U.S. government agencies and sends you the ones that fit your trade.",
       path: "/how-it-works",
     }),
   component: Page,
@@ -32,8 +34,8 @@ function Page() {
         <h2 className="text-xl font-bold text-brand">Where the bids come from</h2>
         <p className="mt-3">
           We collect public bid notices that government agencies post on their own
-          public websites, plus federal postings on SAM.gov with a Florida place of
-          performance. That includes state, county, city, school-district and
+          public websites, plus federal postings on SAM.gov in covered states.
+          That includes state, county, city, school-district and
           special-district postings, only from sources we've cleared. We add a
           source only after checking that its terms let us list it.
         </p>
@@ -81,12 +83,12 @@ function Page() {
         <h2 className="text-xl font-bold text-brand">Coverage</h2>
         <p className="mt-3">{COVERAGE_LINE} Choose your coverage when you sign up:</p>
         <ul className="mt-3 list-disc pl-5">
-          <li><strong>County:</strong> one Florida county.</li>
+          <li><strong>County:</strong> one county in any live state.</li>
           <li>
             <strong>Region:</strong> one of Florida's regional planning council
-            areas, a group of neighboring counties.
+            areas, a group of neighboring counties (Florida only).
           </li>
-          <li><strong>Statewide:</strong> all of Florida.</li>
+          <li><strong>Statewide:</strong> all counties in your chosen state.</li>
         </ul>
         <div className="mt-6 space-y-3">
           {regionsByNumber().map((region) => (

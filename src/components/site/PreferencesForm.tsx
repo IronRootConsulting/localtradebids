@@ -17,7 +17,6 @@ import {
 } from "@/data/states";
 import { liveListingStates } from "@/data/listingStates";
 import {
-  formatNameList,
   isSignupStateEnabled,
   signupCountiesForState,
 } from "@/lib/listingSignup";
@@ -122,7 +121,7 @@ export function PreferencesForm({
   const counties = signupCountiesForState(state);
   const regions = regionsForState(state);
   const planKeys = regions.length > 0 ? PLAN_KEYS : PLAN_KEYS.filter((key) => key !== "region");
-  const liveStateNames = formatNameList(liveListingStates().map((s) => s.name));
+  const liveStateCount = liveListingStates().length;
   const allTradeSlugs = TRADES.map((t) => t.slug);
   const allTradesSelected =
     allTradeSlugs.length > 0 && allTradeSlugs.every((slug) => trades.includes(slug));
@@ -367,9 +366,14 @@ export function PreferencesForm({
               ))}
             </select>
             <p id="state-helper" className="field-help">
-              {liveListingStates().length <= 1
+              {liveStateCount <= 1
                 ? fillCopy(SIGNUP_COPY.stateHelper, { stateName: placeName })
-                : `Available in ${liveStateNames}.`}
+                : (
+                  <>
+                    Available in {liveStateCount} live states.{" "}
+                    <Link to="/states/" className="link">See all states</Link>
+                  </>
+                )}
             </p>
           </div>
 

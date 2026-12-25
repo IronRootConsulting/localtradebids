@@ -10,7 +10,7 @@ import {
   HOME_PAGE_KEY,
 } from "@/data/helpers";
 import { countiesForStateSlug, liveListingStates } from "@/data/listingStates";
-import { formatNameList } from "@/lib/listingSignup";
+import { indefiniteArticle, jurisdictionSearchNoun } from "@/lib/countyName";
 import { pageHead } from "@/lib/seo";
 import {
   DeliveryNote,
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/")({
     pageHead({
       title: "LocalTradeBids | Government Bids for Your Trade, by Email",
       description:
-        "Public construction and property-services bids from Florida government agencies, matched to your trade and county and emailed to you weekly.",
+        "Public construction and property-services bids from U.S. government agencies, matched to your trade and county and emailed to you weekly.",
       path: "/",
     }),
   component: Home,
@@ -74,7 +74,7 @@ function matchStateQuery(query: string) {
 export function SearchCard() {
   const navigate = useNavigate();
   const liveStates = liveListingStates();
-  const liveNames = formatNameList(liveStates.map((s) => s.name));
+  const upcomingCount = STATES.filter((s) => !s.live).length;
   const [stateSlug, setStateSlug] = useState(defaultSearchStateSlug);
   const [query, setQuery] = useState("");
   const [trade, setTrade] = useState("");
@@ -156,7 +156,7 @@ export function SearchCard() {
           list="county-list"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={`Type a ${selectedState?.name ?? "live"} county, e.g. ${exampleCountyName(selectedState?.slug ?? stateSlug)}`}
+          placeholder={`Type ${indefiniteArticle(selectedState?.name ?? "live")} ${selectedState?.name ?? "live"} ${jurisdictionSearchNoun(selectedState?.slug ?? stateSlug)}, e.g. ${exampleCountyName(selectedState?.slug ?? stateSlug)}`}
         />
         <datalist id="county-list">
           {counties.map((c) => (
@@ -175,9 +175,17 @@ export function SearchCard() {
       </label>
       <button type="submit" className="btn-primary h-12">Search</button>
       <p className="sm:col-span-2 lg:col-span-4 text-sm text-slate">
-        Search counties in {liveNames || "our live states"}.{" "}
-        <Link to="/coming-soon/" className="link">Join the waitlist</Link>
-        {" "}for states that are not live yet.
+        Live in {liveStates.length} {liveStates.length === 1 ? "state" : "states"} —{" "}
+        <Link to="/states/" className="link">see all states</Link>
+        {upcomingCount > 0 ? (
+          <>
+            .{" "}
+            <Link to="/coming-soon/" className="link">Join the waitlist</Link>
+            {" "}for states that are not live yet.
+          </>
+        ) : (
+          "."
+        )}
       </p>
       {message.startsWith("pick-live-state:") ? (
         <p className="sm:col-span-2 lg:col-span-4 text-sm text-ink">
@@ -186,9 +194,17 @@ export function SearchCard() {
         </p>
       ) : message === "out-of-state" ? (
         <p className="sm:col-span-2 lg:col-span-4 text-sm text-ink">
-          We currently list bids in {liveNames}.{" "}
-          <Link to="/coming-soon/" className="link">Join the waitlist</Link>
-          {" "}and we'll tell you when your state opens.
+          We currently list bids in {liveStates.length} {liveStates.length === 1 ? "state" : "states"}.{" "}
+          <Link to="/states/" className="link">See all states</Link>
+          {upcomingCount > 0 ? (
+            <>
+              {", or "}
+              <Link to="/coming-soon/" className="link">join the waitlist</Link>
+              {" "}and we'll tell you when your state opens.
+            </>
+          ) : (
+            "."
+          )}
         </p>
       ) : message.startsWith("no-bids:") ? (
         <div className="sm:col-span-2 lg:col-span-4 text-sm text-ink">
@@ -215,8 +231,8 @@ function Home() {
           Government bids for your trade, in your county.
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-slate">
-          LocalTradeBids checks public bid postings from government agencies in
-          Florida and sends you the ones that match your trade and coverage area.
+          LocalTradeBids checks public bid postings from U.S. government agencies
+          across our live states and sends you the ones that match your trade and coverage area.{" "}
           {HERO_EMAIL_LINE}
         </p>
         <div className="mt-6 flex flex-wrap items-start gap-4">
@@ -242,7 +258,7 @@ function Home() {
       <section className="mt-14" aria-labelledby="pricing">
         <h2 id="pricing" className="mb-4 text-2xl font-bold text-brand">Simple monthly plans</h2>
         <p className="mb-6 text-slate">
-          Pay for the coverage you need: one county, a region, or all of Florida.
+          Pay for the coverage you need: one county, a region (Florida only), or a full state.
         </p>
         <PricingCards />
         <PlansOpenSoonNote />

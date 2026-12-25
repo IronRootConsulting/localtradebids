@@ -4,6 +4,7 @@ import { SITE, sampleFilters, submitConsentLog } from "@/config/site";
 import { formatDue } from "@/data/helpers";
 import { FLORIDA_COUNTIES, TRADES, type Bid } from "@/data/ltb";
 import { isUnlistedLabel, locationBadge } from "@/data/locationLabels";
+import { formatCountyName } from "@/lib/countyName";
 
 export const SAMPLE_CONDITIONS =
   "No card needed, and it never turns into a paid plan. " +
@@ -428,8 +429,8 @@ export function EmailPanel({
       <h2 id="email-panel" className="text-xl font-bold text-brand">Get these by email</h2>
       <p className="mt-2 text-slate">
         {tradeLc
-          ? `Get ${countyName} County ${tradeLc} bids in your weekly email.`
-          : `Get ${countyName} County bids in your weekly email. County plan $39/mo.`}
+          ? `Get ${formatCountyName(countyName)} ${tradeLc} bids in your weekly email.`
+          : `Get ${formatCountyName(countyName)} bids in your weekly email. County plan $39/mo.`}
       </p>
       <div className="mt-4 flex flex-wrap gap-3">
         {signupSearch ? (
@@ -452,9 +453,9 @@ export function EmailPanel({
 /** LTB copy v5.2/v5.3 no-bids line (4A/4B pages pass trade_lc; Home search passes the Trade name). */
 export function noOpenBidsText(countyName: string, trade?: string): string {
   return trade
-    ? `No open ${trade} bids are listed for ${countyName} County right now. ` +
+    ? `No open ${trade} bids are listed for ${formatCountyName(countyName)} right now. ` +
         "Get the free weekly sample, or check a nearby county."
-    : `No open bids are listed for ${countyName} County right now. ` +
+    : `No open bids are listed for ${formatCountyName(countyName)} right now. ` +
         "Get the free weekly sample, or check a nearby county.";
 }
 

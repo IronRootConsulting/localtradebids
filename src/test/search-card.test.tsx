@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { liveListingStates } from "@/data/listingStates";
-import { formatNameList } from "@/lib/listingSignup";
+import { STATES } from "@/data/ltb";
 
 const navigate = vi.fn();
 
@@ -43,11 +43,16 @@ describe("homepage SearchCard multi-state picker", () => {
     expect(select.value).toBe(live.find((s) => s.slug === "florida")?.slug ?? live[0]?.slug);
     expect(screen.getByPlaceholderText(/Type a Florida county/)).toBeTruthy();
     expect(
-      screen.getByText(new RegExp(`Search counties in ${formatNameList(live.map((s) => s.name))}`)),
+      screen.getByText(new RegExp(`Live in ${live.length} states`)),
     ).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Join the waitlist" }).getAttribute("href")).toBe(
-      "/coming-soon/",
+    expect(screen.getByRole("link", { name: "see all states" }).getAttribute("href")).toBe(
+      "/states/",
     );
+    if (STATES.some((s) => !s.live)) {
+      expect(screen.getByRole("link", { name: "Join the waitlist" }).getAttribute("href")).toBe(
+        "/coming-soon/",
+      );
+    }
   });
 
   it("switches the county list with the selected state and clears the county field", () => {
@@ -64,6 +69,14 @@ describe("homepage SearchCard multi-state picker", () => {
     );
     expect(options).toContain("Fulton");
     expect(options).not.toContain("Collier");
+  });
+
+  it("uses parish or borough wording in the search placeholder for Louisiana and Alaska", () => {
+    render(<SearchCard />);
+    fireEvent.change(screen.getByLabelText("State"), { target: { value: "louisiana" } });
+    expect(screen.getByPlaceholderText(/Type a Louisiana parish/)).toBeTruthy();
+    fireEvent.change(screen.getByLabelText("State"), { target: { value: "alaska" } });
+    expect(screen.getByPlaceholderText(/Type an Alaska borough or census area/)).toBeTruthy();
   });
 
   it("navigates to the selected state's county page", () => {

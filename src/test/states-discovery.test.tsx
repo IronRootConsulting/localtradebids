@@ -1,11 +1,12 @@
 /** @vitest-environment jsdom */
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { STATE_SUMMARIES, STATES } from "@/data/ltb";
 import { countiesForStateSlug, liveListingStates } from "@/data/listingStates";
 import { listingSignupSearchFromPath } from "@/lib/listingSignup";
 import { STATIC_PRERENDER_PATHS } from "@/data/prerenderPages";
+import { jurisdictionUnitLabel } from "@/lib/countyName";
 
 vi.mock("@tanstack/react-router", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@tanstack/react-router")>();
@@ -57,16 +58,36 @@ describe("states directory and discovery links", () => {
       expect(screen.getAllByRole("link", { name: new RegExp(`^${state.name}\\b`) }).length).toBeGreaterThan(0);
       const openCount = STATE_SUMMARIES[state.slug]?.openBids ?? 0;
       const countyCount = countiesForStateSlug(state.slug).length;
+      const unitLabel = jurisdictionUnitLabel(state.slug, countyCount);
       expect(
-        screen.getByText(new RegExp(`${openCount} open bids? · ${countyCount} county|counties`.replace("county|counties", countyCount === 1 ? "county" : "counties"))),
+        screen.getByText(new RegExp(`${openCount} open bids? · ${countyCount} ${unitLabel}`)),
       ).toBeTruthy();
     }
-    expect(screen.getByRole("link", { name: "Join the waitlist" }).getAttribute("href")).toBe(
-      "/coming-soon/",
-    );
     const upcoming = STATES.filter((s) => !s.live);
-    expect(upcoming.length).toBeGreaterThan(0);
-    expect(screen.getByText(upcoming[0]!.name)).toBeTruthy();
+    expect(live.length + upcoming.length).toBe(50);
+    if (upcoming.length > 0) {
+      expect(screen.getByRole("link", { name: "Join the waitlist" }).getAttribute("href")).toBe(
+        "/coming-soon/",
+      );
+      expect(screen.getByText(upcoming[0]!.name)).toBeTruthy();
+    } else {
+      expect(screen.queryByRole("heading", { name: "Coming soon" })).toBeNull();
+    }
+  });
+
+  it("filters live states by name or abbreviation and can show only states with open bids", () => {
+    render(<StatesDirectoryPage />);
+    fireEvent.change(screen.getByLabelText("Find a state"), { target: { value: "LA" } });
+    expect(screen.getByRole("link", { name: /^Louisiana\b/ })).toBeTruthy();
+    expect(screen.queryByRole("link", { name: /^Florida\b/ })).toBeNull();
+    fireEvent.change(screen.getByLabelText("Find a state"), { target: { value: "" } });
+    fireEvent.click(screen.getByLabelText("Only states with open bids"));
+    for (const state of liveListingStates()) {
+      const openCount = STATE_SUMMARIES[state.slug]?.openBids ?? 0;
+      const link = screen.queryByRole("link", { name: new RegExp(`^${state.name}\\b`) });
+      if (openCount > 0) expect(link).toBeTruthy();
+      else expect(link).toBeNull();
+    }
   });
 
   it("puts States in the header and footer instead of a Florida-only nav link", () => {
@@ -81,6 +102,13 @@ describe("states directory and discovery links", () => {
       </>,
     );
     expect(screen.getAllByRole("link", { name: "States" }).length).toBeGreaterThan(0);
+    if (STATES.some((s) => !s.live)) {
+      expect(screen.getByRole("link", { name: "Other states" }).getAttribute("href")).toBe(
+        "/coming-soon/",
+      );
+    } else {
+      expect(screen.queryByRole("link", { name: "Other states" })).toBeNull();
+    }
   });
 
   it("lists the other live states and /states/ on a state index bar", () => {
@@ -90,7 +118,8 @@ describe("states directory and discovery links", () => {
       expect(screen.getByRole("link", { name: state.name })).toBeTruthy();
     }
     expect(screen.queryByRole("link", { name: "Georgia" })).toBeNull();
-    expect(screen.getByRole("link", { name: "All states" }).getAttribute("href")).toBe("/states/");
+    expect(screen.getByRole("link", { name: "All states →" }).getAttribute("href")).toBe("/states/");
+    expect(screen.getByText(/Browse other live states \(\d+\)/)).toBeTruthy();
   });
 
   it("builds signup prefill params from listing paths", () => {
