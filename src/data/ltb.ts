@@ -380,56 +380,56 @@ export const FLORIDA_COUNTIES: County[] = [
 ];
 
 export const STATES: State[] = [
-  { slug: "alabama", name: "Alabama", code: "AL", live: false },
-  { slug: "alaska", name: "Alaska", code: "AK", live: false },
-  { slug: "arizona", name: "Arizona", code: "AZ", live: false },
-  { slug: "arkansas", name: "Arkansas", code: "AR", live: false },
-  { slug: "california", name: "California", code: "CA", live: false },
-  { slug: "colorado", name: "Colorado", code: "CO", live: false },
+  { slug: "alabama", name: "Alabama", code: "AL", live: true },
+  { slug: "alaska", name: "Alaska", code: "AK", live: true },
+  { slug: "arizona", name: "Arizona", code: "AZ", live: true },
+  { slug: "arkansas", name: "Arkansas", code: "AR", live: true },
+  { slug: "california", name: "California", code: "CA", live: true },
+  { slug: "colorado", name: "Colorado", code: "CO", live: true },
   { slug: "connecticut", name: "Connecticut", code: "CT", live: false },
-  { slug: "delaware", name: "Delaware", code: "DE", live: false },
+  { slug: "delaware", name: "Delaware", code: "DE", live: true },
   { slug: "florida", name: "Florida", code: "FL", live: true },
   { slug: "georgia", name: "Georgia", code: "GA", live: true },
-  { slug: "hawaii", name: "Hawaii", code: "HI", live: false },
-  { slug: "idaho", name: "Idaho", code: "ID", live: false },
+  { slug: "hawaii", name: "Hawaii", code: "HI", live: true },
+  { slug: "idaho", name: "Idaho", code: "ID", live: true },
   { slug: "illinois", name: "Illinois", code: "IL", live: false },
-  { slug: "indiana", name: "Indiana", code: "IN", live: false },
-  { slug: "iowa", name: "Iowa", code: "IA", live: false },
-  { slug: "kansas", name: "Kansas", code: "KS", live: false },
-  { slug: "kentucky", name: "Kentucky", code: "KY", live: false },
-  { slug: "louisiana", name: "Louisiana", code: "LA", live: false },
-  { slug: "maine", name: "Maine", code: "ME", live: false },
-  { slug: "maryland", name: "Maryland", code: "MD", live: false },
+  { slug: "indiana", name: "Indiana", code: "IN", live: true },
+  { slug: "iowa", name: "Iowa", code: "IA", live: true },
+  { slug: "kansas", name: "Kansas", code: "KS", live: true },
+  { slug: "kentucky", name: "Kentucky", code: "KY", live: true },
+  { slug: "louisiana", name: "Louisiana", code: "LA", live: true },
+  { slug: "maine", name: "Maine", code: "ME", live: true },
+  { slug: "maryland", name: "Maryland", code: "MD", live: true },
   { slug: "massachusetts", name: "Massachusetts", code: "MA", live: false },
   { slug: "michigan", name: "Michigan", code: "MI", live: false },
   { slug: "minnesota", name: "Minnesota", code: "MN", live: false },
-  { slug: "mississippi", name: "Mississippi", code: "MS", live: false },
-  { slug: "missouri", name: "Missouri", code: "MO", live: false },
-  { slug: "montana", name: "Montana", code: "MT", live: false },
-  { slug: "nebraska", name: "Nebraska", code: "NE", live: false },
-  { slug: "nevada", name: "Nevada", code: "NV", live: false },
-  { slug: "new-hampshire", name: "New Hampshire", code: "NH", live: false },
+  { slug: "mississippi", name: "Mississippi", code: "MS", live: true },
+  { slug: "missouri", name: "Missouri", code: "MO", live: true },
+  { slug: "montana", name: "Montana", code: "MT", live: true },
+  { slug: "nebraska", name: "Nebraska", code: "NE", live: true },
+  { slug: "nevada", name: "Nevada", code: "NV", live: true },
+  { slug: "new-hampshire", name: "New Hampshire", code: "NH", live: true },
   { slug: "new-jersey", name: "New Jersey", code: "NJ", live: false },
-  { slug: "new-mexico", name: "New Mexico", code: "NM", live: false },
+  { slug: "new-mexico", name: "New Mexico", code: "NM", live: true },
   { slug: "new-york", name: "New York", code: "NY", live: false },
   { slug: "north-carolina", name: "North Carolina", code: "NC", live: true },
-  { slug: "north-dakota", name: "North Dakota", code: "ND", live: false },
+  { slug: "north-dakota", name: "North Dakota", code: "ND", live: true },
   { slug: "ohio", name: "Ohio", code: "OH", live: false },
-  { slug: "oklahoma", name: "Oklahoma", code: "OK", live: false },
-  { slug: "oregon", name: "Oregon", code: "OR", live: false },
+  { slug: "oklahoma", name: "Oklahoma", code: "OK", live: true },
+  { slug: "oregon", name: "Oregon", code: "OR", live: true },
   { slug: "pennsylvania", name: "Pennsylvania", code: "PA", live: false },
   { slug: "rhode-island", name: "Rhode Island", code: "RI", live: false },
   { slug: "south-carolina", name: "South Carolina", code: "SC", live: true },
-  { slug: "south-dakota", name: "South Dakota", code: "SD", live: false },
-  { slug: "tennessee", name: "Tennessee", code: "TN", live: false },
-  { slug: "texas", name: "Texas", code: "TX", live: false },
-  { slug: "utah", name: "Utah", code: "UT", live: false },
-  { slug: "vermont", name: "Vermont", code: "VT", live: false },
-  { slug: "virginia", name: "Virginia", code: "VA", live: false },
-  { slug: "washington", name: "Washington", code: "WA", live: false },
-  { slug: "west-virginia", name: "West Virginia", code: "WV", live: false },
+  { slug: "south-dakota", name: "South Dakota", code: "SD", live: true },
+  { slug: "tennessee", name: "Tennessee", code: "TN", live: true },
+  { slug: "texas", name: "Texas", code: "TX", live: true },
+  { slug: "utah", name: "Utah", code: "UT", live: true },
+  { slug: "vermont", name: "Vermont", code: "VT", live: true },
+  { slug: "virginia", name: "Virginia", code: "VA", live: true },
+  { slug: "washington", name: "Washington", code: "WA", live: true },
+  { slug: "west-virginia", name: "West Virginia", code: "WV", live: true },
   { slug: "wisconsin", name: "Wisconsin", code: "WI", live: false },
-  { slug: "wyoming", name: "Wyoming", code: "WY", live: false }
+  { slug: "wyoming", name: "Wyoming", code: "WY", live: true }
 ];
 
 // Real public rows copied exactly from the sheet (title, agency, county, due_date, url). dueDateISO is a parsed copy for sorting only.
@@ -471,7 +471,7 @@ export const REGIONS: Region[] = [
 
 // BEGIN PUBLIC PAGE INDEX (generated)
 // Source: precision:~/ltb/data/out/site/ltb_public_pages.json
-// sha256 6a3c6673cb2e5d158cd5de2eb37e00aa7667f09645a21d409254e2a8997cf58c; as_of 2026-12-25; generated_at 2026-12-25T04:39:37-05:00
+// sha256 056e82f1e60b272387ad531c243c53cfc453ef89e8fdfd36e273ad26afe72ded; as_of 2026-12-25; generated_at 2026-12-25T04:54:36-05:00
 // 1986 pages, 3475 rows. Full bid tuples live in src/data/states/<slug>.json.
 // Page key: county slug, trade slug, or county/trade. Missing key = 0 open bids.
 // Page: [open_count, shown_count, more_count, rows, statewide_count, local_count, local_shown(, statewide_shown, unlisted_count)]. Rows in Bede's order, never re-sorted.
@@ -497,8 +497,8 @@ export type StateSummary = {
 export const STATE_SUMMARIES: Record<string, StateSummary> = {
   "florida": {
     "openBids": 236,
-    "countiesWithBids": 38,
-    "agencies": 75,
+    "countiesWithBids": 39,
+    "agencies": 76,
     "pageKeys": [
       "alachua",
       "alachua/commercial-general-contracting",
@@ -647,7 +647,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "walton/landscaping",
       "walton/painting",
       "walton/roofing",
-      "walton/sitework-heavy-civil"
+      "walton/sitework-heavy-civil",
+      "washington",
+      "washington/sitework-heavy-civil"
     ]
   },
   "georgia": {
@@ -2741,10 +2743,8 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
   "washington": {
     "openBids": 1,
     "countiesWithBids": 0,
-    "agencies": 1,
+    "agencies": 0,
     "pageKeys": [
-      "washington",
-      "washington/sitework-heavy-civil"
     ]
   },
   "wyoming": {

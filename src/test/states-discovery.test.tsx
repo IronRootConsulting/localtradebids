@@ -54,11 +54,11 @@ describe("states directory and discovery links", () => {
     render(<StatesDirectoryPage />);
     const live = liveListingStates();
     for (const state of live) {
-      expect(screen.getByRole("link", { name: new RegExp(state.name) })).toBeTruthy();
+      expect(screen.getAllByRole("link", { name: new RegExp(`^${state.name}\\b`) }).length).toBeGreaterThan(0);
       const openCount = STATE_SUMMARIES[state.slug]?.openBids ?? 0;
       const countyCount = countiesForStateSlug(state.slug).length;
       expect(
-        screen.getByText(new RegExp(`${openCount} open bids · ${countyCount} counties`)),
+        screen.getByText(new RegExp(`${openCount} open bids? · ${countyCount} county|counties`.replace("county|counties", countyCount === 1 ? "county" : "counties"))),
       ).toBeTruthy();
     }
     expect(screen.getByRole("link", { name: "Join the waitlist" }).getAttribute("href")).toBe(

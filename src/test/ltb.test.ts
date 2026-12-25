@@ -35,7 +35,7 @@ import {
   isListingStateSlug,
   liveListingStates,
 } from "@/data/listingStates";
-import { readAllPublicPages } from "./publicPages";
+import { readAllPublicPages, readPageKeyStates, readStatePages } from "./publicPages";
 
 const PUBLIC_PAGES = readAllPublicPages();
 import {
@@ -448,7 +448,10 @@ const TRADE_SLUGS = new Set(TRADES.map((t) => t.slug));
 const LIVE_LISTING_STATES = liveListingStates();
 
 /** Home stays keyed "home"; other live-state homes use the state slug. County pages follow the same split. */
+const PAGE_KEY_STATES = readPageKeyStates();
+
 function stateSlugOfPageKey(pageKey: string): string {
+  if (PAGE_KEY_STATES[pageKey]) return PAGE_KEY_STATES[pageKey]!;
   if (pageKey === HOME_PAGE_KEY) return "florida";
   const first = pageKey.split("/")[0] ?? "";
   if (isListingStateSlug(first) && !isHomeState(first)) return first;
@@ -566,8 +569,8 @@ describe("public pages render Bede's export as-is (checked against the export JS
     expect(LIVE_LISTING_STATES.length).toBeGreaterThan(0);
     for (const k of keys) {
       expect(allowedPageKeys.has(k), k).toBe(true);
-      const t = pageTypeOf(k);
       const stateSlug = stateSlugOfPageKey(k);
+      const t = pageTypeOf(k, stateSlug);
       expect(LIVE_LISTING_STATES.some((s) => s.slug === stateSlug), k).toBe(true);
       const countySlugs = new Set(countiesForStateSlug(stateSlug).map((c) => c.slug));
       if (t === "home") expect(k).toBe(stateHomePageKey(stateSlug));
@@ -673,6 +676,7 @@ describe("public pages render Bede's export as-is (checked against the export JS
   it("statewide trade pages follow the export's per-trade counts", () => {
     for (const state of LIVE_LISTING_STATES) {
       const tradePages = EXPORT.pages.filter((p) => {
+        if (PAGE_KEY_STATES[p.page_key] && PAGE_KEY_STATES[p.page_key] !== state.slug) return false;
         if (isHomeState(state.slug)) return !p.page_key.includes("/") && tradeSlugs.has(p.page_key);
         const prefix = `${state.slug}/`;
         if (!p.page_key.startsWith(prefix)) return false;
@@ -684,7 +688,7 @@ describe("public pages render Bede's export as-is (checked against the export JS
       );
       for (const t of TRADES) {
         const recorded = MANIFEST.per_trade[perTradeManifestKey(state.slug, t.slug)] ?? 0;
-        expect(getPageSample(tradePageKey(t.slug, state.slug)).openCount, `${state.slug}/${t.slug}`).toBe(recorded);
+        expect(getPageSample(tradePageKey(t.slug, state.slug), state.slug).openCount, `${state.slug}/${t.slug}`).toBe(recorded);
         const pageKey = tradePageKey(t.slug, state.slug);
         expect(tradePages.find((p) => p.page_key === pageKey)?.open_count ?? 0, pageKey).toBe(recorded);
       }

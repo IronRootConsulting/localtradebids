@@ -168,7 +168,7 @@ export function loadCountyPage(stateSlug: string, countySlug: string) {
   const state = requireLiveListingState(stateSlug);
   const county = getCounty(countySlug, state.slug);
   if (!county) throw notFound();
-  const sample = getPageSample(countyPageKey(county.slug, state.slug));
+  const sample = getPageSample(countyPageKey(county.slug, state.slug), state.slug);
   return { state, county, sample };
 }
 
@@ -284,7 +284,7 @@ export function loadStatewideTradePage(stateSlug: string, tradeSlug: string) {
   const state = requireLiveListingState(stateSlug);
   const trade = getTrade(tradeSlug);
   if (!trade) throw notFound();
-  return { state, trade, sample: getPageSample(tradePageKey(trade.slug, state.slug)) };
+  return { state, trade, sample: getPageSample(tradePageKey(trade.slug, state.slug), state.slug) };
 }
 
 export function statewideTradeHead(
@@ -368,7 +368,7 @@ export function loadCountyTradePage(stateSlug: string, countySlug: string, trade
     state,
     county,
     trade,
-    sample: getPageSample(countyTradePageKey(county.slug, trade.slug, state.slug)),
+    sample: getPageSample(countyTradePageKey(county.slug, trade.slug, state.slug), state.slug),
   };
 }
 
