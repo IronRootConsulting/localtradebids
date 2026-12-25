@@ -4,6 +4,8 @@ import { SITE } from "@/config/site";
 import { CANCEL_FALLBACK_TEXT, CANCEL_STEPS_TEXT, PLAN_CHANGES_TEXT } from "@/routes/manage";
 import { PageIntro, SampleBand, TradeScopeList } from "@/components/site/ui";
 import { STATE_A_PLANS_OPEN_SOON } from "@/components/site/PricingCards";
+import { STATES } from "@/data/ltb";
+import { liveListingStates } from "@/data/listingStates";
 
 export const Route = createFileRoute("/faq")({
   head: () =>
@@ -26,14 +28,14 @@ function Page() {
           <p className="mt-2">
             A weekly email of public government bids for construction and
             property-services trades, matched to your trades and the area you cover.
-            We start in Florida.
+            We list bids in {liveListingStates().length} live U.S. states and are expanding nationwide.
           </p>
         </section>
         <section>
           <h2 className="text-lg font-semibold text-ink">Where do the bids come from?</h2>
           <p className="mt-2">
             From public bid notices that government agencies post: federal postings
-            for work in Florida, and state and local agency postings whose terms
+            for work in covered states, and state and local agency postings whose terms
             let us list them. Each listing links to the agency's official notice.
           </p>
         </section>
@@ -49,7 +51,7 @@ function Page() {
           </p>
         </section>
         <section>
-          <h2 className="text-lg font-semibold text-ink">Do you list every bid in Florida?</h2>
+          <h2 className="text-lg font-semibold text-ink">Do you list every bid in the states you cover?</h2>
           <p className="mt-2">
             No. We can't promise we'll list every bid, and a listing can be
             incomplete or out of date. We add sources over time. Always check the
@@ -66,7 +68,7 @@ function Page() {
           <h2 className="text-lg font-semibold text-ink">What's a "Region"?</h2>
           <p className="mt-2">
             One of Florida's regional planning council areas, a group of neighboring
-            counties. See the full list on the{" "}
+            counties. Region plans are Florida only for now. See the full list on the{" "}
             <Link to="/how-it-works/" hash="coverage" className="link">coverage page</Link>.
           </p>
         </section>
@@ -103,6 +105,7 @@ function Page() {
           <p className="mt-2">
             A weekly email with a sample of the newest open Florida public
             construction and property-services bids, so you can see what we send.
+            The free sample is a Florida sample for now.
             It comes every Monday, around 7:30 AM ET, with up to 10 of the newest
             open bids: only from sources we've cleared, never past due, and across
             all eight trades. It's not the full digest. No card is needed.
@@ -165,8 +168,17 @@ function Page() {
         <section>
           <h2 className="text-lg font-semibold text-ink">Do you cover other states?</h2>
           <p className="mt-2">
-            Not yet. <Link to="/coming-soon/" className="link">Join the list</Link>
-            {" "}and we'll tell you when your state opens.
+            Yes. We are live in {liveListingStates().length} states today.{" "}
+            <Link to="/states/" className="link">See all states</Link>
+            {STATES.some((s) => !s.live) ? (
+              <>
+                . If yours is not live yet,{" "}
+                <Link to="/coming-soon/" className="link">join the waitlist</Link>
+                {" "}and we'll tell you when it opens.
+              </>
+            ) : (
+              "."
+            )}
           </p>
         </section>
         <section>

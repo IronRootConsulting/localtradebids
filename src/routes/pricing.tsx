@@ -16,9 +16,9 @@ import { PageIntro, SampleBand, SampleConditions, TradeScopeList } from "@/compo
 export const Route = createFileRoute("/pricing")({
   head: () =>
     pageHead({
-      title: "Pricing | LocalTradeBids Florida Bid Alerts",
+      title: "Pricing | LocalTradeBids Bid Alerts",
       description:
-        "LocalTradeBids plans for one county, a region, or all of Florida. Monthly pricing for a weekly email of public bids for eight trades.",
+        "LocalTradeBids plans for one county, a region (Florida only), or a full state. Monthly pricing for a weekly email of public bids for eight trades.",
       path: "/pricing",
     }),
   component: Page,

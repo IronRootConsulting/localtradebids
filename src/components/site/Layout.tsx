@@ -1,6 +1,7 @@
 import { useLayoutEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { SITE } from "@/config/site";
+import { STATES } from "@/data/ltb";
 import { listingSignupSearchFromPath } from "@/lib/listingSignup";
 import { LogoMark } from "./ui";
 
@@ -122,7 +123,9 @@ export function Footer() {
             <li><Link to="/pricing/" className="link">Pricing</Link></li>
             <li><Link to="/faq/" className="link">FAQ</Link></li>
             <li><Link to="/states/" className="link">States</Link></li>
-            <li><Link to="/coming-soon/" className="link">Other states</Link></li>
+            {STATES.some((s) => !s.live) ? (
+              <li><Link to="/coming-soon/" className="link">Other states</Link></li>
+            ) : null}
             <li><Link to="/terms/" className="link">Terms of Service</Link></li>
             <li><Link to="/privacy/" className="link">Privacy Policy</Link></li>
             <li>

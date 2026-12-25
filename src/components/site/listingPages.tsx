@@ -24,6 +24,7 @@ import {
   statePath,
   stateTradePath,
 } from "@/data/listingStates";
+import { formatCountyName, jurisdictionSearchNoun, jurisdictionSectionHeading } from "@/lib/countyName";
 import { listingSignupSearch } from "@/lib/listingSignup";
 import {
   breadcrumbLd,
@@ -69,21 +70,25 @@ export function OtherLiveStatesBar({ currentSlug }: { currentSlug: string }) {
       aria-label="Browse other live states"
       className="mb-2 rounded-xl border border-border bg-card p-4 text-sm"
     >
-      <p className="font-medium text-ink">Browse other live states</p>
-      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
-        {others.map((s) => (
-          <li key={s.slug}>
-            <Link to="/$state/" params={{ state: s.slug }} className="link">
-              {s.name}
-            </Link>
-          </li>
-        ))}
-        <li>
-          <Link to="/states/" className="link">
-            All states
-          </Link>
-        </li>
-      </ul>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+        <details className="min-w-0 flex-1">
+          <summary className="cursor-pointer font-medium text-ink">
+            Browse other live states ({others.length})
+          </summary>
+          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+            {others.map((s) => (
+              <li key={s.slug}>
+                <Link to="/$state/" params={{ state: s.slug }} className="link">
+                  {s.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+        <Link to="/states/" className="link shrink-0">
+          All states →
+        </Link>
+      </div>
     </nav>
   );
 }
@@ -97,7 +102,7 @@ export function stateIndexHead(stateSlug: string) {
   return pageHead({
     title: `${state.name} Government Bids | LocalTradeBids`,
     description:
-      `Public construction and property-services bids from government agencies in ${state.name}, listed by county and trade, with links to the official notice.`,
+      `Public construction and property-services bids from government agencies in ${state.name}, listed by ${jurisdictionSearchNoun(state.slug)} and trade, with links to the official notice.`,
     path,
     jsonLd: [breadcrumbLd([{ name: "Home", path: "/" }, { name: state.name, path }])],
   });
@@ -115,7 +120,7 @@ export function StateIndexPage({ stateSlug }: { stateSlug: string }) {
         ]}
       />
       <PageIntro title={`Government bids in ${state.name}`}>
-        Browse by county or trade. Each listing links to the official notice.
+        Browse by {state.slug === "louisiana" ? "parish" : state.slug === "alaska" ? "borough or census area" : "county"} or trade. Each listing links to the official notice.
       </PageIntro>
       <OtherLiveStatesBar currentSlug={state.slug} />
       <section className="mt-8" aria-labelledby="trades">
@@ -135,7 +140,7 @@ export function StateIndexPage({ stateSlug }: { stateSlug: string }) {
         </ul>
       </section>
       <section className="mt-10" aria-labelledby="counties">
-        <h2 id="counties" className="text-xl font-bold text-brand">By county</h2>
+        <h2 id="counties" className="text-xl font-bold text-brand">{jurisdictionSectionHeading(state.slug)}</h2>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2 md:grid-cols-3">
           {counties.map((c) => (
             <li key={c.slug}>
@@ -144,7 +149,7 @@ export function StateIndexPage({ stateSlug }: { stateSlug: string }) {
                 params={{ state: state.slug, county: c.slug }}
                 className="link"
               >
-                {c.name} County
+                {formatCountyName(c.name)}
               </Link>
             </li>
           ))}
@@ -190,7 +195,7 @@ export function countyPageHead(
       breadcrumbLd([
         { name: "Home", path: "/" },
         { name: state.name, path: statePath(state.slug) },
-        { name: `${county.name} County`, path },
+        { name: formatCountyName(county.name), path },
       ]),
     ],
   });
@@ -232,16 +237,16 @@ export function CountyIndexPage({
         items={[
           { name: "Home", to: <Link to="/" className="link">Home</Link> },
           { name: state.name, to: <StateCrumb state={state} /> },
-          { name: `${county.name} County` },
+          { name: formatCountyName(county.name) },
         ]}
       />
       <h1 className="text-3xl font-bold tracking-tight text-brand">
-        Government bids {sample.statewideCount > 0 ? "for" : "in"} {county.name} County, {state.name}
+        Government bids {sample.statewideCount > 0 ? "for" : "in"} {formatCountyName(county.name)}, {state.name}
       </h1>
       <p className="mt-3 max-w-3xl text-slate">
         {sample.statewideCount > 0
-          ? `Public bid postings from agencies in ${county.name} County, plus statewide bids, sorted by trade. Statewide bids are labeled.`
-          : `Public bid postings from agencies in ${county.name} County, sorted by trade.`}{" "}
+          ? `Public bid postings from agencies in ${formatCountyName(county.name)}, plus statewide bids, sorted by trade. Statewide bids are labeled.`
+          : `Public bid postings from agencies in ${formatCountyName(county.name)}, sorted by trade.`}{" "}
         Each one links to the official notice.
       </p>
       <CountLine count={sample.openCount} updated={updated} statewide={sample.statewideCount} />
@@ -258,8 +263,7 @@ export function CountyIndexPage({
             >
               {(t.slug === "commercial-general-contracting" ? t.shortName : t.name) +
                 " bids in " +
-                county.name +
-                " County"}
+                formatCountyName(county.name)}
             </Link>
           </li>
         ))}
@@ -390,7 +394,7 @@ export function countyTradeHead(
       breadcrumbLd([
         { name: "Home", path: "/" },
         { name: state.name, path: statePath(state.slug) },
-        { name: `${county.name} County`, path: countyPath(state.slug, county.slug) },
+        { name: formatCountyName(county.name), path: countyPath(state.slug, county.slug) },
         { name: trade.name, path },
       ]),
     ],
@@ -416,14 +420,14 @@ export function CountyTradeView({
           { name: "Home", to: <Link to="/" className="link">Home</Link> },
           { name: state.name, to: <StateCrumb state={state} /> },
           {
-            name: `${county.name} County`,
+            name: formatCountyName(county.name),
             to: (
               <Link
                 to="/$state/$county/"
                 params={{ state: state.slug, county: county.slug }}
                 className="link"
               >
-                {county.name} County
+                {formatCountyName(county.name)}
               </Link>
             ),
           },
@@ -431,12 +435,12 @@ export function CountyTradeView({
         ]}
       />
       <h1 className="text-3xl font-bold tracking-tight text-brand">
-        {trade.name} bids {sample.statewideCount > 0 ? "for" : "in"} {county.name} County, {state.name}
+        {trade.name} bids {sample.statewideCount > 0 ? "for" : "in"} {formatCountyName(county.name)}, {state.name}
       </h1>
       <p className="mt-3 max-w-3xl text-slate">
         {sample.statewideCount > 0
-          ? `Public ${trade.lc} bids from government agencies in ${county.name} County, plus statewide ${trade.lc} bids, labeled Statewide.`
-          : `Public ${trade.lc} bids from government agencies in ${county.name} County.`}{" "}
+          ? `Public ${trade.lc} bids from government agencies in ${formatCountyName(county.name)}, plus statewide ${trade.lc} bids, labeled Statewide.`
+          : `Public ${trade.lc} bids from government agencies in ${formatCountyName(county.name)}.`}{" "}
         We list the facts and link to the agency's notice.
       </p>
       <p className="mt-2 text-slate">{trade.scope}</p>
@@ -485,7 +489,7 @@ function NearbyTradeLinks({
             params={{ state: stateSlug, county: c.slug, trade: trade.slug }}
             className="link"
           >
-            {c.name} County
+            {formatCountyName(c.name)}
           </Link>
         </span>
       ))}

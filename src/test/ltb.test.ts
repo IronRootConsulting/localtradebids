@@ -868,7 +868,7 @@ describe("LTB copy v5.3 + Home export record", () => {
 
   it("coverage and delivery lines are isolated constants", () => {
     expect(COVERAGE_LINE).toBe(
-      "We cover Florida at launch, with public bids from agency sources we've cleared across the state. Some counties won't have open bids on a given day.",
+      `We cover ${liveListingStates().length} U.S. states today and are expanding nationwide, with public bids from agency sources we've cleared. Some counties won't have open bids on a given day.`,
     );
     expect(COVERAGE_LINE).not.toMatch(/67/);
     expect(DELIVERY_LINE).toBe(
