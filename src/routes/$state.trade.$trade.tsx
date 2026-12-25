@@ -4,9 +4,13 @@ import {
   StatewideTradeView,
   statewideTradeHead,
 } from "@/components/site/listingPages";
+import { ensureStateData } from "@/data/stateData";
 
 export const Route = createFileRoute("/$state/trade/$trade")({
-  loader: ({ params }) => loadStatewideTradePage(params.state, params.trade),
+  loader: async ({ params }) => {
+    await ensureStateData(params.state);
+    return loadStatewideTradePage(params.state, params.trade);
+  },
   head: ({ loaderData, params }) => statewideTradeHead(loaderData, params.state),
   component: TradePage,
 });

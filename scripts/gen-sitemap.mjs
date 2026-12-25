@@ -7,17 +7,21 @@
 //   - its <loc> is its canonical URL, which must equal the URL GitHub Pages serves
 //     for that file (dir/index.html -> https://localtradebids.com/dir/), so no loc 301s;
 //   - noindex pages (zero-bid county+trade pages, /manage/, /thank-you/, 404) are left out.
+// sitemap.xml is a sitemap index pointing at sitemap-static.xml (home + static pages)
+// and sitemap-<state>.xml for every live listing state.
 // lastmod = PUBLIC_PAGES_AS_OF from src/data/ltb.ts (the data export date) for the
-// data-driven pages (home and everything under a live listing state). Static pages (pricing, faq,
-// legal, ...) carry no lastmod, since the export date says nothing about them.
-// Nothing here is committed: sitemap.xml exists only in the build output, so the weekday
-// data refresh (which changes only src/data/ltb.ts) regenerates it on every deploy.
+// data-driven pages (home and everything under a live listing state) and for each
+// child sitemap listed in the index. Static pages (pricing, faq, legal, ...) carry
+// no lastmod, since the export date says nothing about them.
+// Nothing here is committed: sitemaps exist only in the build output, so the weekday
+// data refresh regenerates them on every deploy.
 // Any mismatch fails the build (exit 1), which stops the Pages workflow before upload.
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const SITE_URL = "https://localtradebids.com";
+export const STATIC_SITEMAP_FILE = "sitemap-static.xml";
 
 function walk(dir, out = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -85,6 +89,30 @@ export function isDataPage(loc, liveSlugs = ["florida"]) {
   return liveSlugs.some((slug) => loc.startsWith(SITE_URL + "/" + slug + "/"));
 }
 
+export function stateSitemapFile(slug) {
+  return `sitemap-${slug}.xml`;
+}
+
+export function childSitemapFiles(liveSlugs) {
+  return [STATIC_SITEMAP_FILE, ...liveSlugs.map(stateSitemapFile)];
+}
+
+export function sitemapBucketForLoc(loc, liveSlugs) {
+  for (const slug of liveSlugs) {
+    if (loc.startsWith(SITE_URL + "/" + slug + "/")) return slug;
+  }
+  return "static";
+}
+
+export function partitionLocs(locs, liveSlugs) {
+  const buckets = { static: [] };
+  for (const slug of liveSlugs) buckets[slug] = [];
+  for (const loc of locs) {
+    buckets[sitemapBucketForLoc(loc, liveSlugs)].push(loc);
+  }
+  return buckets;
+}
+
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 export function buildSitemapXml(locs, dataAsOf, liveSlugs = ["florida"]) {
@@ -95,6 +123,26 @@ export function buildSitemapXml(locs, dataAsOf, liveSlugs = ["florida"]) {
   }
   lines.push("</urlset>", "");
   return lines.join("\n");
+}
+
+export function buildSitemapIndexXml(childFiles, dataAsOf) {
+  const lines = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ];
+  for (const file of childFiles) {
+    lines.push("  <sitemap>");
+    lines.push(`    <loc>${esc(SITE_URL + "/" + file)}</loc>`);
+    lines.push(`    <lastmod>${dataAsOf}</lastmod>`);
+    lines.push("  </sitemap>");
+  }
+  lines.push("</sitemapindex>", "");
+  return lines.join("\n");
+}
+
+function sortLocs(locs) {
+  const home = SITE_URL + "/";
+  return [...locs].sort((a, b) => (a === home ? -1 : b === home ? 1 : a < b ? -1 : a > b ? 1 : 0));
 }
 
 function main() {
@@ -110,19 +158,34 @@ function main() {
   if (!robotsTxt.includes(`Sitemap: ${SITE_URL}/sitemap.xml`)) fail("robots.txt does not list the sitemap");
   const { pages, errors } = scanPages(outDir);
   if (errors.length) fail(errors.slice(0, 20).join("; "));
-  const locs = pages.filter((p) => p.indexable).map((p) => p.canonical);
+  const locs = sortLocs(pages.filter((p) => p.indexable).map((p) => p.canonical));
   const home = SITE_URL + "/";
-  locs.sort((a, b) => (a === home ? -1 : b === home ? 1 : a < b ? -1 : a > b ? 1 : 0));
   if (new Set(locs).size !== locs.length) fail("duplicate locs");
   if (!locs.includes(home)) fail("home page is not indexable");
   for (const l of locs) if (!l.startsWith(SITE_URL + "/") || !l.endsWith("/")) fail(`bad loc ${l}`);
   if (locs.length > 50000) fail("more than 50,000 URLs; split into a sitemap index");
   const dataAsOf = readDataAsOf(ltbTs);
   const liveSlugs = liveListingStateSlugs(ltbTs);
-  writeFileSync(join(outDir, "sitemap.xml"), buildSitemapXml(locs, dataAsOf, liveSlugs));
+  const buckets = partitionLocs(locs, liveSlugs);
+  const childFiles = childSitemapFiles(liveSlugs);
+  const seen = new Set();
+  for (const file of childFiles) {
+    const bucket = file === STATIC_SITEMAP_FILE ? "static" : file.slice("sitemap-".length, -".xml".length);
+    const childLocs = sortLocs(buckets[bucket] ?? []);
+    if (childLocs.length === 0) fail(`${file} would be empty`);
+    if (childLocs.length > 50000) fail(`${file} has more than 50,000 URLs`);
+    for (const loc of childLocs) {
+      if (seen.has(loc)) fail(`duplicate loc across child sitemaps: ${loc}`);
+      seen.add(loc);
+    }
+    writeFileSync(join(outDir, file), buildSitemapXml(childLocs, dataAsOf, liveSlugs));
+  }
+  if (seen.size !== locs.length) fail("child sitemaps do not cover every indexable page");
+  for (const loc of locs) if (!seen.has(loc)) fail(`indexable page missing from child sitemaps: ${loc}`);
+  writeFileSync(join(outDir, "sitemap.xml"), buildSitemapIndexXml(childFiles, dataAsOf));
   const skipped = pages.filter((p) => !p.indexable).map((p) => p.served.slice(SITE_URL.length));
   console.log(
-    `gen-sitemap: ${locs.length} URLs (lastmod ${dataAsOf} on ${locs.filter((l) => isDataPage(l, liveSlugs)).length} data pages); ` +
+    `gen-sitemap: index of ${childFiles.length} sitemaps; ${locs.length} URLs (lastmod ${dataAsOf} on ${locs.filter((l) => isDataPage(l, liveSlugs)).length} data pages); ` +
       `${skipped.length} noindex pages left out: ${skipped.join(" ")}`,
   );
 }

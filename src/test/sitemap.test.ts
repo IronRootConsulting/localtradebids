@@ -37,28 +37,61 @@ const pages = htmlFiles(OUT).map((f) => {
   };
 });
 const sitemap = readFileSync(join(OUT, "sitemap.xml"), "utf8");
-const entries = [...sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)].map(
+const indexEntries = [...sitemap.matchAll(/<sitemap>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<\/sitemap>/g)].map(
   (m) => ({ loc: m[1], lastmod: m[2] }),
+);
+const liveSlugs = STATES.filter((s) => s.live).map((s) => s.slug);
+const childFiles = ["sitemap-static.xml", ...liveSlugs.filter((s) => isListingStateSlug(s)).map((s) => `sitemap-${s}.xml`)];
+const childXml = Object.fromEntries(childFiles.map((file) => [file, readFileSync(join(OUT, file), "utf8")]));
+const entries = childFiles.flatMap((file) =>
+  [...(childXml[file] ?? "").matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)].map((m) => ({
+    loc: m[1] ?? "",
+    lastmod: m[2],
+    file,
+  })),
 );
 
 describe("generated sitemap.xml", () => {
   it("is not a committed file (generated into the build output only)", () => {
     expect(existsSync(new URL("../../public/sitemap.xml", import.meta.url))).toBe(false);
+    expect(existsSync(new URL("../../public/sitemap-static.xml", import.meta.url))).toBe(false);
     const pkg = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8"));
     expect(pkg.scripts.build).toBe("vite build && node scripts/gen-sitemap.mjs");
   });
-  it("is a well-formed urlset whose every <url> parsed", () => {
-    expect(sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')).toBe(true);
-    expect(sitemap.trim().endsWith("</urlset>")).toBe(true);
-    expect((sitemap.match(/<url>/g) ?? []).length).toBe(entries.length);
+  it("is a well-formed sitemap index whose every child parsed", () => {
+    expect(sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')).toBe(true);
+    expect(sitemap.trim().endsWith("</sitemapindex>")).toBe(true);
+    expect((sitemap.match(/<sitemap>/g) ?? []).length).toBe(indexEntries.length);
+    expect(indexEntries.map((e) => e.loc)).toEqual(childFiles.map((file) => SITE + "/" + file));
+    for (const e of indexEntries) expect(e.lastmod).toBe(PUBLIC_PAGES_AS_OF);
   });
   it("lists exactly the indexable built pages, each once, by its served trailing-slash URL", () => {
     const indexable = pages.filter((p) => !p.noindex).map((p) => p.url).sort();
     const locs = entries.map((e) => e.loc);
     expect(new Set(locs).size).toBe(locs.length);
     expect([...locs].sort()).toEqual(indexable);
-    expect(locs[0]).toBe(SITE + "/");
+    expect(entries.some((e) => e.loc === SITE + "/" && e.file === "sitemap-static.xml")).toBe(true);
     for (const l of locs) expect(l).toMatch(/^https:\/\/localtradebids\.com\/([a-z0-9-]+\/)*$/);
+  });
+  it("puts home and static pages in sitemap-static.xml and each live state in its own child sitemap", () => {
+    const staticLocs = entries.filter((e) => e.file === "sitemap-static.xml").map((e) => e.loc);
+    expect(staticLocs).toContain(SITE + "/");
+    expect(staticLocs).toContain(SITE + "/states/");
+    expect(staticLocs).toContain(SITE + "/pricing/");
+    for (const loc of staticLocs) {
+      expect(liveSlugs.some((slug) => loc.startsWith(SITE + "/" + slug + "/"))).toBe(false);
+    }
+    for (const slug of liveSlugs.filter((s) => isListingStateSlug(s))) {
+      const file = `sitemap-${slug}.xml`;
+      const stateLocs = entries.filter((e) => e.file === file).map((e) => e.loc);
+      expect(stateLocs.some((loc) => loc === SITE + "/" + slug + "/"), slug).toBe(true);
+      for (const loc of stateLocs) expect(loc.startsWith(SITE + "/" + slug + "/"), loc).toBe(true);
+      const xml = childXml[file] ?? "";
+      expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')).toBe(true);
+      expect(xml.trim().endsWith("</urlset>")).toBe(true);
+    }
+    const staticXml = childXml["sitemap-static.xml"] ?? "";
+    expect(staticXml.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')).toBe(true);
   });
   it("leaves out every noindex page", () => {
     const noindex = pages.filter((p) => p.noindex).map((p) => p.url);
@@ -68,7 +101,6 @@ describe("generated sitemap.xml", () => {
   });
   it("uses the data export date as lastmod on data pages and none on static pages", () => {
     expect(PUBLIC_PAGES_AS_OF).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    const liveSlugs = STATES.filter((s) => s.live).map((s) => s.slug);
     expect(liveSlugs).toContain("florida");
     for (const e of entries) {
       const data =

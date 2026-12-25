@@ -22,7 +22,6 @@ import {
 } from "@/data/helpers";
 import {
   FLORIDA_COUNTIES,
-  PUBLIC_PAGES,
   PUBLIC_PAGES_AS_OF,
   REGIONS,
   TRADES,
@@ -36,6 +35,9 @@ import {
   isListingStateSlug,
   liveListingStates,
 } from "@/data/listingStates";
+import { readAllPublicPages } from "./publicPages";
+
+const PUBLIC_PAGES = readAllPublicPages();
 import {
   PLANS,
   STATE_A_BUTTON_HELPER,
