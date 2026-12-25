@@ -39966,7 +39966,7 @@
   "state_files": {
     "src/data/states/florida.json": {
       "state": "florida",
-      "pages": 148,
+      "pages": 150,
       "asOf": "2026-12-25"
     },
     "src/data/states/georgia.json": {
@@ -40151,7 +40151,7 @@
     },
     "src/data/states/washington.json": {
       "state": "washington",
-      "pages": 2,
+      "pages": 0,
       "asOf": "2026-12-25"
     },
     "src/data/states/wyoming.json": {

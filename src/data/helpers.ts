@@ -10,7 +10,7 @@ import {
   LISTING_STATE_SLUGS,
   stateTradePath,
 } from "./listingStates";
-import { getLoadedPublicPage } from "./statePageCache";
+import { getLoadedPublicPage, getLoadedStatePages } from "./statePageCache";
 
 const PUBLIC_PAGE_KEY_SET = new Set(PUBLIC_PAGE_KEYS);
 
@@ -95,7 +95,15 @@ export const countyTradePageKey = (
 
 const TRADE_SLUGS = new Set(TRADES.map((t) => t.slug));
 
-export function pageTypeOf(pageKey: string): PageType {
+export function pageTypeOf(pageKey: string, stateSlug?: string): PageType {
+  // Florida county keys have no state prefix; Florida's Washington County keys look like
+  // Washington state keys, so a caller that knows the state passes it.
+  if (stateSlug && isHomeState(stateSlug)) {
+    if (pageKey === HOME_PAGE_KEY) return "home";
+    const flParts = pageKey.split("/");
+    if (flParts.length === 1) return TRADE_SLUGS.has(pageKey) ? "trade" : "county";
+    return "county_trade";
+  }
   if (pageKey === HOME_PAGE_KEY) return "home";
   if (isListingStateSlug(pageKey) && !isHomeState(pageKey)) return "home";
   const parts = pageKey.split("/");
@@ -112,7 +120,13 @@ export function pageTypeOf(pageKey: string): PageType {
   return "county_trade";
 }
 
-export const hasPublicPage = (pageKey: string) => PUBLIC_PAGE_KEY_SET.has(pageKey);
+export const hasPublicPage = (pageKey: string, stateSlug?: string) => {
+  if (stateSlug) {
+    const pages = getLoadedStatePages(stateSlug);
+    if (pages) return Object.prototype.hasOwnProperty.call(pages, pageKey);
+  }
+  return PUBLIC_PAGE_KEY_SET.has(pageKey);
+};
 
 function countyByName(name: string) {
   const florida = FLORIDA_COUNTIES.find((x) => x.name === name);
@@ -173,25 +187,25 @@ export function pageSampleFromTuple(page: PublicPage): PageSample {
  * Lookup into Bede's export. Rows keep Bede's order. A page missing from the export
  * has 0 open bids.
  */
-export function getPageSample(pageKey: string): PageSample {
+export function getPageSample(pageKey: string, stateSlug?: string): PageSample {
   const page =
     pageKey === HOME_PAGE_KEY
       ? HOME_PUBLIC_PAGE
-      : hasPublicPage(pageKey)
-        ? getLoadedPublicPage(pageKey)
+      : hasPublicPage(pageKey) || stateSlug
+        ? getLoadedPublicPage(pageKey, stateSlug)
         : undefined;
   if (!page) return { ...EMPTY_SAMPLE, rows: [], localRows: [], statewideRows: [], unlistedRows: [] };
   return pageSampleFromTuple(page);
 }
 
 export const countiesWithBids = (stateSlug: string = HOME_STATE_SLUG) =>
-  countiesForStateSlug(stateSlug).filter((c) => hasPublicPage(countyPageKey(c.slug, stateSlug)));
+  countiesForStateSlug(stateSlug).filter((c) => hasPublicPage(countyPageKey(c.slug, stateSlug), stateSlug));
 
 export const tradesWithBidsIn = (countySlug: string, stateSlug: string = HOME_STATE_SLUG) =>
-  TRADES.filter((t) => hasPublicPage(countyTradePageKey(countySlug, t.slug, stateSlug)));
+  TRADES.filter((t) => hasPublicPage(countyTradePageKey(countySlug, t.slug, stateSlug), stateSlug));
 
 export const tradesWithStatewideBids = (stateSlug: string = HOME_STATE_SLUG) =>
-  TRADES.filter((t) => hasPublicPage(tradePageKey(t.slug, stateSlug)));
+  TRADES.filter((t) => hasPublicPage(tradePageKey(t.slug, stateSlug), stateSlug));
 
 /** Path for a statewide trade page, served by /$state/trade/$trade. */
 export const statewideTradePath = (tradeSlug: string, stateSlug: string = HOME_STATE_SLUG) =>

@@ -82,7 +82,7 @@ describe("homepage SearchCard multi-state picker", () => {
   it("points unpublished states at the waitlist instead of rejecting live states", () => {
     render(<SearchCard />);
     fireEvent.change(screen.getByPlaceholderText(/Type a Florida county/), {
-      target: { value: "Tennessee" },
+      target: { value: "Ohio" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Search" }));
     expect(screen.getByText(/We currently list bids in/)).toBeTruthy();
