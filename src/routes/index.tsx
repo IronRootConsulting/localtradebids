@@ -117,7 +117,7 @@ export function SearchCard() {
     const key = trade
       ? countyTradePageKey(county.slug, trade, activeSlug)
       : countyPageKey(county.slug, activeSlug);
-    if (!hasPublicPage(key)) {
+    if (!hasPublicPage(key, activeSlug)) {
       const tradeName = TRADES.find((t) => t.slug === trade)?.name;
       setMessage("no-bids:" + noOpenBidsText(county.name, tradeName));
       return;

@@ -466,7 +466,10 @@ describe("preferences step: resume prefill from the URL", () => {
     expect(invalid.county).toBe("");
     expect(invalid.trades).toEqual([]);
 
-    const unpublished = parseSignupPrefill({ state: "ohio", county: "cuyahoga" });
+    const ohio = parseSignupPrefill({ state: "ohio", county: "cuyahoga" });
+    expect(ohio.state).toBe("OH");
+    expect(ohio.county).toBe("cuyahoga");
+    const unpublished = parseSignupPrefill({ state: "ZZ", county: "cuyahoga" });
     expect(unpublished.state).toBe("");
     expect(unpublished.county).toBe("");
   });

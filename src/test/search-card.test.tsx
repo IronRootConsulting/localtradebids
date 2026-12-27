@@ -98,7 +98,11 @@ describe("homepage SearchCard multi-state picker", () => {
       target: { value: "Ohio" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Search" }));
-    expect(screen.getByText(/We currently list bids in/)).toBeTruthy();
+    if (liveListingStates().some((s) => s.slug === "ohio")) {
+      expect(screen.getByText(/Ohio is live/)).toBeTruthy();
+    } else {
+      expect(screen.getByText(/We currently list bids in/)).toBeTruthy();
+    }
     expect(navigate).not.toHaveBeenCalled();
   });
 });

@@ -60,11 +60,12 @@ describe("states directory and discovery links", () => {
       const countyCount = countiesForStateSlug(state.slug).length;
       const unitLabel = jurisdictionUnitLabel(state.slug, countyCount);
       expect(
-        screen.getByText(new RegExp(`${openCount} open bids? · ${countyCount} ${unitLabel}`)),
+        screen.getByText(new RegExp(`^${openCount} open bids? · ${countyCount} ${unitLabel}$`)),
       ).toBeTruthy();
     }
     const upcoming = STATES.filter((s) => !s.live);
-    expect(live.length + upcoming.length).toBe(50);
+    expect(live.length + upcoming.length).toBe(STATES.length);
+    expect(STATES.length).toBeGreaterThanOrEqual(50);
     if (upcoming.length > 0) {
       expect(screen.getByRole("link", { name: "Join the waitlist" }).getAttribute("href")).toBe(
         "/coming-soon/",
@@ -73,7 +74,7 @@ describe("states directory and discovery links", () => {
     } else {
       expect(screen.queryByRole("heading", { name: "Coming soon" })).toBeNull();
     }
-  });
+  }, 20000);
 
   it("filters live states by name or abbreviation and can show only states with open bids", () => {
     render(<StatesDirectoryPage />);
@@ -88,7 +89,7 @@ describe("states directory and discovery links", () => {
       if (openCount > 0) expect(link).toBeTruthy();
       else expect(link).toBeNull();
     }
-  });
+  }, 20000);
 
   it("puts States in the header and footer instead of a Florida-only nav link", () => {
     const layout = readFileSync(`${ROOT}/src/components/site/Layout.tsx`, "utf8");

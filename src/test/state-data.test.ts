@@ -20,7 +20,7 @@ import { liveListingStates } from "@/data/listingStates";
 import { loadStateData, stateJsonGlobPaths } from "@/data/stateData";
 import { loadedPublicPages } from "@/data/statePageCache";
 import { prerenderPaths } from "@/data/prerenderPages";
-import { readAllPublicPages, readAllStateDataFiles, readStateDataFile } from "./publicPages";
+import { readAllStateDataFiles, readStateDataFile } from "./publicPages";
 
 const LIVE = liveListingStates().map((s) => s.slug);
 
@@ -61,10 +61,11 @@ describe("per-state JSON files", () => {
   });
 
   it("unions to the same page set as the lean PUBLIC_PAGE_KEYS index", () => {
-    const pages = readAllPublicPages();
-    expect(Object.keys(pages).sort()).toEqual([...PUBLIC_PAGE_KEYS].sort());
-    expect(Object.keys(pages).length).toBeGreaterThan(0);
-    expect(floridaHomeEqualsLeanSample(pages)).toBe(true);
+    const files = readAllStateDataFiles();
+    const keys = files.flatMap((f) => Object.keys(f.pages));
+    expect(keys.slice().sort()).toEqual([...PUBLIC_PAGE_KEYS].sort());
+    expect(keys.length).toBeGreaterThan(0);
+    expect(floridaHomeEqualsLeanSample(readStateDataFile("florida").pages)).toBe(true);
   });
 });
 
@@ -83,7 +84,7 @@ describe("lean STATE_SUMMARIES", () => {
       const data = readStateDataFile(slug);
       expect(summary, slug).toBeTruthy();
       expect(summary!.pageKeys.slice().sort()).toEqual(Object.keys(data.pages).sort());
-      expect(summary!.openBids).toBe(getPageSample(stateHomePageKey(slug)).openCount);
+      expect(summary!.openBids).toBe(getPageSample(stateHomePageKey(slug), slug).openCount);
       const tradeSlugs = new Set(["roofing","electrical","plumbing-hvac","sitework-heavy-civil","commercial-general-contracting","landscaping","painting","fire-life-safety"]);
       const counties = summary!.pageKeys.filter((k) => {
         if (slug === "florida") return k !== "home" && !k.includes("/") && !tradeSlugs.has(k);
@@ -97,7 +98,8 @@ describe("lean STATE_SUMMARIES", () => {
 
   it("lets homepage search and prerender use page keys without loading bid arrays", () => {
     expect(hasPublicPage(HOME_PAGE_KEY)).toBe(true);
-    expect(hasPublicPage(countyPageKey("fulton", "georgia"))).toBe(true);
+    expect(hasPublicPage(countyPageKey("fulton", "georgia"), "georgia")).toBe(true);
+    expect(hasPublicPage("washington", "washington")).toBe(true);
     expect(hasPublicPage("no-such-county")).toBe(false);
     const paths = prerenderPaths();
     expect(paths).toContain("/georgia/fulton");
