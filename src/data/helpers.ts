@@ -1,5 +1,5 @@
 import {
-  FLORIDA_COUNTIES, HOME_PUBLIC_PAGE, PUBLIC_PAGE_KEYS, REGIONS, STATES, TRADES,
+  FLORIDA_COUNTIES, HOME_PUBLIC_PAGE, PUBLIC_PAGE_KEYS, REGIONS, STATE_SUMMARIES, STATES, TRADES,
   type Bid, type PublicPage, type PublicRow, type Region,
 } from "./ltb";
 import {
@@ -36,12 +36,15 @@ export function buildDateISO(now = new Date()): string {
 
 export const BUILD_DATE_ISO = buildDateISO();
 
+/** Dated bids stay open through the due date. Blank and "Upon Contract" dues have no ISO date and stay open. */
 export const isOpenBid = (bid: Bid, asOf: string = BUILD_DATE_ISO) =>
-  bid.dueDateISO >= asOf;
+  !bid.dueDateISO || bid.dueDateISO >= asOf;
+
+const dueSortKey = (bid: Bid) => bid.dueDateISO || "9999-99-99";
 
 export const sortByDue = (bids: Bid[]) =>
   [...bids].sort(
-    (a, b) => a.dueDateISO.localeCompare(b.dueDateISO) || a.title.localeCompare(b.title),
+    (a, b) => dueSortKey(a).localeCompare(dueSortKey(b)) || a.title.localeCompare(b.title),
   );
 
 export const openBids = (bids: Bid[], asOf: string = BUILD_DATE_ISO) =>
@@ -124,6 +127,10 @@ export const hasPublicPage = (pageKey: string, stateSlug?: string) => {
   if (stateSlug) {
     const pages = getLoadedStatePages(stateSlug);
     if (pages) return Object.prototype.hasOwnProperty.call(pages, pageKey);
+    // Homepage search stays off the bid JSON files, so use the lean per-state key list.
+    // Florida's "washington" must not match Washington State's "washington" home key.
+    const summaryKeys = STATE_SUMMARIES[stateSlug]?.pageKeys;
+    if (summaryKeys) return summaryKeys.includes(pageKey);
   }
   return PUBLIC_PAGE_KEY_SET.has(pageKey);
 };
@@ -215,6 +222,7 @@ export const statewideTradeParams = (tradeSlug: string) =>
   ({ county: "trade", trade: tradeSlug }) as const;
 
 export function formatDue(iso: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || "Not listed";
   const [y, m, d] = iso.split("-");
   if (!y || !m || !d) return "Not listed";
   return `${m}/${d}/${y}`;
@@ -252,7 +260,10 @@ export function nearbyCounties(
   if (!region) return [];
   const others = region.countySlugs.filter((s) => s !== countySlug);
   const withBids = others.filter((s) =>
-    hasPublicPage(tradeSlug ? countyTradePageKey(s, tradeSlug, stateSlug) : countyPageKey(s, stateSlug)),
+    hasPublicPage(
+      tradeSlug ? countyTradePageKey(s, tradeSlug, stateSlug) : countyPageKey(s, stateSlug),
+      stateSlug,
+    ),
   );
   return withBids
     .slice(0, limit)

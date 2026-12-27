@@ -28,9 +28,9 @@ import { FLORIDA_COUNTIES, type PublicPage, type PublicRow } from "@/data/ltb";
 import { getPageSample, pageSampleFromTuple, pageTypeOf, rowToBid } from "@/data/helpers";
 import { liveListingStates } from "@/data/listingStates";
 import { BidTable } from "@/components/site/ui";
-import { readAllPublicPages } from "./publicPages";
+import { readAllPublicPageEntries } from "./publicPages";
 
-const PUBLIC_PAGES = readAllPublicPages();
+const PUBLIC_PAGE_ENTRIES = readAllPublicPageEntries();
 
 afterEach(cleanup);
 
@@ -96,22 +96,23 @@ describe("export tuples with an unlisted section", () => {
   });
 
   it("live data: unlisted rows only on home and statewide trade pages, never on county pages", () => {
-    for (const k of Object.keys(PUBLIC_PAGES)) {
-      const s = getPageSample(k);
-      const t = pageTypeOf(k);
+    for (const e of PUBLIC_PAGE_ENTRIES) {
+      const s = getPageSample(e.key, e.state);
+      const t = pageTypeOf(e.key, e.state);
+      const label = `${e.state}:${e.key}`;
       if (t === "county" || t === "county_trade") {
-        expect(s.unlistedCount, k).toBe(0);
-        expect(s.rows.some((b) => isUnlistedLabel(b.county)), k).toBe(false);
+        expect(s.unlistedCount, label).toBe(0);
+        expect(s.rows.some((b) => isUnlistedLabel(b.county)), label).toBe(false);
       }
-      expect(s.localCount + s.statewideCount + s.unlistedCount, k).toBe(s.openCount);
-      expect(s.unlistedRows.every((b) => isUnlistedLabel(b.county)), k).toBe(true);
-      expect(s.statewideRows.every((b) => b.county === "Statewide"), k).toBe(true);
+      expect(s.localCount + s.statewideCount + s.unlistedCount, label).toBe(s.openCount);
+      expect(s.unlistedRows.every((b) => isUnlistedLabel(b.county)), label).toBe(true);
+      expect(s.statewideRows.every((b) => b.county === "Statewide"), label).toBe(true);
     }
   });
 
   it("no page key is a label or its slug", () => {
     const slugs = UNLISTED_LABELS.map((l) => l.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
-    for (const k of Object.keys(PUBLIC_PAGES)) {
+    for (const k of PUBLIC_PAGE_ENTRIES.map((e) => e.key)) {
       for (const part of k.split("/")) {
         expect(UNLISTED_LABELS.includes(part)).toBe(false);
         expect(slugs.includes(part)).toBe(false);

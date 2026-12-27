@@ -74,7 +74,8 @@ export function prerenderPaths(): string[] {
     }
     for (const trade of TRADES) paths.push(stateTradePath(state.slug, trade.slug));
   }
-  return paths;
+  // Florida county URLs are /florida/<county>/, so /washington/ is only Washington State.
+  return [...new Set(paths)];
 }
 
 export function prerenderPages(): { path: string }[] {

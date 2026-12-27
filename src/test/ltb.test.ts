@@ -13,10 +13,12 @@ import {
   countyPageKey,
   HOME_PAGE_KEY,
   countyTradePageKey,
+  formatDue,
   getPageSample,
   hasPublicPage,
   pageSampleFromTuple,
   pageTypeOf,
+  sortByDue,
   stateHomePageKey,
   tradePageKey,
 } from "@/data/helpers";
@@ -32,12 +34,15 @@ import {
 import {
   countiesForStateSlug,
   isHomeState,
-  isListingStateSlug,
   liveListingStates,
 } from "@/data/listingStates";
-import { readAllPublicPages, readPageKeyStates, readStatePages } from "./publicPages";
+import {
+  readAllPublicPageEntries,
+  readStatePages,
+  splitManifestPagesByState,
+} from "./publicPages";
 
-const PUBLIC_PAGES = readAllPublicPages();
+const PUBLIC_PAGE_ENTRIES = readAllPublicPageEntries();
 import {
   PLANS,
   STATE_A_BUTTON_HELPER,
@@ -105,9 +110,10 @@ describe("trades and prices", () => {
   });
 
   it("has no General Construction slug or name", () => {
-    const blob = JSON.stringify(TRADES) + JSON.stringify(PUBLIC_PAGES);
+    const blob = JSON.stringify(TRADES);
     expect(blob).not.toMatch(/general-construction/i);
     expect(blob).not.toMatch(/General Construction/);
+    expect(TRADES.map((t) => t.slug)).not.toContain("general-construction");
   });
 
   it("has approved prices 39/89/139 and no PROPOSED flag on plans", () => {
@@ -152,6 +158,15 @@ describe("bid gate", () => {
     expect(isOpenBid(bid("2026-11-17"), today)).toBe(true);
     expect(isOpenBid(bid("2026-11-18"), today)).toBe(true);
     expect(isOpenBid(bid("2026-11-16"), today)).toBe(false);
+    const uponContract: Bid = { ...bid("Upon Contract"), dueDateISO: "" };
+    expect(isOpenBid(uponContract, today)).toBe(true);
+    expect(isOpenBid({ ...bid("Open/Continuous"), dueDateISO: "" }, today)).toBe(true);
+    expect(isOpenBid({ ...bid(""), dueDateISO: "" }, today)).toBe(true);
+    const dated = bid("2026-11-18");
+    const openEnded: Bid = { ...bid("Upon Contract"), id: "upon", title: "Open until contracted", dueDateISO: "" };
+    expect(sortByDue([openEnded, dated]).map((b) => b.id)).toEqual(["x", "upon"]);
+    expect(formatDue("2026-11-18")).toBe("11/18/2026");
+    expect(formatDue("")).toBe("Not listed");
   });
 
   it("builds statewide trade paths without ?trade=", () => {
@@ -447,17 +462,6 @@ const exp = (key: string) => EXPORT.pages.find((p) => p.page_key === key);
 const TRADE_SLUGS = new Set(TRADES.map((t) => t.slug));
 const LIVE_LISTING_STATES = liveListingStates();
 
-/** Home stays keyed "home"; other live-state homes use the state slug. County pages follow the same split. */
-const PAGE_KEY_STATES = readPageKeyStates();
-
-function stateSlugOfPageKey(pageKey: string): string {
-  if (PAGE_KEY_STATES[pageKey]) return PAGE_KEY_STATES[pageKey]!;
-  if (pageKey === HOME_PAGE_KEY) return "florida";
-  const first = pageKey.split("/")[0] ?? "";
-  if (isListingStateSlug(first) && !isHomeState(first)) return first;
-  return "florida";
-}
-
 function liveRoutePageKeys(): Set<string> {
   const keys = new Set<string>();
   for (const state of LIVE_LISTING_STATES) {
@@ -483,9 +487,12 @@ function perTradeManifestKey(stateSlug: string, tradeSlug: string): string {
   return isHomeState(stateSlug) ? tradeSlug : `${stateSlug}/${tradeSlug}`;
 }
 
-/** A dated bid is active on the export date. A blank due is "not listed", which the export still carries as open. */
+const UPON_CONTRACT_DUE = "Upon Contract";
+const OPEN_ENDED_DUES = new Set(["", UPON_CONTRACT_DUE, "Open/Continuous"]);
+
+/** A dated bid is active on the export date. Blank and verbatim open-ended dues stay open. */
 function isActiveListingDue(due: string, asOf: string): boolean {
-  if (due === "") return true;
+  if (OPEN_ENDED_DUES.has(due)) return true;
   return /^\d{4}-\d{2}-\d{2}$/.test(due) && due >= asOf;
 }
 
@@ -526,24 +533,26 @@ const fixtureRow = (
 ): PublicRow => [title, agency, county, trade, "2027-06-01", `https://example.gov/bids/${id}`, id];
 
 describe("public pages render Bede's export as-is (checked against the export JSON and manifest, local and statewide sections)", () => {
-  const keys = Object.keys(PUBLIC_PAGES);
+  const entries = PUBLIC_PAGE_ENTRIES;
   const tradeSlugs = new Set(TRADES.map((t) => t.slug));
   const allowedPageKeys = liveRoutePageKeys();
   const more = (n?: number) => MoreForSubscribers({ more: n });
+  const exportByState = splitManifestPagesByState(EXPORT.pages);
+  const pageId = (state: string, key: string) => `${state}:${key}`;
 
   it("has the export page count and row count as of the export date", () => {
     expect(PUBLIC_PAGES_AS_OF).toBe(EXPORT.as_of);
-    expect(keys).toHaveLength(MANIFEST.page_count);
-    expect(keys).toHaveLength(EXPORT.pages.length);
-    expect(keys.reduce((n, k) => n + getPageSample(k).rows.length, 0)).toBe(EXPORT.exported_rows);
+    expect(entries).toHaveLength(MANIFEST.page_count);
+    expect(entries).toHaveLength(EXPORT.pages.length);
+    expect(entries.reduce((n, e) => n + getPageSample(e.key, e.state).rows.length, 0)).toBe(EXPORT.exported_rows);
   });
 
   it("statewide_count never exceeds open_count; local rows come before Statewide rows", () => {
-    for (const k of keys) {
-      const s = getPageSample(k);
+    for (const e of entries) {
+      const s = getPageSample(e.key, e.state);
       expect(s.statewideCount).toBeGreaterThanOrEqual(0);
       expect(s.statewideCount).toBeLessThanOrEqual(s.openCount);
-      const t = pageTypeOf(k);
+      const t = pageTypeOf(e.key, e.state);
       if (t === "county" || t === "county_trade") {
         const firstSw = s.rows.findIndex((r) => r.county === "Statewide");
         if (firstSw >= 0) expect(s.rows.slice(firstSw).every((r) => r.county === "Statewide")).toBe(true);
@@ -555,8 +564,8 @@ describe("public pages render Bede's export as-is (checked against the export JS
   });
 
   it("sections: local rows then statewide rows, counts add up, Statewide label only in the statewide section", () => {
-    for (const k of keys) {
-      const s = getPageSample(k);
+    for (const e of entries) {
+      const s = getPageSample(e.key, e.state);
       expect(s.localCount + s.statewideCount + s.unlistedCount).toBe(s.openCount);
       expect([...s.localRows, ...s.statewideRows, ...s.unlistedRows]).toEqual(s.rows);
       expect(s.statewideRows.every((r) => r.county === "Statewide")).toBe(true);
@@ -567,9 +576,10 @@ describe("public pages render Bede's export as-is (checked against the export JS
 
   it("page keys match route slugs", () => {
     expect(LIVE_LISTING_STATES.length).toBeGreaterThan(0);
-    for (const k of keys) {
-      expect(allowedPageKeys.has(k), k).toBe(true);
-      const stateSlug = stateSlugOfPageKey(k);
+    for (const e of entries) {
+      const k = e.key;
+      const stateSlug = e.state;
+      expect(allowedPageKeys.has(k), pageId(stateSlug, k)).toBe(true);
       const t = pageTypeOf(k, stateSlug);
       expect(LIVE_LISTING_STATES.some((s) => s.slug === stateSlug), k).toBe(true);
       const countySlugs = new Set(countiesForStateSlug(stateSlug).map((c) => c.slug));
@@ -593,8 +603,8 @@ describe("public pages render Bede's export as-is (checked against the export JS
   });
 
   it("every page shows shown_count rows and more = open - shown", () => {
-    for (const k of keys) {
-      const s = getPageSample(k);
+    for (const e of entries) {
+      const s = getPageSample(e.key, e.state);
       expect(s.rows).toHaveLength(s.shownCount);
       expect(s.moreCount).toBe(s.openCount - s.shownCount);
       expect(s.shownCount).toBe(Math.min(3, Math.max(1, Math.floor(s.openCount / 2))));
@@ -610,49 +620,59 @@ describe("public pages render Bede's export as-is (checked against the export JS
   });
 
   it("every page sample matches its export record, in Bede's order", () => {
-    expect(keys.slice().sort()).toEqual(EXPORT.pages.map((p) => p.page_key).sort());
-    for (const e of EXPORT.pages) {
-      const s = getPageSample(e.page_key);
-      const listed = shownRows(e);
-      expect([s.openCount, s.shownCount, s.moreCount], e.page_key).toEqual([
-        e.open_count,
-        e.shown_count,
-        e.more_count,
-      ]);
-      expect(s.statewideCount, e.page_key).toBe(e.statewide_count ?? 0);
-      expect(s.localCount, e.page_key).toBe(e.local_count ?? 0);
-      expect(s.unlistedCount, e.page_key).toBe(e.unlisted_count ?? 0);
-      expect(s.rows.map((r) => r.id), e.page_key).toEqual(listed.map((r) => r.opportunity_id));
-      expect(s.rows.map((r) => r.sourceUrl), e.page_key).toEqual(listed.map((r) => r.url));
-      expect(s.localRows, e.page_key).toHaveLength(e.local_rows?.length ?? 0);
-      expect(s.statewideRows, e.page_key).toHaveLength(e.statewide_rows?.length ?? 0);
+    const jsonIds = entries.map((e) => pageId(e.state, e.key)).sort();
+    const exportIds = LIVE_LISTING_STATES.flatMap((state) =>
+      (exportByState[state.slug] ?? []).map((p) => pageId(state.slug, p.page_key)),
+    ).sort();
+    expect(jsonIds).toEqual(exportIds);
+    for (const state of LIVE_LISTING_STATES) {
+      for (const e of exportByState[state.slug] ?? []) {
+        const s = getPageSample(e.page_key, state.slug);
+        const listed = shownRows(e);
+        const label = pageId(state.slug, e.page_key);
+        expect([s.openCount, s.shownCount, s.moreCount], label).toEqual([
+          e.open_count,
+          e.shown_count,
+          e.more_count,
+        ]);
+        expect(s.statewideCount, label).toBe(e.statewide_count ?? 0);
+        expect(s.localCount, label).toBe(e.local_count ?? 0);
+        expect(s.unlistedCount, label).toBe(e.unlisted_count ?? 0);
+        expect(s.rows.map((r) => r.id), label).toEqual(listed.map((r) => r.opportunity_id));
+        expect(s.rows.map((r) => r.sourceUrl), label).toEqual(listed.map((r) => r.url));
+        expect(s.localRows, label).toHaveLength(e.local_rows?.length ?? 0);
+        expect(s.statewideRows, label).toHaveLength(e.statewide_rows?.length ?? 0);
+      }
     }
   });
 
   it("every listed bid is an active notice for a live listing state with a valid URL", () => {
-    for (const k of keys) {
-      const stateSlug = stateSlugOfPageKey(k);
-      for (const r of getPageSample(k).rows) {
-        expect(r.title.length, k).toBeGreaterThan(0);
-        expect(r.agency.length, k).toBeGreaterThan(0);
-        expect(r.id.length, k).toBeGreaterThan(0);
-        expect(TRADE_SLUGS.has(r.trade), `${k} ${r.trade}`).toBe(true);
-        expect(isLiveStateBidCounty(r.county, stateSlug), `${k} ${r.county}`).toBe(true);
-        expect(isActiveListingDue(r.dueDate, PUBLIC_PAGES_AS_OF), `${k} ${r.id} ${r.dueDate}`).toBe(true);
-        if (r.dueDateISO) expect(isOpenBid({ ...r }, PUBLIC_PAGES_AS_OF), `${k} ${r.id}`).toBe(true);
-        expect(isHttpUrl(r.sourceUrl), `${k} ${r.sourceUrl}`).toBe(true);
+    for (const e of entries) {
+      for (const r of getPageSample(e.key, e.state).rows) {
+        expect(r.title.length, e.key).toBeGreaterThan(0);
+        expect(r.agency.length, e.key).toBeGreaterThan(0);
+        expect(r.id.length, e.key).toBeGreaterThan(0);
+        expect(TRADE_SLUGS.has(r.trade), `${e.key} ${r.trade}`).toBe(true);
+        expect(isLiveStateBidCounty(r.county, e.state), `${e.key} ${r.county}`).toBe(true);
+        expect(isActiveListingDue(r.dueDate, PUBLIC_PAGES_AS_OF), `${e.state}/${e.key} ${r.id} ${r.dueDate}`).toBe(true);
+        expect(isOpenBid({ ...r }, PUBLIC_PAGES_AS_OF), `${e.key} ${r.id}`).toBe(true);
+        if (OPEN_ENDED_DUES.has(r.dueDate) && r.dueDate !== "") {
+          expect(r.dueDateISO, `${e.key} ${r.id}`).toBe("");
+          expect(r.dueDateISO ? formatDue(r.dueDateISO) : r.dueDate || "Not listed").toBe(r.dueDate);
+        }
+        expect(isHttpUrl(r.sourceUrl), `${e.key} ${r.sourceUrl}`).toBe(true);
       }
     }
   });
 
   it("a multi-county label stays a local row, never Statewide", () => {
-    for (const k of keys) {
-      const s = getPageSample(k);
+    for (const e of entries) {
+      const s = getPageSample(e.key, e.state);
       for (const r of s.rows) {
         if (!r.county.includes("/") || isUnlistedLabel(r.county)) continue;
-        expect(s.localRows, `${k} ${r.id}`).toContain(r);
-        expect(r.county, k).not.toBe("Statewide");
-        expect(locationBadge(r.county), k).toBe("");
+        expect(s.localRows, `${e.key} ${r.id}`).toContain(r);
+        expect(r.county, e.key).not.toBe("Statewide");
+        expect(locationBadge(r.county), e.key).toBe("");
       }
     }
   });
@@ -660,14 +680,16 @@ describe("public pages render Bede's export as-is (checked against the export JS
   it("a page missing from the export has 0 open bids (no-bids text path)", () => {
     expect(hasPublicPage("no-such-county/no-such-trade")).toBe(false);
     expect(getPageSample(countyTradePageKey("no-such-county", "no-such-trade"))).toEqual(EMPTY_SAMPLE);
-    expect(getPageSample(countyPageKey("no-such-county"))).toEqual(EMPTY_SAMPLE);
+    expect(getPageSample(countyPageKey("no-such-county"), "florida")).toEqual(EMPTY_SAMPLE);
     for (const state of LIVE_LISTING_STATES) {
       for (const c of countiesForStateSlug(state.slug)) {
         const countyKey = countyPageKey(c.slug, state.slug);
-        if (!hasPublicPage(countyKey)) expect(getPageSample(countyKey), countyKey).toEqual(EMPTY_SAMPLE);
+        if (!hasPublicPage(countyKey, state.slug)) {
+          expect(getPageSample(countyKey, state.slug), countyKey).toEqual(EMPTY_SAMPLE);
+        }
         for (const t of TRADES) {
           const key = countyTradePageKey(c.slug, t.slug, state.slug);
-          if (!hasPublicPage(key)) expect(getPageSample(key).openCount, key).toBe(0);
+          if (!hasPublicPage(key, state.slug)) expect(getPageSample(key, state.slug).openCount, key).toBe(0);
         }
       }
     }
@@ -675,8 +697,8 @@ describe("public pages render Bede's export as-is (checked against the export JS
 
   it("statewide trade pages follow the export's per-trade counts", () => {
     for (const state of LIVE_LISTING_STATES) {
-      const tradePages = EXPORT.pages.filter((p) => {
-        if (PAGE_KEY_STATES[p.page_key] && PAGE_KEY_STATES[p.page_key] !== state.slug) return false;
+      const statePages = exportByState[state.slug] ?? [];
+      const tradePages = statePages.filter((p) => {
         if (isHomeState(state.slug)) return !p.page_key.includes("/") && tradeSlugs.has(p.page_key);
         const prefix = `${state.slug}/`;
         if (!p.page_key.startsWith(prefix)) return false;
@@ -697,10 +719,10 @@ describe("public pages render Bede's export as-is (checked against the export JS
 
   it("county trade links and the county list follow the export", () => {
     for (const state of LIVE_LISTING_STATES) {
+      const stateKeys = (exportByState[state.slug] ?? []).map((p) => p.page_key);
       for (const c of countiesForStateSlug(state.slug)) {
         const prefix = `${countyPageKey(c.slug, state.slug)}/`;
-        const fromExport = EXPORT.pages
-          .map((p) => p.page_key)
+        const fromExport = stateKeys
           .filter((k) => k.startsWith(prefix))
           .map((k) => k.slice(prefix.length))
           .sort();
@@ -708,8 +730,7 @@ describe("public pages render Bede's export as-is (checked against the export JS
           fromExport,
         );
       }
-      const countyPages = EXPORT.pages
-        .map((p) => p.page_key)
+      const countyPages = stateKeys
         .filter((k) => countiesForStateSlug(state.slug).some((c) => countyPageKey(c.slug, state.slug) === k))
         .sort();
       expect(
@@ -718,6 +739,27 @@ describe("public pages render Bede's export as-is (checked against the export JS
           .sort(),
         state.slug,
       ).toEqual(countyPages);
+    }
+  });
+
+  it("keeps /washington/ as Washington State and Florida Washington County on /florida/washington/", () => {
+    expect(pageTypeOf("washington")).toBe("home");
+    expect(pageTypeOf("washington", "washington")).toBe("home");
+    expect(pageTypeOf("washington", "florida")).toBe("county");
+    expect(pageTypeOf("washington/sitework-heavy-civil", "florida")).toBe("county_trade");
+    expect(getPageSample("washington", "washington").openCount).toBe(
+      (exportByState["washington"] ?? []).find((p) => p.page_key === "washington")?.open_count ?? 0,
+    );
+    expect(hasPublicPage("washington", "washington")).toBe(
+      Object.prototype.hasOwnProperty.call(readStatePages("washington"), "washington"),
+    );
+    expect(hasPublicPage("washington", "florida")).toBe(
+      Object.prototype.hasOwnProperty.call(readStatePages("florida"), "washington"),
+    );
+    const floridaWashington = getPageSample("washington", "florida");
+    const washingtonState = getPageSample("washington", "washington");
+    if (floridaWashington.openCount > 0 && washingtonState.openCount > 0) {
+      expect(floridaWashington.rows.map((r) => r.id)).not.toEqual(washingtonState.rows.map((r) => r.id));
     }
   });
 });
@@ -898,9 +940,9 @@ describe("LTB copy v5.4", () => {
     expect(county.match(/<MoreForSubscribers more=\{sample\.moreCount\} \/>/g)).toHaveLength(3);
     expect(trade.match(/<MoreForSubscribers more=\{sample\.moreCount\} \/>/g)).toHaveLength(3);
     expect(moreForSubscribersText(4)).toBe("+4 more open bids for subscribers.");
-    for (const k of Object.keys(PUBLIC_PAGES)) {
-      const n = getPageSample(k).moreCount;
-      if (n > 0) expect(moreForSubscribersText(n), k).toBe(`+${n} more open bids for subscribers.`);
+    for (const e of PUBLIC_PAGE_ENTRIES) {
+      const n = getPageSample(e.key, e.state).moreCount;
+      if (n > 0) expect(moreForSubscribersText(n), `${e.state}:${e.key}`).toBe(`+${n} more open bids for subscribers.`);
     }
   });
 

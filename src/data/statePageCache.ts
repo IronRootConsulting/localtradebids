@@ -18,15 +18,12 @@ export function registerStatePages(slug: string, pages: Record<string, PublicPag
 }
 
 export function getLoadedPublicPage(pageKey: string, stateSlug?: string): PublicPage | undefined {
+  // Callers that know the listing state must pass it. Florida county keys carry no
+  // prefix, so "washington" / "washington/<trade>" are Florida's Washington County
+  // pages in florida.json and Washington State pages in washington.json.
   if (stateSlug) return cache.get(stateSlug)?.[pageKey];
   const slug = stateSlugForPageKey(pageKey);
-  const own = cache.get(slug)?.[pageKey];
-  if (own) return own;
-  // Florida county keys carry no state prefix, and Florida's Washington County keys
-  // ("washington", "washington/<trade>") look like Washington state keys. If the state
-  // file does not have the key, it is a Florida page.
-  if (slug !== "florida") return cache.get("florida")?.[pageKey];
-  return undefined;
+  return cache.get(slug)?.[pageKey];
 }
 
 export function getLoadedStatePages(slug: string): Record<string, PublicPage> | undefined {
