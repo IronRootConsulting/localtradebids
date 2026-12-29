@@ -472,6 +472,10 @@ describe("preferences step: resume prefill from the URL", () => {
     const unpublished = parseSignupPrefill({ state: "ZZ", county: "cuyahoga" });
     expect(unpublished.state).toBe("");
     expect(unpublished.county).toBe("");
+
+    const areaWithoutState = parseSignupPrefill({ plan: "county", area: "collier" });
+    expect(areaWithoutState.state).toBe("");
+    expect(areaWithoutState.county).toBe("");
   });
 
   it("never reads name, business, or email from the URL", () => {
@@ -486,7 +490,7 @@ describe("preferences step: resume prefill from the URL", () => {
     expect(sneaky).toEqual({
       plan: "county",
       state: "",
-      county: "collier",
+      county: "",
       region: "",
       trades: ["roofing"],
     });
@@ -549,12 +553,29 @@ describe("home hero CTA wiring", () => {
   });
 });
 
+describe("homepage search prerender starts with no state", () => {
+  it("asks the visitor to pick a state and does not default to Florida", () => {
+    const html = readFileSync(new URL("../../.output/public/index.html", import.meta.url), "utf8");
+    expect(html).toContain("Pick a state, then type a county");
+    expect(html).toContain("Select a state");
+    expect(html).not.toContain("Type a Florida county");
+  });
+});
+
 describe("signup prerender defaults to Statewide", () => {
   it("checks the statewide coverage radio in the prerendered /signup/ HTML", () => {
     const html = readFileSync(new URL("../../.output/public/signup/index.html", import.meta.url), "utf8");
     expect(html).toMatch(/id="coverage-statewide"[^>]*checked/);
     expect(html).not.toMatch(/id="coverage-county"[^>]*checked/);
     expect(html).not.toMatch(/id="coverage-region"[^>]*checked/);
+  });
+
+  it("does not preselect a state in the prerendered /signup/ HTML", () => {
+    const html = readFileSync(new URL("../../.output/public/signup/index.html", import.meta.url), "utf8");
+    expect(html).toMatch(/id="prefs-state"[^>]*>/);
+    expect(html).toContain("Select a state");
+    expect(html).not.toMatch(/<option[^>]*value="FL"[^>]*selected/);
+    expect(html).not.toMatch(/<select[^>]*id="prefs-state"[^>]*value="FL"/);
   });
 });
 

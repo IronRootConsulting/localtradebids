@@ -95,9 +95,17 @@ describe("generated sitemap.xml", () => {
   });
   it("leaves out every noindex page", () => {
     const noindex = pages.filter((p) => p.noindex).map((p) => p.url);
-    for (const p of ["/manage/", "/thank-you/", "/404.html"]) expect(noindex).toContain(SITE + p);
+    for (const p of ["/manage/", "/thank-you/", "/coming-soon/", "/404.html"]) expect(noindex).toContain(SITE + p);
     const locs = new Set(entries.map((e) => e.loc));
     for (const u of noindex) expect(locs.has(u)).toBe(false);
+  });
+  it("redirects /coming-soon/ to /states/ and keeps it out of the sitemap", () => {
+    const html = readFileSync(join(OUT, "coming-soon/index.html"), "utf8");
+    expect(html).toMatch(/noindex/);
+    expect(html).toMatch(/http-equiv="refresh"/i);
+    expect(html).toContain("0;url=/states/");
+    expect(html).toContain('rel="canonical" href="https://localtradebids.com/states/"');
+    expect(entries.some((e) => e.loc === SITE + "/coming-soon/")).toBe(false);
   });
   it("uses the data export date as lastmod on data pages and none on static pages", () => {
     expect(PUBLIC_PAGES_AS_OF).toMatch(/^\d{4}-\d{2}-\d{2}$/);

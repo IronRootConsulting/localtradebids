@@ -1,15 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import { countiesInRegion, regionsByNumber } from "@/data/helpers";
-import { liveListingStates } from "@/data/listingStates";
 import { PLAN_CHANGES_TEXT } from "@/routes/manage";
 import { PageIntro, SampleBand, SampleConditions, TradeScopeList } from "@/components/site/ui";
 
-const LIVE_STATE_COUNT = liveListingStates().length;
-
-// Coverage body stays one exported line so copy tests can pin it. Count comes from live states.
+// Coverage body stays one exported line so copy tests can pin it.
 export const COVERAGE_LINE =
-  `We cover ${LIVE_STATE_COUNT} U.S. states today and are expanding nationwide, with public bids from agency sources we've cleared. Some counties won't have open bids on a given day.`;
+  "We list bids in all 50 states, with public bids from agency sources we've cleared. Some counties won't have open bids on a given day.";
 
 export const Route = createFileRoute("/how-it-works")({
   head: () =>

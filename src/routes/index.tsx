@@ -44,11 +44,6 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-function defaultSearchStateSlug(): string {
-  const live = liveListingStates();
-  return live.find((s) => s.slug === "florida")?.slug ?? live[0]?.slug ?? "florida";
-}
-
 function exampleCountyName(stateSlug: string): string {
   const counties = countiesForStateSlug(stateSlug);
   const preferred: Record<string, string> = {
@@ -75,12 +70,12 @@ export function SearchCard() {
   const navigate = useNavigate();
   const liveStates = liveListingStates();
   const upcomingCount = STATES.filter((s) => !s.live).length;
-  const [stateSlug, setStateSlug] = useState(defaultSearchStateSlug);
+  const [stateSlug, setStateSlug] = useState("");
   const [query, setQuery] = useState("");
   const [trade, setTrade] = useState("");
   const [message, setMessage] = useState("");
-  const selectedState = liveStates.find((s) => s.slug === stateSlug) ?? liveStates[0];
-  const counties = countiesForStateSlug(selectedState?.slug ?? stateSlug);
+  const selectedState = liveStates.find((s) => s.slug === stateSlug);
+  const counties = selectedState ? countiesForStateSlug(selectedState.slug) : [];
 
   function onStateChange(next: string) {
     setStateSlug(next);
@@ -91,6 +86,15 @@ export function SearchCard() {
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     const q = query.trim();
+    if (!selectedState) {
+      const namedState = q ? matchStateQuery(q) : undefined;
+      if (namedState?.live && liveStates.some((s) => s.slug === namedState.slug)) {
+        setMessage("pick-live-state:" + namedState.slug);
+        return;
+      }
+      setMessage("Pick a state first.");
+      return;
+    }
     if (!q) {
       setMessage("Type a county name to search.");
       return;
@@ -113,7 +117,7 @@ export function SearchCard() {
       return;
     }
     setMessage("");
-    const activeSlug = selectedState?.slug ?? stateSlug;
+    const activeSlug = selectedState.slug;
     const key = trade
       ? countyTradePageKey(county.slug, trade, activeSlug)
       : countyPageKey(county.slug, activeSlug);
@@ -141,9 +145,10 @@ export function SearchCard() {
         State
         <select
           className="field"
-          value={selectedState?.slug ?? stateSlug}
+          value={stateSlug}
           onChange={(e) => onStateChange(e.target.value)}
         >
+          <option value="">Select a state</option>
           {liveStates.map((s) => (
             <option key={s.slug} value={s.slug}>{s.name}</option>
           ))}
@@ -156,7 +161,11 @@ export function SearchCard() {
           list="county-list"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={`Type ${indefiniteArticle(selectedState?.name ?? "live")} ${selectedState?.name ?? "live"} ${jurisdictionSearchNoun(selectedState?.slug ?? stateSlug)}, e.g. ${exampleCountyName(selectedState?.slug ?? stateSlug)}`}
+          placeholder={
+            selectedState
+              ? `Type ${indefiniteArticle(selectedState.name)} ${selectedState.name} ${jurisdictionSearchNoun(selectedState.slug)}, e.g. ${exampleCountyName(selectedState.slug)}`
+              : "Pick a state, then type a county"
+          }
         />
         <datalist id="county-list">
           {counties.map((c) => (

@@ -1,9 +1,6 @@
 import type { PlanKey } from "@/config/site";
 import { TRADES } from "@/data/ltb";
-import {
-  defaultStateCode,
-  getRegion,
-} from "@/data/states";
+import { getRegion } from "@/data/states";
 import {
   resolveSignupStateCode,
   signupCountyExists,
@@ -70,13 +67,15 @@ export function parseSignupPrefill(
   const listingCounty = readParam(search, "county").toLowerCase();
   if (listingCounty && !explicitPlan) result.plan = "county";
 
-  const areaState = result.state || defaultStateCode();
   const area = readParam(search, "area").toLowerCase();
   const countySlug = listingCounty || (result.plan === "county" ? area : "");
-  if (countySlug && result.plan === "county" && signupCountyExists(areaState, countySlug)) {
-    result.county = countySlug;
-  } else if (area && result.plan === "region" && getRegion(areaState, area)) {
-    result.region = area;
+  // County and region areas belong to a chosen state. Do not assume Florida.
+  if (result.state) {
+    if (countySlug && result.plan === "county" && signupCountyExists(result.state, countySlug)) {
+      result.county = countySlug;
+    } else if (area && result.plan === "region" && getRegion(result.state, area)) {
+      result.region = area;
+    }
   }
 
   const tradesRaw = readParam(search, "trades") || readParam(search, "trade");

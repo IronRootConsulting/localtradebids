@@ -28,7 +28,7 @@ function Page() {
           <p className="mt-2">
             A weekly email of public government bids for construction and
             property-services trades, matched to your trades and the area you cover.
-            We list bids in {liveListingStates().length} live U.S. states and are expanding nationwide.
+            We list bids in all 50 states.
           </p>
         </section>
         <section>

@@ -35,13 +35,14 @@ afterEach(() => {
 });
 
 describe("homepage SearchCard multi-state picker", () => {
-  it("lists every live state and defaults to Florida when it is live", () => {
+  it("lists every live state and starts with no state selected", () => {
     render(<SearchCard />);
     const select = screen.getByLabelText("State") as HTMLSelectElement;
     const live = liveListingStates();
-    expect([...select.options].map((o) => o.value)).toEqual(live.map((s) => s.slug));
-    expect(select.value).toBe(live.find((s) => s.slug === "florida")?.slug ?? live[0]?.slug);
-    expect(screen.getByPlaceholderText(/Type a Florida county/)).toBeTruthy();
+    expect([...select.options].map((o) => o.value)).toEqual(["", ...live.map((s) => s.slug)]);
+    expect(select.value).toBe("");
+    expect(screen.getByPlaceholderText("Pick a state, then type a county")).toBeTruthy();
+    expect(screen.queryByPlaceholderText(/Type a Florida county/)).toBeNull();
     expect(
       screen.getByText(new RegExp(`Live in ${live.length} states`)),
     ).toBeTruthy();
@@ -55,8 +56,19 @@ describe("homepage SearchCard multi-state picker", () => {
     }
   });
 
+  it("asks the visitor to pick a state before searching a county", () => {
+    render(<SearchCard />);
+    fireEvent.change(screen.getByPlaceholderText("Pick a state, then type a county"), {
+      target: { value: "Collier" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    expect(screen.getByText("Pick a state first.")).toBeTruthy();
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
   it("switches the county list with the selected state and clears the county field", () => {
     render(<SearchCard />);
+    fireEvent.change(screen.getByLabelText("State"), { target: { value: "florida" } });
     const county = screen.getByPlaceholderText(/Type a Florida county/) as HTMLInputElement;
     fireEvent.change(county, { target: { value: "Collier" } });
     expect(county.value).toBe("Collier");
@@ -94,7 +106,7 @@ describe("homepage SearchCard multi-state picker", () => {
 
   it("points unpublished states at the waitlist instead of rejecting live states", () => {
     render(<SearchCard />);
-    fireEvent.change(screen.getByPlaceholderText(/Type a Florida county/), {
+    fireEvent.change(screen.getByPlaceholderText("Pick a state, then type a county"), {
       target: { value: "Ohio" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Search" }));

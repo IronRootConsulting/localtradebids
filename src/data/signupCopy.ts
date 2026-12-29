@@ -23,6 +23,7 @@ export const SIGNUP_COPY = {
   tradesSelectAll: "Select all eight trades",
   // Weekly-only (Andrew, Dec 8, 2026). Plain text where the Email delivery choice was.
   weeklyOnlyLine: "Weekly (Mondays, around 7:30 AM ET)",
+  errorState: "Choose a state to continue.",
   errorCounty: "Choose a county to continue.",
   errorRegion: "Choose a region to continue.",
   errorTrades: "Pick at least one trade to continue.",

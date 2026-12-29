@@ -8,7 +8,6 @@ import { TRADES } from "@/data/ltb";
 import { SIGNUP_COPY, fillCopy } from "@/data/signupCopy";
 import {
   USPS_STATES,
-  defaultStateCode,
   getRegion,
   regionsForState,
   shortRegionName,
@@ -43,16 +42,17 @@ function planPrice(key: PlanKey): number {
 }
 
 function coverageParts(key: PlanKey, stateLabel: string, price: number) {
+  const coverageState = stateLabel || "your state";
   const full = fillCopy(
     key === "statewide"
       ? SIGNUP_COPY.coverageStatewide
       : key === "region"
         ? SIGNUP_COPY.coverageRegion
         : SIGNUP_COPY.coverageCounty,
-    { stateName: stateLabel, price },
+    { stateName: coverageState, price },
   );
   if (key === "statewide") {
-    return { name: "Statewide", priceLabel: `$${price}/mo`, line: `all of ${stateLabel}`, full };
+    return { name: "Statewide", priceLabel: `$${price}/mo`, line: `all of ${coverageState}`, full };
   }
   if (key === "region") {
     return { name: "Region", priceLabel: `$${price}/mo`, line: "a group of neighboring counties", full };
@@ -73,6 +73,7 @@ type FormErrors = {
   business?: string;
   email?: string;
   coverage?: string;
+  state?: string;
   county?: string;
   region?: string;
   trades?: string;
@@ -83,6 +84,7 @@ const ERROR_FOCUS_IDS: { key: keyof FormErrors; id: string }[] = [
   { key: "business", id: "prefs-business" },
   { key: "email", id: "prefs-email" },
   { key: "coverage", id: "coverage-statewide" },
+  { key: "state", id: "prefs-state" },
   { key: "county", id: "prefs-county" },
   { key: "region", id: "prefs-region" },
   { key: "trades", id: "trade-roofing" },
@@ -96,7 +98,7 @@ export function PreferencesForm({
   now,
 }: PreferencesFormProps = {}) {
   const [plan, setPlan] = useState<PlanKey>("statewide");
-  const [state, setState] = useState(defaultStateCode());
+  const [state, setState] = useState("");
   const [county, setCounty] = useState("");
   const [region, setRegion] = useState("");
   const [trades, setTrades] = useState<string[]>([]);
@@ -120,7 +122,10 @@ export function PreferencesForm({
   const placeName = stateName(state);
   const counties = signupCountiesForState(state);
   const regions = regionsForState(state);
-  const planKeys = regions.length > 0 ? PLAN_KEYS : PLAN_KEYS.filter((key) => key !== "region");
+  const planKeys =
+    regions.length > 0 || plan === "region"
+      ? PLAN_KEYS
+      : PLAN_KEYS.filter((key) => key !== "region");
   const liveStateCount = liveListingStates().length;
   const allTradeSlugs = TRADES.map((t) => t.slug);
   const allTradesSelected =
@@ -132,11 +137,12 @@ export function PreferencesForm({
     if (!normalizeName(business)) next.business = SIGNUP_COPY.errorBusiness;
     if (!isValidEmail(email)) next.email = SIGNUP_COPY.errorEmail;
     if (!plan) next.coverage = SIGNUP_COPY.errorCoverage;
+    if (!state) next.state = SIGNUP_COPY.errorState;
     if (plan === "county" && !county) next.county = SIGNUP_COPY.errorCounty;
     if (plan === "region" && !region) next.region = SIGNUP_COPY.errorRegion;
     if (trades.length === 0) next.trades = SIGNUP_COPY.errorTrades;
     return next;
-  }, [fullName, business, email, plan, county, region, trades]);
+  }, [fullName, business, email, plan, state, county, region, trades]);
 
   const show = attempted;
 
@@ -160,7 +166,7 @@ export function PreferencesForm({
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setAttempted(true);
-    if (Object.keys(errors).length > 0 || !plan) {
+    if (Object.keys(errors).length > 0 || !plan || !state) {
       focusFirstError(errors);
       return;
     }
@@ -347,10 +353,11 @@ export function PreferencesForm({
               className="field"
               name="state"
               value={state}
-              aria-describedby="state-helper"
+              aria-invalid={show && errors.state ? true : undefined}
+              aria-describedby={show && errors.state ? "state-error" : "state-helper"}
               onChange={(e) => {
                 const next = e.target.value;
-                if (!isSignupStateEnabled(next)) return;
+                if (next && !isSignupStateEnabled(next)) return;
                 setState(next);
                 setCounty("");
                 setRegion("");
@@ -359,6 +366,7 @@ export function PreferencesForm({
                 }
               }}
             >
+              <option value="">Select a state</option>
               {USPS_STATES.map((s) => (
                 <option key={s.code} value={s.code} disabled={!isSignupStateEnabled(s.code)}>
                   {s.name}
@@ -375,6 +383,11 @@ export function PreferencesForm({
                   </>
                 )}
             </p>
+            {show && errors.state ? (
+              <p id="state-error" className="field-error" role="alert">
+                {errors.state}
+              </p>
+            ) : null}
           </div>
 
           {plan === "county" ? (
@@ -441,7 +454,11 @@ export function PreferencesForm({
           ) : null}
 
           {plan === "statewide" ? (
-            <p className="text-slate">{fillCopy(SIGNUP_COPY.statewideNote, { stateName: placeName })}</p>
+            <p className="text-slate">
+              {state
+                ? fillCopy(SIGNUP_COPY.statewideNote, { stateName: placeName })
+                : "Pick a state to continue."}
+            </p>
           ) : null}
         </div>
       </fieldset>
