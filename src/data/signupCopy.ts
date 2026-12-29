@@ -15,6 +15,9 @@ export const SIGNUP_COPY = {
   countyLabel: "Home county",
   countyPlaceholder: "Choose a county",
   localBorderNote: "Plus bordering counties.",
+  localNeighborsLead: "Includes bordering counties:",
+  multiStateBorderHint:
+    "States that do not connect to your current picks are unavailable.",
   countiesLabel: "Counties",
   countiesHelper: "Pick 1 to 5 counties in this state.",
   statesLabel: "Neighboring states",

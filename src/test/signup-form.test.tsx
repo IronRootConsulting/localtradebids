@@ -1,8 +1,10 @@
 /** @vitest-environment jsdom */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { readFileSync } from "node:fs";
 import { SIGNUP_COPY } from "@/data/signupCopy";
 import type { Picks } from "@/lib/submitPicks";
+import { clearCountyAdjacencyCache } from "@/lib/adjacency";
 
 vi.mock("@tanstack/react-router", () => ({
   Link: ({
@@ -22,7 +24,11 @@ vi.mock("@tanstack/react-router", () => ({
 
 import { PreferencesForm } from "@/components/site/PreferencesForm";
 
-afterEach(() => cleanup());
+afterEach(() => {
+  cleanup();
+  clearCountyAdjacencyCache();
+  vi.unstubAllGlobals();
+});
 
 function inputValue(label: string | RegExp) {
   return (screen.getByLabelText(label) as HTMLInputElement).value;
@@ -326,5 +332,48 @@ describe("PreferencesForm resume prefill", () => {
     expect((states[3] as HTMLInputElement).disabled).toBe(true);
     fireEvent.click(states[3]!);
     expect((states[3] as HTMLInputElement).checked).toBe(false);
+  });
+
+  it("shows Collier bordering counties after the state file loads", async () => {
+    const fl = readFileSync("public/data/adjacency/FL.json", "utf8");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(fl, { status: 200 })),
+    );
+    render(
+      <PreferencesForm initialSearch={{ plan: "local", state: "FL", area: "collier" }} />,
+    );
+    await vi.waitFor(() =>
+      expect(screen.getByText(/Includes bordering counties:/).textContent).toContain("Lee County"),
+    );
+    expect(screen.getByText(/Includes bordering counties:/).textContent).toContain("Hendry County");
+  });
+
+  it("falls back to the plain bordering-counties line when adjacency fetch fails", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw new Error("offline");
+      }),
+    );
+    render(
+      <PreferencesForm initialSearch={{ plan: "local", state: "FL", area: "collier" }} />,
+    );
+    expect(screen.getByText(SIGNUP_COPY.localBorderNote)).toBeTruthy();
+    await vi.waitFor(() => expect(screen.getByText(SIGNUP_COPY.localBorderNote)).toBeTruthy());
+  });
+
+  it("greys out states that do not connect to the current Multi-State picks", () => {
+    render(<PreferencesForm initialSearch={{ plan: "multi-state" }} />);
+    const georgia = screen.getByRole("checkbox", { name: "Georgia" });
+    fireEvent.click(georgia);
+    const california = screen.getByRole("checkbox", { name: "California" }) as HTMLInputElement;
+    const florida = screen.getByRole("checkbox", { name: "Florida" }) as HTMLInputElement;
+    expect(california.disabled).toBe(true);
+    expect(florida.disabled).toBe(false);
+    expect(california.getAttribute("aria-describedby")).toBe("states-border-hint");
+    fireEvent.click(florida);
+    const northCarolina = screen.getByRole("checkbox", { name: "North Carolina" }) as HTMLInputElement;
+    expect(northCarolina.disabled).toBe(false);
   });
 });

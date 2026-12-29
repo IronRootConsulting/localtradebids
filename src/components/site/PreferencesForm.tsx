@@ -1,4 +1,4 @@
-import { type FormEvent, useLayoutEffect, useMemo, useState } from "react";
+import { type FormEvent, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { PreviewCheckoutNotice } from "@/components/site/PreviewCheckoutNotice";
 import type { PlanKey } from "@/config/site";
@@ -15,9 +15,17 @@ import { SIGNUP_COPY, fillCopy } from "@/data/signupCopy";
 import { USPS_STATES, stateName } from "@/data/states";
 import { liveListingStates } from "@/data/listingStates";
 import {
+  formatNameList,
   isSignupStateEnabled,
   signupCountiesForState,
 } from "@/lib/listingSignup";
+import {
+  loadStateCountyAdjacency,
+  neighborLabels,
+  neighborsForCounty,
+  stateCanJoinSelection,
+  type StateCountyAdjacency,
+} from "@/lib/adjacency";
 import { parseSignupPrefill } from "@/lib/signupPrefill";
 import {
   encodePlanArea,
@@ -120,6 +128,7 @@ export function PreferencesForm({
   const [attempted, setAttempted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [checkoutError, setCheckoutError] = useState("");
+  const [countyAdjacency, setCountyAdjacency] = useState<StateCountyAdjacency | null>(null);
 
   useLayoutEffect(() => {
     const prefill = parseSignupPrefill(
@@ -133,8 +142,26 @@ export function PreferencesForm({
     if (prefill.trades.length > 0) setTrades(prefill.trades);
   }, [initialSearch]);
 
+  useEffect(() => {
+    let cancelled = false;
+    setCountyAdjacency(null);
+    if (plan !== "local" || !state) return;
+    void loadStateCountyAdjacency(state).then((data) => {
+      if (!cancelled) setCountyAdjacency(data);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [plan, state]);
+
   const placeName = stateName(state);
   const countyOptions = signupCountiesForState(state);
+  const neighborText = (() => {
+    if (plan !== "local" || !county) return "";
+    const neighbors = neighborsForCounty(countyAdjacency, county);
+    if (!neighbors) return "";
+    return formatNameList(neighborLabels(neighbors, state));
+  })();
   const liveStateCount = liveListingStates().length;
   const allTradeSlugs = TRADES.map((t) => t.slug);
   const allTradesSelected =
@@ -458,7 +485,9 @@ export function PreferencesForm({
                 ))}
               </select>
               <p id="county-helper" className="field-help">
-                {SIGNUP_COPY.localBorderNote}
+                {neighborText
+                  ? `${SIGNUP_COPY.localNeighborsLead} ${neighborText}`
+                  : SIGNUP_COPY.localBorderNote}
               </p>
               {show && errors.county ? (
                 <p id="county-error" className="field-error" role="alert">
@@ -522,18 +551,32 @@ export function PreferencesForm({
                 {SIGNUP_COPY.statesLabel}
               </p>
               <p className="field-help">{SIGNUP_COPY.statesHelper}</p>
+              {states.length > 0 ? (
+                <p id="states-border-hint" className="field-help">
+                  {SIGNUP_COPY.multiStateBorderHint}
+                </p>
+              ) : null}
               <div className="mt-2 grid max-h-64 gap-1 overflow-y-auto sm:grid-cols-2">
                 {USPS_STATES.map((s) => {
                   const checked = states.includes(s.code);
-                  const blocked = !checked && states.length >= MAX_MULTI_STATES;
+                  const atMax = !checked && states.length >= MAX_MULTI_STATES;
+                  const notConnected = !checked && !stateCanJoinSelection(states, s.code);
+                  const blocked = atMax || notConnected || !isSignupStateEnabled(s.code);
                   return (
-                    <label key={s.code} className="option-row">
+                    <label
+                      key={s.code}
+                      className="option-row"
+                      data-unavailable={blocked && !checked ? "true" : "false"}
+                    >
                       <input
                         type="checkbox"
                         name="states"
                         value={s.code}
                         checked={checked}
-                        disabled={blocked || !isSignupStateEnabled(s.code)}
+                        disabled={blocked}
+                        aria-describedby={
+                          notConnected ? "states-border-hint" : undefined
+                        }
                         onChange={() =>
                           setStates((current) =>
                             toggleCapped(current, s.code, MAX_MULTI_STATES),
