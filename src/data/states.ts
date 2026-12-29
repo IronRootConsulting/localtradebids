@@ -82,6 +82,22 @@ export const USPS_STATES: { code: string; name: string }[] = [
   { code: "WY", name: "Wyoming" },
 ];
 
+/**
+ * Free-sample signup choices: the 50 states plus DC.
+ * Territories such as the U.S. Virgin Islands are omitted. Paid-plan
+ * signup keeps using USPS_STATES (50 states, no DC).
+ */
+export const SAMPLE_STATES: { code: string; name: string }[] = (() => {
+  const states = [...USPS_STATES];
+  const floridaAt = states.findIndex((s) => s.code === "FL");
+  states.splice(floridaAt, 0, { code: "DC", name: "District of Columbia" });
+  return states;
+})();
+
+export function isSampleStateCode(code: string): boolean {
+  return SAMPLE_STATES.some((s) => s.code === code);
+}
+
 export function getPickerState(code: string): PickerState | undefined {
   return STATES_FILE.states.find((s) => s.code === code);
 }
