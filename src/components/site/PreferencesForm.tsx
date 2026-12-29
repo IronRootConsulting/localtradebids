@@ -49,6 +49,7 @@ import {
   startCheckout,
   type CheckoutResult,
 } from "@/lib/checkout";
+import { buildPaidSummary, savePaidSummary } from "@/lib/paidSummary";
 
 function planPrice(key: PlanKey): number {
   return PLANS.find((p) => p.key === key)?.price ?? 0;
@@ -268,6 +269,17 @@ export function PreferencesForm({
         setCheckoutError(result.message);
         return;
       }
+      savePaidSummary(
+        buildPaidSummary({
+          plan,
+          state: encoded.state,
+          county: plan === "local" ? county : "",
+          counties: plan === "multi-county" ? counties : [],
+          states: plan === "multi-state" ? states : [encoded.state],
+          trades,
+          email: picks.email,
+        }),
+      );
       if (redirectTo) redirectTo(result.url);
       else window.location.assign(result.url);
     } catch {

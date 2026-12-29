@@ -4,6 +4,8 @@ export const SITE = {
   // go-live branch: draft off removes the DRAFT banner and the site-wide noindex.
   draft: false,
   contactEmail: "support@localtradebids.com",
+  // Paid digest From address, confirmed by Isidore. Used only on the thank-you add-to-contacts tip.
+  digestTipEmail: "bids@send.localtradebids.com",
   operator: "IronRoot Consulting LLC",
   address: "5052 Pope John Paul II Blvd, Suite 108-23, Ave Maria, FL 34142",
   waitlistUrl:

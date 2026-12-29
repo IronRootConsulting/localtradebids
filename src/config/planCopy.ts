@@ -145,6 +145,37 @@ export const PLAN_COPY = {
   countyEmailPlan: "Local Area plan $29/mo.",
   statewideEmailPlan:
     "Statewide plan $69/mo, or pick Local Area, Multi-County, or Multi-State.",
+
+  paidThankYou: {
+    metaTitle: "You're subscribed | LocalTradeBids",
+    headline: "You're in. Your first Monday digest is on its way.",
+    intro: "Thanks for subscribing to LocalTradeBids. Here's what you signed up for and what happens next.",
+    boughtHeading: "What you bought",
+    planLabel: "Plan:",
+    areaLabel: "Area:",
+    tradesLabel: "Trades:",
+    billingLabel: "Billing:",
+    planFallback: "your LocalTradeBids plan",
+    areaFallback: "the area you picked at checkout",
+    tradesFallback: "the trades you picked at checkout",
+    emailFallback: "your email",
+    billingBeforeEmail:
+      "Monthly, renews automatically on the same day each month until you cancel. A receipt is on its way to ",
+    billingAfterEmail: ".",
+    digestHeading: "When your first digest arrives",
+    digestBody:
+      "Your first paid digest arrives next Monday at about 7:30 AM ET. Each digest lists new public bids matching your trades in your area. Some weeks bring more than others, depending on what agencies post.",
+    tipBeforeEmail: "Tip: add ",
+    tipAfterEmail: " to your contacts so the digest lands in your inbox, not spam.",
+    manageHeading: "Manage your plan",
+    manageBody:
+      "You can change plans, update your card or cancel anytime online in Manage billing. If you cancel, your plan runs to the end of the month you've paid for, and you won't be charged again.",
+    manageButton: "Manage billing",
+    questionsHeading: "Questions?",
+    questionsBeforeEmail: "Email us at ",
+    questionsAfterEmail: ".",
+    backLink: "Back to LocalTradeBids",
+  },
 } as const;
 
 export function fillPublishedListingLine(liveCount: number, area: string): string {
