@@ -4,6 +4,7 @@ import { SITE, sampleFilters, submitConsentLog } from "@/config/site";
 import { formatDue } from "@/data/helpers";
 import { FLORIDA_COUNTIES, TRADES, type Bid } from "@/data/ltb";
 import { isUnlistedLabel, locationBadge } from "@/data/locationLabels";
+import { SAMPLE_STATES, isSampleStateCode } from "@/data/states";
 import { formatCountyName } from "@/lib/countyName";
 import { PLAN_COPY } from "@/config/planCopy";
 
@@ -307,12 +308,21 @@ export function MoreForSubscribers({ more }: { more?: number | undefined }) {
   );
 }
 
-export function SampleBand() {
-  const [status, setStatus] = useState<"idle" | "invalid" | "ok">("idle");
+function sampleDefaultState(code?: string): string {
+  return code && isSampleStateCode(code) ? code : "";
+}
+
+export function SampleBand({ defaultState }: { defaultState?: string } = {}) {
+  const [status, setStatus] = useState<"idle" | "invalid" | "invalid-state" | "ok">("idle");
   const [submittedEmail, setSubmittedEmail] = useState("");
+  const [selectedState, setSelectedState] = useState(() => sampleDefaultState(defaultState));
   const [pending, setPending] = useState(false);
   const sending = useRef(false);
   const confirmRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setSelectedState(sampleDefaultState(defaultState));
+  }, [defaultState]);
 
   useEffect(() => {
     if (status === "ok") confirmRef.current?.focus();
@@ -323,8 +333,13 @@ export function SampleBand() {
     if (sending.current) return;
     const form = e.currentTarget;
     const email = (form.elements.namedItem("email") as HTMLInputElement | null)?.value ?? "";
+    const state = (form.elements.namedItem("state") as HTMLSelectElement | null)?.value ?? "";
     if (!email.includes("@")) {
       setStatus("invalid");
+      return;
+    }
+    if (!isSampleStateCode(state)) {
+      setStatus("invalid-state");
       return;
     }
     const box = form.elements.namedItem("marketing_opt_in") as HTMLInputElement | null;
@@ -341,9 +356,9 @@ export function SampleBand() {
       formName: "sample-band",
       pageUrl: typeof location !== "undefined" ? location.href : "",
       // Andrew Nov 18, 1:48 AM ET: no Trade/County fields; the sample is the
-      // newest statewide bids across all trades. Columns I-L still record
-      // state FL, county any, trades all, schema v2.
-      ...sampleFilters("", ""),
+      // newest statewide bids across all trades. State comes from the form.
+      // County any, trades all, schema v2.
+      ...sampleFilters(state, "", ""),
     });
     if (!sent) return;
     sending.current = true;
@@ -364,9 +379,8 @@ export function SampleBand() {
     <section className="sample-band mt-14" aria-labelledby="sample-band">
       <h2 id="sample-band" className="text-2xl font-bold text-brand">See it before you pay</h2>
       <p className="mt-2 text-slate">
-        Get a free weekly sample of the newest open Florida public construction and
-        property-services bids across all eight trades, by email. It's a sample, not
-        the full digest. No card needed, and it never turns into a paid plan.
+        Get a free weekly sample of up to 10 of the newest bids in your state, by email.
+        It's a sample, not the full digest. No card needed, and it never turns into a paid plan.
       </p>
       <p className="mt-2 text-slate">{SAMPLE_DETAILS}</p>
       <SampleConditions />
@@ -396,6 +410,29 @@ export function SampleBand() {
                 required
               />
             </label>
+            <label className="grid gap-1 text-sm font-medium text-ink" htmlFor="sample-state">
+              State
+              <select
+                id="sample-state"
+                className="field"
+                name="state"
+                autoComplete="address-level1"
+                required
+                value={selectedState}
+                aria-invalid={status === "invalid-state" ? true : undefined}
+                onChange={(e) => {
+                  setSelectedState(e.target.value);
+                  if (status === "invalid-state") setStatus("idle");
+                }}
+              >
+                <option value="">Select your state</option>
+                {SAMPLE_STATES.map((s) => (
+                  <option key={s.code} value={s.code}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+            </label>
             <button type="submit" className="btn-primary justify-self-start" disabled={pending}>
               Send me the sample
             </button>
@@ -408,6 +445,9 @@ export function SampleBand() {
           </form>
           {status === "invalid" ? (
             <p className="mt-2 text-sm text-ink" role="alert">Please enter a valid email address.</p>
+          ) : null}
+          {status === "invalid-state" ? (
+            <p className="mt-2 text-sm text-ink" role="alert">Please select your state.</p>
           ) : null}
         </>
       )}

@@ -93,12 +93,12 @@ function Page() {
         <section>
           <h2 className="text-lg font-semibold text-ink">What's the free weekly sample?</h2>
           <p className="mt-2">
-            A weekly email with a sample of the newest open Florida public
-            construction and property-services bids, so you can see what we send.
-            The free sample is a Florida sample for now.
+            A free weekly sample of up to 10 of the newest bids in your state,
+            so you can see what we send.
             It comes every Monday, around 7:30 AM ET, with up to 10 of the newest
             open bids: only from sources we've cleared, never past due, and across
-            all eight trades. It's not the full digest. No card is needed.
+            all eight trades. If your state has no new bids that week, no sample
+            email is sent that week. It's not the full digest. No card is needed.
             It's free, it never turns into a paid plan, and you can unsubscribe from
             any sample email in one click. Sample emails also include information
             about our paid plans.

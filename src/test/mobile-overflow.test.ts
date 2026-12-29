@@ -44,7 +44,9 @@ describe("free sample form: no Trade/County fields (Andrew Nov 18 1:48 AM ET)", 
     const band = src.slice(src.indexOf("export function SampleBand"), src.indexOf("export function EmailPanel"));
     expect(band).not.toContain('name="trade"');
     expect(band).not.toContain('name="county"');
-    expect(band).toContain('...sampleFilters("", "")');
+    expect(band).toContain("...sampleFilters(state, \"\", \"\")");
+    expect(band).toContain('name="state"');
+    expect(band).toContain("Select your state");
     expect(band).toContain('formName: "sample-band"');
     expect(band).toContain('<MarketingOptIn formId="sample-band" />');
   });

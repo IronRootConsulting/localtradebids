@@ -43,6 +43,7 @@ import {
   MoreForSubscribers,
   NoOpenBids,
   PageIntro,
+  SampleBand,
   SectionedBidTables,
   StatewideEmailPanel,
 } from "@/components/site/ui";
@@ -163,6 +164,7 @@ export function StateIndexPage({ stateSlug }: { stateSlug: string }) {
           Get bid alerts
         </Link>
       </p>
+      <SampleBand defaultState={state.code} />
     </>
   );
 }
@@ -257,6 +259,7 @@ export function CountyIndexPage({
         countyName={county.name}
         signupSearch={listingSignupSearch({ state: state.slug, county: county.slug })}
       />
+      <SampleBand defaultState={state.code} />
     </>
   );
 }
@@ -335,6 +338,7 @@ export function StatewideTradeView({
         stateName={state.name}
         signupSearch={listingSignupSearch({ state: state.slug, trade: trade.slug })}
       />
+      <SampleBand defaultState={state.code} />
     </>
   );
 }
@@ -440,6 +444,7 @@ export function CountyTradeView({
         })}
       />
       <NearbyTradeLinks stateSlug={state.slug} countySlug={county.slug} trade={trade} />
+      <SampleBand defaultState={state.code} />
     </>
   );
 }
