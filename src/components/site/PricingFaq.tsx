@@ -1,4 +1,5 @@
 import { pricingFaqEntries } from "@/config/planCopy";
+import { FaqAnswer } from "@/components/site/FaqAnswer";
 
 export function PricingFaq({ headingId = "pricing-faq" }: { headingId?: string }) {
   const entries = pricingFaqEntries();
@@ -10,7 +11,7 @@ export function PricingFaq({ headingId = "pricing-faq" }: { headingId?: string }
       {entries.map((item) => (
         <div key={item.q}>
           <h3 className="mt-6 font-semibold text-ink">{item.q}</h3>
-          <p className="mt-2 text-slate">{item.a}</p>
+          <FaqAnswer className="mt-2 text-slate" text={item.a} />
         </div>
       ))}
     </section>

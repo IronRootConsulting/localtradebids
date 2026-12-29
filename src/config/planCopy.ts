@@ -120,7 +120,7 @@ export const PLAN_COPY = {
     },
     {
       q: "Can I cancel anytime?",
-      a: "Yes. Cancel online in a few clicks in Manage billing. Your cancellation takes effect at the end of the month you've paid for, and you won't be charged again. Monthly payments are non-refundable.",
+      a: "Yes. Cancel online in a few clicks in Manage billing. Your cancellation takes effect at the end of the month you've paid for, and you won't be charged again. Monthly payments are non-refundable, except as described in our Refund Policy.",
     },
     {
       q: "Can I change plans?",
@@ -128,7 +128,7 @@ export const PLAN_COPY = {
     },
     {
       q: "Is there a free option?",
-      a: "Yes. The free weekly sample shows you real bids for your trade and area. No card needed.",
+      a: "Yes. The free sample sends up to 10 of the newest bids from the state you pick. A week with no open bids there is skipped. No card needed.",
     },
   ],
   annualFaq: {

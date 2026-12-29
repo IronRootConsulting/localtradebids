@@ -4,6 +4,7 @@ import { PageIntro, SampleBand, TradeScopeList } from "@/components/site/ui";
 import { STATES } from "@/data/ltb";
 import { liveListingStates } from "@/data/listingStates";
 import { pricingFaqEntries } from "@/config/planCopy";
+import { FaqAnswer } from "@/components/site/FaqAnswer";
 
 export const Route = createFileRoute("/faq")({
   head: () =>
@@ -113,7 +114,7 @@ function Page() {
         {pricingFaqEntries().map((item) => (
           <section key={item.q}>
             <h2 className="text-lg font-semibold text-ink">{item.q}</h2>
-            <p className="mt-2">{item.a}</p>
+            <FaqAnswer className="mt-2" text={item.a} />
           </section>
         ))}
         <section>

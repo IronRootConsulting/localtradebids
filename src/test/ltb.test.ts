@@ -970,7 +970,7 @@ describe("legal pages: More's public rev3.7.1 text (publish date November 17, 20
   it("fills the publish date November 17, 2026 with no open slots (More rev3.7.3)", () => {
     // Terms rev3.8: Last updated comes from TERMS_LAST_UPDATED (checked by "Terms rev3.8 deploy date filled").
     // Refund rev3.7.6 weekly-only (More, Dec 8, 2026): Last updated December 8, 2026.
-    expect(REFUND_HTML).toContain("Last updated: December 8, 2026");
+    expect(REFUND_HTML).toContain("Last updated: " + TERMS_LAST_UPDATED);
     expect(TERMS_HTML).toContain("<p>Last updated: " + TERMS_LAST_UPDATED + "</p>");
     // Privacy rev3.7.6 (More, Andrew 1:48 AM ET Nov 18): last updated Nov 18, effective stays Nov 17.
     // Privacy rev3.7.7 weekly-only (More, Dec 8, 2026): Last updated December 8, 2026.
@@ -1012,7 +1012,7 @@ describe("Terms rev3.8 (More, sha 5fe09615; Andrew approved 8:10 AM ET Nov 18)",
       "We cover eight trades: Roofing, Electrical, Plumbing &amp; HVAC, Sitework &amp; Heavy Civil, Commercial General Contracting, Landscaping, Painting and Fire &amp; Life Safety.",
     );
     expect(TERMS_HTML).toContain(
-      "with up to 10 of the newest open bids statewide across all eight trades, only from sources we've cleared and never past due.",
+      "with up to 10 of the newest open bids from the place you chose across all eight trades, only from sources we've cleared and never past due.",
     );
     expect(TERMS_HTML).not.toMatch(/seven trades/);
     expect(TERMS_HTML).not.toContain("DRAFT");
