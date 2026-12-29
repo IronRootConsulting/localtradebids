@@ -1,6 +1,5 @@
 /** All user-facing strings for the on-site plan preferences step.
- *  Ignatius ltb-preferences-step-v1.md sha256 9778af1ad168e24beb4a1b17a188b861fac03c0efb4d10875cbdae43d972fd66
- *  Strings that mention a state name or price use {stateName} / {price} so FL renders byte-identical to that file.
+ *  Plan names and coverage lines come from planCopy.ts (Ignatius v1).
  */
 export type SignupCopyVars = {
   stateName?: string;
@@ -13,19 +12,24 @@ export const SIGNUP_COPY = {
     "Tell us who you are, then pick your coverage and your trades.",
   stateLabel: "State",
   stateHelper: "{stateName} only at launch.",
-  countyLabel: "County",
+  countyLabel: "Home county",
   countyPlaceholder: "Choose a county",
-  regionLabel: "Region",
-  regionPlaceholder: "Choose a region",
+  localBorderNote: "Plus bordering counties.",
+  countiesLabel: "Counties",
+  countiesHelper: "Pick 1 to 5 counties in this state.",
+  statesLabel: "Neighboring states",
+  statesHelper: "Pick 1 to 3 neighboring states.",
   statewideNote: "Your plan covers all of {stateName}, so there's no area to pick.",
   tradesLabel: "Trades",
   tradesHelper: "Pick all that apply.",
   tradesSelectAll: "Select all eight trades",
-  // Weekly-only (Andrew, Dec 8, 2026). Plain text where the Email delivery choice was.
   weeklyOnlyLine: "Weekly (Mondays, around 7:30 AM ET)",
   errorState: "Choose a state to continue.",
   errorCounty: "Choose a county to continue.",
-  errorRegion: "Choose a region to continue.",
+  errorCounties: "Choose 1 to 5 counties to continue.",
+  errorCountiesMax: "You can pick up to 5 counties.",
+  errorStates: "Choose 1 to 3 neighboring states to continue.",
+  errorStatesMax: "You can pick up to 3 neighboring states.",
   errorTrades: "Pick at least one trade to continue.",
   errorCoverage: "Choose your coverage to continue.",
   submit: "Continue to checkout",
@@ -34,9 +38,10 @@ export const SIGNUP_COPY = {
   changePlan: "Change plan",
   coverageLabel: "Coverage",
   coverageHelper: "This sets your plan and monthly price.",
-  coverageStatewide: "Statewide, all of {stateName}, ${price}/mo",
-  coverageRegion: "Region, a group of neighboring counties, ${price}/mo",
-  coverageCounty: "County, one county, ${price}/mo",
+  coverageStatewide: "Statewide, all counties in one state, ${price}/mo",
+  coverageMultiState: "Multi-State, up to 3 neighboring states, ${price}/mo",
+  coverageMultiCounty: "Multi-County, up to 5 counties in one state, ${price}/mo",
+  coverageLocal: "Local Area, home county plus bordering counties, ${price}/mo",
   // Preview-only notices. Remove both in the same change that sets checkoutLive to true.
   previewCheckoutShort:
     "Preview only: test checkout. No charge, and no subscription starts.",

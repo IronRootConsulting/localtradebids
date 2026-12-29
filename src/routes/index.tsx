@@ -27,6 +27,8 @@ import {
   SampleConditions,
 } from "@/components/site/ui";
 import { HowSteps } from "@/components/site/HowSteps";
+import { PLAN_COPY, fillPublishedListingLine } from "@/config/planCopy";
+import { nationalLiveCountArea } from "@/lib/liveCounts";
 
 // S1 (Ignatius weekly-only copy, Dec 8, 2026). Old: "One email, daily or weekly, your choice."
 // Pending Thomas More's review of this line; to swap it, change only this one string.
@@ -237,19 +239,13 @@ function Home() {
     <>
       <section className="py-6 sm:py-10">
         <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-brand sm:text-5xl">
-          Government bids for your trade, in your county.
+          {PLAN_COPY.heroHeadline}
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-slate">
-          LocalTradeBids checks public bid postings from U.S. government agencies
-          across our live states and sends you the ones that match your trade and coverage area.{" "}
-          {HERO_EMAIL_LINE}
+          {PLAN_COPY.heroSubhead}
         </p>
         <div className="mt-6 flex flex-wrap items-start gap-4">
           <HomeHeroCta />
-          <div>
-            <a href="#sample-band" className="link">Get the free weekly sample</a>
-            <SampleConditions />
-          </div>
         </div>
         <div id="search">
           <SearchCard />
@@ -265,9 +261,10 @@ function Home() {
       </section>
 
       <section className="mt-14" aria-labelledby="pricing">
-        <h2 id="pricing" className="mb-4 text-2xl font-bold text-brand">Simple monthly plans</h2>
+        <h2 id="pricing" className="mb-4 text-2xl font-bold text-brand">{PLAN_COPY.pricingHeading}</h2>
+        <p className="mb-2 text-slate">{PLAN_COPY.pricingIntro}</p>
         <p className="mb-6 text-slate">
-          Pay for the coverage you need: one county, a region (Florida only), or a full state.
+          {fillPublishedListingLine(nationalLiveCountArea().count, nationalLiveCountArea().area)}
         </p>
         <PricingCards />
         <PlansOpenSoonNote />

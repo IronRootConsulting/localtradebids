@@ -8,7 +8,6 @@ import {
   getPageSample,
   getTrade,
   nearbyCounties,
-  regionForCounty,
   tradePageKey,
   tradesWithBidsIn,
   type PageSample,
@@ -18,7 +17,6 @@ import {
   countyPath,
   countyTradePath,
   getListingState,
-  isHomeState,
   isLiveListingState,
   liveListingStates,
   statePath,
@@ -201,26 +199,6 @@ export function countyPageHead(
   });
 }
 
-function RegionLine({
-  stateSlug,
-  countyName,
-  countySlug,
-}: {
-  stateSlug: string;
-  countyName: string;
-  countySlug: string;
-}) {
-  if (!isHomeState(stateSlug)) return null;
-  const region = regionForCounty(countySlug);
-  if (!region) return null;
-  return (
-    <p className="mt-3 text-slate">
-      {countyName} is part of the {region.name} region.{" "}
-      <Link to="/how-it-works/" hash="coverage" className="link">See region coverage</Link>
-    </p>
-  );
-}
-
 export function CountyIndexPage({
   state,
   county,
@@ -250,7 +228,6 @@ export function CountyIndexPage({
         Each one links to the official notice.
       </p>
       <CountLine count={sample.openCount} updated={updated} statewide={sample.statewideCount} />
-      <RegionLine stateSlug={state.slug} countyName={county.name} countySlug={county.slug} />
       <p className="mt-4 text-sm font-medium text-ink">Show bids for:</p>
       <ul className="mt-2 flex flex-wrap gap-3">
         <li><span className="font-semibold">All trades</span></li>

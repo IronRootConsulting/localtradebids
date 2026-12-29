@@ -134,7 +134,7 @@ describe("trailing-slash canonical, og:url, and breadcrumb URLs", () => {
     expect(pageUrl("/pricing")).toBe(SITE + "/pricing/");
     expect(pageUrl("/florida/leon/")).toBe(SITE + "/florida/leon/");
     const h = pageHead({ title: "t", description: "d", path: "/florida/leon/roofing" });
-    expect(h.links[0].href).toBe(SITE + "/florida/leon/roofing/");
+    expect(h.links[0]?.href).toBe(SITE + "/florida/leon/roofing/");
     expect(h.meta.find((m) => "property" in m && m.property === "og:url")).toMatchObject({ content: SITE + "/florida/leon/roofing/" });
     const b = breadcrumbLd([{ name: "Home", path: "/" }, { name: "Florida", path: "/florida" }]);
     expect(b.itemListElement.map((i) => i.item)).toEqual([SITE + "/", SITE + "/florida/"]);

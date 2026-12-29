@@ -33,20 +33,29 @@ export const SITE = {
   // posts picks to LIVE_PICKS_FORM (src/lib/submitPicks.ts) and then sends the
   // buyer to the LIVE Payment Link below with ?client_reference_id=&prefilled_email=.
   checkoutLive: true,
-  // LIVE Stripe Payment Links. The live IDs do NOT map to plans the same way as
-  // the test IDs. Mapping per Bernard/Andrew, Nov 17, 2026:
-  // live eVqd…00 = County $39/mo; live 14A14p…01 = Region $89/mo; live 3cI00l…02 = Statewide $139/mo.
+  // Annual prices are not live. When false, nothing annual renders.
+  annualPricingEnabled: false,
+  // SINGLE SWITCH POINT for checkout URLs. Checkout is Stripe Payment Links
+  // (not a Checkout Session created by this site). Promotion codes (LTB10 and
+  // partner codes) are a setting on each Payment Link in Stripe, not in site code.
+  // Launch day: replace each PLACEHOLDER_* URL with the live Payment Link for that plan.
+  // Stripe price ids (already active, monthly): see PLANS[].stripePriceId in planCopy.ts.
+  // local         $29/mo  price_1Us165Rz7lWavGOp6z51t3Ct
+  // multi-county  $49/mo  price_1Us166Rz7lWavGOphtwozf1M
+  // statewide     $69/mo  price_1Us168Rz7lWavGOpo7tepcUn
+  // multi-state   $89/mo  price_1Us16ARz7lWavGOpg2ShBaHk
   paymentLinks: {
-    county: "https://buy.stripe.com/eVqdRbctF1OJ4jma5N0kE00",
-    region: "https://buy.stripe.com/14A14p51d50V3fi0vd0kE01",
-    statewide: "https://buy.stripe.com/3cI00l1P11OJ8zCb9R0kE02",
+    local: "https://buy.stripe.com/PLACEHOLDER_LOCAL_AREA_29",
+    "multi-county": "https://buy.stripe.com/PLACEHOLDER_MULTI_COUNTY_49",
+    statewide: "https://buy.stripe.com/PLACEHOLDER_STATEWIDE_69",
+    "multi-state": "https://buy.stripe.com/PLACEHOLDER_MULTI_STATE_89",
   },
-  // Preview-only Stripe test Payment Links: emptied on the go-live branch so no
-  // test-mode link ships in the live build (main keeps the test links).
+  // Preview-only Stripe test Payment Links: emptied so no test-mode link ships.
   testPaymentLinks: {
-    county: "",
-    region: "",
+    local: "",
+    "multi-county": "",
     statewide: "",
+    "multi-state": "",
   },
   consentLogEnabled: true,
   consentLogUrl:

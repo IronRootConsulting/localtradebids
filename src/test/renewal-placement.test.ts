@@ -10,12 +10,11 @@ describe("renewal text placement (Andrew 9:35 PM ET Nov 17, 2026)", () => {
       "Renews monthly until you cancel. Cancel anytime online. Full terms on the next step.",
     );
   });
-  it("cards and hero show the short line, not the full block", () => {
+  it("cards show the short line, not the full block", () => {
     const cards = read("../components/site/PricingCards.tsx");
     const cardsJsx = cards.slice(cards.indexOf("export function PricingCards"));
     expect(cardsJsx).toContain("{CARD_RENEWAL_LINE}");
     expect(cardsJsx).not.toContain("<AutorenewDisclosure");
-    expect(read("../components/site/HomeHeroCta.tsx")).toContain("{CARD_RENEWAL_LINE}");
   });
   it("signup puts the full block directly above Continue", () => {
     const form = read("../components/site/PreferencesForm.tsx");

@@ -1,36 +1,33 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
-import { SITE } from "@/config/site";
-import {
-  CANCEL_FALLBACK_TEXT,
-  CANCEL_STEPS_TEXT,
-  PLAN_CHANGES_TEXT,
-} from "@/routes/manage";
 import {
   DeliveryNote,
   PricingCards,
   PlansOpenSoonNote,
 } from "@/components/site/PricingCards";
+import { PricingFaq } from "@/components/site/PricingFaq";
 import { PageIntro, SampleBand, SampleConditions, TradeScopeList } from "@/components/site/ui";
+import { PLAN_COPY, fillPublishedListingLine } from "@/config/planCopy";
+import { nationalLiveCountArea } from "@/lib/liveCounts";
 
 export const Route = createFileRoute("/pricing")({
   head: () =>
     pageHead({
       title: "Pricing | LocalTradeBids Bid Alerts",
-      description:
-        "LocalTradeBids plans for one county, a region (Florida only), or a full state. Monthly pricing for a weekly email of public bids for eight trades.",
+      description: PLAN_COPY.pricingIntro,
       path: "/pricing",
     }),
   component: Page,
 });
 
 function Page() {
+  const live = nationalLiveCountArea();
   return (
     <>
-      <PageIntro title="Plans for every size of coverage">
-        Pick one county, a region, or the whole state. Every plan includes the
-        weekly email digest and all eight trades.
+      <PageIntro title={PLAN_COPY.pricingHeading}>
+        {PLAN_COPY.pricingIntro}
       </PageIntro>
+      <p className="mb-6 text-slate">{fillPublishedListingLine(live.count, live.area)}</p>
       <PricingCards />
       <PlansOpenSoonNote />
       <DeliveryNote />
@@ -50,28 +47,7 @@ function Page() {
         <SampleConditions />
       </section>
       <SampleBand />
-      <section className="mt-12 max-w-3xl" aria-labelledby="pricing-faq">
-        <h2 id="pricing-faq" className="text-2xl font-bold text-brand">
-          Pricing questions
-        </h2>
-        {SITE.checkoutLive ? (
-          <>
-            <h3 className="mt-6 font-semibold text-ink">Can I change plans?</h3>
-            <p className="mt-2 text-slate">{PLAN_CHANGES_TEXT}</p>
-            <h3 className="mt-6 font-semibold text-ink">How do I cancel?</h3>
-            <p className="mt-2 text-slate">{CANCEL_STEPS_TEXT}</p>
-            <p className="mt-2 text-slate">{CANCEL_FALLBACK_TEXT}</p>
-            <h3 className="mt-6 font-semibold text-ink">Do you offer refunds?</h3>
-            <p className="mt-2 text-slate">
-              No. We don't give refunds, including for days left in a month after
-              you cancel. The only exceptions are billing errors and a renewal
-              charge you dispute within 7 days of that charge. Then we refund that
-              renewal and cancel your plan. Details are in our{" "}
-              <Link to="/terms/" hash="refund-policy" className="link">Refund Policy</Link>.
-            </p>
-          </>
-        ) : null}
-      </section>
+      <PricingFaq />
     </>
   );
 }

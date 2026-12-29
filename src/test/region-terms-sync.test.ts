@@ -7,7 +7,9 @@ import { regionsForState, regionCountyNames } from "@/data/states";
 describe("Region picker counties match the Terms Region list", () => {
   const terms = new Map<string, string[]>();
   for (const m of TERMS_HTML.matchAll(/<li><strong>([^<]+?):<\/strong>\s*([^<]+)<\/li>/g)) {
-    if (/Council$/.test(m[1])) terms.set(m[1], m[2].split(",").map((s) => s.trim()));
+    const name = m[1] ?? "";
+    const counties = m[2] ?? "";
+    if (/Council$/.test(name)) terms.set(name, counties.split(",").map((s) => s.trim()));
   }
   it("same regions, same counties, same order", () => {
     const regions = regionsForState("FL");

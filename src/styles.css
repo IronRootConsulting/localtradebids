@@ -198,8 +198,8 @@
     font-size: clamp(0.8125rem, 3.9vw, 1rem);
     line-height: 1.25;
   }
-  /* Tablet 3-column cards are narrower than a phone card: allow a centered, balanced wrap there. */
-  @media (min-width: 768px) and (max-width: 1099px) {
+  /* Multi-column cards are narrower than a phone card: allow a centered, balanced wrap. */
+  @media (min-width: 768px) {
     .plan-btn { white-space: normal; text-wrap: balance; font-size: 0.9375rem; }
   }
   .btn-outline {
@@ -307,7 +307,10 @@
     gap: 0.75rem;
   }
   @media (min-width: 768px) {
-    .coverage-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .coverage-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1100px) {
+    .coverage-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
   .coverage-tile {
     position: relative;

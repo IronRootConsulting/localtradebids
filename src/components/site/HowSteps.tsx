@@ -1,7 +1,9 @@
+import { PLAN_COPY } from "@/config/planCopy";
+
 const STEPS = [
   {
     t: "Pick your area.",
-    d: "Choose one county, a region, or the whole state.",
+    d: PLAN_COPY.howStepsArea,
   },
   {
     t: "Pick your trades.",

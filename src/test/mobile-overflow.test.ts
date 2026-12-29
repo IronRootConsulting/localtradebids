@@ -58,7 +58,7 @@ describe("signup region picker short names (Andrew Nov 18 2:12 AM ET)", () => {
       "Apalachee", "Central Florida", "East Central Florida", "Emerald Coast", "North Central Florida",
       "Northeast Florida", "South Florida", "Southwest Florida", "Tampa Bay", "Treasure Coast",
     ]);
-    expect(regions[0].id).toBe("fl-apalachee");
-    expect(regionCountyNames("FL", regions[0])[0]).toBe("Calhoun");
+    expect(regions[0]?.id).toBe("fl-apalachee");
+    expect(regionCountyNames("FL", regions[0]!)[0]).toBe("Calhoun");
   });
 });

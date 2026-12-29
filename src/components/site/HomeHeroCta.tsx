@@ -1,22 +1,16 @@
-import { CARD_RENEWAL_LINE, PLANS, preferencesHref } from "@/components/site/PricingCards";
-import { SITE } from "@/config/site";
+import { PLAN_COPY } from "@/config/planCopy";
 
-const statewidePlan = PLANS.find((plan) => plan.key === "statewide");
-if (!statewidePlan) throw new Error("Missing statewide plan");
-
-/** Ignatius hero CTA label. Built from the statewide plan so the price stays in sync. */
-export const HOME_HERO_CTA_LABEL = `Subscribe: ${statewidePlan.name}, $${statewidePlan.price}/month`;
+export const HOME_HERO_CTA_LABEL = PLAN_COPY.heroPlansCta;
 
 export function HomeHeroCta() {
   return (
-    <div className="grid max-w-full min-w-0 gap-2">
-      <a
-        href={preferencesHref("statewide")}
-        className="btn-primary w-fit max-w-full min-w-0 whitespace-normal text-center"
-      >
-        {HOME_HERO_CTA_LABEL}
+    <div className="flex max-w-full min-w-0 flex-wrap items-start gap-4">
+      <a href="#sample-band" className="btn-primary w-fit max-w-full min-w-0 whitespace-normal text-center">
+        {PLAN_COPY.heroSampleCta}
       </a>
-      {SITE.checkoutLive ? <p className="max-w-xs text-slate">{CARD_RENEWAL_LINE}</p> : null}
+      <a href="/pricing/" className="btn-outline w-fit">
+        {PLAN_COPY.heroPlansCta}
+      </a>
     </div>
   );
 }
