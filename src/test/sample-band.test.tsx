@@ -20,6 +20,9 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 
 import { SAMPLE_SUCCESS, SampleBand } from "@/components/site/ui";
+import { SAMPLE_STATES, USPS_STATES } from "@/data/states";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 const LIVE_CONSENT_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSftJ3Rz2pG1KOgAlse4IF8XRLQSaZ8MjAm4jHj4tfqBMFA77Q/formResponse";
@@ -43,12 +46,20 @@ function emailField() {
   return screen.getByLabelText("Work email") as HTMLInputElement;
 }
 
+function stateField() {
+  return screen.getByLabelText("State") as HTMLSelectElement;
+}
+
 function submitButton() {
   return screen.getByRole("button", { name: "Send me the sample" }) as HTMLButtonElement;
 }
 
 function typeEmail(value: string) {
   fireEvent.change(emailField(), { target: { value } });
+}
+
+function pickState(code: string) {
+  fireEvent.change(stateField(), { target: { value: code } });
 }
 
 function postedCall(fetchMock: ReturnType<typeof vi.fn>) {
@@ -84,18 +95,46 @@ describe("free sample confirmation", () => {
   it("shows the form at rest", () => {
     render(<SampleBand />);
     expect(emailField().value).toBe("");
+    expect(stateField().value).toBe("");
+    expect(stateField().required).toBe(true);
+    expect(screen.getByRole("option", { name: "Select your state" })).toBeTruthy();
     expect(submitButton().disabled).toBe(false);
     expect(screen.getByRole("checkbox")).toBeTruthy();
     expect(screen.getByText(/By signing up, you agree to get the free weekly sample/)).toBeTruthy();
+    expect(screen.getByText(/newest bids in your state/)).toBeTruthy();
+    expect(screen.queryByText(/Florida public/)).toBeNull();
+    expect(screen.queryByText(/Florida sample/)).toBeNull();
     expect(screen.queryByRole("status")).toBeNull();
     expect(screen.queryByText(SAMPLE_SUCCESS)).toBeNull();
     expect(screen.queryByText("Please enter a valid email address.")).toBeNull();
+  });
+
+  it("lists the 50 states plus DC and omits territories", () => {
+    render(<SampleBand />);
+    const values = [...stateField().options].map((o) => o.value).filter(Boolean);
+    expect(values).toHaveLength(51);
+    expect(values).toContain("FL");
+    expect(values).toContain("DC");
+    expect(values).not.toContain("VI");
+    expect(values).not.toContain("PR");
+    expect(values).not.toContain("GU");
+    expect(screen.getByRole("option", { name: "District of Columbia" })).toBeTruthy();
+    expect(screen.queryByRole("option", { name: /Virgin Islands/i })).toBeNull();
+    expect(stateField().labels?.[0]?.textContent).toMatch(/State/);
+  });
+
+  it("prefills the page state and still lets the visitor change it", () => {
+    render(<SampleBand defaultState="GA" />);
+    expect(stateField().value).toBe("GA");
+    pickState("TX");
+    expect(stateField().value).toBe("TX");
   });
 
   it("keeps the form and the existing invalid line when the email has no @", () => {
     const fetchMock = vi.mocked(fetch);
     render(<SampleBand />);
     typeEmail("not-an-email");
+    pickState("FL");
     fireEvent.click(submitButton());
     expect(screen.getByRole("alert").textContent).toBe("Please enter a valid email address.");
     expect(emailField().value).toBe("not-an-email");
@@ -114,11 +153,23 @@ describe("free sample confirmation", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("blocks submit until a state is picked", () => {
+    const fetchMock = vi.mocked(fetch);
+    render(<SampleBand />);
+    typeEmail(PREVIEW_EMAIL);
+    fireEvent.click(submitButton());
+    expect(screen.getByRole("alert").textContent).toBe("Please select your state.");
+    expect(stateField().value).toBe("");
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("replaces the form after the browser finishes the no-cors POST", async () => {
     const fetchMock = vi.fn(() => Promise.resolve(new Response(null, { status: 200 })));
     vi.stubGlobal("fetch", fetchMock);
     render(<SampleBand />);
     typeEmail(PREVIEW_EMAIL);
+    pickState("GA");
     fireEvent.click(submitButton());
 
     const panel = await screen.findByRole("status");
@@ -139,11 +190,21 @@ describe("free sample confirmation", () => {
     expect(body.get(SITE.consentLogEntries.email)).toBe(PREVIEW_EMAIL);
     expect(body.get(SITE.consentLogEntries.marketingOptIn)).toBe("unchecked");
     expect(body.get(SITE.consentLogEntries.formName)).toBe("sample-band");
-    expect(body.get(SITE.consentLogEntries.state)).toBe("FL");
+    expect(body.get(SITE.consentLogEntries.state)).toBe("GA");
     expect(body.get(SITE.consentLogEntries.county)).toBe("any");
     expect(body.get(SITE.consentLogEntries.trades)).toBe("all");
     expect(body.get(SITE.consentLogEntries.schema)).toBe("v2");
     expect(body.get(SITE.consentLogEntries.checkboxText)).toContain("Optional. Unsubscribe anytime.");
+  });
+
+  it("submits a prefilled state unless the visitor changes it", async () => {
+    const fetchMock = vi.fn(() => Promise.resolve(new Response(null, { status: 200 })));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<SampleBand defaultState="NC" />);
+    typeEmail(PREVIEW_EMAIL);
+    fireEvent.click(submitButton());
+    await screen.findByRole("status");
+    expect(postedCall(fetchMock).body.get(SITE.consentLogEntries.state)).toBe("NC");
   });
 
   it("still sends the marketing checkbox when it is checked", async () => {
@@ -151,6 +212,7 @@ describe("free sample confirmation", () => {
     vi.stubGlobal("fetch", fetchMock);
     render(<SampleBand />);
     typeEmail(PREVIEW_EMAIL);
+    pickState("FL");
     fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.click(submitButton());
     await screen.findByRole("status");
@@ -163,6 +225,7 @@ describe("free sample confirmation", () => {
     vi.stubGlobal("fetch", fetchMock);
     render(<SampleBand />);
     typeEmail(PREVIEW_EMAIL);
+    pickState("FL");
     fireEvent.click(submitButton());
     expect((await screen.findByRole("status")).textContent).toContain(SAMPLE_SUCCESS);
     expect(screen.queryByRole("button", { name: "Send me the sample" })).toBeNull();
@@ -173,6 +236,7 @@ describe("free sample confirmation", () => {
     vi.stubGlobal("fetch", fetchMock);
     render(<SampleBand />);
     typeEmail(PREVIEW_EMAIL);
+    pickState("FL");
     fireEvent.click(submitButton());
     await waitFor(() => {
       expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -196,6 +260,7 @@ describe("free sample confirmation", () => {
     vi.stubGlobal("fetch", fetchMock);
     render(<SampleBand />);
     typeEmail(PREVIEW_EMAIL);
+    pickState("FL");
     fireEvent.click(submitButton());
     await waitFor(() => {
       expect(submitButton().disabled).toBe(true);
@@ -214,6 +279,7 @@ describe("free sample confirmation", () => {
       const fetchMock = vi.mocked(fetch);
       render(<SampleBand />);
       typeEmail(PREVIEW_EMAIL);
+      pickState("FL");
       fireEvent.click(submitButton());
       expect(fetchMock).not.toHaveBeenCalled();
       expect(screen.queryByRole("status")).toBeNull();
@@ -221,5 +287,28 @@ describe("free sample confirmation", () => {
     } finally {
       SITE.consentLogEnabled = prev;
     }
+  });
+});
+
+describe("sample state list and listing-page prefill", () => {
+  it("builds SAMPLE_STATES from the 50 USPS states plus DC", () => {
+    expect(USPS_STATES).toHaveLength(50);
+    expect(SAMPLE_STATES).toHaveLength(51);
+    expect(SAMPLE_STATES.map((s) => s.code)).toContain("DC");
+    expect(SAMPLE_STATES.map((s) => s.code)).not.toContain("VI");
+    expect(SAMPLE_STATES.find((s) => s.code === "DC")?.name).toBe("District of Columbia");
+  });
+
+  it("prefills SampleBand on state, county, and trade listing pages", () => {
+    const src = readFileSync(join(process.cwd(), "src/components/site/listingPages.tsx"), "utf8");
+    expect(src.match(/<SampleBand defaultState=\{state\.code\} \/>/g)).toHaveLength(4);
+  });
+
+  it("uses neutral sample wording in the FAQ and notes skipped weeks", () => {
+    const faq = readFileSync(join(process.cwd(), "src/routes/faq.tsx"), "utf8");
+    expect(faq).toContain("newest bids in your state");
+    expect(faq).toContain("If your state has no new bids that week, no sample");
+    expect(faq).not.toContain("Florida sample");
+    expect(faq).not.toContain("Florida public");
   });
 });

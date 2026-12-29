@@ -76,7 +76,7 @@ export type ConsentLogInput = {
   textVersion: string;
   formName: string;
   pageUrl: string;
-  /** USPS code: always "FL" on sample-band rows; the chosen state on waitlist rows. */
+  /** USPS code chosen on the sample-band or waitlist form. */
   state?: string;
   /** County slug or "any" (sample-band); blank on waitlist rows. */
   county?: string;
@@ -86,9 +86,9 @@ export type ConsentLogInput = {
 
 export const CONSENT_LOG_SCHEMA = "v2";
 
-/** Sample-band values per Bede: blank dropdowns become the "all"/"any" sentinels. */
-export function sampleFilters(trade: string, county: string) {
-  return { state: "FL", trades: trade || "all", county: county || "any" };
+/** Sample-band values per Bede: blank dropdowns become the "all"/"any" sentinels. State comes from the form. */
+export function sampleFilters(state: string, trade: string, county: string) {
+  return { state, trades: trade || "all", county: county || "any" };
 }
 
 export function buildConsentLogPayload(input: ConsentLogInput): URLSearchParams {

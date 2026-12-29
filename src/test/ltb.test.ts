@@ -341,9 +341,9 @@ describe("consent log", () => {
   });
 
   it("records sample trade/county with all/any sentinels, checked or not (Bede format)", () => {
-    expect(sampleFilters("", "")).toEqual({ state: "FL", trades: "all", county: "any" });
-    expect(sampleFilters("roofing", "miami-dade")).toEqual({
-      state: "FL",
+    expect(sampleFilters("GA", "", "")).toEqual({ state: "GA", trades: "all", county: "any" });
+    expect(sampleFilters("DC", "roofing", "miami-dade")).toEqual({
+      state: "DC",
       trades: "roofing",
       county: "miami-dade",
     });
@@ -356,10 +356,10 @@ describe("consent log", () => {
         textVersion: MARKETING_OPT_IN_VERSION,
         formName: "sample-band",
         pageUrl: "https://localtradebids.com/",
-        ...sampleFilters("plumbing-hvac", "st-johns"),
+        ...sampleFilters("GA", "plumbing-hvac", "st-johns"),
       });
       expect(body.get(ids.formName)).toBe("sample-band");
-      expect(body.get(ids.state)).toBe("FL");
+      expect(body.get(ids.state)).toBe("GA");
       expect(body.get(ids.trades)).toBe("plumbing-hvac");
       expect(body.get(ids.county)).toBe("st-johns");
       expect(body.get(ids.schema)).toBe("v2");
