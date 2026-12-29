@@ -94,10 +94,11 @@ describe("national plans", () => {
     expect(USPS_STATES.some((s) => s.code === "DC")).toBe(false);
   });
 
-  it("puts checkout URLs in SITE.paymentLinks as the single switch point", () => {
-    expect(SITE.paymentLinks.local).toContain("PLACEHOLDER_LOCAL_AREA_29");
-    expect(SITE.paymentLinks["multi-county"]).toContain("PLACEHOLDER_MULTI_COUNTY_49");
-    expect(SITE.paymentLinks.statewide).toContain("PLACEHOLDER_STATEWIDE_69");
-    expect(SITE.paymentLinks["multi-state"]).toContain("PLACEHOLDER_MULTI_STATE_89");
+  it("posts checkout to the Worker endpoint, not Payment Links", () => {
+    expect(SITE.checkoutEndpoint).toBe(
+      "https://ltb-checkout.ironrootconsulting.workers.dev/checkout",
+    );
+    expect(SITE).not.toHaveProperty("paymentLinks");
+    expect(SITE).not.toHaveProperty("testPaymentLinks");
   });
 });

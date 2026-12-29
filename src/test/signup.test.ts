@@ -13,7 +13,6 @@ import {
   LIVE_PICKS_FORM,
   PICKS_FORM,
   PICKS_SCHEMA,
-  buildCheckoutUrl,
   buildPicksPayload,
   generateRef,
   isValidEmail,
@@ -46,23 +45,11 @@ describe("preferences step: ref and checkout URL", () => {
     expect(seen.size).toBe(50);
   });
 
-  it("go-live: buildCheckoutUrl appends client_reference_id to the LIVE link for each plan", () => {
-    const ref = "ltb_abc123xyz789";
-    const url = buildCheckoutUrl("local", ref);
-    expect(url).toBe(`${SITE.paymentLinks.local}?client_reference_id=${ref}`);
-    expect(url).not.toContain("test_");
-    expect(buildCheckoutUrl("local", ref)).toContain("PLACEHOLDER_LOCAL_AREA_29");
-    expect(buildCheckoutUrl("multi-county", ref)).toContain("PLACEHOLDER_MULTI_COUNTY_49");
-    expect(buildCheckoutUrl("statewide", ref)).toContain("PLACEHOLDER_STATEWIDE_69");
-    expect(buildCheckoutUrl("multi-state", ref)).toContain("PLACEHOLDER_MULTI_STATE_89");
-  });
-
-  it("buildCheckoutUrl appends prefilled_email when an email is provided", () => {
-    const ref = "ltb_abc123xyz789";
-    const url = buildCheckoutUrl("local", ref, "Name@Company.com");
-    expect(url).toContain(`client_reference_id=${ref}`);
-    expect(url).toContain("prefilled_email=Name%40Company.com");
-    expect(buildCheckoutUrl("local", ref)).not.toContain("prefilled_email");
+  it("checkout no longer builds Payment Link URLs", () => {
+    const src = readFileSync(new URL("../lib/submitPicks.ts", import.meta.url), "utf8");
+    expect(src).not.toContain("buildCheckoutUrl");
+    expect(src).not.toContain("paymentLinks");
+    expect(src).not.toContain("buy.stripe.com");
   });
 });
 
@@ -149,15 +136,15 @@ describe("preferences step: picks payload and submit", () => {
   });
 });
 
-describe("go-live: checkout on with the live Payment Links", () => {
-  it("sets checkoutLive true and placeholder Payment Links on the four national plans", () => {
+describe("go-live: checkout on with the Worker endpoint", () => {
+  it("sets checkoutLive true and the Worker checkout URL", () => {
     expect(SITE.checkoutLive).toBe(true);
     expect(SITE.draft).toBe(false);
     expect(SITE.annualPricingEnabled).toBe(false);
-    expect(SITE.paymentLinks.local).toBe("https://buy.stripe.com/PLACEHOLDER_LOCAL_AREA_29");
-    expect(SITE.paymentLinks["multi-county"]).toBe("https://buy.stripe.com/PLACEHOLDER_MULTI_COUNTY_49");
-    expect(SITE.paymentLinks.statewide).toBe("https://buy.stripe.com/PLACEHOLDER_STATEWIDE_69");
-    expect(SITE.paymentLinks["multi-state"]).toBe("https://buy.stripe.com/PLACEHOLDER_MULTI_STATE_89");
+    expect(SITE.checkoutEndpoint).toBe(
+      "https://ltb-checkout.ironrootconsulting.workers.dev/checkout",
+    );
+    expect(SITE).not.toHaveProperty("paymentLinks");
   });
 
   it("points plan cards at the on-site preferences step, not the Google Form", () => {
@@ -170,11 +157,11 @@ describe("go-live: checkout on with the live Payment Links", () => {
     expect(planHref("local")).not.toContain("buy.stripe.com");
   });
 
-  it("ships no Stripe test links on the go-live branch", () => {
-    for (const key of ["local", "multi-county", "statewide", "multi-state"] as const) {
-      expect(SITE.testPaymentLinks[key]).toBe("");
-      expect(SITE.paymentLinks[key]).toMatch(/^https:\/\/buy\.stripe\.com\/(?!test_)/);
-    }
+  it("ships no Payment Links on the go-live branch", () => {
+    const site = readFileSync(new URL("../config/site.ts", import.meta.url), "utf8");
+    expect(site).not.toContain("buy.stripe.com");
+    expect(site).not.toContain("paymentLinks");
+    expect(site).toContain("checkoutEndpoint");
   });
 });
 

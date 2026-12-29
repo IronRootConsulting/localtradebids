@@ -32,6 +32,11 @@ export const SIGNUP_COPY = {
   errorStatesMax: "You can pick up to 3 neighboring states.",
   errorTrades: "Pick at least one trade to continue.",
   errorCoverage: "Choose your coverage to continue.",
+  checkoutError:
+    "We couldn't start checkout right now. Please try again in a few minutes or contact us.",
+  checkoutErrorBadRequest: "Please check your area picks and try again.",
+  checkoutErrorMultiState:
+    "Please check your area picks. Multi-State plans need states that border each other.",
   submit: "Continue to checkout",
   smallPrint:
     "You'll pay on a checkout page hosted by Stripe.",

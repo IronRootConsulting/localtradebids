@@ -29,7 +29,6 @@ import {
   FIELD_MAX,
   PICKS_SCHEMA,
   type Picks,
-  buildCheckoutUrl,
   generateRef,
   isValidEmail,
   joinTrades,
@@ -37,6 +36,11 @@ import {
   normalizeName,
   submitPicks,
 } from "@/lib/submitPicks";
+import {
+  buildCheckoutPayload,
+  startCheckout,
+  type CheckoutResult,
+} from "@/lib/checkout";
 
 function planPrice(key: PlanKey): number {
   return PLANS.find((p) => p.key === key)?.price ?? 0;
@@ -66,6 +70,7 @@ function coverageParts(key: PlanKey, stateLabel: string, price: number) {
 export type PreferencesFormProps = {
   initialSearch?: Record<string, string | null | undefined>;
   submitPicksFn?: typeof submitPicks;
+  startCheckoutFn?: (payload: ReturnType<typeof buildCheckoutPayload>) => Promise<CheckoutResult>;
   generateRefFn?: typeof generateRef;
   redirectTo?: (url: string) => void;
   now?: () => string;
@@ -98,6 +103,7 @@ const ERROR_FOCUS_IDS: { key: keyof FormErrors; id: string }[] = [
 export function PreferencesForm({
   initialSearch,
   submitPicksFn = submitPicks,
+  startCheckoutFn = startCheckout,
   generateRefFn = generateRef,
   redirectTo,
   now,
@@ -113,6 +119,7 @@ export function PreferencesForm({
   const [email, setEmail] = useState("");
   const [attempted, setAttempted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [checkoutError, setCheckoutError] = useState("");
 
   useLayoutEffect(() => {
     const prefill = parseSignupPrefill(
@@ -205,12 +212,39 @@ export function PreferencesForm({
       email: normalizeEmail(email),
     };
 
+    const search =
+      initialSearch ??
+      (typeof window === "undefined"
+        ? {}
+        : Object.fromEntries(new URLSearchParams(window.location.search)));
+    const referrerId = typeof search["ref"] === "string" ? search["ref"] : "";
+
+    setCheckoutError("");
     setSubmitting(true);
     try {
       await submitPicksFn(picks);
-      const href = buildCheckoutUrl(plan, picks.ref, picks.email);
-      if (redirectTo) redirectTo(href);
-      else window.location.assign(href);
+      const payload = buildCheckoutPayload({
+        plan,
+        state: encoded.state,
+        county: encoded.area && plan === "local" ? encoded.area : county,
+        counties: plan === "multi-county" ? encoded.area.split(",").filter(Boolean) : [],
+        states: plan === "multi-state" ? states : [encoded.state],
+        trades,
+        email: picks.email,
+        name: picks.name,
+        business: picks.business,
+        clientReferenceId: picks.ref,
+        referrerId,
+      });
+      const result = await startCheckoutFn(payload);
+      if (!result.ok) {
+        setCheckoutError(result.message);
+        return;
+      }
+      if (redirectTo) redirectTo(result.url);
+      else window.location.assign(result.url);
+    } catch {
+      setCheckoutError(SIGNUP_COPY.checkoutError);
     } finally {
       setSubmitting(false);
     }
@@ -572,6 +606,11 @@ export function PreferencesForm({
         <button type="submit" className="btn-primary w-fit" disabled={submitting}>
           {SIGNUP_COPY.submit}
         </button>
+        {checkoutError ? (
+          <p id="checkout-error" className="field-error" role="alert">
+            {checkoutError}
+          </p>
+        ) : null}
         <p className="text-sm text-slate">{SIGNUP_COPY.smallPrint}</p>
         <Link to="/pricing/" className="link w-fit">
           {SIGNUP_COPY.changePlan}

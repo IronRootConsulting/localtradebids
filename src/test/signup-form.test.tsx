@@ -218,9 +218,10 @@ describe("PreferencesForm resume prefill", () => {
     expect(redirectTo).not.toHaveBeenCalled();
   });
 
-  it("submits v2 picks, generates a new ref, and adds prefilled_email to the LIVE checkout URL", async () => {
+  it("submits v2 picks, generates a new ref, and redirects only to a Stripe Checkout URL", async () => {
     const posted: Picks[] = [];
     const redirects: string[] = [];
+    const checkoutCalls: unknown[] = [];
     const generateRefFn = vi.fn(() => "ltb_newref000001");
     const setItem = vi.spyOn(window.sessionStorage, "setItem");
     render(
@@ -231,12 +232,16 @@ describe("PreferencesForm resume prefill", () => {
           area: "collier",
           trades: "roofing",
           delivery: "daily",
-          ref: "ltb_fromurlxxxx",
+          ref: "partner42",
           email: "url@evil.test",
         }}
         generateRefFn={generateRefFn}
         submitPicksFn={async (picks) => {
           posted.push(picks);
+        }}
+        startCheckoutFn={async (payload) => {
+          checkoutCalls.push(payload);
+          return { ok: true, url: "https://checkout.stripe.com/c/pay/cs_test_123" };
         }}
         redirectTo={(url) => redirects.push(url)}
         now={() => "2026-11-17T21:49:00.000Z"}
@@ -247,6 +252,7 @@ describe("PreferencesForm resume prefill", () => {
     fireEvent.change(screen.getByLabelText("Email"), { target: { value: " Jane@DoeRoofing.com " } });
     fireEvent.click(screen.getByRole("button", { name: SIGNUP_COPY.submit }));
     await vi.waitFor(() => expect(posted).toHaveLength(1));
+    await vi.waitFor(() => expect(redirects).toHaveLength(1));
     expect(generateRefFn).toHaveBeenCalledTimes(1);
     expect(posted[0]?.ref).toBe("ltb_newref000001");
     expect(posted[0]?.schema).toBe("v2");
@@ -258,12 +264,43 @@ describe("PreferencesForm resume prefill", () => {
     expect(posted[0]?.name).toBe("Jane Doe");
     expect(posted[0]?.business).toBe("Doe Roofing");
     expect(posted[0]?.email).toBe("jane@doeroofing.com");
-    expect(redirects[0]).toContain("https://buy.stripe.com/PLACEHOLDER_LOCAL_AREA_29?");
-    expect(redirects[0]).not.toContain("test_");
-    expect(redirects[0]).toContain("client_reference_id=ltb_newref000001");
-    expect(redirects[0]).toContain("prefilled_email=jane%40doeroofing.com");
+    expect(checkoutCalls).toHaveLength(1);
+    expect(checkoutCalls[0]).toMatchObject({
+      plan_key: "local",
+      states: ["FL"],
+      counties: ["FL:collier"],
+      trades: ["roofing"],
+      email: "jane@doeroofing.com",
+      name: "Jane Doe",
+      business: "Doe Roofing",
+      client_reference_id: "ltb_newref000001",
+      referrer_id: "partner42",
+    });
+    expect(redirects[0]).toBe("https://checkout.stripe.com/c/pay/cs_test_123");
+    expect(redirects[0]).not.toContain("buy.stripe.com");
     expect(redirects[0]).not.toContain("url@evil.test");
     expect(setItem).not.toHaveBeenCalled();
+  });
+
+  it("shows a friendly error and re-enables submit after a mocked 503", async () => {
+    render(
+      <PreferencesForm
+        initialSearch={{ plan: "local", state: "FL", area: "collier", trades: "roofing" }}
+        submitPicksFn={async () => {}}
+        startCheckoutFn={async () => ({
+          ok: false,
+          message: SIGNUP_COPY.checkoutError,
+        })}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Jane Doe" } });
+    fireEvent.change(screen.getByLabelText("Business name"), { target: { value: "Doe Roofing" } });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "jane@doeroofing.com" } });
+    fireEvent.click(screen.getByRole("button", { name: SIGNUP_COPY.submit }));
+    await vi.waitFor(() => expect(screen.getByRole("alert").textContent).toBe(SIGNUP_COPY.checkoutError));
+    expect((screen.getByRole("button", { name: SIGNUP_COPY.submit }) as HTMLButtonElement).disabled).toBe(
+      false,
+    );
   });
 
   it("caps Multi-County at 5 counties and Multi-State at 3 states", () => {

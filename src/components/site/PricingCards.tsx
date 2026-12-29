@@ -57,9 +57,8 @@ export function preferencesHref(key: PlanKey): string {
 }
 
 // Plan buttons always open the on-site preferences step, live or preview. The
-// preferences step posts the picks and then sends the buyer to the plan's
-// Payment Link with client_reference_id (live links when checkoutLive is true),
-// so every paid signup has a matching row in the picks Sheet.
+// preferences step posts the picks as a log, then asks the checkout Worker for
+// a Stripe Checkout URL, so every paid signup has a matching row in the picks Sheet.
 export function planHref(key: PlanKey): string {
   return preferencesHref(key);
 }

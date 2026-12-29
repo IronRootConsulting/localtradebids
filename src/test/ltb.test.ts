@@ -286,10 +286,10 @@ describe("v5 copy strings (verbatim)", () => {
 
   it("go-live: checkout on, live payment links set, live portal URL set", () => {
     expect(SITE.checkoutLive).toBe(true);
-    expect(SITE.paymentLinks.local).toMatch(/^https:\/\/buy\.stripe\.com\/PLACEHOLDER_LOCAL_AREA_29$/);
-    expect(SITE.paymentLinks["multi-county"]).toMatch(/^https:\/\/buy\.stripe\.com\/PLACEHOLDER_MULTI_COUNTY_49$/);
-    expect(SITE.paymentLinks.statewide).toMatch(/^https:\/\/buy\.stripe\.com\/PLACEHOLDER_STATEWIDE_69$/);
-    expect(SITE.paymentLinks["multi-state"]).toMatch(/^https:\/\/buy\.stripe\.com\/PLACEHOLDER_MULTI_STATE_89$/);
+    expect(SITE.checkoutEndpoint).toBe(
+      "https://ltb-checkout.ironrootconsulting.workers.dev/checkout",
+    );
+    expect(SITE).not.toHaveProperty("paymentLinks");
     expect(SITE.billingPortalUrl).toBe("https://billing.stripe.com/p/login/eVqdRbctF1OJ4jma5N0kE00");
   });
 });

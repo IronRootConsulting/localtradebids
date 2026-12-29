@@ -30,33 +30,14 @@ export const SITE = {
     "https://script.google.com/macros/s/AKfycbyCvrhGDv-y1aLV7TfRwK302LoZe9QqmGDp7tYRbP5UL_DR-_6nH8jqRRL1zyRhRJNzfw/exec",
   // go-live branch (held; flips only on Andrew's own go). checkoutLive=true:
   // plan buttons still go to the on-site preferences step (/signup/), which
-  // posts picks to LIVE_PICKS_FORM (src/lib/submitPicks.ts) and then sends the
-  // buyer to the LIVE Payment Link below with ?client_reference_id=&prefilled_email=.
+  // posts picks to LIVE_PICKS_FORM (src/lib/submitPicks.ts) as a log, then
+  // POSTs JSON to checkoutEndpoint. The Worker returns a Stripe Checkout URL.
   checkoutLive: true,
   // Annual prices are not live. When false, nothing annual renders.
   annualPricingEnabled: false,
-  // SINGLE SWITCH POINT for checkout URLs. Checkout is Stripe Payment Links
-  // (not a Checkout Session created by this site). Promotion codes (LTB10 and
-  // partner codes) are a setting on each Payment Link in Stripe, not in site code.
-  // Launch day: replace each PLACEHOLDER_* URL with the live Payment Link for that plan.
-  // Stripe price ids (already active, monthly): see PLANS[].stripePriceId in planCopy.ts.
-  // local         $29/mo  price_1Us165Rz7lWavGOp6z51t3Ct
-  // multi-county  $49/mo  price_1Us166Rz7lWavGOphtwozf1M
-  // statewide     $69/mo  price_1Us168Rz7lWavGOpo7tepcUn
-  // multi-state   $89/mo  price_1Us16ARz7lWavGOpg2ShBaHk
-  paymentLinks: {
-    local: "https://buy.stripe.com/PLACEHOLDER_LOCAL_AREA_29",
-    "multi-county": "https://buy.stripe.com/PLACEHOLDER_MULTI_COUNTY_49",
-    statewide: "https://buy.stripe.com/PLACEHOLDER_STATEWIDE_69",
-    "multi-state": "https://buy.stripe.com/PLACEHOLDER_MULTI_STATE_89",
-  },
-  // Preview-only Stripe test Payment Links: emptied so no test-mode link ships.
-  testPaymentLinks: {
-    local: "",
-    "multi-county": "",
-    statewide: "",
-    "multi-state": "",
-  },
+  // Cloudflare Worker that creates the Stripe Checkout Session.
+  // Launch day: Isidore/Andrew load the Stripe key on the Worker.
+  checkoutEndpoint: "https://ltb-checkout.ironrootconsulting.workers.dev/checkout",
   consentLogEnabled: true,
   consentLogUrl:
     "https://docs.google.com/forms/d/e/1FAIpQLSftJ3Rz2pG1KOgAlse4IF8XRLQSaZ8MjAm4jHj4tfqBMFA77Q/" +
@@ -76,7 +57,7 @@ export const SITE = {
   },
 };
 
-export type PlanKey = keyof typeof SITE.paymentLinks;
+export type PlanKey = "local" | "multi-county" | "statewide" | "multi-state";
 
 export type ConsentLogInput = {
   email: string;
