@@ -7,7 +7,7 @@ export const Route = createFileRoute("/states")({
     pageHead({
       title: "States We Cover | LocalTradeBids",
       description:
-        "Browse LocalTradeBids coverage by state. Open a live state to see counties, trades, and current public bids, or join the waitlist for upcoming states.",
+        "Browse LocalTradeBids coverage by state. Open a live state to see counties, trades, and current public bids.",
       path: "/states",
     }),
   component: StatesDirectoryPage,

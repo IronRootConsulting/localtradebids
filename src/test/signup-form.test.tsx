@@ -66,15 +66,29 @@ describe("PR-01 Select all eight trades (Ignatius v2.1, Andrew 8:09 AM ET Nov 18
 describe("PreferencesForm resume prefill", () => {
   it("preselects Statewide when the URL has no plan or an invalid plan", () => {
     const { unmount } = render(<PreferencesForm />);
-    expect(isChecked(screen.getByRole("radio", { name: "Statewide, all of Florida, $139/mo" }))).toBe(true);
+    expect(isChecked(screen.getByRole("radio", { name: "Statewide, all of your state, $139/mo" }))).toBe(true);
+    expect((screen.getByLabelText("State") as HTMLSelectElement).value).toBe("");
     expect(screen.queryByLabelText("County")).toBeNull();
     expect(screen.queryByLabelText("Region")).toBeNull();
     unmount();
 
     render(<PreferencesForm initialSearch={{ plan: "national", trades: "roofing" }} />);
-    expect(isChecked(screen.getByRole("radio", { name: "Statewide, all of Florida, $139/mo" }))).toBe(true);
+    expect(isChecked(screen.getByRole("radio", { name: "Statewide, all of your state, $139/mo" }))).toBe(true);
+    expect((screen.getByLabelText("State") as HTMLSelectElement).value).toBe("");
     expect(isChecked(screen.getByRole("checkbox", { name: "Roofing" }))).toBe(true);
     expect(isChecked(screen.getByRole("radio", { name: "County, one county, $39/mo" }))).toBe(false);
+  });
+
+  it("starts with no state selected on a direct signup visit", () => {
+    render(<PreferencesForm />);
+    expect((screen.getByLabelText("State") as HTMLSelectElement).value).toBe("");
+    expect(screen.getByRole("option", { name: "Select a state" })).toBeTruthy();
+  });
+
+  it("fills the state from a listing-page signup link", () => {
+    render(<PreferencesForm initialSearch={{ state: "georgia" }} />);
+    expect((screen.getByLabelText("State") as HTMLSelectElement).value).toBe("GA");
+    expect(isChecked(screen.getByRole("radio", { name: "Statewide, all of Georgia, $139/mo" }))).toBe(true);
   });
 
   it("preselects a full set of plan, area, and trades after hydration and ignores ?delivery=", () => {
@@ -182,11 +196,26 @@ describe("PreferencesForm resume prefill", () => {
     expect(alerts).toContain(SIGNUP_COPY.errorBusiness);
     expect(alerts).toContain(SIGNUP_COPY.errorEmail);
     expect(alerts).not.toContain(SIGNUP_COPY.errorCoverage);
+    expect(alerts).toContain(SIGNUP_COPY.errorState);
     expect(alerts).toContain(SIGNUP_COPY.errorTrades);
     expect(alerts.some((t) => /daily|delivery/i.test(t ?? ""))).toBe(false);
     expect(submitPicksFn).not.toHaveBeenCalled();
     expect(redirectTo).not.toHaveBeenCalled();
     expect(document.activeElement?.id).toBe("prefs-name");
+  });
+
+  it("does not submit when contact fields are filled but no state is selected", async () => {
+    const submitPicksFn = vi.fn(async () => {});
+    const redirectTo = vi.fn();
+    render(<PreferencesForm submitPicksFn={submitPicksFn} redirectTo={redirectTo} />);
+    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Jane Doe" } });
+    fireEvent.change(screen.getByLabelText("Business name"), { target: { value: "Doe Roofing" } });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "jane@doeroofing.com" } });
+    fireEvent.click(screen.getByRole("checkbox", { name: "Roofing" }));
+    fireEvent.click(screen.getByRole("button", { name: SIGNUP_COPY.submit }));
+    expect(screen.getByText(SIGNUP_COPY.errorState)).toBeTruthy();
+    expect(submitPicksFn).not.toHaveBeenCalled();
+    expect(redirectTo).not.toHaveBeenCalled();
   });
 
   it("submits v2 picks, generates a new ref, and adds prefilled_email to the LIVE checkout URL", async () => {
@@ -198,6 +227,7 @@ describe("PreferencesForm resume prefill", () => {
       <PreferencesForm
         initialSearch={{
           plan: "county",
+          state: "FL",
           area: "collier",
           trades: "roofing",
           delivery: "daily",

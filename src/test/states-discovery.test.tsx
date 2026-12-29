@@ -141,10 +141,10 @@ describe("states directory and discovery links", () => {
     expect(listingSignupSearchFromPath("/pricing/")).toBeNull();
   });
 
-  it("links coming-soon visitors to live states and the states directory", () => {
+  it("redirects coming-soon visitors to the states directory", () => {
     const src = readFileSync(`${ROOT}/src/routes/coming-soon.tsx`, "utf8");
-    expect(src).toContain("liveListingStates()");
     expect(src).toContain('to="/states/"');
-    expect(src).toContain('to="/$state/"');
+    expect(src).toContain("noindex: true");
+    expect(src).toContain('httpEquiv: "refresh"');
   });
 });
