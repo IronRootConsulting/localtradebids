@@ -471,8 +471,8 @@ export const REGIONS: Region[] = [
 
 // BEGIN PUBLIC PAGE INDEX (generated)
 // Source: precision:~/ltb/data/out/site/ltb_public_pages.json
-// sha256 65b79e46b76b392bce81c51139cb349a44edd5c6f61b14d54a435544729620ba; as_of 2026-12-29; generated_at 2026-12-29T06:59:05-05:00
-// 3575 pages, 5816 rows. Full bid tuples live in src/data/states/<slug>.json.
+// sha256 42e324e50621984a3fa226b0df7dd88b5702eb75bdee9dc4b92ec6c30554b3a1; as_of 2026-12-30; generated_at 2026-12-30T02:02:56-05:00
+// 3627 pages, 5924 rows. Full bid tuples live in src/data/states/<slug>.json.
 // Page key: county slug, trade slug, or county/trade. Missing key = 0 open bids.
 // Page: [open_count, shown_count, more_count, rows, statewide_count, local_count, local_shown(, statewide_shown, unlisted_count)]. Rows in Bede's order, never re-sorted.
 // rows = local_rows, then statewide_rows, then unlisted_rows; the last two elements are present only when the page has unlisted bids.
@@ -481,10 +481,10 @@ export const REGIONS: Region[] = [
 // Row: [title, agency, county, trade, due (YYYY-MM-DD, blank, or verbatim), url, opportunity_id]
 export type PublicRow = [string, string, string, string, string, string, string];
 export type PublicPage = [number, number, number, PublicRow[], number, number, number, number?, number?];
-export const PUBLIC_PAGES_AS_OF = "2026-12-29";
+export const PUBLIC_PAGES_AS_OF = "2026-12-30";
 
 /** Compact homepage sample (Florida "home" page). Full Florida bid pages load from florida.json. */
-export const HOME_PUBLIC_PAGE: PublicPage = [478,3,475,[["E-3 Waste Water Pump Station Improvements","Town of Palm Beach","Palm Beach","sitework-heavy-civil","2027-01-28","https://www.demandstar.com/app/limited/bids/561882/details","9e6e0896ac5e79dd"],["FIRE ALARM MONITORING, INSPECTION & TESTING AND SUPPRESSION SYSTEM INSPECTION & TESTING","Titusville Community Redevelopment Agency","Brevard","fire-life-safety","2027-01-21","https://www.titusville.com/bids.aspx?bidID=300","220cfa97689ab086"],["Joe London Fire Academy New Storage Building","Monroe County, FL","Monroe","commercial-general-contracting","2027-01-20","https://monroecounty-fl.bonfirehub.com/opportunities/264035","c83cd37995b20da5"]],0,362,3,0,116];
+export const HOME_PUBLIC_PAGE: PublicPage = [484,3,481,[["Rapid Infiltration Basin (RIB) Expansion","City of Wildwood","Sumter","sitework-heavy-civil","2027-02-01","https://www.wildwood-fl.gov/bids.aspx?bidID=8","7b3083920ec570ca"],["HVAC and Refrigeration Contractor Services","Flagler County School District","Flagler","plumbing-hvac","2027-02-05","https://procurement.opengov.com/portal/flaglerschools/projects/311599","6a4a68c1504e26f6"],["IT Remodeling - City Hall (110 SE Watula Ave)","City of Ocala","Marion","commercial-general-contracting","2027-01-25","https://florida.prorfx.com/bids/ITB12232600000170","d6a5735fceaa544e"]],0,370,3,0,114];
 
 export type StateSummary = {
   openBids: number;
@@ -496,9 +496,9 @@ export type StateSummary = {
 /** Lean per-state metadata for /, /states/, prerender, and navigation. No bid row arrays. */
 export const STATE_SUMMARIES: Record<string, StateSummary> = {
   "florida": {
-    "openBids": 478,
-    "countiesWithBids": 48,
-    "agencies": 128,
+    "openBids": 484,
+    "countiesWithBids": 50,
+    "agencies": 130,
     "pageKeys": [
       "alachua",
       "alachua/commercial-general-contracting",
@@ -549,11 +549,13 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "escambia/commercial-general-contracting",
       "escambia/landscaping",
       "escambia/painting",
+      "escambia/plumbing-hvac",
       "escambia/roofing",
       "escambia/sitework-heavy-civil",
       "fire-life-safety",
       "flagler",
       "flagler/electrical",
+      "flagler/plumbing-hvac",
       "flagler/sitework-heavy-civil",
       "franklin",
       "franklin/roofing",
@@ -624,6 +626,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "okaloosa/commercial-general-contracting",
       "okaloosa/landscaping",
       "okaloosa/painting",
+      "okaloosa/plumbing-hvac",
       "okaloosa/roofing",
       "okaloosa/sitework-heavy-civil",
       "okeechobee",
@@ -670,6 +673,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "santa-rosa/commercial-general-contracting",
       "santa-rosa/landscaping",
       "santa-rosa/painting",
+      "santa-rosa/plumbing-hvac",
       "santa-rosa/roofing",
       "santa-rosa/sitework-heavy-civil",
       "sarasota",
@@ -688,6 +692,10 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "st-lucie/commercial-general-contracting",
       "st-lucie/electrical",
       "st-lucie/sitework-heavy-civil",
+      "sumter",
+      "sumter/sitework-heavy-civil",
+      "suwannee",
+      "suwannee/commercial-general-contracting",
       "taylor",
       "taylor/sitework-heavy-civil",
       "volusia",
@@ -700,6 +708,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "walton/commercial-general-contracting",
       "walton/landscaping",
       "walton/painting",
+      "walton/plumbing-hvac",
       "walton/roofing",
       "walton/sitework-heavy-civil",
       "washington",
@@ -707,9 +716,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "georgia": {
-    "openBids": 279,
+    "openBids": 284,
     "countiesWithBids": 159,
-    "agencies": 149,
+    "agencies": 151,
     "pageKeys": [
       "georgia",
       "georgia/appling",
@@ -1559,10 +1568,11 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "alabama/lee/sitework-heavy-civil",
       "alabama/montgomery",
       "alabama/montgomery/commercial-general-contracting",
-      "alabama/montgomery/plumbing-hvac",
+      "alabama/montgomery/painting",
       "alabama/montgomery/sitework-heavy-civil",
       "alabama/morgan",
       "alabama/morgan/commercial-general-contracting",
+      "alabama/painting",
       "alabama/plumbing-hvac",
       "alabama/sitework-heavy-civil",
       "alabama/st-clair",
@@ -1572,7 +1582,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "south-carolina": {
-    "openBids": 175,
+    "openBids": 172,
     "countiesWithBids": 46,
     "agencies": 84,
     "pageKeys": [
@@ -1729,6 +1739,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "south-carolina/greenwood/sitework-heavy-civil",
       "south-carolina/hampton",
       "south-carolina/hampton/commercial-general-contracting",
+      "south-carolina/hampton/electrical",
       "south-carolina/hampton/landscaping",
       "south-carolina/hampton/plumbing-hvac",
       "south-carolina/hampton/roofing",
@@ -1875,7 +1886,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
   "north-carolina": {
     "openBids": 179,
     "countiesWithBids": 100,
-    "agencies": 66,
+    "agencies": 67,
     "pageKeys": [
       "north-carolina",
       "north-carolina/alamance",
@@ -2493,7 +2504,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "tennessee": {
-    "openBids": 47,
+    "openBids": 48,
     "countiesWithBids": 14,
     "agencies": 17,
     "pageKeys": [
@@ -2506,7 +2517,6 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "tennessee/cumberland",
       "tennessee/cumberland/commercial-general-contracting",
       "tennessee/electrical",
-      "tennessee/fire-life-safety",
       "tennessee/giles",
       "tennessee/giles/commercial-general-contracting",
       "tennessee/hamilton",
@@ -2522,6 +2532,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "tennessee/mcminn/painting",
       "tennessee/mcminn/sitework-heavy-civil",
       "tennessee/painting",
+      "tennessee/plumbing-hvac",
       "tennessee/putnam",
       "tennessee/putnam/sitework-heavy-civil",
       "tennessee/roofing",
@@ -2538,7 +2549,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "mississippi": {
-    "openBids": 17,
+    "openBids": 16,
     "countiesWithBids": 5,
     "agencies": 5,
     "pageKeys": [
@@ -2565,9 +2576,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "delaware": {
-    "openBids": 27,
+    "openBids": 34,
     "countiesWithBids": 1,
-    "agencies": 4,
+    "agencies": 7,
     "pageKeys": [
       "delaware",
       "delaware/commercial-general-contracting",
@@ -2581,9 +2592,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "maryland": {
-    "openBids": 59,
+    "openBids": 60,
     "countiesWithBids": 10,
-    "agencies": 12,
+    "agencies": 14,
     "pageKeys": [
       "maryland",
       "maryland/allegany",
@@ -2608,6 +2619,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "maryland/charles/sitework-heavy-civil",
       "maryland/commercial-general-contracting",
       "maryland/electrical",
+      "maryland/fire-life-safety",
       "maryland/frederick",
       "maryland/frederick/electrical",
       "maryland/harford",
@@ -2622,12 +2634,14 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "maryland/washington",
       "maryland/washington/sitework-heavy-civil",
       "maryland/wicomico",
-      "maryland/wicomico/commercial-general-contracting"
+      "maryland/wicomico/commercial-general-contracting",
+      "maryland/wicomico/plumbing-hvac",
+      "maryland/wicomico/sitework-heavy-civil"
     ]
   },
   "virginia": {
-    "openBids": 88,
-    "countiesWithBids": 29,
+    "openBids": 90,
+    "countiesWithBids": 28,
     "agencies": 31,
     "pageKeys": [
       "virginia",
@@ -2698,14 +2712,14 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "virginia/poquoson-city",
       "virginia/poquoson-city/sitework-heavy-civil",
       "virginia/prince-william",
+      "virginia/prince-william/commercial-general-contracting",
       "virginia/prince-william/electrical",
       "virginia/rockingham",
       "virginia/rockingham/sitework-heavy-civil",
       "virginia/roofing",
       "virginia/salem-city",
+      "virginia/salem-city/plumbing-hvac",
       "virginia/salem-city/sitework-heavy-civil",
-      "virginia/shenandoah",
-      "virginia/shenandoah/electrical",
       "virginia/sitework-heavy-civil",
       "virginia/spotsylvania",
       "virginia/spotsylvania/sitework-heavy-civil",
@@ -2716,7 +2730,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "west-virginia": {
-    "openBids": 37,
+    "openBids": 36,
     "countiesWithBids": 1,
     "agencies": 4,
     "pageKeys": [
@@ -2734,16 +2748,14 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "kentucky": {
-    "openBids": 22,
-    "countiesWithBids": 6,
-    "agencies": 9,
+    "openBids": 36,
+    "countiesWithBids": 5,
+    "agencies": 8,
     "pageKeys": [
       "kentucky",
       "kentucky/boyle",
       "kentucky/boyle/commercial-general-contracting",
       "kentucky/boyle/sitework-heavy-civil",
-      "kentucky/christian",
-      "kentucky/christian/sitework-heavy-civil",
       "kentucky/commercial-general-contracting",
       "kentucky/daviess",
       "kentucky/daviess/roofing",
@@ -2752,6 +2764,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "kentucky/henderson/sitework-heavy-civil",
       "kentucky/jefferson",
       "kentucky/jefferson/commercial-general-contracting",
+      "kentucky/jefferson/landscaping",
       "kentucky/jefferson/sitework-heavy-civil",
       "kentucky/landscaping",
       "kentucky/plumbing-hvac",
@@ -2762,7 +2775,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "arkansas": {
-    "openBids": 31,
+    "openBids": 30,
     "countiesWithBids": 3,
     "agencies": 6,
     "pageKeys": [
@@ -2781,7 +2794,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "oklahoma": {
-    "openBids": 48,
+    "openBids": 47,
     "countiesWithBids": 5,
     "agencies": 8,
     "pageKeys": [
@@ -2789,7 +2802,6 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "oklahoma/commercial-general-contracting",
       "oklahoma/electrical",
       "oklahoma/garfield",
-      "oklahoma/garfield/landscaping",
       "oklahoma/garfield/sitework-heavy-civil",
       "oklahoma/grady",
       "oklahoma/grady/plumbing-hvac",
@@ -2807,19 +2819,16 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "louisiana": {
-    "openBids": 54,
+    "openBids": 58,
     "countiesWithBids": 3,
-    "agencies": 5,
+    "agencies": 6,
     "pageKeys": [
       "louisiana",
       "louisiana/assumption-parish",
       "louisiana/assumption-parish/sitework-heavy-civil",
       "louisiana/caddo-parish",
       "louisiana/caddo-parish/commercial-general-contracting",
-      "louisiana/caddo-parish/electrical",
-      "louisiana/caddo-parish/sitework-heavy-civil",
       "louisiana/commercial-general-contracting",
-      "louisiana/electrical",
       "louisiana/jefferson-parish",
       "louisiana/jefferson-parish/commercial-general-contracting",
       "louisiana/jefferson-parish/sitework-heavy-civil",
@@ -2829,8 +2838,8 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "missouri": {
-    "openBids": 112,
-    "countiesWithBids": 16,
+    "openBids": 124,
+    "countiesWithBids": 14,
     "agencies": 23,
     "pageKeys": [
       "missouri",
@@ -2853,11 +2862,10 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "missouri/jackson",
       "missouri/jackson/commercial-general-contracting",
       "missouri/jackson/electrical",
-      "missouri/laclede",
-      "missouri/laclede/sitework-heavy-civil",
+      "missouri/jackson/sitework-heavy-civil",
       "missouri/landscaping",
-      "missouri/linn",
-      "missouri/linn/sitework-heavy-civil",
+      "missouri/macon",
+      "missouri/macon/sitework-heavy-civil",
       "missouri/newton",
       "missouri/newton/commercial-general-contracting",
       "missouri/newton/electrical",
@@ -2865,8 +2873,6 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "missouri/perry/commercial-general-contracting",
       "missouri/perry/sitework-heavy-civil",
       "missouri/plumbing-hvac",
-      "missouri/polk",
-      "missouri/polk/landscaping",
       "missouri/roofing",
       "missouri/sitework-heavy-civil",
       "missouri/st-charles",
@@ -2887,13 +2893,12 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "alaska": {
-    "openBids": 30,
+    "openBids": 32,
     "countiesWithBids": 4,
     "agencies": 7,
     "pageKeys": [
       "alaska",
       "alaska/anchorage-municipality",
-      "alaska/anchorage-municipality/electrical",
       "alaska/anchorage-municipality/plumbing-hvac",
       "alaska/commercial-general-contracting",
       "alaska/electrical",
@@ -2905,7 +2910,6 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "alaska/ketchikan-gateway-borough",
       "alaska/ketchikan-gateway-borough/sitework-heavy-civil",
       "alaska/matanuska-susitna-borough",
-      "alaska/matanuska-susitna-borough/commercial-general-contracting",
       "alaska/matanuska-susitna-borough/roofing",
       "alaska/plumbing-hvac",
       "alaska/roofing",
@@ -2913,9 +2917,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "arizona": {
-    "openBids": 76,
+    "openBids": 88,
     "countiesWithBids": 10,
-    "agencies": 21,
+    "agencies": 22,
     "pageKeys": [
       "arizona",
       "arizona/cochise",
@@ -2937,6 +2941,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "arizona/landscaping",
       "arizona/maricopa",
       "arizona/maricopa/commercial-general-contracting",
+      "arizona/maricopa/electrical",
       "arizona/maricopa/sitework-heavy-civil",
       "arizona/mohave",
       "arizona/mohave/fire-life-safety",
@@ -2964,16 +2969,16 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "california": {
-    "openBids": 398,
-    "countiesWithBids": 26,
-    "agencies": 73,
+    "openBids": 426,
+    "countiesWithBids": 29,
+    "agencies": 77,
     "pageKeys": [
       "california",
       "california/alameda",
       "california/alameda/commercial-general-contracting",
+      "california/alameda/plumbing-hvac",
       "california/alameda/sitework-heavy-civil",
       "california/butte",
-      "california/butte/commercial-general-contracting",
       "california/butte/sitework-heavy-civil",
       "california/commercial-general-contracting",
       "california/contra-costa",
@@ -3015,9 +3020,13 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "california/orange/landscaping",
       "california/orange/sitework-heavy-civil",
       "california/painting",
+      "california/placer",
+      "california/placer/commercial-general-contracting",
+      "california/placer/electrical",
+      "california/placer/sitework-heavy-civil",
       "california/plumbing-hvac",
       "california/riverside",
-      "california/riverside/commercial-general-contracting",
+      "california/riverside/fire-life-safety",
       "california/riverside/sitework-heavy-civil",
       "california/roofing",
       "california/sacramento",
@@ -3036,17 +3045,19 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "california/san-diego/painting",
       "california/san-diego/roofing",
       "california/san-diego/sitework-heavy-civil",
+      "california/san-francisco",
+      "california/san-francisco/sitework-heavy-civil",
       "california/san-joaquin",
       "california/san-joaquin/commercial-general-contracting",
       "california/san-joaquin/electrical",
+      "california/san-joaquin/fire-life-safety",
+      "california/san-joaquin/painting",
+      "california/san-joaquin/plumbing-hvac",
+      "california/san-joaquin/roofing",
       "california/san-joaquin/sitework-heavy-civil",
       "california/san-luis-obispo",
       "california/san-luis-obispo/commercial-general-contracting",
-      "california/san-luis-obispo/electrical",
       "california/san-luis-obispo/landscaping",
-      "california/san-luis-obispo/painting",
-      "california/san-luis-obispo/plumbing-hvac",
-      "california/san-luis-obispo/roofing",
       "california/san-luis-obispo/sitework-heavy-civil",
       "california/san-mateo",
       "california/san-mateo/commercial-general-contracting",
@@ -3069,7 +3080,11 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "california/tulare",
       "california/tulare/commercial-general-contracting",
       "california/tulare/sitework-heavy-civil",
+      "california/tuolumne",
+      "california/tuolumne/sitework-heavy-civil",
       "california/ventura",
+      "california/ventura/commercial-general-contracting",
+      "california/ventura/electrical",
       "california/ventura/landscaping",
       "california/ventura/sitework-heavy-civil",
       "california/yolo",
@@ -3082,8 +3097,8 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
   },
   "colorado": {
     "openBids": 52,
-    "countiesWithBids": 16,
-    "agencies": 18,
+    "countiesWithBids": 15,
+    "agencies": 17,
     "pageKeys": [
       "colorado",
       "colorado/adams",
@@ -3129,8 +3144,6 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "colorado/morgan/sitework-heavy-civil",
       "colorado/plumbing-hvac",
       "colorado/roofing",
-      "colorado/san-miguel",
-      "colorado/san-miguel/commercial-general-contracting",
       "colorado/sitework-heavy-civil",
       "colorado/weld",
       "colorado/weld/commercial-general-contracting",
@@ -3138,9 +3151,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "connecticut": {
-    "openBids": 109,
+    "openBids": 111,
     "countiesWithBids": 0,
-    "agencies": 12,
+    "agencies": 11,
     "pageKeys": [
       "connecticut",
       "connecticut/commercial-general-contracting",
@@ -3153,7 +3166,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "hawaii": {
-    "openBids": 71,
+    "openBids": 76,
     "countiesWithBids": 0,
     "agencies": 8,
     "pageKeys": [
@@ -3161,15 +3174,16 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "hawaii/commercial-general-contracting",
       "hawaii/electrical",
       "hawaii/landscaping",
+      "hawaii/painting",
       "hawaii/plumbing-hvac",
       "hawaii/roofing",
       "hawaii/sitework-heavy-civil"
     ]
   },
   "iowa": {
-    "openBids": 146,
-    "countiesWithBids": 13,
-    "agencies": 16,
+    "openBids": 148,
+    "countiesWithBids": 12,
+    "agencies": 15,
     "pageKeys": [
       "iowa",
       "iowa/chickasaw",
@@ -3204,9 +3218,6 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "iowa/pottawattamie/sitework-heavy-civil",
       "iowa/roofing",
       "iowa/sitework-heavy-civil",
-      "iowa/story",
-      "iowa/story/electrical",
-      "iowa/story/sitework-heavy-civil",
       "iowa/webster",
       "iowa/webster/commercial-general-contracting",
       "iowa/woodbury",
@@ -3217,7 +3228,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "idaho": {
-    "openBids": 33,
+    "openBids": 31,
     "countiesWithBids": 5,
     "agencies": 6,
     "pageKeys": [
@@ -3241,9 +3252,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "illinois": {
-    "openBids": 355,
-    "countiesWithBids": 18,
-    "agencies": 40,
+    "openBids": 386,
+    "countiesWithBids": 19,
+    "agencies": 41,
     "pageKeys": [
       "illinois",
       "illinois/boone",
@@ -3277,6 +3288,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "illinois/kane/fire-life-safety",
       "illinois/kane/landscaping",
       "illinois/kane/plumbing-hvac",
+      "illinois/kane/roofing",
       "illinois/kane/sitework-heavy-civil",
       "illinois/kankakee",
       "illinois/kankakee/roofing",
@@ -3291,13 +3303,14 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "illinois/madison/commercial-general-contracting",
       "illinois/madison/sitework-heavy-civil",
       "illinois/marion",
-      "illinois/marion/plumbing-hvac",
       "illinois/marion/sitework-heavy-civil",
       "illinois/mchenry",
       "illinois/mchenry/plumbing-hvac",
       "illinois/mclean",
       "illinois/mclean/sitework-heavy-civil",
       "illinois/painting",
+      "illinois/peoria",
+      "illinois/peoria/commercial-general-contracting",
       "illinois/piatt",
       "illinois/piatt/electrical",
       "illinois/piatt/plumbing-hvac",
@@ -3320,9 +3333,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "indiana": {
-    "openBids": 116,
+    "openBids": 131,
     "countiesWithBids": 4,
-    "agencies": 8,
+    "agencies": 7,
     "pageKeys": [
       "indiana",
       "indiana/boone",
@@ -3343,8 +3356,8 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "kansas": {
-    "openBids": 58,
-    "countiesWithBids": 16,
+    "openBids": 69,
+    "countiesWithBids": 15,
     "agencies": 19,
     "pageKeys": [
       "kansas",
@@ -3369,13 +3382,10 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "kansas/leavenworth/commercial-general-contracting",
       "kansas/leavenworth/sitework-heavy-civil",
       "kansas/lyon",
-      "kansas/lyon/commercial-general-contracting",
       "kansas/lyon/sitework-heavy-civil",
       "kansas/mcpherson",
       "kansas/mcpherson/commercial-general-contracting",
       "kansas/plumbing-hvac",
-      "kansas/reno",
-      "kansas/reno/sitework-heavy-civil",
       "kansas/rice",
       "kansas/rice/electrical",
       "kansas/rice/plumbing-hvac",
@@ -3383,6 +3393,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "kansas/rice/sitework-heavy-civil",
       "kansas/roofing",
       "kansas/sedgwick",
+      "kansas/sedgwick/commercial-general-contracting",
+      "kansas/sedgwick/electrical",
+      "kansas/sedgwick/landscaping",
       "kansas/sedgwick/sitework-heavy-civil",
       "kansas/seward",
       "kansas/seward/landscaping",
@@ -3397,7 +3410,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "massachusetts": {
-    "openBids": 417,
+    "openBids": 416,
     "countiesWithBids": 13,
     "agencies": 41,
     "pageKeys": [
@@ -3405,6 +3418,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "massachusetts/barnstable",
       "massachusetts/barnstable/commercial-general-contracting",
       "massachusetts/barnstable/electrical",
+      "massachusetts/barnstable/roofing",
       "massachusetts/barnstable/sitework-heavy-civil",
       "massachusetts/berkshire",
       "massachusetts/berkshire/sitework-heavy-civil",
@@ -3419,11 +3433,12 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "massachusetts/fire-life-safety",
       "massachusetts/franklin",
       "massachusetts/franklin/commercial-general-contracting",
+      "massachusetts/franklin/fire-life-safety",
       "massachusetts/franklin/landscaping",
+      "massachusetts/franklin/plumbing-hvac",
       "massachusetts/franklin/roofing",
       "massachusetts/franklin/sitework-heavy-civil",
       "massachusetts/hampden",
-      "massachusetts/hampden/commercial-general-contracting",
       "massachusetts/hampden/plumbing-hvac",
       "massachusetts/hampden/roofing",
       "massachusetts/hampden/sitework-heavy-civil",
@@ -3460,7 +3475,6 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "massachusetts/suffolk",
       "massachusetts/suffolk/commercial-general-contracting",
       "massachusetts/suffolk/electrical",
-      "massachusetts/suffolk/fire-life-safety",
       "massachusetts/suffolk/sitework-heavy-civil",
       "massachusetts/worcester",
       "massachusetts/worcester/commercial-general-contracting",
@@ -3471,9 +3485,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "maine": {
-    "openBids": 23,
+    "openBids": 31,
     "countiesWithBids": 6,
-    "agencies": 7,
+    "agencies": 8,
     "pageKeys": [
       "maine",
       "maine/androscoggin",
@@ -3495,9 +3509,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "michigan": {
-    "openBids": 71,
+    "openBids": 77,
     "countiesWithBids": 17,
-    "agencies": 27,
+    "agencies": 28,
     "pageKeys": [
       "michigan",
       "michigan/alpena",
@@ -3553,14 +3567,15 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "michigan/wayne",
       "michigan/wayne/electrical",
       "michigan/wayne/landscaping",
+      "michigan/wayne/plumbing-hvac",
       "michigan/wayne/roofing",
       "michigan/wayne/sitework-heavy-civil"
     ]
   },
   "minnesota": {
-    "openBids": 93,
+    "openBids": 99,
     "countiesWithBids": 12,
-    "agencies": 20,
+    "agencies": 21,
     "pageKeys": [
       "minnesota",
       "minnesota/chippewa",
@@ -3607,9 +3622,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "montana": {
-    "openBids": 19,
+    "openBids": 27,
     "countiesWithBids": 3,
-    "agencies": 5,
+    "agencies": 6,
     "pageKeys": [
       "montana",
       "montana/cascade",
@@ -3618,6 +3633,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "montana/electrical",
       "montana/flathead",
       "montana/flathead/sitework-heavy-civil",
+      "montana/landscaping",
       "montana/plumbing-hvac",
       "montana/sitework-heavy-civil",
       "montana/yellowstone",
@@ -3626,9 +3642,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "north-dakota": {
-    "openBids": 48,
+    "openBids": 63,
     "countiesWithBids": 4,
-    "agencies": 6,
+    "agencies": 7,
     "pageKeys": [
       "north-dakota",
       "north-dakota/burleigh",
@@ -3653,15 +3669,16 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "nebraska": {
-    "openBids": 54,
+    "openBids": 66,
     "countiesWithBids": 8,
-    "agencies": 9,
+    "agencies": 10,
     "pageKeys": [
       "nebraska",
       "nebraska/adams",
       "nebraska/adams/electrical",
       "nebraska/adams/landscaping",
       "nebraska/adams/plumbing-hvac",
+      "nebraska/adams/sitework-heavy-civil",
       "nebraska/buffalo",
       "nebraska/buffalo/sitework-heavy-civil",
       "nebraska/commercial-general-contracting",
@@ -3691,13 +3708,14 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "new-hampshire": {
-    "openBids": 12,
+    "openBids": 20,
     "countiesWithBids": 4,
-    "agencies": 7,
+    "agencies": 8,
     "pageKeys": [
       "new-hampshire",
       "new-hampshire/belknap",
       "new-hampshire/belknap/sitework-heavy-civil",
+      "new-hampshire/commercial-general-contracting",
       "new-hampshire/electrical",
       "new-hampshire/fire-life-safety",
       "new-hampshire/grafton",
@@ -3714,9 +3732,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "new-jersey": {
-    "openBids": 85,
+    "openBids": 90,
     "countiesWithBids": 16,
-    "agencies": 35,
+    "agencies": 34,
     "pageKeys": [
       "new-jersey",
       "new-jersey/bergen",
@@ -3748,7 +3766,6 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "new-jersey/mercer/electrical",
       "new-jersey/mercer/plumbing-hvac",
       "new-jersey/middlesex",
-      "new-jersey/middlesex/commercial-general-contracting",
       "new-jersey/middlesex/electrical",
       "new-jersey/middlesex/roofing",
       "new-jersey/middlesex/sitework-heavy-civil",
@@ -3781,9 +3798,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "new-mexico": {
-    "openBids": 12,
-    "countiesWithBids": 5,
-    "agencies": 6,
+    "openBids": 15,
+    "countiesWithBids": 7,
+    "agencies": 8,
     "pageKeys": [
       "new-mexico",
       "new-mexico/commercial-general-contracting",
@@ -3796,15 +3813,20 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "new-mexico/los-alamos/commercial-general-contracting",
       "new-mexico/mckinley",
       "new-mexico/mckinley/electrical",
+      "new-mexico/roofing",
       "new-mexico/roosevelt",
       "new-mexico/roosevelt/commercial-general-contracting",
+      "new-mexico/sandoval",
+      "new-mexico/sandoval/sitework-heavy-civil",
+      "new-mexico/santa-fe",
+      "new-mexico/santa-fe/sitework-heavy-civil",
       "new-mexico/sitework-heavy-civil"
     ]
   },
   "nevada": {
-    "openBids": 26,
+    "openBids": 40,
     "countiesWithBids": 7,
-    "agencies": 10,
+    "agencies": 11,
     "pageKeys": [
       "nevada",
       "nevada/churchill",
@@ -3822,6 +3844,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "nevada/lyon/commercial-general-contracting",
       "nevada/lyon/sitework-heavy-civil",
       "nevada/painting",
+      "nevada/plumbing-hvac",
       "nevada/roofing",
       "nevada/sitework-heavy-civil",
       "nevada/storey",
@@ -3833,9 +3856,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "new-york": {
-    "openBids": 551,
-    "countiesWithBids": 23,
-    "agencies": 35,
+    "openBids": 576,
+    "countiesWithBids": 21,
+    "agencies": 33,
     "pageKeys": [
       "new-york",
       "new-york/albany",
@@ -3843,11 +3866,8 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "new-york/albany/sitework-heavy-civil",
       "new-york/chautauqua",
       "new-york/chautauqua/commercial-general-contracting",
-      "new-york/chautauqua/electrical",
-      "new-york/chautauqua/plumbing-hvac",
       "new-york/chautauqua/sitework-heavy-civil",
       "new-york/chemung",
-      "new-york/chemung/commercial-general-contracting",
       "new-york/chemung/sitework-heavy-civil",
       "new-york/columbia",
       "new-york/columbia/commercial-general-contracting",
@@ -3857,7 +3877,6 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "new-york/cortland/sitework-heavy-civil",
       "new-york/dutchess",
       "new-york/dutchess/plumbing-hvac",
-      "new-york/dutchess/sitework-heavy-civil",
       "new-york/electrical",
       "new-york/erie",
       "new-york/erie/commercial-general-contracting",
@@ -3883,23 +3902,21 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "new-york/new-york/fire-life-safety",
       "new-york/new-york/sitework-heavy-civil",
       "new-york/onondaga",
+      "new-york/onondaga/painting",
       "new-york/onondaga/roofing",
       "new-york/ontario",
       "new-york/ontario/electrical",
       "new-york/ontario/plumbing-hvac",
       "new-york/ontario/sitework-heavy-civil",
-      "new-york/orange",
-      "new-york/orange/commercial-general-contracting",
       "new-york/painting",
       "new-york/plumbing-hvac",
       "new-york/rensselaer",
+      "new-york/rensselaer/landscaping",
       "new-york/rensselaer/sitework-heavy-civil",
       "new-york/roofing",
       "new-york/seneca",
       "new-york/seneca/commercial-general-contracting",
       "new-york/sitework-heavy-civil",
-      "new-york/steuben",
-      "new-york/steuben/sitework-heavy-civil",
       "new-york/suffolk",
       "new-york/suffolk/commercial-general-contracting",
       "new-york/suffolk/electrical",
@@ -3919,9 +3936,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "ohio": {
-    "openBids": 92,
-    "countiesWithBids": 26,
-    "agencies": 35,
+    "openBids": 102,
+    "countiesWithBids": 27,
+    "agencies": 36,
     "pageKeys": [
       "ohio",
       "ohio/athens",
@@ -3967,6 +3984,8 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "ohio/lorain/commercial-general-contracting",
       "ohio/lorain/landscaping",
       "ohio/lorain/sitework-heavy-civil",
+      "ohio/lucas",
+      "ohio/lucas/sitework-heavy-civil",
       "ohio/mahoning",
       "ohio/mahoning/sitework-heavy-civil",
       "ohio/medina",
@@ -3986,7 +4005,6 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "ohio/shelby/commercial-general-contracting",
       "ohio/sitework-heavy-civil",
       "ohio/stark",
-      "ohio/stark/landscaping",
       "ohio/stark/sitework-heavy-civil",
       "ohio/summit",
       "ohio/summit/sitework-heavy-civil",
@@ -4001,9 +4019,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "oregon": {
-    "openBids": 70,
+    "openBids": 79,
     "countiesWithBids": 10,
-    "agencies": 16,
+    "agencies": 18,
     "pageKeys": [
       "oregon",
       "oregon/clackamas",
@@ -4027,6 +4045,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "oregon/lane/sitework-heavy-civil",
       "oregon/lincoln",
       "oregon/lincoln/sitework-heavy-civil",
+      "oregon/painting",
       "oregon/plumbing-hvac",
       "oregon/roofing",
       "oregon/sitework-heavy-civil",
@@ -4042,9 +4061,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "pennsylvania": {
-    "openBids": 184,
-    "countiesWithBids": 10,
-    "agencies": 11,
+    "openBids": 202,
+    "countiesWithBids": 11,
+    "agencies": 13,
     "pageKeys": [
       "pennsylvania",
       "pennsylvania/allegheny",
@@ -4079,6 +4098,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "pennsylvania/luzerne",
       "pennsylvania/luzerne/commercial-general-contracting",
       "pennsylvania/painting",
+      "pennsylvania/philadelphia",
+      "pennsylvania/philadelphia/roofing",
+      "pennsylvania/philadelphia/sitework-heavy-civil",
       "pennsylvania/plumbing-hvac",
       "pennsylvania/roofing",
       "pennsylvania/sitework-heavy-civil",
@@ -4089,9 +4111,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "rhode-island": {
-    "openBids": 17,
+    "openBids": 14,
     "countiesWithBids": 5,
-    "agencies": 11,
+    "agencies": 9,
     "pageKeys": [
       "rhode-island",
       "rhode-island/bristol",
@@ -4107,10 +4129,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "rhode-island/newport/landscaping",
       "rhode-island/plumbing-hvac",
       "rhode-island/providence",
-      "rhode-island/providence/commercial-general-contracting",
       "rhode-island/providence/electrical",
-      "rhode-island/providence/landscaping",
-      "rhode-island/providence/sitework-heavy-civil",
       "rhode-island/roofing",
       "rhode-island/sitework-heavy-civil",
       "rhode-island/washington",
@@ -4120,7 +4139,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "south-dakota": {
-    "openBids": 21,
+    "openBids": 22,
     "countiesWithBids": 3,
     "agencies": 5,
     "pageKeys": [
@@ -4143,19 +4162,21 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "texas": {
-    "openBids": 393,
-    "countiesWithBids": 30,
-    "agencies": 58,
+    "openBids": 453,
+    "countiesWithBids": 35,
+    "agencies": 72,
     "pageKeys": [
       "texas",
       "texas/aransas",
       "texas/aransas/sitework-heavy-civil",
       "texas/atascosa",
       "texas/atascosa/sitework-heavy-civil",
-      "texas/austin",
-      "texas/austin/commercial-general-contracting",
+      "texas/bell",
+      "texas/bell/sitework-heavy-civil",
       "texas/cameron",
+      "texas/cameron/landscaping",
       "texas/cameron/plumbing-hvac",
+      "texas/cameron/sitework-heavy-civil",
       "texas/collin",
       "texas/collin/commercial-general-contracting",
       "texas/collin/landscaping",
@@ -4167,17 +4188,23 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "texas/dallas/commercial-general-contracting",
       "texas/dallas/electrical",
       "texas/dallas/landscaping",
+      "texas/dallas/painting",
       "texas/dallas/sitework-heavy-civil",
       "texas/denton",
       "texas/denton/commercial-general-contracting",
       "texas/denton/sitework-heavy-civil",
+      "texas/ector",
+      "texas/ector/sitework-heavy-civil",
       "texas/el-paso",
       "texas/el-paso/commercial-general-contracting",
       "texas/el-paso/landscaping",
       "texas/el-paso/sitework-heavy-civil",
       "texas/electrical",
+      "texas/ellis",
+      "texas/ellis/sitework-heavy-civil",
       "texas/fire-life-safety",
       "texas/fort-bend",
+      "texas/fort-bend/commercial-general-contracting",
       "texas/fort-bend/sitework-heavy-civil",
       "texas/galveston",
       "texas/galveston/commercial-general-contracting",
@@ -4190,18 +4217,28 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "texas/guadalupe/sitework-heavy-civil",
       "texas/harris",
       "texas/harris/commercial-general-contracting",
+      "texas/harris/electrical",
       "texas/harris/landscaping",
       "texas/harris/roofing",
       "texas/harris/sitework-heavy-civil",
       "texas/hays",
+      "texas/hays/commercial-general-contracting",
+      "texas/hays/roofing",
       "texas/hays/sitework-heavy-civil",
+      "texas/hood",
+      "texas/hood/sitework-heavy-civil",
       "texas/jefferson",
       "texas/jefferson/commercial-general-contracting",
+      "texas/jefferson/sitework-heavy-civil",
       "texas/johnson",
       "texas/johnson/sitework-heavy-civil",
       "texas/kerr",
       "texas/kerr/sitework-heavy-civil",
       "texas/landscaping",
+      "texas/lubbock",
+      "texas/lubbock/landscaping",
+      "texas/lubbock/roofing",
+      "texas/lubbock/sitework-heavy-civil",
       "texas/mclennan",
       "texas/mclennan/commercial-general-contracting",
       "texas/mclennan/electrical",
@@ -4218,26 +4255,32 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "texas/plumbing-hvac",
       "texas/potter",
       "texas/potter/commercial-general-contracting",
+      "texas/potter/landscaping",
       "texas/potter/sitework-heavy-civil",
       "texas/roofing",
       "texas/scurry",
       "texas/scurry/sitework-heavy-civil",
       "texas/sitework-heavy-civil",
       "texas/tarrant",
-      "texas/tarrant/fire-life-safety",
       "texas/tarrant/landscaping",
       "texas/tarrant/roofing",
       "texas/tarrant/sitework-heavy-civil",
       "texas/taylor",
       "texas/taylor/commercial-general-contracting",
+      "texas/taylor/landscaping",
       "texas/taylor/sitework-heavy-civil",
       "texas/travis",
+      "texas/travis/commercial-general-contracting",
       "texas/travis/landscaping",
       "texas/travis/sitework-heavy-civil",
+      "texas/val-verde",
+      "texas/val-verde/commercial-general-contracting",
+      "texas/val-verde/landscaping",
       "texas/walker",
       "texas/walker/commercial-general-contracting",
       "texas/walker/sitework-heavy-civil",
       "texas/webb",
+      "texas/webb/electrical",
       "texas/webb/sitework-heavy-civil",
       "texas/williamson",
       "texas/williamson/commercial-general-contracting",
@@ -4246,11 +4289,13 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "utah": {
-    "openBids": 69,
-    "countiesWithBids": 4,
-    "agencies": 6,
+    "openBids": 68,
+    "countiesWithBids": 5,
+    "agencies": 7,
     "pageKeys": [
       "utah",
+      "utah/beaver",
+      "utah/beaver/electrical",
       "utah/commercial-general-contracting",
       "utah/duchesne",
       "utah/duchesne/sitework-heavy-civil",
@@ -4261,7 +4306,6 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "utah/salt-lake/sitework-heavy-civil",
       "utah/sitework-heavy-civil",
       "utah/uintah",
-      "utah/uintah/commercial-general-contracting",
       "utah/uintah/sitework-heavy-civil",
       "utah/weber",
       "utah/weber/sitework-heavy-civil"
@@ -4288,14 +4332,15 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "washington": {
-    "openBids": 54,
-    "countiesWithBids": 15,
-    "agencies": 18,
+    "openBids": 75,
+    "countiesWithBids": 16,
+    "agencies": 20,
     "pageKeys": [
       "washington",
       "washington/asotin",
       "washington/asotin/sitework-heavy-civil",
       "washington/benton",
+      "washington/benton/commercial-general-contracting",
       "washington/benton/electrical",
       "washington/clallam",
       "washington/clallam/landscaping",
@@ -4307,6 +4352,8 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "washington/douglas",
       "washington/douglas/sitework-heavy-civil",
       "washington/electrical",
+      "washington/ferry",
+      "washington/ferry/electrical",
       "washington/fire-life-safety",
       "washington/franklin",
       "washington/franklin/sitework-heavy-civil",
@@ -4321,6 +4368,8 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "washington/kitsap",
       "washington/kitsap/electrical",
       "washington/landscaping",
+      "washington/lewis",
+      "washington/lewis/sitework-heavy-civil",
       "washington/okanogan",
       "washington/okanogan/sitework-heavy-civil",
       "washington/pierce",
@@ -4328,15 +4377,13 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "washington/roofing",
       "washington/sitework-heavy-civil",
       "washington/snohomish",
-      "washington/snohomish/sitework-heavy-civil",
-      "washington/spokane",
-      "washington/spokane/landscaping"
+      "washington/snohomish/sitework-heavy-civil"
     ]
   },
   "wisconsin": {
-    "openBids": 90,
-    "countiesWithBids": 17,
-    "agencies": 23,
+    "openBids": 101,
+    "countiesWithBids": 18,
+    "agencies": 25,
     "pageKeys": [
       "wisconsin",
       "wisconsin/brown",
@@ -4372,6 +4419,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "wisconsin/marinette",
       "wisconsin/marinette/sitework-heavy-civil",
       "wisconsin/milwaukee",
+      "wisconsin/milwaukee/electrical",
       "wisconsin/milwaukee/landscaping",
       "wisconsin/milwaukee/sitework-heavy-civil",
       "wisconsin/oconto",
@@ -4388,13 +4436,15 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "wisconsin/waukesha",
       "wisconsin/waukesha/landscaping",
       "wisconsin/waupaca",
-      "wisconsin/waupaca/sitework-heavy-civil"
+      "wisconsin/waupaca/sitework-heavy-civil",
+      "wisconsin/winnebago",
+      "wisconsin/winnebago/landscaping"
     ]
   },
   "wyoming": {
-    "openBids": 24,
+    "openBids": 37,
     "countiesWithBids": 7,
-    "agencies": 9,
+    "agencies": 13,
     "pageKeys": [
       "wyoming",
       "wyoming/carbon",
@@ -4405,6 +4455,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "wyoming/fire-life-safety",
       "wyoming/fremont",
       "wyoming/fremont/sitework-heavy-civil",
+      "wyoming/landscaping",
       "wyoming/laramie",
       "wyoming/laramie/electrical",
       "wyoming/natrona",
@@ -4417,6 +4468,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "wyoming/sublette",
       "wyoming/sublette/commercial-general-contracting",
       "wyoming/teton",
+      "wyoming/teton/commercial-general-contracting",
       "wyoming/teton/sitework-heavy-civil"
     ]
   }
