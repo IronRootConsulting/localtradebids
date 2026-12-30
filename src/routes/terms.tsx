@@ -2,12 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import { LegalDoc } from "@/components/site/ui";
 
-// More's terms text, verbatim: rev3.8.1 weekly-only (staged Dec 8, 2026; source /workspace/ltb-legal/weekly-only-20261208/terms-proposed.md). Previous: rev3.8.
-// The source's leading HTML comment is not included. Effective date stays November 17, 2026.
+// Andrew approved Dec 29, 2026: publish Terms and Refund Policy exactly as FINAL-terms-pricing-PR15-v3.md.
+// Effective date stays November 17, 2026. Change TERMS_LAST_UPDATED if launch slips.
 
-/** Terms "Last updated" date, used in both Last updated lines. Fill with the real deploy date
- *  (ET, e.g. "November 24, 2026") before shipping; the test "Terms rev3.8 deploy date filled" fails until then. */
-export const TERMS_LAST_UPDATED = "December 8, 2026";
+/** Publish date used everywhere the v3 file says "[publish date]". */
+export const TERMS_LAST_UPDATED = "December 29, 2026";
 
 export const TERMS_HTML = [
   "<h1>LocalTradeBids \u2014 Terms of Service</h1>\n",
@@ -20,7 +19,7 @@ export const TERMS_HTML = [
   "<h2>1. Who can use LocalTradeBids</h2>\n",
   "<p>1.1 <strong>Businesses only.</strong> The Service is for businesses, such as trade contractors, subcontractors, suppliers and their staff, looking for public government bid opportunities. It's not for personal, family or household use.\n",
   "1.2 <strong>Authority and age.</strong> You must be at least 18 and have authority to accept these Terms for the business you name at sign-up. \"You\" means both you and that business.\n",
-  "1.3 <strong>Location.</strong> The Service is offered <strong>only to businesses in the United States</strong>. Bid coverage at launch is Florida. We list bids only from public sources we've cleared, so we don't promise listings for every county, agency or trade at any given time.</p>\n",
+  "1.3 <strong>Location.</strong> The Service is offered <strong>only to businesses in the United States</strong>. We cover bids in 50 states. We list bids only from public sources we've cleared, so we don't promise listings for every county, agency or trade at any given time.</p>\n",
   "<h2>2. What the Service is, and what it isn't</h2>\n",
   "<p>2.1 <strong>What we send.</strong> We monitor public government bid notices and email paid subscribers a digest <strong>once a week, every Monday at around 7:30 AM Eastern Time, or Tuesday when Monday is a federal holiday, even when there are no new bids.</strong> Weekly emails list the new bids we first found since your previous weekly email, newest first.</p>\n",
   "<p>Your digests list opportunities that match your trades and coverage area. <strong>Your first digest</strong> lists the open matching bids we first found in the 7 days before it's sent, or tells you if we didn't find any. <strong>After that, each digest lists only bids we've first found since your previous digest</strong>, marked <strong>\"New\"</strong>. A bid appears once, in the first digest after we find it. We don't repeat bids that are still open, so keep the listings you want to pursue. A bid counts as open until its due date. If the agency lists no due date, it counts as open for 30 days after we first find it. Weekly digests always go out, with a <strong>\"No new bids this week\"</strong> note when there are none. We cover eight trades: Roofing, Electrical, Plumbing &amp; HVAC, Sitework &amp; Heavy Civil, Commercial General Contracting, Landscaping, Painting and Fire &amp; Life Safety. Sources include state, county, city, school-district and special-district postings and federal postings on SAM.gov, only from sources we've cleared. Each listing gives basic facts, such as the title, agency, county and due date (when the agency lists one), and a link to the agency's own public posting.</p>\n",
@@ -45,42 +44,39 @@ export const TERMS_HTML = [
   "</thead>\n",
   "<tbody>\n",
   "<tr>\n",
-  "<td>County</td>\n",
-  "<td><strong>$39 per month</strong></td>\n",
-  "<td>One Florida county</td>\n",
+  "<td>Local Area</td>\n",
+  "<td><strong>$29 per month</strong></td>\n",
+  "<td>Your home county plus the counties that border it, in any of the 50 states</td>\n",
   "</tr>\n",
   "<tr>\n",
-  "<td>Region</td>\n",
-  "<td><strong>$89 per month</strong></td>\n",
-  "<td>One Florida region, from the list below</td>\n",
+  "<td>Multi-County</td>\n",
+  "<td><strong>$49 per month</strong></td>\n",
+  "<td>Up to 5 counties you pick, in one state</td>\n",
   "</tr>\n",
   "<tr>\n",
   "<td>Statewide</td>\n",
-  "<td><strong>$139 per month</strong></td>\n",
-  "<td>All of Florida</td>\n",
+  "<td><strong>$69 per month</strong></td>\n",
+  "<td>All counties in one state</td>\n",
+  "</tr>\n",
+  "<tr>\n",
+  "<td>Multi-State</td>\n",
+  "<td><strong>$89 per month</strong></td>\n",
+  "<td>Up to 3 neighboring states</td>\n",
   "</tr>\n",
   "</tbody>\n",
   "</table>\n",
-  "<p><strong>Regions.</strong> A Region plan covers one of these Florida regions and the counties listed for it:</p>\n",
-  "<ul>\n",
-  "<li><strong>Apalachee Regional Planning Council:</strong> Calhoun, Franklin, Gadsden, Gulf, Jackson, Jefferson, Leon, Liberty, Wakulla</li>\n",
-  "<li><strong>Central Florida Regional Planning Council:</strong> DeSoto, Hardee, Highlands, Okeechobee, Polk</li>\n",
-  "<li><strong>East Central Florida Regional Planning Council:</strong> Brevard, Lake, Marion, Orange, Osceola, Seminole, Sumter, Volusia</li>\n",
-  "<li><strong>Emerald Coast Regional Council:</strong> Bay, Escambia, Holmes, Okaloosa, Santa Rosa, Walton, Washington</li>\n",
-  "<li><strong>North Central Florida Regional Planning Council:</strong> Alachua, Bradford, Columbia, Dixie, Gilchrist, Hamilton, Lafayette, Levy, Madison, Suwannee, Taylor, Union</li>\n",
-  "<li><strong>Northeast Florida Regional Council:</strong> Baker, Clay, Duval, Flagler, Nassau, Putnam, St. Johns</li>\n",
-  "<li><strong>South Florida Regional Planning Council:</strong> Broward, Miami-Dade, Monroe</li>\n",
-  "<li><strong>Southwest Florida Regional Planning Council:</strong> Charlotte, Collier, Glades, Hendry, Lee, Sarasota</li>\n",
-  "<li><strong>Tampa Bay Regional Planning Council:</strong> Citrus, Hernando, Hillsborough, Manatee, Pasco, Pinellas</li>\n",
-  "<li><strong>Treasure Coast Regional Planning Council:</strong> Indian River, Martin, Palm Beach, St. Lucie</li>\n",
-  "</ul>\n",
-  "<p>The price, plan and billing details shown at checkout control if they differ from this table.\n",
-  "4.2 <strong>No introductory offers.</strong> We don't offer founders' or other introductory discounts.\n",
+  "<p>All eight trades are included in every plan.</p>\n",
+  "<p>The price, plan and billing details shown at checkout control if they differ from this table.</p>\n",
+  "<p><strong>Existing subscribers.</strong> If you subscribed before " + TERMS_LAST_UPDATED + ", we'll move you to the new plan that matches your coverage. We'll email you at least 30 days before the move, with your new plan, price and coverage, and a link to cancel or choose another plan.</p>\n",
+  "<p>4.2 <strong>No introductory offers.</strong> We don't offer founders' or other introductory discounts.\n",
   "4.3 <strong>Billing.</strong> You subscribe on a Stripe checkout page opened after our sign-up step. Your first charge is made when you subscribe. At checkout you can pay by card or by U.S. bank account (ACH debit) through Stripe. Your first billing month starts when you check out, even if a bank payment takes a few business days to clear. If you pay by bank, we start your confirmation email and digests once your payment clears. After that, we charge the payment method on file on the same day each month (your \"renewal date\") through Stripe. Prices are in U.S. dollars, and subscriptions are available only to U.S. businesses (section 1.3).\n",
   "4.4 <strong>Failed payments.</strong> If a payment fails, we or Stripe will email you and retry. If it still fails after 14 days, we may pause or end your subscription. Bank payments can take a few business days to clear. A failed or returned bank payment is handled like a failed card payment: we or Stripe will email you and retry, and we may pause the Service. If your first bank payment fails or is returned, we won't send your bid emails and we'll cancel your subscription. You're welcome to sign up again with another payment method.\n",
-  "4.5 <strong>Price changes.</strong> We may change prices for future billing periods. We'll email you at least 30 days before a price increase takes effect on your subscription, with a link to cancel. The new price applies only from your first renewal after that date.\n",
+  "4.5 <strong>Price changes.</strong> We may change prices for future billing periods. We'll email you at least 30 days before a price increase takes effect on your subscription, with a link to cancel. The new price applies only from your first renewal after that date. If we move your subscription to a different plan, we'll email you at least 30 days before, with a link to cancel or choose another plan.\n",
   "4.6 <strong>Plan changes.</strong> You can switch plans anytime in <strong>Manage billing</strong>. Upgrades take effect right away, and Stripe charges the prorated difference for the rest of the current month. Downgrades take effect on your next billing date. You keep your current plan until then, and no credit or refund is given for the change. You can change your area or trades within your plan anytime by replying to any digest email or writing to support@localtradebids.com.\n",
   "4.7 <strong>No free trial of the paid digest.</strong> The free weekly sample digest is separate (section 6).</p>\n",
+  "<h3 id=\"quiet-area-offer\">4.8 Quiet-area offer</h3>\n",
+  "<p>If your paid area has no new bids matching your trades for 4 Mondays in a row, we'll email you an offer. Nothing changes unless you accept. This offer isn't a promise that any bids will be posted, and it doesn't change our Refund Policy.</p>\n",
+  "<p><strong>Monthly plans.</strong> We'll offer a pause first. If you'd rather not pause, you can ask for one free month instead. You can get one free month per subscriber in any 12 months. A pause means we stop charging you and stop sending your digests. It starts on your next billing date and lasts up to 3 months. We'll email you a reminder 7 days before it ends. Your subscription then restarts on its own at your current price, unless you cancel first. You can restart early or cancel anytime in Manage billing. A free month means your next monthly renewal is $0.</p>\n",
   "<h2>5. Automatic renewal and cancellation</h2>\n",
   "<p>5.1 <strong>Automatic renewal.</strong> <strong>Your subscription renews automatically every month, and we'll charge your payment method the then-current price for your plan on each renewal date, until you cancel.</strong>\n",
   "5.2 <strong>Your consent.</strong> At checkout you'll see the price, billing frequency, that the subscription renews automatically, and how to cancel, next to the pay button. By checking the box and completing checkout, you agree to these recurring charges.\n",
@@ -89,18 +85,20 @@ export const TERMS_HTML = [
   "5.5 <strong>Refunds</strong> are covered by our Refund Policy, which is part of these Terms.</p>\n",
   "<h2>6. Free weekly sample digest</h2>\n",
   "<p>6.1 The free weekly sample digest is a no-cost email showing a sample of the kind of listings our paid digest includes. It's free: <strong>no card is needed, it never turns into a paid subscription, and you'll never be charged for it.</strong>\n",
-  "6.2 It's a small sample, not matched to your trades or area. It is sent every Monday, around 7:30 AM Eastern Time, with up to 10 of the newest open bids statewide across all eight trades, only from sources we've cleared and never past due. It may also include information about our paid plans.\n",
+  "6.2 It's a small sample from the state you choose when you sign up, or from Washington, DC. It isn't matched to your trades or to any smaller area. It is sent every Monday, around 7:30 AM Eastern Time, with up to 10 of the newest open bids from the place you chose across all eight trades, only from sources we've cleared and never past due. If there are no open bids there that week, we skip that week's sample. It may also include information about our paid plans.\n",
   "6.3 You can unsubscribe from it at any time with the link in each email. Sections 2, 7, 8, 10\u201312 and 14 of these Terms apply to the sample digest too.</p>\n",
   "<h2>7. How you may use the digest</h2>\n",
   "<p>7.1 <strong>Allowed.</strong> You may use the digests and the site for your own business's internal purposes: finding, tracking and pursuing bids. You may share an individual listing with your employees, or with a subcontractor or supplier you're working with on that bid.\n",
-  "7.2 <strong>Not allowed.</strong> You may not:\n",
-  "- (a) resell, sublicense, republish, or redistribute the digests or any substantial part of them, including by forwarding whole digests to people outside your business or by posting them publicly;\n",
-  "- (b) use the digests or the site to build or feed a competing bid-alert, lead or data product;\n",
-  "- (c) scrape, crawl, harvest or bulk-download the site or account area, or use bots or automated tools on it, other than ordinary email and browser use;\n",
-  "- (d) share your login, or let more people use one subscription than your plan allows;\n",
-  "- (e) probe, disrupt or bypass the security of the Service, or upload malware;\n",
-  "- (f) use the Service to break any law, or any agency's or platform's terms.\n",
-  "7.3 Underlying public records are not ours, and nothing here limits your right to get public records directly from an agency. These limits apply to our digests, our compilation and our site.</p>\n",
+  "7.2 <strong>Not allowed.</strong> You may not:</p>\n",
+  "<ul>\n",
+  "<li>(a) resell, sublicense, republish, or redistribute the digests or any substantial part of them, including by forwarding whole digests to people outside your business or by posting them publicly;</li>\n",
+  "<li>(b) use the digests or the site to build or feed a competing bid-alert, lead or data product;</li>\n",
+  "<li>(c) scrape, crawl, harvest or bulk-download the site or account area, or use bots or automated tools on it, other than ordinary email and browser use;</li>\n",
+  "<li>(d) share your login, or let more people use one subscription than your plan allows;</li>\n",
+  "<li>(e) probe, disrupt or bypass the security of the Service, or upload malware;</li>\n",
+  "<li>(f) use the Service to break any law, or any agency's or platform's terms.</li>\n",
+  "</ul>\n",
+  "<p>7.3 Underlying public records are not ours, and nothing here limits your right to get public records directly from an agency. These limits apply to our digests, our compilation and our site.</p>\n",
   "<h2>8. Ownership</h2>\n",
   "<p>We own the Service, the site, the LocalTradeBids name and logo, our software, and the way we select, organize and present listings. Public notices and documents belong to the agencies that publish them and remain subject to their terms. If you send us feedback, we can use it without owing you anything.</p>\n",
   "<h2>9. Changes to the Service or these Terms</h2>\n",
@@ -126,19 +124,21 @@ export const TERMS_HTML = [
   "with a copy by email to support@localtradebids.com.</p>"
 ].join("");
 
-// More's public refund text, verbatim: rev3.7.6 weekly-only (staged Dec 8, 2026; source /workspace/ltb-legal/weekly-only-20261208/refund-proposed.md). Previous: rev3.7.5 text. Headings demoted one level so /terms keeps one H1.
+// Refund headings demoted one level so /terms keeps one H1.
 export const REFUND_HTML = [
-  "<h2>LocalTradeBids \u2014 Refund Policy</h2>\n",
-  "<p>Last updated: December 8, 2026</p>\n",
+  "<h2 id=\"refund-policy\">LocalTradeBids \u2014 Refund Policy</h2>\n",
+  "<p>Last updated: " + TERMS_LAST_UPDATED + "</p>\n",
   "<p><strong>Effective date:</strong> November 17, 2026</p>\n",
   "<p>This Refund Policy is part of the LocalTradeBids Terms of Service. LocalTradeBids is a service of IronRoot Consulting LLC, a Florida limited liability company, which operates it.</p>\n",
   "<h3>1. Cancel any time, no future charges</h3>\n",
   "<p>You can cancel your monthly subscription online at any time. To cancel: 1) Click <strong>Manage billing</strong> at the bottom of any page. 2) Enter the email you subscribed with, and Stripe will email you a sign-in link. 3) Open the link and click <strong>Cancel subscription</strong>. Your cancellation takes effect at the end of the month you've paid for, and you won't be charged again. We'll email you a confirmation. Your access continues until the end of your current billing cycle, which ends on your subscription's monthly billing date (the same day of the month you first subscribed). Example: if you subscribed on the 21st of a month and cancel on the 25th, your access runs until the next 21st (your next billing date), and you won't be charged again. There's no refund for the remaining days.</p>\n",
   "<h3>2. Refunds</h3>\n",
-  "<p>Monthly payments are <strong>non-refundable</strong>. We don't give full, partial or prorated refunds, including for days left in a billing cycle after you cancel. There are only two exceptions:\n",
-  "- <strong>Billing errors.</strong> We'll refund a charge made in error, such as a duplicate charge, a charge after you cancelled (including a renewal that goes through after we receive your emailed cancellation; see Terms \u00a75.3), or a charge at the wrong price.\n",
-  "- <strong>A disputed renewal.</strong> If you dispute a monthly renewal charge by emailing us <strong>within 7 days of that charge</strong>, we'll refund that renewal and cancel your subscription.</p>\n",
-  "<p>We <strong>don't</strong> give refunds or credits because a digest had few or no new bids. Agencies decide when to post. The weekly digest still comes, even when there are no new matching bids.</p>\n",
+  "<p>Monthly payments are <strong>non-refundable</strong>. We don't give full, partial or prorated refunds, including for days left in a billing cycle after you cancel. There are only two exceptions:</p>\n",
+  "<ul>\n",
+  "<li><strong>Billing errors.</strong> We'll refund a charge made in error, such as a duplicate charge, a charge after you cancelled (including a renewal that goes through after we receive your emailed cancellation; see Terms \u00a75.3), or a charge at the wrong price.</li>\n",
+  "<li><strong>A disputed renewal.</strong> If you dispute a monthly renewal charge by emailing us <strong>within 7 days of that charge</strong>, we'll refund that renewal and cancel your subscription.</li>\n",
+  "</ul>\n",
+  "<p>We <strong>don't</strong> give refunds or credits because a digest had few or no new bids. Agencies decide when to post. The weekly digest still comes, even when there are no new matching bids. If your area has no new matching bids for 4 Mondays in a row, we may offer you a pause or a free month (Terms \u00a74.8). That offer isn't a refund.</p>\n",
   "<p>These are the only refunds we give, except where the law requires otherwise.</p>\n",
   "<h3>3. Free weekly sample digest</h3>\n",
   "<p>The sample digest is free and is never billed, so there's nothing to refund.</p>\n",
@@ -162,7 +162,7 @@ export const Route = createFileRoute("/terms")({
     <>
       <LegalDoc html={TERMS_HTML} />
       <hr className="my-12 border-border" />
-      <LegalDoc id="refund-policy" html={REFUND_HTML} />
+      <LegalDoc html={REFUND_HTML} />
     </>
   ),
 });

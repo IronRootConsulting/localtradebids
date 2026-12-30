@@ -1,8 +1,10 @@
 /** @vitest-environment jsdom */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { readFileSync } from "node:fs";
 import { SIGNUP_COPY } from "@/data/signupCopy";
 import type { Picks } from "@/lib/submitPicks";
+import { clearCountyAdjacencyCache } from "@/lib/adjacency";
 
 vi.mock("@tanstack/react-router", () => ({
   Link: ({
@@ -22,7 +24,11 @@ vi.mock("@tanstack/react-router", () => ({
 
 import { PreferencesForm } from "@/components/site/PreferencesForm";
 
-afterEach(() => cleanup());
+afterEach(() => {
+  cleanup();
+  clearCountyAdjacencyCache();
+  vi.unstubAllGlobals();
+});
 
 function inputValue(label: string | RegExp) {
   return (screen.getByLabelText(label) as HTMLInputElement).value;
@@ -66,17 +72,17 @@ describe("PR-01 Select all eight trades (Ignatius v2.1, Andrew 8:09 AM ET Nov 18
 describe("PreferencesForm resume prefill", () => {
   it("preselects Statewide when the URL has no plan or an invalid plan", () => {
     const { unmount } = render(<PreferencesForm />);
-    expect(isChecked(screen.getByRole("radio", { name: "Statewide, all of your state, $139/mo" }))).toBe(true);
+    expect(isChecked(screen.getByRole("radio", { name: "Statewide, all counties in one state, $69/mo" }))).toBe(true);
     expect((screen.getByLabelText("State") as HTMLSelectElement).value).toBe("");
-    expect(screen.queryByLabelText("County")).toBeNull();
-    expect(screen.queryByLabelText("Region")).toBeNull();
+    expect(screen.queryByLabelText("Home county")).toBeNull();
+    expect(screen.queryByText("Counties")).toBeNull();
     unmount();
 
     render(<PreferencesForm initialSearch={{ plan: "national", trades: "roofing" }} />);
-    expect(isChecked(screen.getByRole("radio", { name: "Statewide, all of your state, $139/mo" }))).toBe(true);
+    expect(isChecked(screen.getByRole("radio", { name: "Statewide, all counties in one state, $69/mo" }))).toBe(true);
     expect((screen.getByLabelText("State") as HTMLSelectElement).value).toBe("");
     expect(isChecked(screen.getByRole("checkbox", { name: "Roofing" }))).toBe(true);
-    expect(isChecked(screen.getByRole("radio", { name: "County, one county, $39/mo" }))).toBe(false);
+    expect(isChecked(screen.getByRole("radio", { name: "Local Area, home county plus bordering counties, $29/mo" }))).toBe(false);
   });
 
   it("starts with no state selected on a direct signup visit", () => {
@@ -88,7 +94,7 @@ describe("PreferencesForm resume prefill", () => {
   it("fills the state from a listing-page signup link", () => {
     render(<PreferencesForm initialSearch={{ state: "georgia" }} />);
     expect((screen.getByLabelText("State") as HTMLSelectElement).value).toBe("GA");
-    expect(isChecked(screen.getByRole("radio", { name: "Statewide, all of Georgia, $139/mo" }))).toBe(true);
+    expect(isChecked(screen.getByRole("radio", { name: "Statewide, all counties in one state, $69/mo" }))).toBe(true);
   });
 
   it("preselects a full set of plan, area, and trades after hydration and ignores ?delivery=", () => {
@@ -103,8 +109,8 @@ describe("PreferencesForm resume prefill", () => {
         }}
       />,
     );
-    expect(isChecked(screen.getByRole("radio", { name: "County, one county, $39/mo" }))).toBe(true);
-    expect((screen.getByLabelText("County") as HTMLSelectElement).value).toBe("collier");
+    expect(isChecked(screen.getByRole("radio", { name: "Local Area, home county plus bordering counties, $29/mo" }))).toBe(true);
+    expect((screen.getByLabelText("Home county") as HTMLSelectElement).value).toBe("collier");
     expect((screen.getByLabelText("State") as HTMLSelectElement).value).toBe("FL");
     expect(isChecked(screen.getByRole("checkbox", { name: "Roofing" }))).toBe(true);
     expect(isChecked(screen.getByRole("checkbox", { name: "Electrical" }))).toBe(true);
@@ -119,9 +125,9 @@ describe("PreferencesForm resume prefill", () => {
       <PreferencesForm initialSearch={{ plan: "region", delivery: "weekly" }} />,
     );
     expect(
-      isChecked(screen.getByRole("radio", { name: "Region, a group of neighboring counties, $89/mo" })),
+      isChecked(screen.getByRole("radio", { name: "Multi-County, up to 5 counties in one state, $49/mo" })),
     ).toBe(true);
-    expect((screen.getByLabelText("Region") as HTMLSelectElement).value).toBe("");
+    expect(screen.getByText("Counties")).toBeTruthy();
     expect(isChecked(screen.getByRole("checkbox", { name: "Roofing" }))).toBe(false);
     // Weekly-only (Andrew, Dec 8, 2026): the Email delivery field is gone.
     expect(screen.queryByText("Email delivery")).toBeNull();
@@ -142,8 +148,8 @@ describe("PreferencesForm resume prefill", () => {
         }}
       />,
     );
-    expect(isChecked(screen.getByRole("radio", { name: "County, one county, $39/mo" }))).toBe(true);
-    expect((screen.getByLabelText("County") as HTMLSelectElement).value).toBe("");
+    expect(isChecked(screen.getByRole("radio", { name: "Local Area, home county plus bordering counties, $29/mo" }))).toBe(true);
+    expect((screen.getByLabelText("Home county") as HTMLSelectElement).value).toBe("");
     expect(isChecked(screen.getByRole("checkbox", { name: "Roofing" }))).toBe(true);
     expect(isChecked(screen.getByRole("checkbox", { name: "Electrical" }))).toBe(true);
     // Weekly-only (Andrew, Dec 8, 2026): the Email delivery field is gone.
@@ -162,8 +168,8 @@ describe("PreferencesForm resume prefill", () => {
       />,
     );
     expect((screen.getByLabelText("State") as HTMLSelectElement).value).toBe("GA");
-    expect(isChecked(screen.getByRole("radio", { name: "County, one county, $39/mo" }))).toBe(true);
-    expect((screen.getByLabelText("County") as HTMLSelectElement).value).toBe("fulton");
+    expect(isChecked(screen.getByRole("radio", { name: "Local Area, home county plus bordering counties, $29/mo" }))).toBe(true);
+    expect((screen.getByLabelText("Home county") as HTMLSelectElement).value).toBe("fulton");
     expect(isChecked(screen.getByRole("checkbox", { name: "Roofing" }))).toBe(true);
     expect(isChecked(screen.getByRole("checkbox", { name: "Electrical" }))).toBe(false);
   });
@@ -218,9 +224,10 @@ describe("PreferencesForm resume prefill", () => {
     expect(redirectTo).not.toHaveBeenCalled();
   });
 
-  it("submits v2 picks, generates a new ref, and adds prefilled_email to the LIVE checkout URL", async () => {
+  it("submits v2 picks, generates a new ref, and redirects only to a Stripe Checkout URL", async () => {
     const posted: Picks[] = [];
     const redirects: string[] = [];
+    const checkoutCalls: unknown[] = [];
     const generateRefFn = vi.fn(() => "ltb_newref000001");
     const setItem = vi.spyOn(window.sessionStorage, "setItem");
     render(
@@ -231,12 +238,16 @@ describe("PreferencesForm resume prefill", () => {
           area: "collier",
           trades: "roofing",
           delivery: "daily",
-          ref: "ltb_fromurlxxxx",
+          ref: "partner42",
           email: "url@evil.test",
         }}
         generateRefFn={generateRefFn}
         submitPicksFn={async (picks) => {
           posted.push(picks);
+        }}
+        startCheckoutFn={async (payload) => {
+          checkoutCalls.push(payload);
+          return { ok: true, url: "https://checkout.stripe.com/c/pay/cs_test_123" };
         }}
         redirectTo={(url) => redirects.push(url)}
         now={() => "2026-11-17T21:49:00.000Z"}
@@ -247,10 +258,11 @@ describe("PreferencesForm resume prefill", () => {
     fireEvent.change(screen.getByLabelText("Email"), { target: { value: " Jane@DoeRoofing.com " } });
     fireEvent.click(screen.getByRole("button", { name: SIGNUP_COPY.submit }));
     await vi.waitFor(() => expect(posted).toHaveLength(1));
+    await vi.waitFor(() => expect(redirects).toHaveLength(1));
     expect(generateRefFn).toHaveBeenCalledTimes(1);
     expect(posted[0]?.ref).toBe("ltb_newref000001");
     expect(posted[0]?.schema).toBe("v2");
-    expect(posted[0]?.plan).toBe("county");
+    expect(posted[0]?.plan).toBe("local");
     expect(posted[0]?.state).toBe("FL");
     expect(posted[0]?.area).toBe("collier");
     expect(posted[0]?.trades).toBe("roofing");
@@ -258,11 +270,110 @@ describe("PreferencesForm resume prefill", () => {
     expect(posted[0]?.name).toBe("Jane Doe");
     expect(posted[0]?.business).toBe("Doe Roofing");
     expect(posted[0]?.email).toBe("jane@doeroofing.com");
-    expect(redirects[0]).toContain("https://buy.stripe.com/eVqdRbctF1OJ4jma5N0kE00?");
-    expect(redirects[0]).not.toContain("test_");
-    expect(redirects[0]).toContain("client_reference_id=ltb_newref000001");
-    expect(redirects[0]).toContain("prefilled_email=jane%40doeroofing.com");
+    expect(checkoutCalls).toHaveLength(1);
+    expect(checkoutCalls[0]).toMatchObject({
+      plan_key: "local",
+      states: ["FL"],
+      counties: ["FL:collier"],
+      trades: ["roofing"],
+      email: "jane@doeroofing.com",
+      name: "Jane Doe",
+      business: "Doe Roofing",
+      client_reference_id: "ltb_newref000001",
+      referrer_id: "partner42",
+    });
+    expect(redirects[0]).toBe("https://checkout.stripe.com/c/pay/cs_test_123");
+    expect(redirects[0]).not.toContain("buy.stripe.com");
     expect(redirects[0]).not.toContain("url@evil.test");
     expect(setItem).not.toHaveBeenCalled();
+  });
+
+  it("shows a friendly error and re-enables submit after a mocked 503", async () => {
+    render(
+      <PreferencesForm
+        initialSearch={{ plan: "local", state: "FL", area: "collier", trades: "roofing" }}
+        submitPicksFn={async () => {}}
+        startCheckoutFn={async () => ({
+          ok: false,
+          message: SIGNUP_COPY.checkoutError,
+        })}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Jane Doe" } });
+    fireEvent.change(screen.getByLabelText("Business name"), { target: { value: "Doe Roofing" } });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "jane@doeroofing.com" } });
+    fireEvent.click(screen.getByRole("button", { name: SIGNUP_COPY.submit }));
+    await vi.waitFor(() => expect(screen.getByRole("alert").textContent).toBe(SIGNUP_COPY.checkoutError));
+    expect((screen.getByRole("button", { name: SIGNUP_COPY.submit }) as HTMLButtonElement).disabled).toBe(
+      false,
+    );
+  });
+
+  it("caps Multi-County at 5 counties and Multi-State at 3 states", () => {
+    const { unmount } = render(
+      <PreferencesForm initialSearch={{ plan: "multi-county", state: "FL" }} />,
+    );
+    const boxes = screen.getAllByRole("checkbox").filter((el) => (el as HTMLInputElement).name === "counties");
+    expect(boxes.length).toBeGreaterThan(5);
+    for (const box of boxes.slice(0, 5)) fireEvent.click(box);
+    expect(boxes.filter((el) => (el as HTMLInputElement).checked)).toHaveLength(5);
+    expect((boxes[5] as HTMLInputElement).disabled).toBe(true);
+    fireEvent.click(boxes[5]!);
+    expect((boxes[5] as HTMLInputElement).checked).toBe(false);
+    unmount();
+
+    render(<PreferencesForm initialSearch={{ plan: "multi-state" }} />);
+    const states = screen.getAllByRole("checkbox").filter((el) => (el as HTMLInputElement).name === "states");
+    expect(states).toHaveLength(50);
+    fireEvent.click(states[0]!);
+    fireEvent.click(states[1]!);
+    fireEvent.click(states[2]!);
+    expect(states.filter((el) => (el as HTMLInputElement).checked)).toHaveLength(3);
+    expect((states[3] as HTMLInputElement).disabled).toBe(true);
+    fireEvent.click(states[3]!);
+    expect((states[3] as HTMLInputElement).checked).toBe(false);
+  });
+
+  it("shows Collier bordering counties after the state file loads", async () => {
+    const fl = readFileSync("public/data/adjacency/FL.json", "utf8");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(fl, { status: 200 })),
+    );
+    render(
+      <PreferencesForm initialSearch={{ plan: "local", state: "FL", area: "collier" }} />,
+    );
+    await vi.waitFor(() =>
+      expect(screen.getByText(/Includes bordering counties:/).textContent).toContain("Lee County"),
+    );
+    expect(screen.getByText(/Includes bordering counties:/).textContent).toContain("Hendry County");
+  });
+
+  it("falls back to the plain bordering-counties line when adjacency fetch fails", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw new Error("offline");
+      }),
+    );
+    render(
+      <PreferencesForm initialSearch={{ plan: "local", state: "FL", area: "collier" }} />,
+    );
+    expect(screen.getByText(SIGNUP_COPY.localBorderNote)).toBeTruthy();
+    await vi.waitFor(() => expect(screen.getByText(SIGNUP_COPY.localBorderNote)).toBeTruthy());
+  });
+
+  it("greys out states that do not connect to the current Multi-State picks", () => {
+    render(<PreferencesForm initialSearch={{ plan: "multi-state" }} />);
+    const georgia = screen.getByRole("checkbox", { name: "Georgia" });
+    fireEvent.click(georgia);
+    const california = screen.getByRole("checkbox", { name: "California" }) as HTMLInputElement;
+    const florida = screen.getByRole("checkbox", { name: "Florida" }) as HTMLInputElement;
+    expect(california.disabled).toBe(true);
+    expect(florida.disabled).toBe(false);
+    expect(california.getAttribute("aria-describedby")).toBe("states-border-hint");
+    fireEvent.click(florida);
+    const northCarolina = screen.getByRole("checkbox", { name: "North Carolina" }) as HTMLInputElement;
+    expect(northCarolina.disabled).toBe(false);
   });
 });

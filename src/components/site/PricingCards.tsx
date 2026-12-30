@@ -1,6 +1,14 @@
 import { SITE, type PlanKey } from "@/config/site";
+import {
+  PLANS,
+  PLAN_COPY,
+  planCtaLabel,
+  type PlanDef,
+} from "@/config/planCopy";
 import { PreviewCheckoutNotice } from "@/components/site/PreviewCheckoutNotice";
 import { withBase } from "@/lib/base";
+
+export { PLANS };
 
 // More rev3.2 doc 04 A1, per-plan (hidden while SITE.checkoutLive is false).
 // sha256 3f24e628f5aa4220ec45adc499f4c6d6cceddbe3734d8966e6d4469ab1fd873d
@@ -22,15 +30,14 @@ export function autorenewHtml(price: number): string {
   );
 }
 
-// More preview wording (Andrew approved 5:52 PM ET Nov 17, 2026). Under the cards on home and /pricing/, and in the FAQ price answer.
+// Preview wording kept for the checkoutLive=false path. Updated to the four national plans.
 export const STATE_A_PLANS_OPEN_SOON =
-  "County $39, Region $89 and Statewide $139 per month, billed monthly. Plans renew automatically every month until you cancel. This site is a preview: checkout runs in Stripe's test mode, so nothing is charged and no subscription starts. Please don't enter real card or bank details. Paid plans aren't open yet.";
+  "Local Area $29, Multi-County $49, Statewide $69 and Multi-State $89 per month, billed monthly. Plans renew automatically every month until you cancel. This site is a preview: checkout runs in Stripe's test mode, so nothing is charged and no subscription starts. Please don't enter real card or bank details. Paid plans aren't open yet.";
 
 // Delivery line, Ignatius go-live copy v2-final row 9 (S1/S2, approved v1.2). Home mini-cards + Pricing table.
 export const DELIVERY_LINE =
   "Your email comes every Monday around 7:30 AM ET, or Tuesday when Monday is a federal " +
   "holiday, even when there's nothing new.";
-
 
 export const STATE_A_BUTTON_HELPER =
   "Preview: checkout runs in Stripe's test mode, so nothing is charged and no subscription starts. Paid plans aren't open yet.";
@@ -45,54 +52,22 @@ export const CARD_RENEWAL_LINE =
 export const STATE_B_BUTTON_HELPER =
   "You'll check out on a page hosted by Stripe.";
 
-export const PLANS: {
-  key: PlanKey;
-  name: string;
-  price: number;
-  coverage: string;
-  bestFor: string;
-}[] = [
-  {
-    key: "county",
-    name: "County",
-    price: 39,
-    coverage: "One county in any live state",
-    bestFor: "Crews that work close to home",
-  },
-  {
-    key: "region",
-    name: "Region",
-    price: 89,
-    coverage: "One Florida regional planning council area (Florida only)",
-    bestFor: "Firms that travel a few counties",
-  },
-  {
-    key: "statewide",
-    name: "Statewide",
-    price: 139,
-    coverage: "All counties in your chosen state",
-    bestFor: "Firms that bid across the state",
-  },
-];
-
 export function preferencesHref(key: PlanKey): string {
   return withBase(`signup/?plan=${encodeURIComponent(key)}`);
 }
 
 // Plan buttons always open the on-site preferences step, live or preview. The
-// preferences step posts the picks and then sends the buyer to the plan's
-// Payment Link with client_reference_id (live links when checkoutLive is true),
-// so every paid signup has a matching row in the picks Sheet.
+// preferences step posts the picks as a log, then asks the checkout Worker for
+// a Stripe Checkout URL, so every paid signup has a matching row in the picks Sheet.
 export function planHref(key: PlanKey): string {
   return preferencesHref(key);
 }
 
-export function planCta(plan: (typeof PLANS)[number]): string {
-  // Andrew 5:46 PM ET Nov 17, 2026: plan buttons use the approved Subscribe label in preview too.
-  return `Subscribe: ${plan.name}, $${plan.price}/month`;
+export function planCta(plan: PlanDef): string {
+  return planCtaLabel(plan);
 }
 
-export function PlanButton({ plan }: { plan: (typeof PLANS)[number] }) {
+export function PlanButton({ plan }: { plan: PlanDef }) {
   const href = planHref(plan.key);
   const external = /^https?:\/\//.test(href);
   return (
@@ -122,34 +97,52 @@ export function TermsCheckbox() {
 
 export function PricingCards() {
   return (
-    <ul className="grid gap-4 md:grid-cols-3">
-      {PLANS.map((p) => (
-        <li key={p.key} className="card flex flex-col p-6">
-          {/* Text block grows so every card's button block starts at the same height. */}
-          <div className="flex-1">
-          <h3 className="text-xl font-bold text-brand">{p.name}</h3>
-          <p className="mt-2 text-xl font-bold text-ink">
-            ${p.price}<span className="text-base font-medium text-slate"> / month</span>
-          </p>
-          <p className="mt-4 text-slate">{p.coverage}.</p>
-          <p className="mt-2 text-sm text-slate">{p.bestFor}</p>
-          <p className="mt-2 text-sm text-slate">
-            Email delivery: Weekly (Mondays). All eight trades.
-          </p>
-          </div>
-          <PlanButton plan={p} />
-          <PreviewCheckoutNotice variant="short" className="mt-3" />
-          {SITE.checkoutLive ? (
-            <>
-              <p className="mt-3 text-slate">{CARD_RENEWAL_LINE}</p>
-              <p className="mt-2 text-sm text-slate">{STATE_B_BUTTON_HELPER}</p>
-            </>
-          ) : (
-            <p className="mt-2 text-sm text-slate">{STATE_A_BUTTON_HELPER}</p>
-          )}
-        </li>
-      ))}
-    </ul>
+    <>
+      {SITE.annualPricingEnabled ? (
+        <p className="mb-4 text-slate">{PLAN_COPY.annualLine}</p>
+      ) : null}
+      <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {PLANS.map((p) => (
+          <li key={p.key} className="card flex flex-col p-6">
+            <div className="flex-1">
+              <h3 className="text-xl font-bold text-brand">{p.name}</h3>
+              <p className="mt-2 text-xl font-bold text-ink">
+                ${p.price}
+                <span className="text-base font-medium text-slate"> / month</span>
+              </p>
+              {SITE.annualPricingEnabled ? (
+                <p className="mt-1 text-sm text-slate">${p.annualPrice} / year</p>
+              ) : null}
+              <p className="mt-4 text-slate">{p.coverage}</p>
+              <p className="mt-2 text-sm text-slate">{p.bestFor}</p>
+              <p className="mt-2 text-sm text-slate">
+                Email delivery: Weekly (Mondays). All eight trades.
+              </p>
+            </div>
+            <PlanButton plan={p} />
+            <PreviewCheckoutNotice variant="short" className="mt-3" />
+            {SITE.checkoutLive ? (
+              <>
+                <p className="mt-3 text-slate">{CARD_RENEWAL_LINE}</p>
+                <p className="mt-2 text-sm text-slate">{STATE_B_BUTTON_HELPER}</p>
+              </>
+            ) : (
+              <p className="mt-2 text-sm text-slate">{STATE_A_BUTTON_HELPER}</p>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 text-slate">{PLAN_COPY.cardsFooter}</p>
+      <p className="mt-3 text-slate">
+        {PLAN_COPY.safeguardShort}{" "}
+        <a className="link" href={withBase("terms/#quiet-area-offer")}>
+          {PLAN_COPY.safeguardDetails}
+        </a>
+      </p>
+      {SITE.annualPricingEnabled ? (
+        <p className="mt-2 text-slate">{PLAN_COPY.safeguardAnnual}</p>
+      ) : null}
+    </>
   );
 }
 

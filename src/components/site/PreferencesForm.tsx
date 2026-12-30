@@ -1,30 +1,42 @@
-import { type FormEvent, useLayoutEffect, useMemo, useState } from "react";
+import { type FormEvent, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { PreviewCheckoutNotice } from "@/components/site/PreviewCheckoutNotice";
 import type { PlanKey } from "@/config/site";
 import { AutorenewDisclosure, PLANS } from "@/components/site/PricingCards";
 import { SITE } from "@/config/site";
+import {
+  MAX_MULTI_COUNTIES,
+  MAX_MULTI_STATES,
+  PLAN_KEYS,
+  planByKey,
+} from "@/config/planCopy";
 import { TRADES } from "@/data/ltb";
 import { SIGNUP_COPY, fillCopy } from "@/data/signupCopy";
-import {
-  USPS_STATES,
-  getRegion,
-  regionsForState,
-  shortRegionName,
-  regionCountyNames,
-  stateName,
-} from "@/data/states";
+import { USPS_STATES, stateName } from "@/data/states";
 import { liveListingStates } from "@/data/listingStates";
 import {
+  formatNameList,
   isSignupStateEnabled,
   signupCountiesForState,
 } from "@/lib/listingSignup";
+import {
+  loadStateCountyAdjacency,
+  neighborLabels,
+  neighborsForCounty,
+  stateCanJoinSelection,
+  type StateCountyAdjacency,
+} from "@/lib/adjacency";
 import { parseSignupPrefill } from "@/lib/signupPrefill";
+import {
+  encodePlanArea,
+  multiCountyAreaIsValid,
+  multiStateAreaIsValid,
+  toggleCapped,
+} from "@/lib/planArea";
 import {
   FIELD_MAX,
   PICKS_SCHEMA,
   type Picks,
-  buildCheckoutUrl,
   generateRef,
   isValidEmail,
   joinTrades,
@@ -32,10 +44,12 @@ import {
   normalizeName,
   submitPicks,
 } from "@/lib/submitPicks";
-
-const PLAN_KEYS: PlanKey[] = ["statewide", "region", "county"];
-
-const FALLBACK_PRICE: Record<string, number> = { county: 39, region: 89, statewide: 139 };
+import {
+  buildCheckoutPayload,
+  startCheckout,
+  type CheckoutResult,
+} from "@/lib/checkout";
+import { buildPaidSummary, savePaidSummary } from "@/lib/paidSummary";
 
 function planPrice(key: PlanKey): number {
   return PLANS.find((p) => p.key === key)?.price ?? 0;
@@ -46,23 +60,26 @@ function coverageParts(key: PlanKey, stateLabel: string, price: number) {
   const full = fillCopy(
     key === "statewide"
       ? SIGNUP_COPY.coverageStatewide
-      : key === "region"
-        ? SIGNUP_COPY.coverageRegion
-        : SIGNUP_COPY.coverageCounty,
+      : key === "multi-state"
+        ? SIGNUP_COPY.coverageMultiState
+        : key === "multi-county"
+          ? SIGNUP_COPY.coverageMultiCounty
+          : SIGNUP_COPY.coverageLocal,
     { stateName: coverageState, price },
   );
-  if (key === "statewide") {
-    return { name: "Statewide", priceLabel: `$${price}/mo`, line: `all of ${coverageState}`, full };
-  }
-  if (key === "region") {
-    return { name: "Region", priceLabel: `$${price}/mo`, line: "a group of neighboring counties", full };
-  }
-  return { name: "County", priceLabel: `$${price}/mo`, line: "one county", full };
+  const plan = planByKey(key);
+  return {
+    name: plan.name,
+    priceLabel: `$${price}/mo`,
+    line: plan.coverage,
+    full,
+  };
 }
 
 export type PreferencesFormProps = {
   initialSearch?: Record<string, string | null | undefined>;
   submitPicksFn?: typeof submitPicks;
+  startCheckoutFn?: (payload: ReturnType<typeof buildCheckoutPayload>) => Promise<CheckoutResult>;
   generateRefFn?: typeof generateRef;
   redirectTo?: (url: string) => void;
   now?: () => string;
@@ -75,7 +92,8 @@ type FormErrors = {
   coverage?: string;
   state?: string;
   county?: string;
-  region?: string;
+  counties?: string;
+  states?: string;
   trades?: string;
 };
 
@@ -86,13 +104,15 @@ const ERROR_FOCUS_IDS: { key: keyof FormErrors; id: string }[] = [
   { key: "coverage", id: "coverage-statewide" },
   { key: "state", id: "prefs-state" },
   { key: "county", id: "prefs-county" },
-  { key: "region", id: "prefs-region" },
+  { key: "counties", id: "prefs-counties" },
+  { key: "states", id: "prefs-states" },
   { key: "trades", id: "trade-roofing" },
 ];
 
 export function PreferencesForm({
   initialSearch,
   submitPicksFn = submitPicks,
+  startCheckoutFn = startCheckout,
   generateRefFn = generateRef,
   redirectTo,
   now,
@@ -100,13 +120,16 @@ export function PreferencesForm({
   const [plan, setPlan] = useState<PlanKey>("statewide");
   const [state, setState] = useState("");
   const [county, setCounty] = useState("");
-  const [region, setRegion] = useState("");
+  const [counties, setCounties] = useState<string[]>([]);
+  const [states, setStates] = useState<string[]>([]);
   const [trades, setTrades] = useState<string[]>([]);
   const [fullName, setFullName] = useState("");
   const [business, setBusiness] = useState("");
   const [email, setEmail] = useState("");
   const [attempted, setAttempted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [checkoutError, setCheckoutError] = useState("");
+  const [countyAdjacency, setCountyAdjacency] = useState<StateCountyAdjacency | null>(null);
 
   useLayoutEffect(() => {
     const prefill = parseSignupPrefill(
@@ -115,17 +138,31 @@ export function PreferencesForm({
     if (prefill.plan) setPlan(prefill.plan);
     if (prefill.state) setState(prefill.state);
     if (prefill.county) setCounty(prefill.county);
-    if (prefill.region) setRegion(prefill.region);
+    if (prefill.counties.length > 0) setCounties(prefill.counties);
+    if (prefill.states.length > 0) setStates(prefill.states);
     if (prefill.trades.length > 0) setTrades(prefill.trades);
   }, [initialSearch]);
 
+  useEffect(() => {
+    let cancelled = false;
+    setCountyAdjacency(null);
+    if (plan !== "local" || !state) return;
+    void loadStateCountyAdjacency(state).then((data) => {
+      if (!cancelled) setCountyAdjacency(data);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [plan, state]);
+
   const placeName = stateName(state);
-  const counties = signupCountiesForState(state);
-  const regions = regionsForState(state);
-  const planKeys =
-    regions.length > 0 || plan === "region"
-      ? PLAN_KEYS
-      : PLAN_KEYS.filter((key) => key !== "region");
+  const countyOptions = signupCountiesForState(state);
+  const neighborText = (() => {
+    if (plan !== "local" || !county) return "";
+    const neighbors = neighborsForCounty(countyAdjacency, county);
+    if (!neighbors) return "";
+    return formatNameList(neighborLabels(neighbors, state));
+  })();
   const liveStateCount = liveListingStates().length;
   const allTradeSlugs = TRADES.map((t) => t.slug);
   const allTradesSelected =
@@ -137,12 +174,18 @@ export function PreferencesForm({
     if (!normalizeName(business)) next.business = SIGNUP_COPY.errorBusiness;
     if (!isValidEmail(email)) next.email = SIGNUP_COPY.errorEmail;
     if (!plan) next.coverage = SIGNUP_COPY.errorCoverage;
-    if (!state) next.state = SIGNUP_COPY.errorState;
-    if (plan === "county" && !county) next.county = SIGNUP_COPY.errorCounty;
-    if (plan === "region" && !region) next.region = SIGNUP_COPY.errorRegion;
+    if (plan === "multi-state") {
+      if (!multiStateAreaIsValid(states)) next.states = SIGNUP_COPY.errorStates;
+    } else if (!state) {
+      next.state = SIGNUP_COPY.errorState;
+    }
+    if (plan === "local" && !county) next.county = SIGNUP_COPY.errorCounty;
+    if (plan === "multi-county" && !multiCountyAreaIsValid(state, counties)) {
+      next.counties = SIGNUP_COPY.errorCounties;
+    }
     if (trades.length === 0) next.trades = SIGNUP_COPY.errorTrades;
     return next;
-  }, [fullName, business, email, plan, state, county, region, trades]);
+  }, [fullName, business, email, plan, state, county, counties, states, trades]);
 
   const show = attempted;
 
@@ -166,24 +209,29 @@ export function PreferencesForm({
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setAttempted(true);
-    if (Object.keys(errors).length > 0 || !plan || !state) {
+    if (Object.keys(errors).length > 0 || !plan) {
+      focusFirstError(errors);
+      return;
+    }
+    if (plan !== "multi-state" && !state) {
       focusFirstError(errors);
       return;
     }
 
-    const area =
-      plan === "county"
-        ? (counties.find((c) => c.slug === county)?.slug ?? "")
-        : plan === "region"
-          ? (getRegion(state, region)?.id ?? "")
-          : "";
+    const encoded = encodePlanArea({
+      plan,
+      state,
+      county: countyOptions.find((c) => c.slug === county)?.slug ?? county,
+      counties: counties.filter((slug) => countyOptions.some((c) => c.slug === slug)),
+      states,
+    });
 
     const picks: Picks = {
       ref: generateRefFn(),
       schema: PICKS_SCHEMA,
       plan,
-      state,
-      area,
+      state: encoded.state,
+      area: encoded.area,
       trades: joinTrades(trades),
       page_url: typeof window !== "undefined" ? window.location.href : "",
       ts: (now ?? (() => new Date().toISOString()))(),
@@ -192,12 +240,50 @@ export function PreferencesForm({
       email: normalizeEmail(email),
     };
 
+    const search =
+      initialSearch ??
+      (typeof window === "undefined"
+        ? {}
+        : Object.fromEntries(new URLSearchParams(window.location.search)));
+    const referrerId = typeof search["ref"] === "string" ? search["ref"] : "";
+
+    setCheckoutError("");
     setSubmitting(true);
     try {
       await submitPicksFn(picks);
-      const href = buildCheckoutUrl(plan, picks.ref, picks.email);
-      if (redirectTo) redirectTo(href);
-      else window.location.assign(href);
+      const payload = buildCheckoutPayload({
+        plan,
+        state: encoded.state,
+        county: encoded.area && plan === "local" ? encoded.area : county,
+        counties: plan === "multi-county" ? encoded.area.split(",").filter(Boolean) : [],
+        states: plan === "multi-state" ? states : [encoded.state],
+        trades,
+        email: picks.email,
+        name: picks.name,
+        business: picks.business,
+        clientReferenceId: picks.ref,
+        referrerId,
+      });
+      const result = await startCheckoutFn(payload);
+      if (!result.ok) {
+        setCheckoutError(result.message);
+        return;
+      }
+      savePaidSummary(
+        buildPaidSummary({
+          plan,
+          state: encoded.state,
+          county: plan === "local" ? county : "",
+          counties: plan === "multi-county" ? counties : [],
+          states: plan === "multi-state" ? states : [encoded.state],
+          trades,
+          email: picks.email,
+        }),
+      );
+      if (redirectTo) redirectTo(result.url);
+      else window.location.assign(result.url);
+    } catch {
+      setCheckoutError(SIGNUP_COPY.checkoutError);
     } finally {
       setSubmitting(false);
     }
@@ -309,7 +395,7 @@ export function PreferencesForm({
           {SIGNUP_COPY.coverageHelper}
         </p>
         <div className="coverage-tiles mt-3" role="radiogroup" aria-label={SIGNUP_COPY.coverageLabel}>
-          {planKeys.map((key) => {
+          {PLAN_KEYS.map((key) => {
             const parts = coverageParts(key, placeName, planPrice(key));
             const selected = plan === key;
             return (
@@ -344,53 +430,52 @@ export function PreferencesForm({
       <fieldset className="prefs-section">
         <legend className="prefs-legend">{SIGNUP_COPY.areaHeading}</legend>
         <div className="grid gap-4">
-          <div>
-            <label className="grid gap-1 text-sm font-medium text-ink" htmlFor="prefs-state">
-              {SIGNUP_COPY.stateLabel}
-            </label>
-            <select
-              id="prefs-state"
-              className="field"
-              name="state"
-              value={state}
-              aria-invalid={show && errors.state ? true : undefined}
-              aria-describedby={show && errors.state ? "state-error" : "state-helper"}
-              onChange={(e) => {
-                const next = e.target.value;
-                if (next && !isSignupStateEnabled(next)) return;
-                setState(next);
-                setCounty("");
-                setRegion("");
-                if (plan === "region" && regionsForState(next).length === 0) {
-                  setPlan("statewide");
-                }
-              }}
-            >
-              <option value="">Select a state</option>
-              {USPS_STATES.map((s) => (
-                <option key={s.code} value={s.code} disabled={!isSignupStateEnabled(s.code)}>
-                  {s.name}
-                </option>
-              ))}
-            </select>
-            <p id="state-helper" className="field-help">
-              {liveStateCount <= 1
-                ? fillCopy(SIGNUP_COPY.stateHelper, { stateName: placeName })
-                : (
-                  <>
-                    Available in {liveStateCount} live states.{" "}
-                    <Link to="/states/" className="link">See all states</Link>
-                  </>
-                )}
-            </p>
-            {show && errors.state ? (
-              <p id="state-error" className="field-error" role="alert">
-                {errors.state}
+          {plan !== "multi-state" ? (
+            <div>
+              <label className="grid gap-1 text-sm font-medium text-ink" htmlFor="prefs-state">
+                {SIGNUP_COPY.stateLabel}
+              </label>
+              <select
+                id="prefs-state"
+                className="field"
+                name="state"
+                value={state}
+                aria-invalid={show && errors.state ? true : undefined}
+                aria-describedby={show && errors.state ? "state-error" : "state-helper"}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  if (next && !isSignupStateEnabled(next)) return;
+                  setState(next);
+                  setCounty("");
+                  setCounties([]);
+                }}
+              >
+                <option value="">Select a state</option>
+                {USPS_STATES.map((s) => (
+                  <option key={s.code} value={s.code} disabled={!isSignupStateEnabled(s.code)}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+              <p id="state-helper" className="field-help">
+                {liveStateCount <= 1
+                  ? fillCopy(SIGNUP_COPY.stateHelper, { stateName: placeName })
+                  : (
+                    <>
+                      Available in {liveStateCount} live states.{" "}
+                      <Link to="/states/" className="link">See all states</Link>
+                    </>
+                  )}
               </p>
-            ) : null}
-          </div>
+              {show && errors.state ? (
+                <p id="state-error" className="field-error" role="alert">
+                  {errors.state}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
 
-          {plan === "county" ? (
+          {plan === "local" ? (
             <div>
               <label className="grid gap-1 text-sm font-medium text-ink" htmlFor="prefs-county">
                 {SIGNUP_COPY.countyLabel}
@@ -401,16 +486,21 @@ export function PreferencesForm({
                 name="county"
                 value={county}
                 aria-invalid={show && errors.county ? true : undefined}
-                aria-describedby={show && errors.county ? "county-error" : undefined}
+                aria-describedby={show && errors.county ? "county-error" : "county-helper"}
                 onChange={(e) => setCounty(e.target.value)}
               >
                 <option value="">{SIGNUP_COPY.countyPlaceholder}</option>
-                {counties.map((c) => (
+                {countyOptions.map((c) => (
                   <option key={c.slug} value={c.slug}>
                     {c.name}
                   </option>
                 ))}
               </select>
+              <p id="county-helper" className="field-help">
+                {neighborText
+                  ? `${SIGNUP_COPY.localNeighborsLead} ${neighborText}`
+                  : SIGNUP_COPY.localBorderNote}
+              </p>
               {show && errors.county ? (
                 <p id="county-error" className="field-error" role="alert">
                   {errors.county}
@@ -419,35 +509,41 @@ export function PreferencesForm({
             </div>
           ) : null}
 
-          {plan === "region" ? (
+          {plan === "multi-county" ? (
             <div>
-              <label className="grid gap-1 text-sm font-medium text-ink" htmlFor="prefs-region">
-                {SIGNUP_COPY.regionLabel}
-              </label>
-              <select
-                id="prefs-region"
-                className="field"
-                name="region"
-                value={region}
-                aria-invalid={show && errors.region ? true : undefined}
-                aria-describedby={show && errors.region ? "region-error" : undefined}
-                onChange={(e) => setRegion(e.target.value)}
-              >
-                <option value="">{SIGNUP_COPY.regionPlaceholder}</option>
-                {regions.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {shortRegionName(r.name)}
-                  </option>
-                ))}
-              </select>
-              {getRegion(state, region) ? (
-                <p id="region-counties" className="field-help mt-1" aria-live="polite">
-                  Counties: {regionCountyNames(state, getRegion(state, region)!).join(", ")}
-                </p>
+              <p id="prefs-counties" tabIndex={-1} className="text-sm font-medium text-ink">
+                {SIGNUP_COPY.countiesLabel}
+              </p>
+              <p className="field-help">{SIGNUP_COPY.countiesHelper}</p>
+              <div className="mt-2 grid max-h-64 gap-1 overflow-y-auto">
+                {countyOptions.map((c) => {
+                  const checked = counties.includes(c.slug);
+                  const blocked = !checked && counties.length >= MAX_MULTI_COUNTIES;
+                  return (
+                    <label key={c.slug} className="option-row">
+                      <input
+                        type="checkbox"
+                        name="counties"
+                        value={c.slug}
+                        checked={checked}
+                        disabled={blocked}
+                        onChange={() =>
+                          setCounties((current) =>
+                            toggleCapped(current, c.slug, MAX_MULTI_COUNTIES),
+                          )
+                        }
+                      />
+                      <span>{c.name}</span>
+                    </label>
+                  );
+                })}
+              </div>
+              {counties.length >= MAX_MULTI_COUNTIES ? (
+                <p className="field-help">{SIGNUP_COPY.errorCountiesMax}</p>
               ) : null}
-              {show && errors.region ? (
-                <p id="region-error" className="field-error" role="alert">
-                  {errors.region}
+              {show && errors.counties ? (
+                <p id="counties-error" className="field-error" role="alert">
+                  {errors.counties}
                 </p>
               ) : null}
             </div>
@@ -459,6 +555,60 @@ export function PreferencesForm({
                 ? fillCopy(SIGNUP_COPY.statewideNote, { stateName: placeName })
                 : "Pick a state to continue."}
             </p>
+          ) : null}
+
+          {plan === "multi-state" ? (
+            <div>
+              <p id="prefs-states" tabIndex={-1} className="text-sm font-medium text-ink">
+                {SIGNUP_COPY.statesLabel}
+              </p>
+              <p className="field-help">{SIGNUP_COPY.statesHelper}</p>
+              {states.length > 0 ? (
+                <p id="states-border-hint" className="field-help">
+                  {SIGNUP_COPY.multiStateBorderHint}
+                </p>
+              ) : null}
+              <div className="mt-2 grid max-h-64 gap-1 overflow-y-auto sm:grid-cols-2">
+                {USPS_STATES.map((s) => {
+                  const checked = states.includes(s.code);
+                  const atMax = !checked && states.length >= MAX_MULTI_STATES;
+                  const notConnected = !checked && !stateCanJoinSelection(states, s.code);
+                  const blocked = atMax || notConnected || !isSignupStateEnabled(s.code);
+                  return (
+                    <label
+                      key={s.code}
+                      className="option-row"
+                      data-unavailable={blocked && !checked ? "true" : "false"}
+                    >
+                      <input
+                        type="checkbox"
+                        name="states"
+                        value={s.code}
+                        checked={checked}
+                        disabled={blocked}
+                        aria-describedby={
+                          notConnected ? "states-border-hint" : undefined
+                        }
+                        onChange={() =>
+                          setStates((current) =>
+                            toggleCapped(current, s.code, MAX_MULTI_STATES),
+                          )
+                        }
+                      />
+                      <span>{s.name}</span>
+                    </label>
+                  );
+                })}
+              </div>
+              {states.length >= MAX_MULTI_STATES ? (
+                <p className="field-help">{SIGNUP_COPY.errorStatesMax}</p>
+              ) : null}
+              {show && errors.states ? (
+                <p id="states-error" className="field-error" role="alert">
+                  {errors.states}
+                </p>
+              ) : null}
+            </div>
           ) : null}
         </div>
       </fieldset>
@@ -501,17 +651,21 @@ export function PreferencesForm({
         ) : null}
       </fieldset>
 
-      {/* Weekly-only (Andrew, Dec 8, 2026): the Email delivery choice is removed.
-          Plain text only, no input, and nothing is submitted for delivery. */}
       <p className="text-slate">{SIGNUP_COPY.weeklyOnlyLine}</p>
 
       <div className="grid gap-3">
         <PreviewCheckoutNotice variant="short" className="preview-notice-compact" />
-        {/* Full renewal block directly above Continue, always visible (Andrew 9:35 PM ET, More's spec). */}
-        {SITE.checkoutLive ? <AutorenewDisclosure price={planPrice(plan) || FALLBACK_PRICE[plan] || 139} /> : null}
+        {SITE.checkoutLive ? (
+          <AutorenewDisclosure price={planPrice(plan) || planByKey("statewide").price} />
+        ) : null}
         <button type="submit" className="btn-primary w-fit" disabled={submitting}>
           {SIGNUP_COPY.submit}
         </button>
+        {checkoutError ? (
+          <p id="checkout-error" className="field-error" role="alert">
+            {checkoutError}
+          </p>
+        ) : null}
         <p className="text-sm text-slate">{SIGNUP_COPY.smallPrint}</p>
         <Link to="/pricing/" className="link w-fit">
           {SIGNUP_COPY.changePlan}
@@ -520,4 +674,3 @@ export function PreferencesForm({
     </form>
   );
 }
-

@@ -13,7 +13,6 @@ import {
   LIVE_PICKS_FORM,
   PICKS_FORM,
   PICKS_SCHEMA,
-  buildCheckoutUrl,
   buildPicksPayload,
   generateRef,
   isValidEmail,
@@ -46,23 +45,11 @@ describe("preferences step: ref and checkout URL", () => {
     expect(seen.size).toBe(50);
   });
 
-  it("go-live: buildCheckoutUrl appends client_reference_id to the LIVE link for each plan", () => {
-    const ref = "ltb_abc123xyz789";
-    const url = buildCheckoutUrl("county", ref);
-    expect(url).toBe(`${SITE.paymentLinks.county}?client_reference_id=${ref}`);
-    expect(url).not.toContain("test_");
-    // Live mapping (not the same as the test mapping).
-    expect(buildCheckoutUrl("county", ref)).toContain("buy.stripe.com/eVqdRbctF1OJ4jma5N0kE00?");
-    expect(buildCheckoutUrl("region", ref)).toContain("buy.stripe.com/14A14p51d50V3fi0vd0kE01?");
-    expect(buildCheckoutUrl("statewide", ref)).toContain("buy.stripe.com/3cI00l1P11OJ8zCb9R0kE02?");
-  });
-
-  it("buildCheckoutUrl appends prefilled_email when an email is provided", () => {
-    const ref = "ltb_abc123xyz789";
-    const url = buildCheckoutUrl("county", ref, "Name@Company.com");
-    expect(url).toContain(`client_reference_id=${ref}`);
-    expect(url).toContain("prefilled_email=Name%40Company.com");
-    expect(buildCheckoutUrl("county", ref)).not.toContain("prefilled_email");
+  it("checkout no longer builds Payment Link URLs", () => {
+    const src = readFileSync(new URL("../lib/submitPicks.ts", import.meta.url), "utf8");
+    expect(src).not.toContain("buildCheckoutUrl");
+    expect(src).not.toContain("paymentLinks");
+    expect(src).not.toContain("buy.stripe.com");
   });
 });
 
@@ -86,11 +73,11 @@ describe("preferences step: picks payload and submit", () => {
   const picks: Picks = {
     ref: "ltb_abcdefghijkl",
     schema: PICKS_SCHEMA,
-    plan: "county",
+    plan: "local",
     state: "FL",
     area: "miami-dade",
     trades: joinTrades(["roofing", "electrical"]),
-    page_url: "https://example.test/signup/?plan=county",
+    page_url: "https://example.test/signup/?plan=local",
     ts: "2026-11-17T16:00:00.000Z",
     name: "Ada Lovelace",
     business: "Analytical Engines",
@@ -101,7 +88,7 @@ describe("preferences step: picks payload and submit", () => {
     const body = buildPicksPayload(picks);
     expect(body.get(PICKS_FORM.entries.ref)).toBe(picks.ref);
     expect(body.get(PICKS_FORM.entries.schema)).toBe("v2");
-    expect(body.get(PICKS_FORM.entries.plan)).toBe("county");
+    expect(body.get(PICKS_FORM.entries.plan)).toBe("local");
     expect(body.get(PICKS_FORM.entries.state)).toBe("FL");
     expect(body.get(PICKS_FORM.entries.area)).toBe("miami-dade");
     expect(body.get(PICKS_FORM.entries.trades)).toBe("roofing,electrical");
@@ -118,9 +105,9 @@ describe("preferences step: picks payload and submit", () => {
     expect(PICKS_FORM.entries.email).toBe("entry.537479107");
   });
 
-  it("maps region area to region_id and statewide area to blank", () => {
-    const region = buildPicksPayload({ ...picks, plan: "region", area: "fl-southwest" });
-    expect(region.get(PICKS_FORM.entries.area)).toBe("fl-southwest");
+  it("maps multi-county area to county slugs and statewide area to blank", () => {
+    const multi = buildPicksPayload({ ...picks, plan: "multi-county", area: "lee,collier" });
+    expect(multi.get(PICKS_FORM.entries.area)).toBe("lee,collier");
     const state = buildPicksPayload({ ...picks, plan: "statewide", area: "" });
     expect(state.get(PICKS_FORM.entries.area)).toBe("");
   });
@@ -149,29 +136,32 @@ describe("preferences step: picks payload and submit", () => {
   });
 });
 
-describe("go-live: checkout on with the live Payment Links", () => {
-  it("sets checkoutLive true and the 3 live Payment Links on the right plans", () => {
+describe("go-live: checkout on with the Worker endpoint", () => {
+  it("sets checkoutLive true and the Worker checkout URL", () => {
     expect(SITE.checkoutLive).toBe(true);
     expect(SITE.draft).toBe(false);
-    expect(SITE.paymentLinks.county).toBe("https://buy.stripe.com/eVqdRbctF1OJ4jma5N0kE00");
-    expect(SITE.paymentLinks.region).toBe("https://buy.stripe.com/14A14p51d50V3fi0vd0kE01");
-    expect(SITE.paymentLinks.statewide).toBe("https://buy.stripe.com/3cI00l1P11OJ8zCb9R0kE02");
+    expect(SITE.annualPricingEnabled).toBe(false);
+    expect(SITE.checkoutEndpoint).toBe(
+      "https://ltb-checkout.ironrootconsulting.workers.dev/checkout",
+    );
+    expect(SITE).not.toHaveProperty("paymentLinks");
   });
 
   it("points plan cards at the on-site preferences step, not the Google Form", () => {
-    expect(planHref("county")).toBe(preferencesHref("county"));
-    expect(planHref("county")).toContain("signup/?plan=county");
-    expect(planHref("region")).toContain("signup/?plan=region");
+    expect(planHref("local")).toBe(preferencesHref("local"));
+    expect(planHref("local")).toContain("signup/?plan=local");
+    expect(planHref("multi-county")).toContain("signup/?plan=multi-county");
     expect(planHref("statewide")).toContain("signup/?plan=statewide");
-    expect(planHref("county")).not.toContain("docs.google.com");
-    expect(planHref("county")).not.toContain("buy.stripe.com");
+    expect(planHref("multi-state")).toContain("signup/?plan=multi-state");
+    expect(planHref("local")).not.toContain("docs.google.com");
+    expect(planHref("local")).not.toContain("buy.stripe.com");
   });
 
-  it("ships no Stripe test links on the go-live branch", () => {
-    for (const key of ["county", "region", "statewide"] as const) {
-      expect(SITE.testPaymentLinks[key]).toBe("");
-      expect(SITE.paymentLinks[key]).toMatch(/^https:\/\/buy\.stripe\.com\/(?!test_)/);
-    }
+  it("ships no Payment Links on the go-live branch", () => {
+    const site = readFileSync(new URL("../config/site.ts", import.meta.url), "utf8");
+    expect(site).not.toContain("buy.stripe.com");
+    expect(site).not.toContain("paymentLinks");
+    expect(site).toContain("checkoutEndpoint");
   });
 });
 
@@ -212,7 +202,7 @@ describe("go-live posts only to the LIVE responder", () => {
     const fetchImpl = vi.fn(() => Promise.resolve(new Response()));
     await submitPicks(
       {
-        ref: "ltb_abcdefghijkl", schema: PICKS_SCHEMA, plan: "county", state: "FL",
+        ref: "ltb_abcdefghijkl", schema: PICKS_SCHEMA, plan: "local", state: "FL",
         area: "lee", trades: "roofing", page_url: "", ts: "",
         name: "A", business: "B", email: "a@b.example",
       },
@@ -246,14 +236,14 @@ describe("preferences step: Ignatius copy and Bede data", () => {
     expect(fillCopy(SIGNUP_COPY.statewideNote, FL_VARS)).toBe(
       "Your plan covers all of Florida, so there's no area to pick.",
     );
-    expect(fillCopy(SIGNUP_COPY.coverageStatewide, FL_VARS)).toBe(
-      "Statewide, all of Florida, $139/mo",
+    expect(fillCopy(SIGNUP_COPY.coverageStatewide, { stateName: "Florida", price: 69 })).toBe(
+      "Statewide, all counties in one state, $69/mo",
     );
-    expect(fillCopy(SIGNUP_COPY.coverageRegion, { stateName: "Florida", price: 89 })).toBe(
-      "Region, a group of neighboring counties, $89/mo",
+    expect(fillCopy(SIGNUP_COPY.coverageMultiCounty, { stateName: "Florida", price: 49 })).toBe(
+      "Multi-County, up to 5 counties in one state, $49/mo",
     );
-    expect(fillCopy(SIGNUP_COPY.coverageCounty, { stateName: "Florida", price: 39 })).toBe(
-      "County, one county, $39/mo",
+    expect(fillCopy(SIGNUP_COPY.coverageLocal, { stateName: "Florida", price: 29 })).toBe(
+      "Local Area, home county plus bordering counties, $29/mo",
     );
     expect(SIGNUP_COPY.heading).toBe("Set up your bid alerts");
     expect(SIGNUP_COPY.intro).toBe(
@@ -282,9 +272,10 @@ describe("preferences step: Ignatius copy and Bede data", () => {
 
   it("uses plan config prices that match the coverage labels", () => {
     expect(PLANS.map((p) => [p.key, p.price])).toEqual([
-      ["county", 39],
-      ["region", 89],
-      ["statewide", 139],
+      ["local", 29],
+      ["multi-county", 49],
+      ["statewide", 69],
+      ["multi-state", 89],
     ]);
   });
 
@@ -377,21 +368,23 @@ describe("preferences step: resume prefill from the URL", () => {
       delivery: "daily",
     });
     expect(full).toEqual({
-      plan: "county",
+      plan: "local",
       state: "FL",
       county: "collier",
-      region: "",
+      counties: [],
+      states: [],
       trades: ["roofing", "electrical"],
     });
 
     const region = parseSignupPrefill(
-      new URLSearchParams("plan=region&state=FL&area=fl-southwest&trades=sitework-heavy-civil&delivery=weekly"),
+      new URLSearchParams("plan=region&state=FL&area=collier,lee&trades=sitework-heavy-civil&delivery=weekly"),
     );
     expect(region).toEqual({
-      plan: "region",
+      plan: "multi-county",
       state: "FL",
       county: "",
-      region: "fl-southwest",
+      counties: ["collier", "lee"],
+      states: [],
       trades: ["sitework-heavy-civil"],
     });
   });
@@ -401,7 +394,8 @@ describe("preferences step: resume prefill from the URL", () => {
     expect(partial.plan).toBe("statewide");
     expect(partial.state).toBe("");
     expect(partial.county).toBe("");
-    expect(partial.region).toBe("");
+    expect(partial.counties).toEqual([]);
+    expect(partial.states).toEqual([]);
     expect(partial.trades).toEqual(["roofing", "painting"]);
   });
 
@@ -413,15 +407,15 @@ describe("preferences step: resume prefill from the URL", () => {
       trades: "roofing,not-a-trade,electrical,roofing",
       delivery: "yearly",
     });
-    expect(mixed.plan).toBe("county");
+    expect(mixed.plan).toBe("local");
     expect(mixed.state).toBe("");
     expect(mixed.county).toBe("");
-    expect(mixed.region).toBe("");
+    expect(mixed.counties).toEqual([]);
     expect(mixed.trades).toEqual(["roofing", "electrical"]);
 
     const mismatch = parseSignupPrefill({ plan: "region", area: "collier", delivery: "daily" });
-    expect(mismatch.plan).toBe("region");
-    expect(mismatch.region).toBe("");
+    expect(mismatch.plan).toBe("multi-county");
+    expect(mismatch.counties).toEqual([]);
     expect(mismatch.county).toBe("");
     expect(mismatch).not.toHaveProperty("delivery");
 
@@ -433,7 +427,7 @@ describe("preferences step: resume prefill from the URL", () => {
     const missing = parseSignupPrefill({});
     expect(missing.plan).toBe("statewide");
     expect(missing.county).toBe("");
-    expect(missing.region).toBe("");
+    expect(missing.counties).toEqual([]);
   });
 
   it("pre-fills listing-page state, county, and trade slugs without breaking resume params", () => {
@@ -443,10 +437,11 @@ describe("preferences step: resume prefill from the URL", () => {
       trade: "roofing",
     });
     expect(listing).toEqual({
-      plan: "county",
+      plan: "local",
       state: "GA",
       county: "fulton",
-      region: "",
+      counties: [],
+      states: [],
       trades: ["roofing"],
     });
 
@@ -474,6 +469,7 @@ describe("preferences step: resume prefill from the URL", () => {
     expect(unpublished.county).toBe("");
 
     const areaWithoutState = parseSignupPrefill({ plan: "county", area: "collier" });
+    expect(areaWithoutState.plan).toBe("local");
     expect(areaWithoutState.state).toBe("");
     expect(areaWithoutState.county).toBe("");
   });
@@ -488,10 +484,11 @@ describe("preferences step: resume prefill from the URL", () => {
       trades: "roofing",
     });
     expect(sneaky).toEqual({
-      plan: "county",
+      plan: "local",
       state: "",
       county: "",
-      region: "",
+      counties: [],
+      states: [],
       trades: ["roofing"],
     });
     expect(JSON.stringify(sneaky)).not.toMatch(/stolen@example\.com|From the URL|URL Construction/);
@@ -546,7 +543,7 @@ describe("home hero CTA wiring", () => {
   it("keeps the home headline and sample link unchanged", () => {
     const src = readFileSync(new URL("../routes/index.tsx", import.meta.url), "utf8");
     expect(src).toContain("<HomeHeroCta />");
-    expect(src).toContain("Government bids for your trade, in your county.");
+    expect(src).toContain("PLAN_COPY.heroHeadline");
     expect(src).toContain('href="#sample-band"');
     expect(src).toContain("Get the free weekly sample");
     expect(src).not.toContain('href="#search" className="btn-primary"');
@@ -566,8 +563,9 @@ describe("signup prerender defaults to Statewide", () => {
   it("checks the statewide coverage radio in the prerendered /signup/ HTML", () => {
     const html = readFileSync(new URL("../../.output/public/signup/index.html", import.meta.url), "utf8");
     expect(html).toMatch(/id="coverage-statewide"[^>]*checked/);
-    expect(html).not.toMatch(/id="coverage-county"[^>]*checked/);
-    expect(html).not.toMatch(/id="coverage-region"[^>]*checked/);
+    expect(html).not.toMatch(/id="coverage-local"[^>]*checked/);
+    expect(html).not.toMatch(/id="coverage-multi-county"[^>]*checked/);
+    expect(html).not.toMatch(/id="coverage-multi-state"[^>]*checked/);
   });
 
   it("does not preselect a state in the prerendered /signup/ HTML", () => {

@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
-import { countiesInRegion, regionsByNumber } from "@/data/helpers";
 import { PLAN_CHANGES_TEXT } from "@/routes/manage";
 import { PageIntro, SampleBand, SampleConditions, TradeScopeList } from "@/components/site/ui";
+import { PLANS, PLAN_COPY } from "@/config/planCopy";
 
 // Coverage body stays one exported line so copy tests can pin it.
 export const COVERAGE_LINE =
@@ -78,23 +78,14 @@ function Page() {
 
       <section id="coverage" className="mt-10 max-w-3xl text-slate">
         <h2 className="text-xl font-bold text-brand">Coverage</h2>
-        <p className="mt-3">{COVERAGE_LINE} Choose your coverage when you sign up:</p>
+        <p className="mt-3">{COVERAGE_LINE} {PLAN_COPY.howCoverageIntro}</p>
         <ul className="mt-3 list-disc pl-5">
-          <li><strong>County:</strong> one county in any live state.</li>
-          <li>
-            <strong>Region:</strong> one of Florida's regional planning council
-            areas, a group of neighboring counties (Florida only).
-          </li>
-          <li><strong>Statewide:</strong> all counties in your chosen state.</li>
-        </ul>
-        <div className="mt-6 space-y-3">
-          {regionsByNumber().map((region) => (
-            <p key={region.id}>
-              <strong>{region.name}:</strong>{" "}
-              {countiesInRegion(region).map((c) => c.name).join(", ")}
-            </p>
+          {PLANS.map((plan) => (
+            <li key={plan.key}>
+              <strong>{plan.name}:</strong> {plan.coverage}
+            </li>
           ))}
-        </div>
+        </ul>
         <h3 className="mt-6 font-semibold text-ink">Changing your area later</h3>
         <p className="mt-2">{PLAN_CHANGES_TEXT}</p>
       </section>

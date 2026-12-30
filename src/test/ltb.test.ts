@@ -116,8 +116,8 @@ describe("trades and prices", () => {
     expect(TRADES.map((t) => t.slug)).not.toContain("general-construction");
   });
 
-  it("has approved prices 39/89/139 and no PROPOSED flag on plans", () => {
-    expect(PLANS.map((p) => p.price)).toEqual([39, 89, 139]);
+  it("has approved prices 29/49/69/89 and no PROPOSED flag on plans", () => {
+    expect(PLANS.map((p) => p.price)).toEqual([29, 49, 69, 89]);
     expect(JSON.stringify(PLANS)).not.toMatch(/PROPOSED/);
   });
 
@@ -253,18 +253,18 @@ describe("v5 copy strings (verbatim)", () => {
 
   it("matches More rev2 State A prices line, A1, and Stripe helper", () => {
     expect(STATE_A_PLANS_OPEN_SOON).toBe(
-      "County $39, Region $89 and Statewide $139 per month, billed monthly. Plans renew automatically every month until you cancel. This site is a preview: checkout runs in Stripe's test mode, so nothing is charged and no subscription starts. Please don't enter real card or bank details. Paid plans aren't open yet.",
+      "Local Area $29, Multi-County $49, Statewide $69 and Multi-State $89 per month, billed monthly. Plans renew automatically every month until you cancel. This site is a preview: checkout runs in Stripe's test mode, so nothing is charged and no subscription starts. Please don't enter real card or bank details. Paid plans aren't open yet.",
     );
     expect(STATE_B_BUTTON_HELPER).toBe(
       "You'll check out on a page hosted by Stripe.",
     );
-    expect(autorenewHtml(39)).toContain("$39 per month, billed monthly.");
-    expect(autorenewHtml(89)).toContain("$89 per month, billed monthly.");
-    expect(autorenewHtml(139)).toContain(
+    expect(autorenewHtml(29)).toContain("$29 per month, billed monthly.");
+    expect(autorenewHtml(49)).toContain("$49 per month, billed monthly.");
+    expect(autorenewHtml(69)).toContain(
       "Renews automatically every month at this price until you cancel.",
     );
-    expect(autorenewHtml(39)).not.toContain("$[39 / 89 / 139]");
-    expect(autorenewHtml(39)).toMatch(/Refund Policy<\/a>\.$/);
+    expect(autorenewHtml(29)).not.toContain("$[29 / 49 / 69 / 89]");
+    expect(autorenewHtml(29)).toMatch(/Refund Policy<\/a>\.$/);
   });
 
   it("plan-change and cancel wording (More rev3.7.1 fill sheet L9: no preferences link)", () => {
@@ -286,9 +286,10 @@ describe("v5 copy strings (verbatim)", () => {
 
   it("go-live: checkout on, live payment links set, live portal URL set", () => {
     expect(SITE.checkoutLive).toBe(true);
-    expect(SITE.paymentLinks.county).toMatch(/^https:\/\/buy\.stripe\.com\/eVqd/);
-    expect(SITE.paymentLinks.region).toMatch(/^https:\/\/buy\.stripe\.com\/14A14p/);
-    expect(SITE.paymentLinks.statewide).toMatch(/^https:\/\/buy\.stripe\.com\/3cI00l/);
+    expect(SITE.checkoutEndpoint).toBe(
+      "https://ltb-checkout.ironrootconsulting.workers.dev/checkout",
+    );
+    expect(SITE).not.toHaveProperty("paymentLinks");
     expect(SITE.billingPortalUrl).toBe("https://billing.stripe.com/p/login/eVqdRbctF1OJ4jma5N0kE00");
   });
 });
@@ -931,7 +932,7 @@ describe("LTB copy v5.4", () => {
 
   it("Home panel line is v5.4 wording", () => {
     expect(HOME_PANEL_LINE).toBe(
-      "Get open bids for your trades and your county or region in one weekly email. Plans start at $39/mo.",
+      "Get open bids for your trades and your area in one weekly email. Plans start at $29/mo.",
     );
   });
 
@@ -969,7 +970,7 @@ describe("legal pages: More's public rev3.7.1 text (publish date November 17, 20
   it("fills the publish date November 17, 2026 with no open slots (More rev3.7.3)", () => {
     // Terms rev3.8: Last updated comes from TERMS_LAST_UPDATED (checked by "Terms rev3.8 deploy date filled").
     // Refund rev3.7.6 weekly-only (More, Dec 8, 2026): Last updated December 8, 2026.
-    expect(REFUND_HTML).toContain("Last updated: December 8, 2026");
+    expect(REFUND_HTML).toContain("Last updated: " + TERMS_LAST_UPDATED);
     expect(TERMS_HTML).toContain("<p>Last updated: " + TERMS_LAST_UPDATED + "</p>");
     // Privacy rev3.7.6 (More, Andrew 1:48 AM ET Nov 18): last updated Nov 18, effective stays Nov 17.
     // Privacy rev3.7.7 weekly-only (More, Dec 8, 2026): Last updated December 8, 2026.
@@ -1011,7 +1012,7 @@ describe("Terms rev3.8 (More, sha 5fe09615; Andrew approved 8:10 AM ET Nov 18)",
       "We cover eight trades: Roofing, Electrical, Plumbing &amp; HVAC, Sitework &amp; Heavy Civil, Commercial General Contracting, Landscaping, Painting and Fire &amp; Life Safety.",
     );
     expect(TERMS_HTML).toContain(
-      "with up to 10 of the newest open bids statewide across all eight trades, only from sources we've cleared and never past due.",
+      "with up to 10 of the newest open bids from the place you chose across all eight trades, only from sources we've cleared and never past due.",
     );
     expect(TERMS_HTML).not.toMatch(/seven trades/);
     expect(TERMS_HTML).not.toContain("DRAFT");
@@ -1019,7 +1020,7 @@ describe("Terms rev3.8 (More, sha 5fe09615; Andrew approved 8:10 AM ET Nov 18)",
   });
   it("Terms trades sentence lists the site trades, in order", () => {
     const m = TERMS_HTML.match(/We cover (\w+) trades: ([^.]+)\./);
-    const names = m![2].replace(/&amp;/g, "&").split(/, | and (?=Fire)/);
+    const names = (m?.[2] ?? "").replace(/&amp;/g, "&").split(/, | and (?=Fire)/);
     expect(names).toEqual(TRADES.map((t) => t.name));
   });
   // Intentionally fails until the deploy date is filled in src/routes/terms.tsx, so the branch can't ship unfilled.
@@ -1035,9 +1036,10 @@ describe("plan buttons (Andrew 5:46 PM Nov 17)", () => {
   it("use the approved Subscribe labels in preview", () => {
     const labels = __PLANS.map((p) => __planCta(p));
     expect(labels).toEqual(expect.arrayContaining([
-      "Subscribe: County, $39/month",
-      "Subscribe: Region, $89/month",
-      "Subscribe: Statewide, $139/month",
+      "Subscribe: Local Area, $29/month",
+      "Subscribe: Multi-County, $49/month",
+      "Subscribe: Statewide, $69/month",
+      "Subscribe: Multi-State, $89/month",
     ]));
     expect(labels.join(" ")).not.toMatch(/waitlist/i);
   });
@@ -1048,7 +1050,7 @@ describe("More preview wording (Andrew 5:52 PM ET Nov 17)", () => {
   const BUTTON_HELPER =
     "Preview: checkout runs in Stripe's test mode, so nothing is charged and no subscription starts. Paid plans aren't open yet.";
   const PLANS_OPEN_SOON =
-    "County $39, Region $89 and Statewide $139 per month, billed monthly. Plans renew automatically every month until you cancel. This site is a preview: checkout runs in Stripe's test mode, so nothing is charged and no subscription starts. Please don't enter real card or bank details. Paid plans aren't open yet.";
+    "Local Area $29, Multi-County $49, Statewide $69 and Multi-State $89 per month, billed monthly. Plans renew automatically every month until you cancel. This site is a preview: checkout runs in Stripe's test mode, so nothing is charged and no subscription starts. Please don't enter real card or bank details. Paid plans aren't open yet.";
   const TERMS_42 =
     "4.2 <strong>Before paid plans open (preview).</strong> Until paid plans open, our site is a preview. The plan buttons lead to our sign-up step and then to a Stripe checkout running in test mode. <strong>A test checkout doesn't charge you, take real payment information or create a subscription.</strong> Please don't enter real card or bank details. You subscribe only by completing a live Stripe checkout after paid plans open. We don't offer founders' or other introductory discounts.";
   const SIGNUP_USE =
@@ -1099,11 +1101,12 @@ describe("More preview wording (Andrew 5:52 PM ET Nov 17)", () => {
     expect(cards).toContain("SITE.checkoutLive");
   });
 
-  it("uses More's single verbatim FAQ cost answer in preview (Andrew 6:19 PM ET)", () => {
+  it("uses the national plan FAQ entries instead of the old County/Region prices", () => {
     const faq = readFileSync(new URL("../routes/faq.tsx", import.meta.url), "utf8");
-    expect(faq).toContain(": STATE_A_PLANS_OPEN_SOON}");
+    expect(faq).toContain("pricingFaqEntries");
+    expect(faq).not.toContain("County $39/month, Region $89/month, Statewide $139/month.");
     expect(STATE_A_PLANS_OPEN_SOON).toBe(
-      "County $39, Region $89 and Statewide $139 per month, billed monthly. Plans renew automatically every month until you cancel. This site is a preview: checkout runs in Stripe's test mode, so nothing is charged and no subscription starts. Please don't enter real card or bank details. Paid plans aren't open yet.",
+      "Local Area $29, Multi-County $49, Statewide $69 and Multi-State $89 per month, billed monthly. Plans renew automatically every month until you cancel. This site is a preview: checkout runs in Stripe's test mode, so nothing is charged and no subscription starts. Please don't enter real card or bank details. Paid plans aren't open yet.",
     );
   });
 

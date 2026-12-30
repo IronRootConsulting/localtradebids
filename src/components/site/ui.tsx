@@ -6,6 +6,7 @@ import { FLORIDA_COUNTIES, TRADES, type Bid } from "@/data/ltb";
 import { isUnlistedLabel, locationBadge } from "@/data/locationLabels";
 import { SAMPLE_STATES, isSampleStateCode } from "@/data/states";
 import { formatCountyName } from "@/lib/countyName";
+import { PLAN_COPY } from "@/config/planCopy";
 
 export const SAMPLE_CONDITIONS =
   "No card needed, and it never turns into a paid plan. " +
@@ -470,7 +471,7 @@ export function EmailPanel({
       <p className="mt-2 text-slate">
         {tradeLc
           ? `Get ${formatCountyName(countyName)} ${tradeLc} bids in your weekly email.`
-          : `Get ${formatCountyName(countyName)} bids in your weekly email. County plan $39/mo.`}
+          : `Get ${formatCountyName(countyName)} bids in your weekly email. ${PLAN_COPY.countyEmailPlan}`}
       </p>
       <div className="mt-4 flex flex-wrap gap-3">
         {signupSearch ? (
@@ -515,8 +516,7 @@ export function StatewideEmailPanel({
         Get {tradeLc} bids by email
       </h2>
       <p className="mt-2 text-slate">
-        Get {stateName} {tradeLc} bids in your weekly email. Statewide plan $139/mo, or
-        pick one county or a region.
+        Get {stateName} {tradeLc} bids in your weekly email. {PLAN_COPY.statewideEmailPlan}
       </p>
       <div className="mt-4 flex flex-wrap gap-3">
         {signupSearch ? (
@@ -535,9 +535,7 @@ export function StatewideEmailPanel({
 }
 
 /** LTB copy v5.4 Home "Get these by email" panel. */
-export const HOME_PANEL_LINE =
-  "Get open bids for your trades and your county or region in one weekly email. " +
-  "Plans start at $39/mo.";
+export const HOME_PANEL_LINE = PLAN_COPY.homePanelLine;
 
 export function HomeEmailPanel() {
   return (

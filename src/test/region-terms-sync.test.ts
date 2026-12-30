@@ -1,18 +1,31 @@
 import { describe, expect, it } from "vitest";
-import { TERMS_HTML } from "@/routes/terms";
-import { regionsForState, regionCountyNames } from "@/data/states";
+import { REFUND_HTML, TERMS_HTML, TERMS_LAST_UPDATED } from "@/routes/terms";
 
-// More (Nov 18, 2026): the picker's "Counties: ..." lists must stay identical to the Terms Region lists.
-// A county move or region rename is a dated Terms change that needs Andrew; this test fails if they drift.
-describe("Region picker counties match the Terms Region list", () => {
-  const terms = new Map<string, string[]>();
-  for (const m of TERMS_HTML.matchAll(/<li><strong>([^<]+?):<\/strong>\s*([^<]+)<\/li>/g)) {
-    if (/Council$/.test(m[1])) terms.set(m[1], m[2].split(",").map((s) => s.trim()));
-  }
-  it("same regions, same counties, same order", () => {
-    const regions = regionsForState("FL");
-    expect(terms.size).toBe(10);
-    expect(regions.map((r) => r.name).sort()).toEqual([...terms.keys()].sort());
-    for (const r of regions) expect(regionCountyNames("FL", r)).toEqual(terms.get(r.name));
+// National plans replaced the Florida Region lists. Terms text is the v3 file; this test
+// checks the anchors and plan table the pricing page links to, without pinning region lists.
+describe("national plan terms anchors and table", () => {
+  it("uses one publish-date constant and the required heading ids", () => {
+    expect(TERMS_LAST_UPDATED).toBe("December 29, 2026");
+    expect(TERMS_HTML).toContain('id="quiet-area-offer"');
+    expect(TERMS_HTML).toContain("<h3 id=\"quiet-area-offer\">4.8 Quiet-area offer</h3>");
+    expect(TERMS_HTML).not.toContain("{#quiet-area-offer}");
+    expect(TERMS_HTML).not.toContain("heading id=quiet-area-offer");
+    expect(REFUND_HTML).toContain('<h2 id="refund-policy">LocalTradeBids — Refund Policy</h2>');
+    expect(TERMS_HTML).toContain("If you subscribed before " + TERMS_LAST_UPDATED);
+    expect(TERMS_HTML).not.toContain("[publish date]");
+    expect(REFUND_HTML).not.toContain("[publish date]");
+  });
+
+  it("lists the four national monthly plans and drops the Florida region list", () => {
+    expect(TERMS_HTML).toContain("<td>Local Area</td>");
+    expect(TERMS_HTML).toContain("<strong>$29 per month</strong>");
+    expect(TERMS_HTML).toContain("<td>Multi-County</td>");
+    expect(TERMS_HTML).toContain("<strong>$49 per month</strong>");
+    expect(TERMS_HTML).toContain("<td>Statewide</td>");
+    expect(TERMS_HTML).toContain("<strong>$69 per month</strong>");
+    expect(TERMS_HTML).toContain("<td>Multi-State</td>");
+    expect(TERMS_HTML).toContain("<strong>$89 per month</strong>");
+    expect(TERMS_HTML).not.toContain("Apalachee Regional Planning Council");
+    expect(TERMS_HTML).not.toContain("One Florida region, from the list below");
   });
 });

@@ -1,4 +1,4 @@
-import { SITE, type PlanKey } from "@/config/site";
+import type { PlanKey } from "@/config/site";
 
 export const PICKS_SCHEMA = "v2" as const;
 export const FIELD_MAX = 200;
@@ -111,21 +111,6 @@ export function buildPicksPayload(picks: Picks): URLSearchParams {
     if (entryId) body.set(entryId, values[key]);
   });
   return body;
-}
-
-/** Append client_reference_id and prefilled_email to the plan's Payment Link:
- *  the LIVE link when SITE.checkoutLive is true, otherwise the test link. */
-export function buildCheckoutUrl(plan: PlanKey, ref: string, email?: string): string {
-  const base = SITE.checkoutLive ? SITE.paymentLinks[plan] : SITE.testPaymentLinks[plan];
-  if (!base) {
-    throw new Error(
-      `Missing ${SITE.checkoutLive ? "live" : "test"} payment link for plan ${plan}`,
-    );
-  }
-  const url = new URL(base);
-  url.searchParams.set("client_reference_id", ref);
-  if (email) url.searchParams.set("prefilled_email", email);
-  return url.toString();
 }
 
 export type SubmitPicksOptions = {

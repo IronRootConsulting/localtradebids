@@ -1,11 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
-import { SITE } from "@/config/site";
-import { CANCEL_FALLBACK_TEXT, CANCEL_STEPS_TEXT, PLAN_CHANGES_TEXT } from "@/routes/manage";
 import { PageIntro, SampleBand, TradeScopeList } from "@/components/site/ui";
-import { STATE_A_PLANS_OPEN_SOON } from "@/components/site/PricingCards";
 import { STATES } from "@/data/ltb";
 import { liveListingStates } from "@/data/listingStates";
+import { pricingFaqEntries } from "@/config/planCopy";
+import { FaqAnswer } from "@/components/site/FaqAnswer";
 
 export const Route = createFileRoute("/faq")({
   head: () =>
@@ -65,14 +64,6 @@ function Page() {
           <TradeScopeList />
         </section>
         <section>
-          <h2 className="text-lg font-semibold text-ink">What's a "Region"?</h2>
-          <p className="mt-2">
-            One of Florida's regional planning council areas, a group of neighboring
-            counties. Region plans are Florida only for now. See the full list on the{" "}
-            <Link to="/how-it-works/" hash="coverage" className="link">coverage page</Link>.
-          </p>
-        </section>
-        <section>
           <h2 className="text-lg font-semibold text-ink">When does the email arrive?</h2>
           <p className="mt-2">
             Your email comes every Monday around 7:30 AM ET, or
@@ -120,51 +111,21 @@ function Page() {
           </h2>
           <p className="mt-2">No. Email only. No texts or sales calls.</p>
         </section>
+        {pricingFaqEntries().map((item) => (
+          <section key={item.q}>
+            <h2 className="text-lg font-semibold text-ink">{item.q}</h2>
+            <FaqAnswer className="mt-2" text={item.a} />
+          </section>
+        ))}
         <section>
-          <h2 className="text-lg font-semibold text-ink">How much does it cost?</h2>
+          {/* Question: Ignatius v2-final row 16. Answer: More rev3.7.3 fill sheet L16, verbatim. */}
+          <h2 className="text-lg font-semibold text-ink">What if I pay by bank?</h2>
           <p className="mt-2">
-            {SITE.checkoutLive
-              ? "County $39/month, Region $89/month, Statewide $139/month."
-              : STATE_A_PLANS_OPEN_SOON}
+            Your first billing month starts when you check out, even if a bank
+            payment takes a few business days to clear. If you pay by bank, we
+            start your confirmation email and digests once your payment clears.
           </p>
         </section>
-        {SITE.checkoutLive ? (
-          <>
-            <section>
-              {/* Question: Ignatius v2-final row 16. Answer: More rev3.7.3 fill sheet L16, verbatim. */}
-              <h2 className="text-lg font-semibold text-ink">What if I pay by bank?</h2>
-              <p className="mt-2">
-                Your first billing month starts when you check out, even if a bank
-                payment takes a few business days to clear. If you pay by bank, we
-                start your confirmation email and digests once your payment clears.
-              </p>
-            </section>
-            <section>
-              <h2 className="text-lg font-semibold text-ink">
-                Can I cancel? Is there a refund? Does it renew automatically?
-              </h2>
-              <p className="mt-2">
-                Yes. Your plan renews automatically every month at the plan price
-                until you cancel. {CANCEL_STEPS_TEXT} {CANCEL_FALLBACK_TEXT} Monthly payments aren't
-                refundable, except for billing errors or a renewal you dispute
-                within 7 days of the charge. See our{" "}
-                <Link to="/terms/" hash="refund-policy" className="link">Refund Policy</Link>.
-              </p>
-              <p className="mt-2">
-                Example: if you subscribed on the 21st of a month and cancel on the
-                25th, your access runs until the next 21st (your next billing date),
-                and you won't be charged again. There's no refund for the remaining
-                days.
-              </p>
-            </section>
-            <section>
-              <h2 className="text-lg font-semibold text-ink">
-                Can I change my county, region or trades?
-              </h2>
-              <p className="mt-2">{PLAN_CHANGES_TEXT}</p>
-            </section>
-          </>
-        ) : null}
         <section>
           <h2 className="text-lg font-semibold text-ink">Do you cover other states?</h2>
           <p className="mt-2">

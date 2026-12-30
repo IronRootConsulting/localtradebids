@@ -1,0 +1,573 @@
+{
+  "schema_version": 1,
+  "source": {
+    "publisher": "U.S. Census Bureau",
+    "vintage": "2026",
+    "url": "https://www2.census.gov/geo/docs/reference/county_adjacency/county_adjacency2026.txt",
+    "page": "https://www.census.gov/geographies/reference-files/time-series/geo/county-adjacency.html",
+    "sha256": "a8ad0d26f5a17deebcc2907633a70dfaf73c4c953c42a74ead4748f076c22015",
+    "connecticut_crosswalk": {
+      "url": "https://www2.census.gov/geo/docs/reference/ct_change/ct_cou_to_cousub_crosswalk.txt",
+      "sha256": "13ad002564e30e6dcd1df112fdaa985f2cd0cdb908f7f3017cd2723db294cff8"
+    }
+  },
+  "states": [
+    {
+      "code": "AK",
+      "name": "Alaska"
+    },
+    {
+      "code": "AL",
+      "name": "Alabama"
+    },
+    {
+      "code": "AR",
+      "name": "Arkansas"
+    },
+    {
+      "code": "AZ",
+      "name": "Arizona"
+    },
+    {
+      "code": "CA",
+      "name": "California"
+    },
+    {
+      "code": "CO",
+      "name": "Colorado"
+    },
+    {
+      "code": "CT",
+      "name": "Connecticut"
+    },
+    {
+      "code": "DC",
+      "name": "District of Columbia"
+    },
+    {
+      "code": "DE",
+      "name": "Delaware"
+    },
+    {
+      "code": "FL",
+      "name": "Florida"
+    },
+    {
+      "code": "GA",
+      "name": "Georgia"
+    },
+    {
+      "code": "HI",
+      "name": "Hawaii"
+    },
+    {
+      "code": "IA",
+      "name": "Iowa"
+    },
+    {
+      "code": "ID",
+      "name": "Idaho"
+    },
+    {
+      "code": "IL",
+      "name": "Illinois"
+    },
+    {
+      "code": "IN",
+      "name": "Indiana"
+    },
+    {
+      "code": "KS",
+      "name": "Kansas"
+    },
+    {
+      "code": "KY",
+      "name": "Kentucky"
+    },
+    {
+      "code": "LA",
+      "name": "Louisiana"
+    },
+    {
+      "code": "MA",
+      "name": "Massachusetts"
+    },
+    {
+      "code": "MD",
+      "name": "Maryland"
+    },
+    {
+      "code": "ME",
+      "name": "Maine"
+    },
+    {
+      "code": "MI",
+      "name": "Michigan"
+    },
+    {
+      "code": "MN",
+      "name": "Minnesota"
+    },
+    {
+      "code": "MO",
+      "name": "Missouri"
+    },
+    {
+      "code": "MS",
+      "name": "Mississippi"
+    },
+    {
+      "code": "MT",
+      "name": "Montana"
+    },
+    {
+      "code": "NC",
+      "name": "North Carolina"
+    },
+    {
+      "code": "ND",
+      "name": "North Dakota"
+    },
+    {
+      "code": "NE",
+      "name": "Nebraska"
+    },
+    {
+      "code": "NH",
+      "name": "New Hampshire"
+    },
+    {
+      "code": "NJ",
+      "name": "New Jersey"
+    },
+    {
+      "code": "NM",
+      "name": "New Mexico"
+    },
+    {
+      "code": "NV",
+      "name": "Nevada"
+    },
+    {
+      "code": "NY",
+      "name": "New York"
+    },
+    {
+      "code": "OH",
+      "name": "Ohio"
+    },
+    {
+      "code": "OK",
+      "name": "Oklahoma"
+    },
+    {
+      "code": "OR",
+      "name": "Oregon"
+    },
+    {
+      "code": "PA",
+      "name": "Pennsylvania"
+    },
+    {
+      "code": "RI",
+      "name": "Rhode Island"
+    },
+    {
+      "code": "SC",
+      "name": "South Carolina"
+    },
+    {
+      "code": "SD",
+      "name": "South Dakota"
+    },
+    {
+      "code": "TN",
+      "name": "Tennessee"
+    },
+    {
+      "code": "TX",
+      "name": "Texas"
+    },
+    {
+      "code": "UT",
+      "name": "Utah"
+    },
+    {
+      "code": "VA",
+      "name": "Virginia"
+    },
+    {
+      "code": "VT",
+      "name": "Vermont"
+    },
+    {
+      "code": "WA",
+      "name": "Washington"
+    },
+    {
+      "code": "WI",
+      "name": "Wisconsin"
+    },
+    {
+      "code": "WV",
+      "name": "West Virginia"
+    },
+    {
+      "code": "WY",
+      "name": "Wyoming"
+    }
+  ],
+  "adjacency": {
+    "AK": [],
+    "AL": [
+      "FL",
+      "GA",
+      "MS",
+      "TN"
+    ],
+    "AR": [
+      "LA",
+      "MO",
+      "MS",
+      "OK",
+      "TN",
+      "TX"
+    ],
+    "AZ": [
+      "CA",
+      "CO",
+      "NM",
+      "NV",
+      "UT"
+    ],
+    "CA": [
+      "AZ",
+      "NV",
+      "OR"
+    ],
+    "CO": [
+      "AZ",
+      "KS",
+      "NE",
+      "NM",
+      "OK",
+      "UT",
+      "WY"
+    ],
+    "CT": [
+      "MA",
+      "NY",
+      "RI"
+    ],
+    "DC": [
+      "MD",
+      "VA"
+    ],
+    "DE": [
+      "MD",
+      "NJ",
+      "PA"
+    ],
+    "FL": [
+      "AL",
+      "GA"
+    ],
+    "GA": [
+      "AL",
+      "FL",
+      "NC",
+      "SC",
+      "TN"
+    ],
+    "HI": [],
+    "IA": [
+      "IL",
+      "MN",
+      "MO",
+      "NE",
+      "SD",
+      "WI"
+    ],
+    "ID": [
+      "MT",
+      "NV",
+      "OR",
+      "UT",
+      "WA",
+      "WY"
+    ],
+    "IL": [
+      "IA",
+      "IN",
+      "KY",
+      "MO",
+      "WI"
+    ],
+    "IN": [
+      "IL",
+      "KY",
+      "MI",
+      "OH"
+    ],
+    "KS": [
+      "CO",
+      "MO",
+      "NE",
+      "OK"
+    ],
+    "KY": [
+      "IL",
+      "IN",
+      "MO",
+      "OH",
+      "TN",
+      "VA",
+      "WV"
+    ],
+    "LA": [
+      "AR",
+      "MS",
+      "TX"
+    ],
+    "MA": [
+      "CT",
+      "NH",
+      "NY",
+      "RI",
+      "VT"
+    ],
+    "MD": [
+      "DC",
+      "DE",
+      "PA",
+      "VA",
+      "WV"
+    ],
+    "ME": [
+      "NH"
+    ],
+    "MI": [
+      "IN",
+      "OH",
+      "WI"
+    ],
+    "MN": [
+      "IA",
+      "ND",
+      "SD",
+      "WI"
+    ],
+    "MO": [
+      "AR",
+      "IA",
+      "IL",
+      "KS",
+      "KY",
+      "NE",
+      "OK",
+      "TN"
+    ],
+    "MS": [
+      "AL",
+      "AR",
+      "LA",
+      "TN"
+    ],
+    "MT": [
+      "ID",
+      "ND",
+      "SD",
+      "WY"
+    ],
+    "NC": [
+      "GA",
+      "SC",
+      "TN",
+      "VA"
+    ],
+    "ND": [
+      "MN",
+      "MT",
+      "SD"
+    ],
+    "NE": [
+      "CO",
+      "IA",
+      "KS",
+      "MO",
+      "SD",
+      "WY"
+    ],
+    "NH": [
+      "MA",
+      "ME",
+      "VT"
+    ],
+    "NJ": [
+      "DE",
+      "NY",
+      "PA"
+    ],
+    "NM": [
+      "AZ",
+      "CO",
+      "OK",
+      "TX",
+      "UT"
+    ],
+    "NV": [
+      "AZ",
+      "CA",
+      "ID",
+      "OR",
+      "UT"
+    ],
+    "NY": [
+      "CT",
+      "MA",
+      "NJ",
+      "PA",
+      "VT"
+    ],
+    "OH": [
+      "IN",
+      "KY",
+      "MI",
+      "PA",
+      "WV"
+    ],
+    "OK": [
+      "AR",
+      "CO",
+      "KS",
+      "MO",
+      "NM",
+      "TX"
+    ],
+    "OR": [
+      "CA",
+      "ID",
+      "NV",
+      "WA"
+    ],
+    "PA": [
+      "DE",
+      "MD",
+      "NJ",
+      "NY",
+      "OH",
+      "WV"
+    ],
+    "RI": [
+      "CT",
+      "MA"
+    ],
+    "SC": [
+      "GA",
+      "NC"
+    ],
+    "SD": [
+      "IA",
+      "MN",
+      "MT",
+      "ND",
+      "NE",
+      "WY"
+    ],
+    "TN": [
+      "AL",
+      "AR",
+      "GA",
+      "KY",
+      "MO",
+      "MS",
+      "NC",
+      "VA"
+    ],
+    "TX": [
+      "AR",
+      "LA",
+      "NM",
+      "OK"
+    ],
+    "UT": [
+      "AZ",
+      "CO",
+      "ID",
+      "NM",
+      "NV",
+      "WY"
+    ],
+    "VA": [
+      "DC",
+      "KY",
+      "MD",
+      "NC",
+      "TN",
+      "WV"
+    ],
+    "VT": [
+      "MA",
+      "NH",
+      "NY"
+    ],
+    "WA": [
+      "ID",
+      "OR"
+    ],
+    "WI": [
+      "IA",
+      "IL",
+      "MI",
+      "MN"
+    ],
+    "WV": [
+      "KY",
+      "MD",
+      "OH",
+      "PA",
+      "VA"
+    ],
+    "WY": [
+      "CO",
+      "ID",
+      "MT",
+      "NE",
+      "SD",
+      "UT"
+    ]
+  },
+  "excluded_water_only": [
+    {
+      "states": [
+        "IL",
+        "MI"
+      ],
+      "water": "Lake Michigan"
+    },
+    {
+      "states": [
+        "MI",
+        "MN"
+      ],
+      "water": "Lake Superior"
+    },
+    {
+      "states": [
+        "NY",
+        "RI"
+      ],
+      "water": "Block Island Sound"
+    }
+  ],
+  "four_corners_included": [
+    [
+      "AZ",
+      "CO"
+    ],
+    [
+      "NM",
+      "UT"
+    ]
+  ]
+}
