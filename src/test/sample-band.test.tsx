@@ -19,7 +19,7 @@ vi.mock("@tanstack/react-router", () => ({
   ),
 }));
 
-import { SAMPLE_SUCCESS, SampleBand } from "@/components/site/ui";
+import { SAMPLE_DETAILS, SAMPLE_DETAILS_TRADE_PICKER, SAMPLE_SUCCESS, SampleBand } from "@/components/site/ui";
 import { SAMPLE_STATES, USPS_STATES } from "@/data/states";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -301,7 +301,9 @@ describe("sample state list and listing-page prefill", () => {
 
   it("prefills SampleBand on state, county, and trade listing pages", () => {
     const src = readFileSync(join(process.cwd(), "src/components/site/listingPages.tsx"), "utf8");
-    expect(src.match(/<SampleBand defaultState=\{state\.code\} \/>/g)).toHaveLength(4);
+    expect(src.match(/<SampleBand[\s\S]*?defaultState=\{state\.code\}/g)?.length).toBeGreaterThanOrEqual(4);
+    expect(src).toContain("defaultCounty={county.slug}");
+    expect(src).toContain("defaultTrade={trade.slug}");
   });
 
   it("uses neutral sample wording in the FAQ and notes skipped weeks", () => {

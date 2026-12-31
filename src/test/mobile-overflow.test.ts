@@ -38,13 +38,14 @@ describe("bid table: stacked cards on phones", () => {
   });
 });
 
-describe("free sample form: no Trade/County fields (Andrew Nov 18 1:48 AM ET)", () => {
-  it("has no trade or county selects and always logs statewide/all trades", () => {
+describe("free sample form: trade/county pickers stay behind SITE.sampleTradePicker", () => {
+  it("keeps the flag off by default and still logs statewide/all trades on the flag-off path", () => {
+    const site = readFileSync(new URL("../config/site.ts", import.meta.url), "utf8");
+    expect(site).toContain("sampleTradePicker: false");
     const src = readFileSync(new URL("../components/site/ui.tsx", import.meta.url), "utf8");
     const band = src.slice(src.indexOf("export function SampleBand"), src.indexOf("export function EmailPanel"));
-    expect(band).not.toContain('name="trade"');
-    expect(band).not.toContain('name="county"');
-    expect(band).toContain("...sampleFilters(state, \"\", \"\")");
+    expect(band).toContain("isSampleTradePickerOn()");
+    expect(band).toContain('pickerOn ? encodeSampleCounty(countyValue) : ""');
     expect(band).toContain('name="state"');
     expect(band).toContain("Select your state");
     expect(band).toContain('formName: "sample-band"');

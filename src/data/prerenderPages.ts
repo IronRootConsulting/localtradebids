@@ -15,6 +15,7 @@ import {
   stateTradePath,
 } from "./listingStates";
 import { countyTradePageKey } from "./helpers";
+import { isSampleTradePickerOn } from "../config/site";
 
 export const STATIC_PRERENDER_PATHS = [
   "/",
@@ -33,6 +34,8 @@ export const STATIC_PRERENDER_PATHS = [
   "/unsubscribe",
   "/graduate",
 ] as const;
+
+export const SAMPLE_PREFERENCES_PATH = "/sample-preferences";
 
 function pageKeysForState(stateSlug: string): string[] {
   return STATE_SUMMARIES[stateSlug]?.pageKeys ?? [];
@@ -62,6 +65,7 @@ function otherStateCountyTradeKeys(stateSlug: string): string[] {
 
 export function prerenderPaths(): string[] {
   const paths: string[] = [...STATIC_PRERENDER_PATHS];
+  if (isSampleTradePickerOn()) paths.push(SAMPLE_PREFERENCES_PATH);
   for (const state of liveListingStates()) {
     const counties = countiesForStateSlug(state.slug);
     if (counties.length === 0) continue;

@@ -1,12 +1,21 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { SITE, sampleFilters, submitConsentLog } from "@/config/site";
+import { SITE, isSampleTradePickerOn, sampleFilters, submitConsentLog } from "@/config/site";
 import { formatDue } from "@/data/helpers";
 import { FLORIDA_COUNTIES, TRADES, type Bid } from "@/data/ltb";
 import { isUnlistedLabel, locationBadge } from "@/data/locationLabels";
 import { SAMPLE_STATES, isSampleStateCode } from "@/data/states";
 import { formatCountyName } from "@/lib/countyName";
 import { PLAN_COPY } from "@/config/planCopy";
+import {
+  encodeSampleCounty,
+  encodeSampleTrades,
+  isValidSampleTradesValue,
+  readSamplePrefillFromLocation,
+  resolveSamplePrefill,
+  sampleCountyExists,
+} from "@/lib/samplePrefill";
+import { SAMPLE_TRADE_REQUIRED_MESSAGE, SampleTradeCountyFields } from "@/components/site/SamplePickers";
 
 export const SAMPLE_CONDITIONS =
   "No card needed, and it never turns into a paid plan. " +
@@ -26,6 +35,17 @@ export const SAMPLE_DETAILS =
   "across all eight trades. Only bids from sources we've cleared, and never " +
   "past-due bids. Free, with no purchase needed. Every sample email has an " +
   "unsubscribe link and our mailing address.";
+
+/** Shown only when SITE.sampleTradePicker is on. Replaces the first SAMPLE_DETAILS sentence. */
+export const SAMPLE_DETAILS_TRADE_PICKER =
+  "Your free weekly sample lets you pick your trade, and you can choose a county if you'd like your sample to match that area. " +
+  "Only bids from sources we've cleared, and never " +
+  "past-due bids. Free, with no purchase needed. Every sample email has an " +
+  "unsubscribe link and our mailing address.";
+
+export function sampleDetailsText(): string {
+  return isSampleTradePickerOn() ? SAMPLE_DETAILS_TRADE_PICKER : SAMPLE_DETAILS;
+}
 
 export const SAMPLE_SUCCESS =
   "You're signed up. Your first sample arrives Monday, around 7:30 AM ET.";
@@ -320,21 +340,87 @@ function sampleDefaultState(code?: string): string {
   return code && isSampleStateCode(code) ? code : "";
 }
 
-export function SampleBand({ defaultState }: { defaultState?: string } = {}) {
-  const [status, setStatus] = useState<"idle" | "invalid" | "invalid-state" | "ok">("idle");
+export function SampleBand({
+  defaultState,
+  defaultCounty,
+  defaultTrade,
+  heading,
+  lead,
+}: {
+  defaultState?: string;
+  defaultCounty?: string;
+  defaultTrade?: string;
+  heading?: string;
+  lead?: string;
+} = {}) {
+  const pickerOn = isSampleTradePickerOn();
+  const pageInput = {
+    ...(defaultState ? { defaultState } : {}),
+    ...(pickerOn && defaultCounty ? { defaultCounty } : {}),
+    ...(pickerOn && defaultTrade ? { defaultTrade } : {}),
+  };
+  const pagePrefill =
+    pickerOn && typeof window !== "undefined"
+      ? readSamplePrefillFromLocation(pageInput)
+      : resolveSamplePrefill(pageInput);
+  const [status, setStatus] = useState<"idle" | "invalid" | "invalid-state" | "invalid-trade" | "ok">(
+    "idle",
+  );
   const [submittedEmail, setSubmittedEmail] = useState("");
-  const [selectedState, setSelectedState] = useState(() => sampleDefaultState(defaultState));
+  const [selectedState, setSelectedState] = useState(() =>
+    pickerOn ? pagePrefill.state : sampleDefaultState(defaultState),
+  );
+  const [selectedCounty, setSelectedCounty] = useState(() => (pickerOn ? pagePrefill.county : ""));
+  const [selectedTrades, setSelectedTrades] = useState<string[]>(() =>
+    pickerOn ? pagePrefill.trades : [],
+  );
+  const [allTrades, setAllTrades] = useState(() => (pickerOn ? pagePrefill.allTrades : false));
   const [pending, setPending] = useState(false);
   const sending = useRef(false);
   const confirmRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setSelectedState(sampleDefaultState(defaultState));
-  }, [defaultState]);
+    if (!pickerOn) {
+      setSelectedState(sampleDefaultState(defaultState));
+      return;
+    }
+    const next = readSamplePrefillFromLocation({
+      ...(defaultState ? { defaultState } : {}),
+      ...(defaultCounty ? { defaultCounty } : {}),
+      ...(defaultTrade ? { defaultTrade } : {}),
+    });
+    setSelectedState(next.state || sampleDefaultState(defaultState));
+    setSelectedCounty(next.county);
+    setSelectedTrades(next.trades);
+    setAllTrades(next.allTrades);
+  }, [defaultState, defaultCounty, defaultTrade, pickerOn]);
 
   useEffect(() => {
     if (status === "ok") confirmRef.current?.focus();
   }, [status]);
+
+  function changeState(nextState: string) {
+    setSelectedState(nextState);
+    if (pickerOn) setSelectedCounty("");
+    if (status === "invalid-state") setStatus("idle");
+  }
+
+  function toggleTrade(slug: string) {
+    setAllTrades(false);
+    setSelectedTrades((current) =>
+      current.includes(slug) ? current.filter((item) => item !== slug) : [...current, slug],
+    );
+    if (status === "invalid-trade") setStatus("idle");
+  }
+
+  function toggleAllTrades() {
+    setAllTrades((current) => {
+      const next = !current;
+      if (next) setSelectedTrades([]);
+      return next;
+    });
+    if (status === "invalid-trade") setStatus("idle");
+  }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -350,6 +436,17 @@ export function SampleBand({ defaultState }: { defaultState?: string } = {}) {
       setStatus("invalid-state");
       return;
     }
+    if (pickerOn && !allTrades && selectedTrades.length === 0) {
+      setStatus("invalid-trade");
+      return;
+    }
+    const countyValue =
+      pickerOn && selectedCounty && sampleCountyExists(state, selectedCounty) ? selectedCounty : "";
+    const tradesValue = pickerOn ? encodeSampleTrades(selectedTrades, allTrades) : "";
+    if (pickerOn && !isValidSampleTradesValue(tradesValue)) {
+      setStatus("invalid-trade");
+      return;
+    }
     const box = form.elements.namedItem("marketing_opt_in") as HTMLInputElement | null;
     // Same no-cors POST as before. A resolved promise means the browser
     // finished the request and received an opaque response. It does not mean
@@ -363,10 +460,9 @@ export function SampleBand({ defaultState }: { defaultState?: string } = {}) {
       textVersion: MARKETING_OPT_IN_VERSION,
       formName: "sample-band",
       pageUrl: typeof location !== "undefined" ? location.href : "",
-      // Andrew Nov 18, 1:48 AM ET: no Trade/County fields; the sample is the
-      // newest statewide bids across all trades. State comes from the form.
-      // County any, trades all, schema v2.
-      ...sampleFilters(state, "", ""),
+      // Flag off (Andrew Nov 18): county any, trades all. Flag on: chosen county
+      // slug or any, and chosen trade slugs or all. Schema stays v2.
+      ...sampleFilters(state, tradesValue, pickerOn ? encodeSampleCounty(countyValue) : ""),
     });
     if (!sent) return;
     sending.current = true;
@@ -383,14 +479,16 @@ export function SampleBand({ defaultState }: { defaultState?: string } = {}) {
     }
   }
 
+  const bandHeading = heading?.trim() || "See it before you pay";
+  const bandLead =
+    lead?.trim() ||
+    "Get a free weekly sample of up to 10 of the newest bids in your state, by email. It's a sample, not the full digest. No card needed, and it never turns into a paid plan.";
+
   return (
     <section className="sample-band mt-14" aria-labelledby="sample-band">
-      <h2 id="sample-band" className="text-2xl font-bold text-brand">See it before you pay</h2>
-      <p className="mt-2 text-slate">
-        Get a free weekly sample of up to 10 of the newest bids in your state, by email.
-        It's a sample, not the full digest. No card needed, and it never turns into a paid plan.
-      </p>
-      <p className="mt-2 text-slate">{SAMPLE_DETAILS}</p>
+      <h2 id="sample-band" className="text-2xl font-bold text-brand">{bandHeading}</h2>
+      <p className="mt-2 text-slate">{bandLead}</p>
+      <p className="mt-2 text-slate">{sampleDetailsText()}</p>
       <SampleConditions />
       {status === "ok" ? (
         <div
@@ -428,10 +526,7 @@ export function SampleBand({ defaultState }: { defaultState?: string } = {}) {
                 required
                 value={selectedState}
                 aria-invalid={status === "invalid-state" ? true : undefined}
-                onChange={(e) => {
-                  setSelectedState(e.target.value);
-                  if (status === "invalid-state") setStatus("idle");
-                }}
+                onChange={(e) => changeState(e.target.value)}
               >
                 <option value="">Select your state</option>
                 {SAMPLE_STATES.map((s) => (
@@ -441,6 +536,19 @@ export function SampleBand({ defaultState }: { defaultState?: string } = {}) {
                 ))}
               </select>
             </label>
+            {pickerOn ? (
+              <SampleTradeCountyFields
+                state={selectedState}
+                county={selectedCounty}
+                trades={selectedTrades}
+                allTrades={allTrades}
+                tradeInvalid={status === "invalid-trade"}
+                countySelectId="sample-county"
+                onCountyChange={setSelectedCounty}
+                onToggleTrade={toggleTrade}
+                onToggleAllTrades={toggleAllTrades}
+              />
+            ) : null}
             <button type="submit" className="btn-primary justify-self-start" disabled={pending}>
               Send me the sample
             </button>
@@ -456,6 +564,9 @@ export function SampleBand({ defaultState }: { defaultState?: string } = {}) {
           ) : null}
           {status === "invalid-state" ? (
             <p className="mt-2 text-sm text-ink" role="alert">Please select your state.</p>
+          ) : null}
+          {status === "invalid-trade" ? (
+            <p className="mt-2 text-sm text-ink" role="alert">{SAMPLE_TRADE_REQUIRED_MESSAGE}</p>
           ) : null}
         </>
       )}

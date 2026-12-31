@@ -19,6 +19,7 @@ import { Route as ManageRouteImport } from './routes/manage'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReferralTermsRouteImport } from './routes/referral-terms'
+import { Route as SamplePreferencesRouteImport } from './routes/sample-preferences'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as StatesRouteImport } from './routes/states'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -79,6 +80,11 @@ const ReferralTermsRoute = ReferralTermsRouteImport.update({
   path: '/referral-terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SamplePreferencesRoute = SamplePreferencesRouteImport.update({
+  id: '/sample-preferences',
+  path: '/sample-preferences',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
@@ -136,6 +142,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/referral-terms': typeof ReferralTermsRoute
+  '/sample-preferences': typeof SamplePreferencesRoute
   '/signup': typeof SignupRoute
   '/states': typeof StatesRoute
   '/terms': typeof TermsRoute
@@ -157,6 +164,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/referral-terms': typeof ReferralTermsRoute
+  '/sample-preferences': typeof SamplePreferencesRoute
   '/signup': typeof SignupRoute
   '/states': typeof StatesRoute
   '/terms': typeof TermsRoute
@@ -179,6 +187,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/referral-terms': typeof ReferralTermsRoute
+  '/sample-preferences': typeof SamplePreferencesRoute
   '/signup': typeof SignupRoute
   '/states': typeof StatesRoute
   '/terms': typeof TermsRoute
@@ -202,6 +211,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/referral-terms'
+    | '/sample-preferences'
     | '/signup'
     | '/states'
     | '/terms'
@@ -223,6 +233,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/referral-terms'
+    | '/sample-preferences'
     | '/signup'
     | '/states'
     | '/terms'
@@ -244,6 +255,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/referral-terms'
+    | '/sample-preferences'
     | '/signup'
     | '/states'
     | '/terms'
@@ -266,6 +278,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   ReferralTermsRoute: typeof ReferralTermsRoute
+  SamplePreferencesRoute: typeof SamplePreferencesRoute
   SignupRoute: typeof SignupRoute
   StatesRoute: typeof StatesRoute
   TermsRoute: typeof TermsRoute
@@ -349,6 +362,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReferralTermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sample-preferences': {
+      id: '/sample-preferences'
+      path: '/sample-preferences'
+      fullPath: '/sample-preferences'
+      preLoaderRoute: typeof SamplePreferencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signup': {
       id: '/signup'
       path: '/signup'
@@ -426,6 +446,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   ReferralTermsRoute: ReferralTermsRoute,
+  SamplePreferencesRoute: SamplePreferencesRoute,
   SignupRoute: SignupRoute,
   StatesRoute: StatesRoute,
   TermsRoute: TermsRoute,

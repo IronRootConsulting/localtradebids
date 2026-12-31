@@ -17,6 +17,7 @@ import {
   generateRef,
   isValidEmail,
   isValidRef,
+  isValidPaidTradesValue,
   joinTrades,
   normalizeEmail,
   normalizeName,
@@ -92,6 +93,10 @@ describe("preferences step: picks payload and submit", () => {
     expect(body.get(PICKS_FORM.entries.state)).toBe("FL");
     expect(body.get(PICKS_FORM.entries.area)).toBe("miami-dade");
     expect(body.get(PICKS_FORM.entries.trades)).toBe("roofing,electrical");
+    expect(isValidPaidTradesValue("roofing,electrical")).toBe(true);
+    expect(isValidPaidTradesValue("Plumbing & HVAC")).toBe(false);
+    expect(isValidPaidTradesValue("roofing,all")).toBe(false);
+    expect(isValidPaidTradesValue("all")).toBe(false);
     // Weekly-only (Andrew, Dec 8, 2026): no delivery value is submitted, not even a default.
     expect(body.has("entry.994699508")).toBe(false);
     expect([...body.keys()].some((k) => /delivery/i.test(k))).toBe(false);

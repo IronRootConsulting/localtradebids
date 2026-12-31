@@ -18,6 +18,10 @@ export const SITE = {
   // Live Stripe customer portal (config bpc_1UcwG7Rz7lWavGOpcKSbDbxB), created on
   // Andrew's approval 6:57 PM ET Nov 17, 2026 (via Bernard).
   billingPortalUrl: "https://billing.stripe.com/p/login/eVqdRbctF1OJ4jma5N0kE00",
+  // Trade-matched free sample (SAMPLE_TRADE_PICKER). Default off: merging this
+  // change leaves the sample band, listing-page prefill, and /sample-preferences/
+  // exactly as visitors see them today. Flip only after Andrew's go-live approval.
+  sampleTradePicker: false,
   // Cloudflare Web Analytics (cookieless JS beacon; Andrew's token, sent by Bernard
   // 6:52 PM ET Nov 17, 2026; public site token, not a secret). Empty = no beacon.
   cloudflareBeaconToken: "e7f6d1677ea94e93b250059483f5bdc6",
@@ -72,9 +76,14 @@ export type ConsentLogInput = {
   state?: string;
   /** County slug or "any" (sample-band); blank on waitlist rows. */
   county?: string;
-  /** One trade slug or "all" (sample-band); blank on waitlist rows. */
+  /** One trade slug, comma-separated slugs, or "all" (sample-band); blank on waitlist rows. */
   trades?: string;
 };
+
+/** SAMPLE_TRADE_PICKER: trade and county pickers, listing/query prefill, and /sample-preferences/. */
+export function isSampleTradePickerOn(): boolean {
+  return SITE.sampleTradePicker === true;
+}
 
 export const CONSENT_LOG_SCHEMA = "v2";
 
@@ -108,6 +117,9 @@ export function buildConsentLogPayload(input: ConsentLogInput): URLSearchParams 
  */
 export function submitConsentLog(input: ConsentLogInput): Promise<Response> | undefined {
   if (!SITE.consentLogEnabled) return;
+  // Preference rows stay off until SAMPLE_TRADE_PICKER is on. A sample-prefs row
+  // written early could be treated as a new signup by the downstream pipeline.
+  if (input.formName === "sample-prefs" && !isSampleTradePickerOn()) return;
   return fetch(SITE.consentLogUrl, {
     method: "POST",
     mode: "no-cors",
