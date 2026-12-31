@@ -5,7 +5,12 @@ import { formatDue } from "@/data/helpers";
 import { FLORIDA_COUNTIES, TRADES, type Bid } from "@/data/ltb";
 import { isUnlistedLabel, locationBadge } from "@/data/locationLabels";
 import { SAMPLE_STATES, isSampleStateCode } from "@/data/states";
-import { formatCountyName } from "@/lib/countyName";
+import {
+  formatBidCountyLabel,
+  formatCountyName,
+  formatHomepageLocation,
+  isDistrictOfColumbiaPlace,
+} from "@/lib/countyName";
 import { PLAN_COPY } from "@/config/planCopy";
 
 export const SAMPLE_CONDITIONS =
@@ -232,14 +237,14 @@ export function BidTable({
                 {cols === "home" ? (
                   b.stateCode ? (
                     <td className="bid-field" data-label="Location">
-                      {`${b.county}, ${b.stateCode}`}
+                      {formatHomepageLocation(b.county, b.stateCode)}
                     </td>
                   ) : (
                     <td
                       className={isUnlistedLabel(b.county) ? "bid-field bid-unlisted-cell" : "bid-field"}
                       data-label="County"
                     >
-                      {b.county}
+                      {formatBidCountyLabel(b.county)}
                     </td>
                   )
                 ) : null}
@@ -501,11 +506,12 @@ export function EmailPanel({
 
 /** LTB copy v5.2/v5.3 no-bids line (4A/4B pages pass trade_lc; Home search passes the Trade name). */
 export function noOpenBidsText(countyName: string, trade?: string): string {
+  const nearby = isDistrictOfColumbiaPlace(countyName)
+    ? "Get the free weekly sample, or check nearby Maryland or Virginia."
+    : "Get the free weekly sample, or check a nearby county.";
   return trade
-    ? `No open ${trade} bids are listed for ${formatCountyName(countyName)} right now. ` +
-        "Get the free weekly sample, or check a nearby county."
-    : `No open bids are listed for ${formatCountyName(countyName)} right now. ` +
-        "Get the free weekly sample, or check a nearby county.";
+    ? `No open ${trade} bids are listed for ${formatCountyName(countyName)} right now. ` + nearby
+    : `No open bids are listed for ${formatCountyName(countyName)} right now. ` + nearby;
 }
 
 /** LTB copy v5.2/v5.3 4C: statewide trade page "Get these by email" panel. */

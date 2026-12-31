@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import { PageIntro, SampleBand, TradeScopeList } from "@/components/site/ui";
 import { STATES } from "@/data/ltb";
-import { liveListingStates } from "@/data/listingStates";
+import { liveCoverageLabel } from "@/data/listingStates";
 import { pricingFaqEntries } from "@/config/planCopy";
 import { FaqAnswer } from "@/components/site/FaqAnswer";
 
@@ -129,7 +129,7 @@ function Page() {
         <section>
           <h2 className="text-lg font-semibold text-ink">Do you cover other states?</h2>
           <p className="mt-2">
-            Yes. We are live in {liveListingStates().length} states today.{" "}
+            Yes. We are live in {liveCoverageLabel()} today.{" "}
             <Link to="/states/" className="link">See all states</Link>
             {STATES.some((s) => !s.live) ? (
               <>

@@ -858,6 +858,10 @@ export const DELAWARE_COUNTIES: County[] = counties([
   "Sussex",
 ]);
 
+/** DC has no counties. Census lists one county-equivalent, District of Columbia.
+ * Display code must never append " County" to this name. */
+export const DISTRICT_OF_COLUMBIA_COUNTIES: County[] = counties(["District of Columbia"]);
+
 export const HAWAII_COUNTIES: County[] = counties([
   "Hawaii",
   "Honolulu City and County",

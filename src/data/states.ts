@@ -83,9 +83,8 @@ export const USPS_STATES: { code: string; name: string }[] = [
 ];
 
 /**
- * Free-sample signup choices: the 50 states plus DC.
- * Territories such as the U.S. Virgin Islands are omitted. Paid-plan
- * signup keeps using USPS_STATES (50 states, no DC).
+ * Free-sample and paid signup choices: the 50 states plus DC.
+ * Territories such as the U.S. Virgin Islands are omitted.
  */
 export const SAMPLE_STATES: { code: string; name: string }[] = (() => {
   const states = [...USPS_STATES];
@@ -93,6 +92,9 @@ export const SAMPLE_STATES: { code: string; name: string }[] = (() => {
   states.splice(floridaAt, 0, { code: "DC", name: "District of Columbia" });
   return states;
 })();
+
+/** Paid-plan and graduate state dropdowns: live listing regions, including DC. */
+export const SIGNUP_STATES = SAMPLE_STATES;
 
 export function isSampleStateCode(code: string): boolean {
   return SAMPLE_STATES.some((s) => s.code === code);
@@ -109,6 +111,7 @@ export function isStateEnabled(code: string): boolean {
 export function stateName(code: string): string {
   return (
     getPickerState(code)?.name ??
+    SAMPLE_STATES.find((s) => s.code === code)?.name ??
     USPS_STATES.find((s) => s.code === code)?.name ??
     code
   );

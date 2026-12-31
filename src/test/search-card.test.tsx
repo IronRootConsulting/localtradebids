@@ -43,9 +43,7 @@ describe("homepage SearchCard multi-state picker", () => {
     expect(select.value).toBe("");
     expect(screen.getByPlaceholderText("Pick a state, then type a county")).toBeTruthy();
     expect(screen.queryByPlaceholderText(/Type a Florida county/)).toBeNull();
-    expect(
-      screen.getByText(new RegExp(`Live in ${live.length} states`)),
-    ).toBeTruthy();
+    expect(screen.getByText(/Live in 50 states \+ DC/)).toBeTruthy();
     expect(screen.getByRole("link", { name: "see all states" }).getAttribute("href")).toBe(
       "/states/",
     );

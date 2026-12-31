@@ -1,4 +1,4 @@
-/** Listing-state helpers. All 50 US states are valid listing states.
+/** Listing-state helpers. The 50 US states and the District of Columbia are valid listing states.
  * Florida counties stay in FLORIDA_COUNTIES in ltb.ts; the other county lists live in stateCounties.ts. */
 import { FLORIDA_COUNTIES, STATES, type County, type State } from "./ltb";
 import {
@@ -10,6 +10,7 @@ import {
   COLORADO_COUNTIES,
   CONNECTICUT_COUNTIES,
   DELAWARE_COUNTIES,
+  DISTRICT_OF_COLUMBIA_COUNTIES,
   GEORGIA_COUNTIES,
   HAWAII_COUNTIES,
   IDAHO_COUNTIES,
@@ -70,6 +71,7 @@ const COUNTIES_BY_STATE_SLUG: Record<string, County[]> = {
   colorado: COLORADO_COUNTIES,
   connecticut: CONNECTICUT_COUNTIES,
   delaware: DELAWARE_COUNTIES,
+  "district-of-columbia": DISTRICT_OF_COLUMBIA_COUNTIES,
   hawaii: HAWAII_COUNTIES,
   idaho: IDAHO_COUNTIES,
   illinois: ILLINOIS_COUNTIES,
@@ -130,6 +132,14 @@ export function getListingState(stateSlug: string): State | undefined {
 /** Live listing states that have routes and county lists. Prerender uses this. */
 export function liveListingStates(): State[] {
   return STATES.filter((s) => s.live && isListingStateSlug(s.slug));
+}
+
+/** Derived coverage label. DC is not a state, so 50 live states plus DC reads "50 states + DC". */
+export function liveCoverageLabel(states: readonly State[] = liveListingStates()): string {
+  const dcLive = states.some((s) => s.code === "DC");
+  const stateCount = states.filter((s) => s.code !== "DC").length;
+  const statesPart = `${stateCount} ${stateCount === 1 ? "state" : "states"}`;
+  return dcLive ? `${statesPart} + DC` : statesPart;
 }
 
 export function isLiveListingState(stateSlug: string): boolean {

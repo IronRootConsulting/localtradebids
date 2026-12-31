@@ -1,6 +1,6 @@
 import { SITE } from "@/config/site";
 import type { Trade } from "@/data/ltb";
-import { formatCountyName } from "@/lib/countyName";
+import { DC_DISPLAY_NAME, formatCountyName, isDistrictOfColumbiaPlace } from "@/lib/countyName";
 
 export const TITLE_MAX = 60;
 
@@ -103,13 +103,18 @@ export function fitTitle(fullWithSuffix: string, shortWithSuffix?: string): stri
   return (shortPlain ?? fullPlain).slice(0, TITLE_MAX);
 }
 
+function countySeoPlace(countyName: string, stateCode: string): string {
+  if (stateCode === "DC" || isDistrictOfColumbiaPlace(countyName)) return DC_DISPLAY_NAME;
+  return `${formatCountyName(countyName)}, ${stateCode}`;
+}
+
 export function countyTitle(countyName: string, stateCode = "FL"): string {
-  return fitTitle(`${formatCountyName(countyName)}, ${stateCode} Government Bids | LocalTradeBids`);
+  return fitTitle(`${countySeoPlace(countyName, stateCode)} Government Bids | LocalTradeBids`);
 }
 
 export function countyTradeTitle(trade: Trade, countyName: string, stateCode = "FL"): string {
   // More (Nov 18, 2026): titles must not say bids are "in <County>", since statewide bids are included.
-  const head = `${formatCountyName(countyName)}, ${stateCode} `;
+  const head = `${countySeoPlace(countyName, stateCode)} `;
   const tail = " Bids | LocalTradeBids";
   return fitTitle(head + trade.name + tail, head + trade.shortName + tail);
 }
@@ -120,17 +125,18 @@ export function statewideTradeTitle(trade: Trade, stateName = "Florida"): string
 }
 
 export function countyMeta(countyName: string, hasStatewide = false, stateCode = "FL"): string {
+  const place = countySeoPlace(countyName, stateCode);
   if (!hasStatewide) {
     return (
       `Public construction and property-services bids from government agencies in ` +
-      `${formatCountyName(countyName)}, ${stateCode}, sorted by trade, with due dates and official links.`
+      `${place}, sorted by trade, with due dates and official links.`
     );
   }
   // More (Nov 18, 2026): say statewide bids are included, so the list isn't presented as all local.
   return fitMeta(
     `Public construction and property-services bids from government agencies in ` +
-      `${formatCountyName(countyName)}, ${stateCode}, plus statewide bids, sorted by trade, with official links.`,
-    `Construction and property-services bids from agencies in ${formatCountyName(countyName)}, ${stateCode}, ` +
+      `${place}, plus statewide bids, sorted by trade, with official links.`,
+    `Construction and property-services bids from agencies in ${place}, ` +
       `plus statewide bids, sorted by trade.`,
   );
 }
@@ -149,13 +155,14 @@ export function countyTradeMeta(
   hasStatewide = false,
   stateCode = "FL",
 ): string {
+  const place = countySeoPlace(countyName, stateCode);
   if (hasStatewide && trade.slug === "fire-life-safety") {
     // Ignatius 8:22 AM ET Nov 18: PENDING More's claims check + Andrew's go before shipping.
-    return `Open public fire and life safety bids in ${formatCountyName(countyName)}, ${stateCode}, plus statewide bids, with due dates and official notice links. Emailed weekly.`;
+    return `Open public fire and life safety bids in ${place}, plus statewide bids, with due dates and official notice links. Emailed weekly.`;
   }
   if (hasStatewide) {
     // More (Nov 18, 2026): statewide bids are included on county pages and must not read as local.
-    const mid = ` bids from public agencies in ${formatCountyName(countyName)}, ${stateCode}, plus statewide `;
+    const mid = ` bids from public agencies in ${place}, plus statewide `;
     const end = " bids, with due dates and links to the official notice.";
     return fitMeta(
       "Open " + trade.lc + mid + trade.lc + end,
@@ -163,7 +170,7 @@ export function countyTradeMeta(
     );
   }
   const tail =
-    ` bids from public agencies in ${formatCountyName(countyName)}, ${stateCode}, ` +
+    ` bids from public agencies in ${place}, ` +
     "with due dates and links to the official notice. Emailed weekly.";
   return fitMeta("Open " + trade.lc + tail, "Open " + trade.lcShort + tail);
 }

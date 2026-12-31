@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import { FLORIDA_COUNTIES } from "@/data/ltb";
 import { LISTING_STATE_SLUGS, countiesForStateSlug } from "@/data/listingStates";
 import {
+  DC_DISPLAY_NAME,
+  formatBidCountyLabel,
   formatCountyName,
+  formatHomepageLocation,
   indefiniteArticle,
   jurisdictionSearchNoun,
   jurisdictionSectionHeading,
@@ -63,6 +66,11 @@ describe("formatCountyName", () => {
         expect(formatted, `${stateSlug}/${county.slug}`).not.toMatch(
           /\b(Parish|Borough|Census Area|Municipality|City and County) County$/i,
         );
+        if (stateSlug === "district-of-columbia") {
+          expect(formatted, `${stateSlug}/${county.slug}`).toBe(DC_DISPLAY_NAME);
+          expect(formatted).not.toMatch(/County/i);
+          continue;
+        }
         if (/\bCity$/i.test(county.name) && !cityCounties.has(county.name)) {
           expect(formatted, `${stateSlug}/${county.name}`).toBe(county.name);
         }
@@ -91,6 +99,9 @@ describe("jurisdiction labels", () => {
     expect(jurisdictionSectionHeading("georgia")).toBe("By county");
     expect(jurisdictionSearchNoun("louisiana")).toBe("parish");
     expect(jurisdictionSearchNoun("alaska")).toBe("borough or census area");
+    expect(jurisdictionUnitLabel("district-of-columbia", 1)).toBe("district");
+    expect(jurisdictionSectionHeading("district-of-columbia")).toBe("By district");
+    expect(jurisdictionSearchNoun("district-of-columbia")).toBe("district");
     expect(indefiniteArticle("Alaska")).toBe("an");
     expect(indefiniteArticle("Louisiana")).toBe("a");
   });
@@ -127,5 +138,32 @@ describe("formatted names in SEO and empty-state copy", () => {
     );
     expect(noOpenBidsText("Charles City")).toContain("Charles City County");
     expect(noOpenBidsText("Leon")).toContain("Leon County");
+  });
+
+  it("never renders District of Columbia County", () => {
+    for (const name of [
+      "District of Columbia",
+      "District of Columbia County",
+      "Washington, DC",
+      "Washington DC",
+      "DC",
+    ]) {
+      expect(formatCountyName(name), name).toBe("Washington, DC");
+      expect(formatCountyName(name), name).not.toMatch(/County/i);
+      expect(formatBidCountyLabel(name), name).toBe("Washington, DC");
+    }
+    expect(countyTitle("District of Columbia", "DC")).toBe(
+      "Washington, DC Government Bids | LocalTradeBids",
+    );
+    expect(countyTitle("District of Columbia", "DC")).not.toContain("DC, DC");
+    expect(countyTitle("District of Columbia", "DC")).not.toContain("District of Columbia County");
+    expect(noOpenBidsText("District of Columbia")).toBe(
+      "No open bids are listed for Washington, DC right now. Get the free weekly sample, or check nearby Maryland or Virginia.",
+    );
+    expect(noOpenBidsText("District of Columbia")).not.toContain("nearby county");
+    expect(noOpenBidsText("District of Columbia")).not.toContain("District of Columbia County");
+    expect(noOpenBidsText("District of Columbia County")).not.toContain("County");
+    expect(formatHomepageLocation("District of Columbia", "DC")).toBe("Washington, DC");
+    expect(formatHomepageLocation("Travis", "TX")).toBe("Travis, TX");
   });
 });

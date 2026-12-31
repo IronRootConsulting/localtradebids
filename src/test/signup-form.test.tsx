@@ -403,7 +403,8 @@ describe("PreferencesForm resume prefill", () => {
 
     render(<PreferencesForm initialSearch={{ plan: "multi-state" }} />);
     const states = screen.getAllByRole("checkbox").filter((el) => (el as HTMLInputElement).name === "states");
-    expect(states).toHaveLength(50);
+    expect(states).toHaveLength(51);
+    expect(states.some((el) => (el as HTMLInputElement).value === "DC")).toBe(true);
     fireEvent.click(states[0]!);
     fireEvent.click(states[1]!);
     fireEvent.click(states[2]!);
