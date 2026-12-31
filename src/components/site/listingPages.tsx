@@ -34,6 +34,7 @@ import {
   statePath,
   stateTradePath,
 } from "@/data/listingStates";
+import { isSampleTradePickerOn } from "@/config/site";
 import { formatCountyName, jurisdictionSearchNoun, jurisdictionSectionHeading } from "@/lib/countyName";
 import { listingSignupSearch } from "@/lib/listingSignup";
 import {
@@ -233,8 +234,9 @@ export function CountyIndexPage({
   const tradeLinks = featured
     ? featuredCountyTradeLinks(county.slug, state.slug)
     : tradesWithBidsIn(county.slug, state.slug);
-  const sampleHeading = featured ? featuredSampleHeading(county.slug) : undefined;
-  const sampleLead = featured ? featuredSampleLine(county.slug) : undefined;
+  const pickerOn = isSampleTradePickerOn();
+  const sampleHeading = featured && pickerOn ? featuredSampleHeading(county.slug) : undefined;
+  const sampleLead = featured && pickerOn ? featuredSampleLine(county.slug) : undefined;
   return (
     <>
       <Breadcrumbs

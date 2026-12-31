@@ -19,7 +19,7 @@ vi.mock("@tanstack/react-router", () => ({
   ),
 }));
 
-import { SAMPLE_SUCCESS, SampleBand } from "@/components/site/ui";
+import { SAMPLE_DETAILS, SAMPLE_DETAILS_TRADE_PICKER, SAMPLE_SUCCESS, SampleBand } from "@/components/site/ui";
 import { SAMPLE_STATES, USPS_STATES } from "@/data/states";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";

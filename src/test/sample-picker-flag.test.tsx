@@ -20,7 +20,7 @@ vi.mock("@tanstack/react-router", () => ({
   ),
 }));
 
-import { SampleBand } from "@/components/site/ui";
+import { SAMPLE_DETAILS, SAMPLE_DETAILS_TRADE_PICKER, SampleBand } from "@/components/site/ui";
 import { SamplePreferencesForm } from "@/components/site/SamplePreferencesForm";
 
 const PREVIEW_EMAIL = "preview@example.com";
@@ -76,6 +76,13 @@ describe("SAMPLE_TRADE_PICKER flag off", () => {
     expect(screen.queryByRole("button", { name: "Update preferences" })).toBeNull();
   });
 
+  it("keeps the current all-eight-trades sample line while the flag is off", () => {
+    render(<SampleBand />);
+    expect(screen.getByText(SAMPLE_DETAILS)).toBeTruthy();
+    expect(screen.queryByText(SAMPLE_DETAILS_TRADE_PICKER)).toBeNull();
+    expect(SAMPLE_DETAILS).toContain("across all eight trades");
+  });
+
   it("hides trade and county pickers and still posts any/all", async () => {
     const fetchMock = vi.fn(() => Promise.resolve(new Response(null, { status: 200 })));
     vi.stubGlobal("fetch", fetchMock);
@@ -96,6 +103,17 @@ describe("SAMPLE_TRADE_PICKER flag off", () => {
 describe("SAMPLE_TRADE_PICKER flag on", () => {
   beforeEach(() => {
     SITE.sampleTradePicker = true;
+  });
+
+  it("shows the trade-picker sample line only while the flag is on", () => {
+    render(<SampleBand />);
+    expect(screen.getByText(SAMPLE_DETAILS_TRADE_PICKER)).toBeTruthy();
+    expect(screen.queryByText(SAMPLE_DETAILS)).toBeNull();
+    expect(SAMPLE_DETAILS_TRADE_PICKER).toContain(
+      "Your free weekly sample lets you pick your trade, and you can choose a county if you'd like your sample to match that area.",
+    );
+    expect(SAMPLE_DETAILS_TRADE_PICKER).toContain("Only bids from sources we've cleared");
+    expect(SAMPLE_DETAILS_TRADE_PICKER).not.toContain("across all eight trades");
   });
 
   it("requires a trade, defaults county to Whole state, and posts chosen slugs", async () => {

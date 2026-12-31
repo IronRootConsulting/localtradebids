@@ -45,33 +45,36 @@ import {
 } from "@/data/floridaCountySeo";
 import { countyMeta, countyTitle, META_MAX, TITLE_MAX } from "@/lib/seo";
 import { SITE } from "@/config/site";
+import { SAMPLE_DETAILS, SAMPLE_DETAILS_TRADE_PICKER } from "@/components/site/ui";
 
 afterEach(() => {
   cleanup();
   SITE.sampleTradePicker = false;
 });
 
+const COUNTY_NAMES: Record<(typeof FEATURED_FLORIDA_COUNTY_SLUGS)[number], string> = {
+  "palm-beach": "Palm Beach",
+  "miami-dade": "Miami-Dade",
+  hillsborough: "Hillsborough",
+  broward: "Broward",
+  volusia: "Volusia",
+};
+
 describe("five Florida county pages", () => {
-  it("keeps Ignatius slots marked and unused until filled, with fallbacks inside SEO limits", () => {
+  it("uses the approved titles, meta, and intros, all inside the SEO limits", () => {
     for (const slug of FEATURED_FLORIDA_COUNTY_SLUGS) {
       const copy = FEATURED_FLORIDA_COUNTY_COPY[slug];
-      expect(copy.title).toBe(`{{IGNATIUS_COPY: ${slug} title}}`);
-      expect(copy.meta).toBe(`{{IGNATIUS_COPY: ${slug} meta}}`);
-      expect(copy.intro).toBe(`{{IGNATIUS_COPY: ${slug} intro}}`);
-      const name = slug
-        .split("-")
-        .map((part) => part[0]!.toUpperCase() + part.slice(1))
-        .join(" ")
-        .replace("Miami Dade", "Miami-Dade")
-        .replace("Palm Beach", "Palm Beach");
-      const title = featuredCountyTitle(name === "Miami-Dade" ? "Miami-Dade" : name, slug);
-      const meta = featuredCountyMeta(name === "Miami-Dade" ? "Miami-Dade" : name, slug, false);
-      expect(title.length).toBeLessThanOrEqual(TITLE_MAX);
-      expect(meta.length).toBeLessThanOrEqual(META_MAX);
-      expect(title).not.toContain("IGNATIUS_COPY");
-      expect(meta).not.toContain("IGNATIUS_COPY");
-      expect(title).toBe(countyTitle(name === "Miami-Dade" ? "Miami-Dade" : name));
+      const name = COUNTY_NAMES[slug];
+      expect(copy.title.length).toBeLessThanOrEqual(TITLE_MAX);
+      expect(copy.meta.length).toBeLessThanOrEqual(META_MAX);
+      expect(featuredCountyTitle(name, slug)).toBe(copy.title);
+      expect(featuredCountyMeta(name, slug, false)).toBe(copy.meta);
+      expect(copy.intro.split(/\s+/).length).toBeGreaterThanOrEqual(60);
+      expect(copy.intro.split(/\s+/).length).toBeLessThanOrEqual(120);
     }
+    expect(FEATURED_FLORIDA_COUNTY_COPY["palm-beach"].title).toBe(
+      "Palm Beach County, FL Construction Bids | LocalTradeBids",
+    );
   });
 
   it("changes titles only through the featured helper, leaving other counties on countyTitle", () => {
@@ -81,19 +84,23 @@ describe("five Florida county pages", () => {
     const orangeHead = countyPageHead(orange, "florida");
     const hillsTitle = hillsHead.meta.find((m) => "title" in m && m.title)?.title;
     const orangeTitle = orangeHead.meta.find((m) => "title" in m && m.title)?.title;
-    expect(hillsTitle).toBe(countyTitle("Hillsborough"));
+    expect(hillsTitle).toBe(FEATURED_FLORIDA_COUNTY_COPY.hillsborough.title);
     expect(orangeTitle).toBe(countyTitle("Orange"));
     expect(orangeHead.meta.find((m) => "name" in m && m.name === "description")?.content).toBe(
       countyMeta("Orange", orange.sample.statewideCount > 0),
     );
   });
 
-  it("adds trade blocks and nearby links on Palm Beach and leaves Orange unchanged", () => {
+  it("renders approved county copy and keeps the current sample heading while the flag is off", () => {
     const palm = loadCountyPage("florida", "palm-beach");
     render(<CountyIndexPage state={palm.state} county={palm.county} sample={palm.sample} />);
-    expect(screen.queryByText(/IGNATIUS_COPY/)).toBeNull();
-    expect(screen.getByRole("heading", { name: "Sitework & Heavy Civil bids" })).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Commercial General Contracting bids" })).toBeTruthy();
+    expect(screen.getByText(FEATURED_FLORIDA_COUNTY_COPY["palm-beach"].intro)).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { name: FEATURED_FLORIDA_COUNTY_COPY["palm-beach"].siteworkHeading }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { name: FEATURED_FLORIDA_COUNTY_COPY["palm-beach"].gcHeading }),
+    ).toBeTruthy();
     expect(screen.getByRole("link", { name: "Sitework & Heavy Civil bids across Florida" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Government bids in Broward County" })).toBeTruthy();
     const showBids = screen.getByText("Show bids for:");
@@ -101,6 +108,10 @@ describe("five Florida county pages", () => {
     const tradeHrefs = [...(tradeList?.querySelectorAll("a") ?? [])].map((a) => a.textContent ?? "");
     expect(tradeHrefs[0]).toMatch(/Sitework/);
     expect(tradeHrefs[1]).toMatch(/Commercial GC/);
+    expect(screen.getByRole("heading", { name: "See it before you pay" })).toBeTruthy();
+    expect(screen.getByText(SAMPLE_DETAILS)).toBeTruthy();
+    expect(screen.queryByText(SAMPLE_DETAILS_TRADE_PICKER)).toBeNull();
+    expect(screen.queryByText(FEATURED_FLORIDA_COUNTY_COPY["palm-beach"].sampleHeading)).toBeNull();
     const sample = screen.getByRole("heading", { name: "See it before you pay" });
     const paid = screen.getByRole("heading", { name: "Get these by email" });
     expect(sample.compareDocumentPosition(paid) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -116,12 +127,24 @@ describe("five Florida county pages", () => {
     expect(orangePaid.compareDocumentPosition(orangeSample) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it("does not put static bid counts or Ignatius placeholders in county page source output helpers", () => {
+  it("shows the county sample heading and line only when the trade picker flag is on", () => {
+    SITE.sampleTradePicker = true;
+    const palm = loadCountyPage("florida", "palm-beach");
+    render(<CountyIndexPage state={palm.state} county={palm.county} sample={palm.sample} />);
+    expect(
+      screen.getByRole("heading", { name: FEATURED_FLORIDA_COUNTY_COPY["palm-beach"].sampleHeading }),
+    ).toBeTruthy();
+    expect(screen.getByText(FEATURED_FLORIDA_COUNTY_COPY["palm-beach"].sampleLine)).toBeTruthy();
+    expect(screen.getByText(SAMPLE_DETAILS_TRADE_PICKER)).toBeTruthy();
+    expect(screen.queryByText(SAMPLE_DETAILS)).toBeNull();
+    expect(screen.queryByRole("heading", { name: "See it before you pay" })).toBeNull();
+  });
+
+  it("does not put static bid counts in the county copy source", () => {
     const src = readFileSync(join(process.cwd(), "src/data/floridaCountySeo.ts"), "utf8");
-    expect(src).toContain("{{IGNATIUS_COPY: palm-beach intro}}");
+    expect(src).toContain(FEATURED_FLORIDA_COUNTY_COPY["palm-beach"].intro);
     expect(src).not.toMatch(/\b\d+ open\b/);
     const listing = readFileSync(join(process.cwd(), "src/components/site/listingPages.tsx"), "utf8");
     expect(listing).toContain("isFeaturedFloridaCounty");
-    expect(listing).not.toContain("IGNATIUS_COPY");
   });
 });

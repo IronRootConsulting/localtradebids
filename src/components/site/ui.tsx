@@ -36,6 +36,17 @@ export const SAMPLE_DETAILS =
   "past-due bids. Free, with no purchase needed. Every sample email has an " +
   "unsubscribe link and our mailing address.";
 
+/** Shown only when SITE.sampleTradePicker is on. Replaces the first SAMPLE_DETAILS sentence. */
+export const SAMPLE_DETAILS_TRADE_PICKER =
+  "Your free weekly sample lets you pick your trade, and you can choose a county if you'd like your sample to match that area. " +
+  "Only bids from sources we've cleared, and never " +
+  "past-due bids. Free, with no purchase needed. Every sample email has an " +
+  "unsubscribe link and our mailing address.";
+
+export function sampleDetailsText(): string {
+  return isSampleTradePickerOn() ? SAMPLE_DETAILS_TRADE_PICKER : SAMPLE_DETAILS;
+}
+
 export const SAMPLE_SUCCESS =
   "You're signed up. Your first sample arrives Monday, around 7:30 AM ET.";
 
@@ -477,7 +488,7 @@ export function SampleBand({
     <section className="sample-band mt-14" aria-labelledby="sample-band">
       <h2 id="sample-band" className="text-2xl font-bold text-brand">{bandHeading}</h2>
       <p className="mt-2 text-slate">{bandLead}</p>
-      <p className="mt-2 text-slate">{SAMPLE_DETAILS}</p>
+      <p className="mt-2 text-slate">{sampleDetailsText()}</p>
       <SampleConditions />
       {status === "ok" ? (
         <div
