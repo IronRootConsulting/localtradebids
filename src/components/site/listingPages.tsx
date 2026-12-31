@@ -1,5 +1,5 @@
 import { Link, notFound } from "@tanstack/react-router";
-import { PUBLIC_PAGES_AS_OF, TRADES, type County, type State, type Trade } from "@/data/ltb";
+import { FLORIDA_COUNTIES, PUBLIC_PAGES_AS_OF, TRADES, type County, type State, type Trade } from "@/data/ltb";
 import {
   countyPageKey,
   countyTradePageKey,
@@ -12,6 +12,18 @@ import {
   tradesWithBidsIn,
   type PageSample,
 } from "@/data/helpers";
+import {
+  FEATURED_COUNTY_BORDERS,
+  FEATURED_TRADE_LINK_ORDER,
+  featuredCountyMeta,
+  featuredCountyTitle,
+  featuredGcHeading,
+  featuredIntro,
+  featuredSampleHeading,
+  featuredSampleLine,
+  featuredSiteworkHeading,
+  isFeaturedFloridaCounty,
+} from "@/data/floridaCountySeo";
 import {
   countiesForStateSlug,
   countyPath,
@@ -186,9 +198,14 @@ export function countyPageHead(
   }
   const { state, county, sample } = loaderData;
   const path = countyPath(state.slug, county.slug);
+  const featured = isFeaturedFloridaCounty(state.slug, county.slug);
   return pageHead({
-    title: countyTitle(county.name, state.code),
-    description: countyMeta(county.name, sample.statewideCount > 0, state.code),
+    title: featured
+      ? featuredCountyTitle(county.name, county.slug, state.code)
+      : countyTitle(county.name, state.code),
+    description: featured
+      ? featuredCountyMeta(county.name, county.slug, sample.statewideCount > 0, state.code)
+      : countyMeta(county.name, sample.statewideCount > 0, state.code),
     path,
     noindex: sample.openCount === 0,
     jsonLd: [
@@ -211,6 +228,13 @@ export function CountyIndexPage({
   sample: PageSample;
 }) {
   const updated = formatUpdated(PUBLIC_PAGES_AS_OF);
+  const featured = isFeaturedFloridaCounty(state.slug, county.slug);
+  const intro = featured ? featuredIntro(county.slug) : undefined;
+  const tradeLinks = featured
+    ? featuredCountyTradeLinks(county.slug, state.slug)
+    : tradesWithBidsIn(county.slug, state.slug);
+  const sampleHeading = featured ? featuredSampleHeading(county.slug) : undefined;
+  const sampleLead = featured ? featuredSampleLine(county.slug) : undefined;
   return (
     <>
       <Breadcrumbs
@@ -223,17 +247,21 @@ export function CountyIndexPage({
       <h1 className="text-3xl font-bold tracking-tight text-brand">
         Government bids {sample.statewideCount > 0 ? "for" : "in"} {formatCountyName(county.name)}, {state.name}
       </h1>
-      <p className="mt-3 max-w-3xl text-slate">
-        {sample.statewideCount > 0
-          ? `Public bid postings from agencies in ${formatCountyName(county.name)}, plus statewide bids, sorted by trade. Statewide bids are labeled.`
-          : `Public bid postings from agencies in ${formatCountyName(county.name)}, sorted by trade.`}{" "}
-        Each one links to the official notice.
-      </p>
+      {intro ? (
+        <p className="mt-3 max-w-3xl text-slate">{intro}</p>
+      ) : (
+        <p className="mt-3 max-w-3xl text-slate">
+          {sample.statewideCount > 0
+            ? `Public bid postings from agencies in ${formatCountyName(county.name)}, plus statewide bids, sorted by trade. Statewide bids are labeled.`
+            : `Public bid postings from agencies in ${formatCountyName(county.name)}, sorted by trade.`}{" "}
+          Each one links to the official notice.
+        </p>
+      )}
       <CountLine count={sample.openCount} updated={updated} statewide={sample.statewideCount} />
       <p className="mt-4 text-sm font-medium text-ink">Show bids for:</p>
       <ul className="mt-2 flex flex-wrap gap-3">
         <li><span className="font-semibold">All trades</span></li>
-        {tradesWithBidsIn(county.slug, state.slug).map((t) => (
+        {tradeLinks.map((t) => (
           <li key={t.slug}>
             <Link
               to="/$state/$county/$trade/"
@@ -255,13 +283,165 @@ export function CountyIndexPage({
           <MoreForSubscribers more={sample.moreCount} />
         </div>
       )}
-      <EmailPanel
-        countyName={county.name}
-        signupSearch={listingSignupSearch({ state: state.slug, county: county.slug })}
-      />
-      <SampleBand defaultState={state.code} />
+      {featured ? (
+        <FeaturedCountyTradeBlocks state={state} county={county} updated={updated} />
+      ) : null}
+      {featured ? (
+        <>
+          <SampleBand
+            defaultState={state.code}
+            defaultCounty={county.slug}
+            {...(sampleHeading ? { heading: sampleHeading } : {})}
+            {...(sampleLead ? { lead: sampleLead } : {})}
+          />
+          <EmailPanel
+            countyName={county.name}
+            signupSearch={listingSignupSearch({ state: state.slug, county: county.slug })}
+          />
+          <FeaturedCountyLinks state={state} county={county} />
+        </>
+      ) : (
+        <>
+          <EmailPanel
+            countyName={county.name}
+            signupSearch={listingSignupSearch({ state: state.slug, county: county.slug })}
+          />
+          <SampleBand defaultState={state.code} defaultCounty={county.slug} />
+        </>
+      )}
     </>
   );
+}
+
+function featuredCountyTradeLinks(countySlug: string, stateSlug: string): Trade[] {
+  const trades = tradesWithBidsIn(countySlug, stateSlug);
+  const priority = FEATURED_TRADE_LINK_ORDER.map((slug) => trades.find((t) => t.slug === slug)).filter(
+    (t): t is Trade => Boolean(t),
+  );
+  const rest = trades.filter((t) => !FEATURED_TRADE_LINK_ORDER.includes(t.slug as (typeof FEATURED_TRADE_LINK_ORDER)[number]));
+  return [...priority, ...rest];
+}
+
+function FeaturedCountyTradeBlocks({
+  state,
+  county,
+  updated,
+}: {
+  state: State;
+  county: County;
+  updated: string;
+}) {
+  const blocks = [
+    {
+      slug: "sitework-heavy-civil",
+      heading: featuredSiteworkHeading(county.slug),
+    },
+    {
+      slug: "commercial-general-contracting",
+      heading: featuredGcHeading(county.slug),
+    },
+  ] as const;
+  return (
+    <>
+      {blocks.map((block) => {
+        const trade = getTrade(block.slug);
+        if (!trade) return null;
+        const tradeSample = getPageSample(countyTradePageKey(county.slug, trade.slug, state.slug), state.slug);
+        if (tradeSample.openCount === 0) return null;
+        return (
+          <section key={block.slug} className="mt-10" aria-labelledby={`featured-${block.slug}`}>
+            <h2 id={`featured-${block.slug}`} className="text-xl font-bold text-brand">
+              {block.heading}
+            </h2>
+            <CountLine
+              count={tradeSample.openCount}
+              updated={updated}
+              qualifier={trade.lc}
+              statewide={tradeSample.statewideCount}
+            />
+            <p className="mt-2">
+              <Link
+                to="/$state/$county/$trade/"
+                params={{ state: state.slug, county: county.slug, trade: trade.slug }}
+                className="link"
+              >
+                {(trade.slug === "commercial-general-contracting" ? trade.shortName : trade.name) +
+                  " bids in " +
+                  formatCountyName(county.name)}
+              </Link>
+            </p>
+            {tradeSample.rows.length > 0 ? (
+              <div className="mt-4">
+                <SectionedBidTables
+                  localRows={tradeSample.localRows}
+                  statewideRows={tradeSample.statewideRows}
+                  cols="trade"
+                />
+              </div>
+            ) : null}
+          </section>
+        );
+      })}
+    </>
+  );
+}
+
+function FeaturedCountyLinks({ state, county }: { state: State; county: County }) {
+  const nearby = nearbyCountyPages(county.slug, state.slug);
+  return (
+    <section className="mt-10" aria-labelledby="featured-county-links">
+      <h2 id="featured-county-links" className="text-xl font-bold text-brand">
+        More bid pages
+      </h2>
+      <ul className="mt-3 grid gap-2">
+        <li>
+          <Link
+            to="/$state/trade/$trade/"
+            params={{ state: state.slug, trade: "sitework-heavy-civil" }}
+            className="link"
+          >
+            Sitework & Heavy Civil bids across {state.name}
+          </Link>
+        </li>
+        <li>
+          <Link
+            to="/$state/trade/$trade/"
+            params={{ state: state.slug, trade: "commercial-general-contracting" }}
+            className="link"
+          >
+            Commercial General Contracting bids across {state.name}
+          </Link>
+        </li>
+        {nearby.map((c) => (
+          <li key={c.slug}>
+            <Link
+              to="/$state/$county/"
+              params={{ state: state.slug, county: c.slug }}
+              className="link"
+            >
+              Government bids in {formatCountyName(c.name)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function nearbyCountyPages(countySlug: string, stateSlug: string): County[] {
+  const seen = new Set<string>();
+  const out: County[] = [];
+  const add = (slug: string) => {
+    if (!slug || slug === countySlug || seen.has(slug)) return;
+    const found =
+      getCounty(slug, stateSlug) ?? FLORIDA_COUNTIES.find((c) => c.slug === slug);
+    if (!found) return;
+    seen.add(slug);
+    out.push(found);
+  };
+  for (const slug of FEATURED_COUNTY_BORDERS[countySlug] ?? []) add(slug);
+  for (const c of nearbyCounties(countySlug, undefined, 4, stateSlug)) add(c.slug);
+  return out;
 }
 
 export function loadStatewideTradePage(stateSlug: string, tradeSlug: string) {
@@ -338,7 +518,7 @@ export function StatewideTradeView({
         stateName={state.name}
         signupSearch={listingSignupSearch({ state: state.slug, trade: trade.slug })}
       />
-      <SampleBand defaultState={state.code} />
+      <SampleBand defaultState={state.code} defaultTrade={trade.slug} />
     </>
   );
 }
@@ -444,7 +624,7 @@ export function CountyTradeView({
         })}
       />
       <NearbyTradeLinks stateSlug={state.slug} countySlug={county.slug} trade={trade} />
-      <SampleBand defaultState={state.code} />
+      <SampleBand defaultState={state.code} defaultCounty={county.slug} defaultTrade={trade.slug} />
     </>
   );
 }

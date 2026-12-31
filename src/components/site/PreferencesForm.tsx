@@ -39,6 +39,7 @@ import {
   type Picks,
   generateRef,
   isValidEmail,
+  isValidPaidTradesValue,
   joinTrades,
   normalizeEmail,
   normalizeName,
@@ -227,13 +228,20 @@ export function PreferencesForm({
       states,
     });
 
+    const tradeSlugs = trades.filter((slug) => TRADES.some((trade) => trade.slug === slug));
+    const tradesValue = joinTrades(tradeSlugs);
+    if (!isValidPaidTradesValue(tradesValue)) {
+      setAttempted(true);
+      return;
+    }
+
     const picks: Picks = {
       ref: generateRefFn(),
       schema: PICKS_SCHEMA,
       plan,
       state: encoded.state,
       area: encoded.area,
-      trades: joinTrades(trades),
+      trades: tradesValue,
       page_url: typeof window !== "undefined" ? window.location.href : "",
       ts: (now ?? (() => new Date().toISOString()))(),
       name: normalizeName(fullName),

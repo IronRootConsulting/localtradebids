@@ -1,4 +1,5 @@
 import type { PlanKey } from "@/config/site";
+import { TRADES } from "@/data/ltb";
 
 export const PICKS_SCHEMA = "v2" as const;
 export const FIELD_MAX = 200;
@@ -77,6 +78,19 @@ export function joinTrades(slugs: string[]): string {
   return slugs.join(",");
 }
 
+/** Paid signup trades must be comma-separated trade URL slugs from TRADES, never display names or `all`. */
+export function isValidPaidTradesValue(value: string): boolean {
+  const raw = value.trim();
+  if (!raw || raw === "all" || raw.includes(" ")) return false;
+  const allowed = new Set(TRADES.map((trade) => trade.slug));
+  const seen = new Set<string>();
+  for (const part of raw.split(",")) {
+    if (!part || part === "all" || !allowed.has(part) || seen.has(part)) return false;
+    seen.add(part);
+  }
+  return true;
+}
+
 export function normalizeName(value: string): string {
   return value.trim().slice(0, FIELD_MAX);
 }
@@ -126,6 +140,7 @@ export async function submitPicks(
 ): Promise<void> {
   const form = options.form ?? PICKS_FORM;
   if (!form.formResponseUrl) return;
+  if (!isValidPaidTradesValue(picks.trades)) return;
 
   const fetchImpl = options.fetchImpl ?? fetch;
   const timeoutMs = options.timeoutMs ?? SUBMIT_PICKS_TIMEOUT_MS;
