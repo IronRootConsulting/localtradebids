@@ -1,13 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import { LegalDoc } from "@/components/site/ui";
+import { TERMS_LAST_UPDATED } from "@/routes/terms";
 
-// More's public privacy text, verbatim: rev3.7.7 weekly-only (staged Dec 8, 2026; source /workspace/ltb-legal/weekly-only-20261208/privacy-proposed.md). Previous: rev3.7.6-public.
+// Version 4 Privacy Policy: weekly-only text plus the referrals-and-partners paragraph
+// from FINAL-terms-offers-redline-v4.md (9:08 PM ET Dec 30, 2026). Previous: rev3.7.7.
+// TODO: TERMS_LAST_UPDATED is a placeholder; set it to the actual publish date at merge time.
 export const PRIVACY_HTML = [
   "<h1>LocalTradeBids \u2014 Privacy Policy</h1>\n",
-  "<p>Last updated: December 8, 2026</p>\n",
+  "<p>Last updated: " + TERMS_LAST_UPDATED + "</p>\n",
   "<p><strong>Effective date:</strong> November 17, 2026\n",
-  "<strong>Last updated:</strong> December 8, 2026</p>\n",
+  "<strong>Last updated:</strong> " + TERMS_LAST_UPDATED + "</p>\n",
   "<p>This Privacy Policy explains how <strong>LocalTradeBids, a service of IronRoot Consulting LLC</strong> (\"LocalTradeBids,\" \"we,\" \"us\"), collects, uses and shares information when you visit localtradebids.com, join our waitlist, sign up for our free weekly sample digest, subscribe, or contact us. IronRoot Consulting LLC, a Florida limited liability company, is the business responsible for your information.</p>\n",
   "<p>LocalTradeBids is an email digest of public government bid opportunities for trade contractors and other businesses. It is a business service. It is not meant for personal, family or household use.</p>\n",
   "<p><strong>Contact:</strong> support@localtradebids.com\n",
@@ -29,7 +32,8 @@ export const PRIVACY_HTML = [
   "- <strong>No session recording or ad pixels:</strong> we don't record your mouse movements, clicks or keystrokes (\"session replay\"), and we don't use advertising pixels (such as Meta or LinkedIn pixels) or chat tools that record conversations.\n",
   "- <strong>Email activity:</strong> our email provider records whether an email was delivered or bounced, whether it was marked as spam, and whether you unsubscribed. <strong>We don't track whether you open our emails or click the links in them.</strong></p>\n",
   "<p><strong>Information we do not collect on purpose</strong>\n",
-  "We don't ask for Social Security numbers, driver's license numbers, health information, or precise location. We don't collect bank account numbers ourselves; if you pay by bank, Stripe collects them (see \"Billing information\" above). Please don't send any of these to us.</p>\n",
+  "We don't ask subscribers for Social Security numbers, driver's license numbers, health information, or precise location. We don't collect subscribers' bank account numbers ourselves; if you pay by bank, Stripe collects them (see \"Billing information\" above).</p>\n",
+  "<p><strong>Referrals and partners.</strong> We record referral links, promo codes and free offers to apply discounts and decide who gets credit. If you join our referral program or take part as a trade association chapter or supply-house partner, we collect your contact information. If we pay you, we collect your Form W-9, which includes your Social Security number or other taxpayer ID, through a third-party tax-form (1099) service. We never store W-9s in our own files. We also collect your bank details for ACH payments and keep them in secure storage. We use tax and bank details only to pay you, report payments as the law requires, and run the program.</p>\n",
   "<h2>2. How we use information</h2>\n",
   "<ul>\n",
   "<li>To deliver the digest you signed up for, matched to your trades and coverage area.</li>\n",

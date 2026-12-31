@@ -40,6 +40,23 @@ describe("checkout payload per plan", () => {
     });
     expect(payload.counties).toHaveLength(1);
     expect(payload).not.toHaveProperty("referrer_id");
+    expect(payload).not.toHaveProperty("promo_code");
+  });
+
+  it("trims and uppercases an optional promo code and still sends referrer_id", () => {
+    const payload = buildCheckoutPayload({
+      plan: "local",
+      state: "FL",
+      county: "collier",
+      counties: [],
+      states: [],
+      trades: ["roofing"],
+      ...contact,
+      referrerId: "partner42",
+      promoCode: "  ltb10  ",
+    });
+    expect(payload.promo_code).toBe("LTB10");
+    expect(payload.referrer_id).toBe("partner42");
   });
 
   it("multi-county sends 1-5 ST:slug counties in one state", () => {
@@ -171,5 +188,27 @@ describe("checkout URL allowlist and errors", () => {
       }) as typeof fetch,
     });
     expect(network).toEqual({ ok: false, message: CHECKOUT_ERROR_GENERIC });
+  });
+
+  it("shows a Worker JSON error message and does not treat it as a Stripe redirect", async () => {
+    const payload = buildCheckoutPayload({
+      plan: "local",
+      state: "FL",
+      county: "collier",
+      counties: [],
+      states: [],
+      trades: ["roofing"],
+      ...contact,
+      promoCode: "badcode",
+    });
+    const result = await startCheckout(payload, {
+      fetchImpl: (async () =>
+        Response.json({ error: "That promo code is not valid." }, { status: 400 })) as typeof fetch,
+    });
+    expect(result).toEqual({
+      ok: false,
+      message: "That promo code is not valid.",
+      workerError: true,
+    });
   });
 });

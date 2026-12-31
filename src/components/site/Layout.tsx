@@ -127,6 +127,7 @@ export function Footer() {
               <li><Link to="/coming-soon/" className="link">Other states</Link></li>
             ) : null}
             <li><Link to="/terms/" className="link">Terms of Service</Link></li>
+            <li><Link to="/referral-terms/" className="link">Referral Program Terms</Link></li>
             <li><Link to="/privacy/" className="link">Privacy Policy</Link></li>
             <li>
               <Link to="/terms/" hash="refund-policy" className="link">

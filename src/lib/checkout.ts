@@ -1,6 +1,11 @@
 import { SITE, type PlanKey } from "@/config/site";
 import { TRADES } from "@/data/ltb";
 import { splitList } from "@/lib/planArea";
+import {
+  PROMO_CODE_REQUEST_FIELD,
+  normalizePromoCode,
+  readWorkerErrorFromResponse,
+} from "@/lib/promoCode";
 
 export const CHECKOUT_URL_PREFIX = "https://checkout.stripe.com/";
 
@@ -23,11 +28,12 @@ export type CheckoutPayload = {
   business: string;
   client_reference_id: string;
   referrer_id?: string;
+  promo_code?: string;
 };
 
 export type CheckoutResult =
   | { ok: true; url: string }
-  | { ok: false; message: string };
+  | { ok: false; message: string; workerError?: boolean };
 
 const ALL_TRADE_SLUGS = TRADES.map((t) => t.slug);
 
@@ -57,6 +63,7 @@ export function buildCheckoutPayload(input: {
   business: string;
   clientReferenceId: string;
   referrerId?: string;
+  promoCode?: string;
 }): CheckoutPayload {
   const payload: CheckoutPayload = {
     plan_key: input.plan,
@@ -82,6 +89,10 @@ export function buildCheckoutPayload(input: {
 
   const referrer = (input.referrerId ?? "").trim();
   if (referrer) payload.referrer_id = referrer;
+  const promo = normalizePromoCode(input.promoCode ?? "");
+  if (promo) {
+    (payload as Record<string, unknown>)[PROMO_CODE_REQUEST_FIELD] = promo;
+  }
   return payload;
 }
 
@@ -112,6 +123,10 @@ export async function startCheckout(
       body: JSON.stringify(payload),
     });
     if (response.status !== 200) {
+      const workerError = await readWorkerErrorFromResponse(response);
+      if (workerError) {
+        return { ok: false, message: workerError, workerError: true };
+      }
       return { ok: false, message: checkoutErrorMessage(response.status, payload.plan_key) };
     }
     let body: unknown;

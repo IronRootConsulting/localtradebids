@@ -126,9 +126,11 @@ export function PreferencesForm({
   const [fullName, setFullName] = useState("");
   const [business, setBusiness] = useState("");
   const [email, setEmail] = useState("");
+  const [promoCode, setPromoCode] = useState("");
   const [attempted, setAttempted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [checkoutError, setCheckoutError] = useState("");
+  const [promoError, setPromoError] = useState("");
   const [countyAdjacency, setCountyAdjacency] = useState<StateCountyAdjacency | null>(null);
 
   useLayoutEffect(() => {
@@ -248,6 +250,7 @@ export function PreferencesForm({
     const referrerId = typeof search["ref"] === "string" ? search["ref"] : "";
 
     setCheckoutError("");
+    setPromoError("");
     setSubmitting(true);
     try {
       await submitPicksFn(picks);
@@ -263,10 +266,17 @@ export function PreferencesForm({
         business: picks.business,
         clientReferenceId: picks.ref,
         referrerId,
+        promoCode,
       });
       const result = await startCheckoutFn(payload);
       if (!result.ok) {
-        setCheckoutError(result.message);
+        if (result.workerError) {
+          setPromoError(result.message);
+          const promoField = document.getElementById("prefs-promo");
+          if (promoField instanceof HTMLElement) promoField.focus();
+        } else {
+          setCheckoutError(result.message);
+        }
         return;
       }
       savePaidSummary(
@@ -370,6 +380,36 @@ export function PreferencesForm({
             {show && errors.email ? (
               <p id="email-error" className="field-error" role="alert">
                 {errors.email}
+              </p>
+            ) : null}
+          </div>
+          <div>
+            <label className="grid gap-1 text-sm font-medium text-ink" htmlFor="prefs-promo">
+              {SIGNUP_COPY.promoLabel}
+            </label>
+            <input
+              id="prefs-promo"
+              className="field"
+              type="text"
+              name="promo_code"
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+              maxLength={FIELD_MAX}
+              value={promoCode}
+              aria-invalid={promoError ? true : undefined}
+              aria-describedby={promoError ? "promo-error" : "promo-helper"}
+              onChange={(e) => {
+                setPromoCode(e.target.value);
+                if (promoError) setPromoError("");
+              }}
+            />
+            <p id="promo-helper" className="field-help">
+              {SIGNUP_COPY.promoHelper}
+            </p>
+            {promoError ? (
+              <p id="promo-error" className="field-error" role="alert">
+                {promoError}
               </p>
             ) : null}
           </div>

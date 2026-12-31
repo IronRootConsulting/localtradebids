@@ -286,6 +286,35 @@ describe("PreferencesForm resume prefill", () => {
     expect(redirects[0]).not.toContain("buy.stripe.com");
     expect(redirects[0]).not.toContain("url@evil.test");
     expect(setItem).not.toHaveBeenCalled();
+    expect(checkoutCalls[0]).not.toHaveProperty("promo_code");
+  });
+
+  it("sends a trimmed uppercase promo code and shows a Worker error next to the field", async () => {
+    const checkoutCalls: { promo_code?: string }[] = [];
+    const redirects: string[] = [];
+    render(
+      <PreferencesForm
+        initialSearch={{ plan: "local", state: "FL", area: "collier", trades: "roofing" }}
+        submitPicksFn={async () => {}}
+        startCheckoutFn={async (payload) => {
+          checkoutCalls.push(payload);
+          return { ok: false, message: "That promo code is not valid.", workerError: true };
+        }}
+        redirectTo={(url) => redirects.push(url)}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Jane Doe" } });
+    fireEvent.change(screen.getByLabelText("Business name"), { target: { value: "Doe Roofing" } });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "jane@doeroofing.com" } });
+    fireEvent.change(screen.getByLabelText("Promo code"), { target: { value: "  ltb10 " } });
+    fireEvent.click(screen.getByRole("button", { name: SIGNUP_COPY.submit }));
+    await vi.waitFor(() => expect(checkoutCalls).toHaveLength(1));
+    expect(checkoutCalls[0]?.promo_code).toBe("LTB10");
+    await vi.waitFor(() =>
+      expect(screen.getByRole("alert").textContent).toBe("That promo code is not valid."),
+    );
+    expect(screen.getByLabelText("Promo code").getAttribute("aria-invalid")).toBe("true");
+    expect(redirects).toHaveLength(0);
   });
 
   it("shows a friendly error and re-enables submit after a mocked 503", async () => {

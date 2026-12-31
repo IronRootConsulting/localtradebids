@@ -1,0 +1,115 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
+import { LegalDoc } from "@/components/site/ui";
+import { TERMS_LAST_UPDATED } from "@/routes/terms";
+
+// Version 4 Referral Program Terms from FINAL-referral-program-terms-v4.md
+// (9:08 PM ET Dec 30, 2026). Annual-only wording is left out.
+// TODO: TERMS_LAST_UPDATED is a placeholder; set it to the actual publish date at merge time.
+
+export const REFERRAL_TERMS_HTML = [
+  "<h1>LocalTradeBids \u2014 Referral Program Terms</h1>\n",
+  "<p>Last updated: " + TERMS_LAST_UPDATED + "</p>\n",
+  "<h2>1. About the program</h2>\n",
+  "<p>The LocalTradeBids Referral Program lets approved referrers share LocalTradeBids and earn a commission when a new subscriber they referred pays for a subscription. LocalTradeBids is a service of IronRoot Consulting LLC (\"LocalTradeBids,\" \"we,\" \"us\"). Section 16 covers trade association chapters, and section 17 covers supply-house partners. Sections 1 through 15 apply to cash-commission referrers. Chapters and supply-house partners follow their own section and the general sections listed there. By joining, you agree to these terms.</p>\n",
+  "<h2>2. Who can join</h2>\n",
+  "<p>2.1 You must be at least 18 and able to enter a contract. You must be a U.S. person or U.S. business that can give us a completed Form W-9.\n",
+  "2.2 We approve each referrer. We may decline or remove a referrer, for example if the information given is false or these terms are broken.\n",
+  "2.3 Some people can't join. See section 9 (government staff and related programs).</p>\n",
+  "<h2>3. Referrals</h2>\n",
+  "<p>3.1 A referral is a <strong>new</strong> subscriber who signs up through your referral link or with your audience code and has not had a paid LocalTradeBids subscription in the 6 months before.\n",
+  "3.2 Each subscriber counts for only one referrer, chapter or supply-house partner. If the subscriber enters a code at checkout, that code decides who gets credit, even if the subscriber gets a different, larger discount. If no code is entered and more than one referrer claims the same subscriber, the last valid referral link used before sign-up wins. We decide referral disputes in good faith, and our decision is final.\n",
+  "3.3 We track referrals through our own records and Stripe. We don't promise that every referral will be tracked, for example if a visitor blocks tracking.</p>\n",
+  "<h2>4. Commission</h2>\n",
+  "<p>4.1 <strong>Monthly plans.</strong> You earn <strong>20% of the gross amount</strong> the referred subscriber pays for each paid month, for that subscriber's <strong>first 12 paid months only</strong>.\n",
+  "4.2 <strong>\"Gross\"</strong> means the subscription amount the subscriber actually paid, after any discount or promo code, before Stripe or bank fees, and not including any sales tax.\n",
+  "4.3 <strong>Promo codes.</strong> If the subscriber used the audience code (10% off the first 3 months), commission for those months is 20% of the discounted amount actually paid.\n",
+  "4.4 <strong>No commission on free, $0 or paused time.</strong> No commission is earned on a free month or any other month the referred subscriber pays $0, or on any time a subscription is paused.</p>\n",
+  "<p>4.5 <strong>Counting paid months.</strong> Only months the subscriber paid for count toward the 12 paid months. Free, $0 and paused months don't count and don't earn commission.\n",
+  "4.6 <strong>Plan changes.</strong> If the subscriber upgrades or downgrades, commission follows the gross amount actually paid.\n",
+  "4.7 Commission stops when the subscriber's first 12 paid months are done, when the subscriber cancels, or when the program ends, whichever comes first. Commission already earned and confirmed is still paid, unless it is reversed under section 5 or void under section 8.</p>\n",
+  "<h2>5. 60-day hold, refunds and chargebacks</h2>\n",
+  "<p>5.1 Commission is held for <strong>60 days</strong> after the payment it relates to. It becomes payable only if, at the end of the 60 days, the payment has not been refunded, disputed or charged back.\n",
+  "5.2 <strong>Refund during the hold.</strong> If the payment is refunded in full during the 60 days, the commission on it is cancelled. If part is refunded, the commission is recalculated on the amount the subscriber kept.\n",
+  "5.3 <strong>Chargeback or dispute during the hold.</strong> If the subscriber disputes the payment or files a chargeback during the 60 days, the commission is held until the dispute ends. If the chargeback stands, the commission is cancelled. If we win the dispute and keep the payment, the commission becomes payable.\n",
+  "5.4 <strong>After payout.</strong> If a payment is refunded or charged back after its commission was paid, we deduct that commission from your current or future commission. We don't charge penalty fees.\n",
+  "5.5 The 7-day disputed-renewal refund in our Refund Policy, and any billing-error refund, count as refunds under this section.</p>\n",
+  "<h2>6. Payouts</h2>\n",
+  "<p>6.1 We pay by <strong>ACH</strong> (bank transfer) to a U.S. bank account you give us. We pay confirmed balances of $50 or more once a month.\n",
+  "6.2 <strong>$50 minimum.</strong> We pay when your payable commission reaches <strong>$50</strong>. If it's less, we carry it forward to the next payout until it reaches $50.\n",
+  "6.3 If you leave the program in good standing, we pay your confirmed balance, even if it's under $50, after any holds end. If you're removed for breaking these terms, unpaid commission from the breach is void.\n",
+  "6.4 <strong>W-9.</strong> You must give us a completed Form W-9, through the third-party tax-form service we use, before your first payout. We can't pay you without it. If you don't provide a correct taxpayer ID, we may have to withhold tax from your payments (backup withholding).\n",
+  "6.5 You're responsible for your own taxes. If the law requires it, we'll report your payments to the IRS on Form 1099-NEC.\n",
+  "6.6 We collect W-9s through a third-party tax-form (1099) service and never store them in our own files. We keep bank details in secure storage.</p>\n",
+  "<h2>7. Telling people you earn a commission</h2>\n",
+  "<p>7.1 Every time you recommend LocalTradeBids or share your link or audience code, say clearly that you earn a commission. Put the disclosure <strong>right next to</strong> your recommendation or link, where people will see it without clicking \"more.\"\n",
+  "7.2 Use plain words, for example: <strong>\"I earn a commission if you sign up through my link.\"</strong> \"#ad\" is also fine if it's easy to see. Don't use vague labels like \"affiliate link,\" \"sp\" or \"collab\" on their own.\n",
+  "7.3 In a video, say it out loud and show it on screen. In a picture or story, put it on the image. Don't put it only in your bio or profile.\n",
+  "7.4 Only describe LocalTradeBids truthfully. Don't say it guarantees bids or wins, and don't claim results you can't support. We cover bids in 50 states.\n",
+  "7.5 If you share an audience code, it gives new subscribers <strong>10% off their first 3 monthly payments</strong>, on monthly plans only. Whenever you show the discounted price, also show the regular monthly price that follows. For example: \"Local Area: $26.10 a month for your first 3 months, then $29 a month.\"</p>\n",
+  "<h2>8. What you may not do</h2>\n",
+  "<p>You may not:</p>\n",
+  "<ul>\n",
+  "<li>(a) refer yourself, or a business you own, control or work for, or an account that uses your payment method;</li>\n",
+  "<li>(b) combine (stack) referral credit with another referrer's claim for the same subscriber;</li>\n",
+  "<li>(c) send spam, including unsolicited bulk email, texts or messages about LocalTradeBids;</li>\n",
+  "<li>(d) bid on \"LocalTradeBids\" or similar names as keywords in paid search ads, or use our name in your ad text or domain in a way that suggests you are us;</li>\n",
+  "<li>(e) pose as LocalTradeBids, or as a government agency, or suggest you speak for either;</li>\n",
+  "<li>(f) imply that LocalTradeBids is endorsed, approved or run by any government agency;</li>\n",
+  "<li>(g) use fake accounts, fake clicks, or hidden tracking to create referrals;</li>\n",
+  "<li>(h) write or post fake reviews, or reviews that misstate your experience. If you post a review of LocalTradeBids, say you're in our referral program. We never pay for positive reviews;</li>\n",
+  "<li>(i) use a government role or position to promote the program;</li>\n",
+  "<li>(j) use agency seals or logos.</li>\n",
+  "</ul>\n",
+  "<p>Commission earned by breaking this section is void, and we may remove you from the program.</p>\n",
+  "<h2>9. Who can't join: government staff and related programs</h2>\n",
+  "<p>9.1 The following people can't join the program or earn commission: employees of federal, state or local government agencies; staff of APEX Accelerators (formerly PTACs); staff of Small Business Development Centers (SBDCs); public-school staff; the spouse of any of these government, APEX, SBDC or public-school staff; and SCORE counselors.\n",
+  "9.2 No referrer may use a government role or position to promote the program.</p>\n",
+  "<h2>10. Independent referrers</h2>\n",
+  "<p>You're an independent participant, not our employee, agent, partner or representative. You can't sign anything, make promises, or take on obligations for LocalTradeBids. You choose how and when you promote, within these terms. You're responsible for your own costs and taxes.</p>\n",
+  "<h2>11. Changes and ending</h2>\n",
+  "<p>11.1 You may leave the program at any time by emailing support@localtradebids.com.\n",
+  "11.2 We may end the program, or your participation, at any time. If we end the program, we'll give referrers 30 days' notice where we reasonably can.\n",
+  "11.3 We may change these terms. We'll give referrers 30 days' notice of a material change by email. Changes don't reduce commission already earned before the change.\n",
+  "11.4 When the program or your participation ends, commission already earned and confirmed is paid under section 6, unless it is void under section 8.</p>\n",
+  "<h2>12. Responsibility for what you say</h2>\n",
+  "<p>You're responsible for your own promotions. You'll cover our reasonable losses and costs from claims caused by your promotions, your breach of these terms, or your breaking the law.</p>\n",
+  "<h2>13. Limit of our liability</h2>\n",
+  "<p>To the fullest extent the law allows, our total liability to you under these terms is limited to the commission we paid you in the 12 months before the claim.</p>\n",
+  "<h2>14. Governing law and where disputes are heard</h2>\n",
+  "<p>Florida law governs these terms, without regard to conflict-of-law rules. Any dispute will be heard only in the state or federal courts located in <strong>Collier County, Florida</strong>, and you and we consent to those courts' jurisdiction. Before filing a claim, please email us so we can try to resolve it informally within 30 days.</p>\n",
+  "<h2>15. Contact</h2>\n",
+  "<p>LocalTradeBids, a service of IronRoot Consulting LLC, 5052 Pope John Paul II Blvd, Suite 108-23, Ave Maria, FL 34142 \u00b7 support@localtradebids.com</p>\n",
+  "<h2 id=\"association-chapters\">16. Trade association chapters</h2>\n",
+  "<p>16.1 <strong>Who can take part.</strong> Participating trade association chapters that we approve can take part. Chapters that are government bodies, or whose staff are public employees, can't receive a revenue share.\n",
+  "16.2 <strong>Member discount.</strong> Members of the chapter get <strong>15% off monthly plans</strong> for as long as their monthly subscription continues, using the chapter's code. Details are in <a href=\"https://localtradebids.com/terms/#promo-codes\">section 4.9 of our Terms of Service</a>.\n",
+  "16.3 <strong>Chapter payment.</strong> We pay the chapter <strong>10% of the gross amount</strong> its members actually pay, for each member's <strong>first 12 paid months</strong>. \"Gross\" has the meaning in section 4.2, so the share is based on the discounted price the member paid.\n",
+  "16.4 <strong>One reward per subscriber.</strong> A member who enters the chapter's code at checkout earns a share for the chapter only. No referral commission is paid for that subscriber.\n",
+  "16.5 <strong>Hold and payout.</strong> No share is earned on a free month or any other month the member pays $0, or on any time a subscription is paused. The 60-day hold, refund and chargeback rules in section 5, and the payout rules in section 6, apply to chapters. That includes monthly ACH payments at $50 or more and a Form W-9 before the first payout. We pay the chapter itself.\n",
+  "16.6 <strong>What the chapter does.</strong> We pay the chapter for its permission to offer the member benefit under its name. The chapter decides whether and how to tell members about it. The chapter isn't required to provide marketing or other services.\n",
+  "16.7 <strong>Disclosure.</strong> When the chapter tells members about LocalTradeBids, it says clearly, right next to the offer, that it receives a share. For example: \"Our chapter receives a portion of the subscription fees paid by members who join LocalTradeBids through this offer.\"\n",
+  "16.8 <strong>Other rules.</strong> Sections 5, 6, 7.4, 8 and 9 through 15 also apply to the chapter, and apply to its revenue share as they do to commission. The chapter won't send unsolicited texts or calls about LocalTradeBids. Either side may end this arrangement with 30 days' notice, except that we may still remove a chapter for breaking these terms. Shares already earned are paid after the hold, unless they are void because the chapter broke these terms.</p>\n",
+  "<h2 id=\"supply-house-partners\">17. Supply-house partners</h2>\n",
+  "<p>17.1 <strong>Who can take part.</strong> Supply houses only. Insurance agents, surety producers and CPAs can't take part. The people excluded under section 9 can't take part.\n",
+  "17.2 <strong>Free office account.</strong> A supply-house partner gets a free Statewide account for its office once <strong>3 clients it referred</strong> are active and paying subscribers. There's no cash payment and no referral commission. The partner doesn't earn the 20% referral commission on the clients it refers.\n",
+  "17.3 <strong>Keeping it.</strong> The free account stays active only while at least 3 referred clients remain paying subscribers. If fewer than 3 remain, we'll tell the partner. The partner then has <strong>one month</strong> to get back to 3 paying clients. If it doesn't, the free account ends.\n",
+  "17.4 <strong>Credit.</strong> If the client enters a code at checkout, that code decides who gets credit. If no code is entered, the last valid referral link used before sign-up decides. A client who counts toward a partner's free account doesn't also earn a commission or revenue share for anyone else.\n",
+  "17.5 <strong>Disclosure and client choice.</strong> When the partner recommends LocalTradeBids, it tells clients plainly that it gets a free account when 3 referred clients subscribe. For example: \"We receive a free LocalTradeBids account for our office when clients we refer subscribe.\" A partner may decline the free account. Clients are never required to use LocalTradeBids, and the partner's own prices and services don't depend on it.\n",
+  "17.6 <strong>Other rules.</strong> The free account has no cash value. Sections 7.4, 8, 9, 10 and 12 through 15 also apply to supply-house partners. We may change or end this offer with 30 days' notice.</p>\n",
+  "<p>Our <a href=\"https://localtradebids.com/privacy/\">Privacy Policy</a> explains how we handle personal information.</p>"
+].join("");
+
+export const Route = createFileRoute("/referral-terms")({
+  head: () =>
+    pageHead({
+      title: "Referral Program Terms | LocalTradeBids",
+      description:
+        "Referral Program Terms for LocalTradeBids, a service of IronRoot Consulting LLC: commissions, chapter revenue shares, supply-house partners and payouts.",
+      path: "/referral-terms",
+    }),
+  component: () => (
+    <>
+      <LegalDoc html={REFERRAL_TERMS_HTML} />
+    </>
+  ),
+});
