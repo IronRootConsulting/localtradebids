@@ -24,8 +24,6 @@ export type Bid = {
   sourceUrl: string;
   /** Optional first-seen date (YYYY-MM-DD). Phase 3 exporter field; omitted on current rows. */
   firstSeen?: string;
-  /** USPS code, set on homepage sample rows so the table can show the state. */
-  stateCode?: string;
 };
 
 export const SAMPLE_BIDS_AS_OF = "2026-11-17";
@@ -488,37 +486,6 @@ export const PUBLIC_UNCONFIRMED_BIDS: Record<string, boolean> = {"00a3e72c61ab0a
 
 /** Compact homepage sample (Florida "home" page). Full Florida bid pages load from florida.json. */
 export const HOME_PUBLIC_PAGE: PublicPage = [525,3,522,[["CONSTRUCTION MANAGER AT RISK (CMAR) FOR JAIL REMEDIATION PROJECT","Jefferson County, Florida","Jefferson","commercial-general-contracting","2027-02-05","https://www.demandstar.com/app/limited/bids/561714/details","10eca84f17525922"],["Convention Center, E. Courtyard - Okeechobee Landscaping (RE-BID)","Palm Beach County Department of Airports","Palm Beach","landscaping","2027-02-11","https://procurement.opengov.com/portal/palmbeachcofl/projects/338027","eb943a98d5215eeb"],["E56E0-R0","FDOT District 5","Lake","sitework-heavy-civil","2027-03-02","https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d5/lettings/2027/feb02/e56e0-r0.pdf?sfvrsn=28a3e968_1","6e00c4f85d553cf3"]],1,398,3,0,126];
-
-/**
- * National homepage samples, keyed by published opportunity IDs.
- * Rows are copied from src/data/states/<slug>.json so the lean homepage bundle
- * stays off the full bid files. Tests check these IDs still match the listings.
- */
-export const HOME_SAMPLE_BIDS: {
-  id: string;
-  stateSlug: string;
-  stateCode: string;
-  row: PublicRow;
-}[] = [
-  {
-    id: "0eec4066fd139d8a",
-    stateSlug: "north-carolina",
-    stateCode: "NC",
-    row: ["Holden Street Drainage Improvements Project","City of Raleigh","Wake","sitework-heavy-civil","2027-02-04","https://evp.nc.gov/solicitations/details/?id=dcfdd156-eafe-f111-a2d0-001dd80fedb8","0eec4066fd139d8a"],
-  },
-  {
-    id: "453bac804ba839b0",
-    stateSlug: "ohio",
-    stateCode: "OH",
-    row: ["Mobility - Lane Avenue - North Star to Olentangy River Road","City of Columbus","Franklin","sitework-heavy-civil","2027-01-27","https://columbus.bonfirehub.com/opportunities/268802","453bac804ba839b0"],
-  },
-  {
-    id: "c1c97e0ef0183405",
-    stateSlug: "colorado",
-    stateCode: "CO",
-    row: ["RFP: Park Hill Park CM/GC","City and County of Denver","Denver","sitework-heavy-civil","2027-02-04","https://www.denvergov.org/Business/Contract-Administration/Bids/202687059","c1c97e0ef0183405"],
-  },
-];
 
 export type StateSummary = {
   openBids: number;

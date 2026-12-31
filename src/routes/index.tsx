@@ -5,8 +5,8 @@ import {
   countyPageKey,
   countyTradePageKey,
   formatUpdated,
-  getHomepageSample,
   hasPublicPage,
+  loadHomepageSample,
 } from "@/data/helpers";
 import { countiesForStateSlug, liveListingStates } from "@/data/listingStates";
 import { indefiniteArticle, jurisdictionSearchNoun } from "@/lib/countyName";
@@ -34,7 +34,7 @@ import { nationalLiveCountArea } from "@/lib/liveCounts";
 export const HERO_EMAIL_LINE = "One email every week.";
 
 export const Route = createFileRoute("/")({
-  loader: () => ({ sample: getHomepageSample() }),
+  loader: async () => ({ sample: await loadHomepageSample() }),
   head: () =>
     pageHead({
       title: "LocalTradeBids | Government Bids for Your Trade, by Email",
