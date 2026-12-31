@@ -7,9 +7,11 @@ import {
   countyTradePageKey,
   getPageSample,
   pageTypeOf,
+  resolveHomepageSamples,
   rowToBid,
   stateHomePageKey,
   tradePageKey,
+  type PublishedListing,
 } from "@/data/helpers";
 import {
   countiesForStateSlug,
@@ -21,7 +23,8 @@ import {
 import { prerenderPaths } from "@/data/prerenderPages";
 import { registerStatePages } from "@/data/statePageCache";
 import { SIGNUP_STATES, stateName } from "@/data/states";
-import { formatCountyName } from "@/lib/countyName";
+import { formatCountyName, formatHomepageLocation } from "@/lib/countyName";
+import { BidTable } from "@/components/site/ui";
 import {
   CountyIndexPage,
   loadCountyPage,
@@ -183,5 +186,42 @@ describe("District of Columbia listing region", () => {
     for (const key of Object.keys(pages)) {
       expect(allowed.has(key), key).toBe(true);
     }
+  });
+
+  it("can use a DC bid as a homepage sample fallback and renders Washington, DC", () => {
+    const keep: PublishedListing = {
+      id: "keep-tx",
+      stateSlug: "texas",
+      stateCode: "TX",
+      row: ["Texas roof", "City of Austin", "Travis", "roofing", "2099-01-01", "https://example.test/tx", "keep-tx"],
+    };
+    const dc: PublishedListing = {
+      id: "dc-fallback-1",
+      stateSlug: "district-of-columbia",
+      stateCode: "DC",
+      row: [
+        "DC sitework",
+        "District of Columbia",
+        "District of Columbia",
+        "sitework-heavy-civil",
+        "2099-01-01",
+        "https://example.test/dc",
+        "dc-fallback-1",
+      ],
+    };
+    const rows = resolveHomepageSamples([keep, dc], "2026-12-31", ["keep-tx", "missing-a", "missing-b"]);
+    const fallback = rows.find((row) => row.id === "dc-fallback-1");
+    expect(fallback).toBeTruthy();
+    expect(fallback?.stateCode).toBe("DC");
+    expect(fallback?.county).toBe("District of Columbia");
+    expect(formatHomepageLocation(fallback!.county, fallback!.stateCode)).toBe("Washington, DC");
+    expect(formatHomepageLocation(fallback!.county, fallback!.stateCode)).not.toContain("County");
+    expect(formatHomepageLocation(fallback!.county, fallback!.stateCode)).not.toContain("DC, DC");
+
+    render(<BidTable bids={rows} cols="home" />);
+    expect(screen.getByText("Washington, DC")).toBeTruthy();
+    expect(screen.queryByText(/District of Columbia County/)).toBeNull();
+    expect(screen.queryByText(/Washington, DC, DC/)).toBeNull();
+    expect(screen.getByText("Travis, TX")).toBeTruthy();
   });
 });

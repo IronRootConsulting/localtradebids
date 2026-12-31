@@ -11,6 +11,7 @@ import {
 } from "@/data/helpers";
 import { HOMEPAGE_SAMPLE_IDS } from "@/data/homepage-samples";
 import type { PublicRow } from "@/data/ltb";
+import { formatHomepageLocation } from "@/lib/countyName";
 
 const PREFERRED_TRADES = new Set(["sitework-heavy-civil", "commercial-general-contracting"]);
 
@@ -195,7 +196,7 @@ describe("homepage sample bids", () => {
     for (const row of sample.rows) {
       expect(html).toContain(row.title);
       expect(html).toContain(row.agency);
-      expect(html).toContain(`${row.county}, ${row.stateCode}`);
+      expect(html).toContain(formatHomepageLocation(row.county, row.stateCode));
     }
     expect(html).not.toMatch(/<tr>\s*<td class="bid-agency"><\/td>/);
   });

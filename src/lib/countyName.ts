@@ -63,6 +63,13 @@ export function formatBidCountyLabel(name: string): string {
   return name;
 }
 
+/** Homepage Location cell. DC renders as Washington, DC with no extra state suffix. */
+export function formatHomepageLocation(county: string, stateCode?: string): string {
+  if (stateCode === "DC" || isDistrictOfColumbiaPlace(county)) return DC_DISPLAY_NAME;
+  const place = formatBidCountyLabel(county);
+  return stateCode ? `${place}, ${stateCode}` : place;
+}
+
 /** Card / heading unit for a listing state. */
 export function jurisdictionUnitLabel(stateSlug: string, count: number): string {
   if (stateSlug === "louisiana") return count === 1 ? "parish" : "parishes";

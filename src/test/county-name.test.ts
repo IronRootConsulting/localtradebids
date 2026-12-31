@@ -5,6 +5,7 @@ import {
   DC_DISPLAY_NAME,
   formatBidCountyLabel,
   formatCountyName,
+  formatHomepageLocation,
   indefiniteArticle,
   jurisdictionSearchNoun,
   jurisdictionSectionHeading,
@@ -162,5 +163,7 @@ describe("formatted names in SEO and empty-state copy", () => {
     expect(noOpenBidsText("District of Columbia")).not.toContain("nearby county");
     expect(noOpenBidsText("District of Columbia")).not.toContain("District of Columbia County");
     expect(noOpenBidsText("District of Columbia County")).not.toContain("County");
+    expect(formatHomepageLocation("District of Columbia", "DC")).toBe("Washington, DC");
+    expect(formatHomepageLocation("Travis", "TX")).toBe("Travis, TX");
   });
 });

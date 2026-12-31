@@ -5,7 +5,12 @@ import { formatDue } from "@/data/helpers";
 import { FLORIDA_COUNTIES, TRADES, type Bid } from "@/data/ltb";
 import { isUnlistedLabel, locationBadge } from "@/data/locationLabels";
 import { SAMPLE_STATES, isSampleStateCode } from "@/data/states";
-import { formatBidCountyLabel, formatCountyName, isDistrictOfColumbiaPlace } from "@/lib/countyName";
+import {
+  formatBidCountyLabel,
+  formatCountyName,
+  formatHomepageLocation,
+  isDistrictOfColumbiaPlace,
+} from "@/lib/countyName";
 import { PLAN_COPY } from "@/config/planCopy";
 
 export const SAMPLE_CONDITIONS =
@@ -232,7 +237,7 @@ export function BidTable({
                 {cols === "home" ? (
                   b.stateCode ? (
                     <td className="bid-field" data-label="Location">
-                      {`${formatBidCountyLabel(b.county)}, ${b.stateCode}`}
+                      {formatHomepageLocation(b.county, b.stateCode)}
                     </td>
                   ) : (
                     <td
