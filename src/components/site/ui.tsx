@@ -207,7 +207,9 @@ export function BidTable({
           <tr>
             <th scope="col">Agency</th>
             <th scope="col">Title</th>
-            {cols === "home" ? <th scope="col">County</th> : null}
+            {cols === "home" ? (
+              <th scope="col">{bids.some((b) => b.stateCode) ? "Location" : "County"}</th>
+            ) : null}
             {cols === "county" ? <th scope="col">Trade</th> : null}
             <th scope="col">Due date</th>
             <th scope="col">Official notice</th>
@@ -228,12 +230,18 @@ export function BidTable({
                   ) : null}
                 </td>
                 {cols === "home" ? (
-                  <td
-                    className={isUnlistedLabel(b.county) ? "bid-field bid-unlisted-cell" : "bid-field"}
-                    data-label="County"
-                  >
-                    {b.county}
-                  </td>
+                  b.stateCode ? (
+                    <td className="bid-field" data-label="Location">
+                      {`${b.county}, ${b.stateCode}`}
+                    </td>
+                  ) : (
+                    <td
+                      className={isUnlistedLabel(b.county) ? "bid-field bid-unlisted-cell" : "bid-field"}
+                      data-label="County"
+                    >
+                      {b.county}
+                    </td>
+                  )
                 ) : null}
                 {cols === "county" ? <td className="bid-field" data-label="Trade">{trade?.name ?? b.trade}</td> : null}
                 <td className="bid-field" data-label="Due date">{b.dueDateISO ? formatDue(b.dueDateISO) : b.dueDate || "Not listed"}</td>

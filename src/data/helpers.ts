@@ -1,5 +1,5 @@
 import {
-  FLORIDA_COUNTIES, HOME_PUBLIC_PAGE, PUBLIC_PAGE_KEYS, REGIONS, STATE_SUMMARIES, STATES, TRADES,
+  FLORIDA_COUNTIES, HOME_PUBLIC_PAGE, HOME_SAMPLE_BIDS, PUBLIC_PAGE_KEYS, REGIONS, STATE_SUMMARIES, STATES, TRADES,
   type Bid, type PublicPage, type PublicRow, type Region,
 } from "./ltb";
 import {
@@ -203,6 +203,26 @@ export function getPageSample(pageKey: string, stateSlug?: string): PageSample {
         : undefined;
   if (!page) return { ...EMPTY_SAMPLE, rows: [], localRows: [], statewideRows: [], unlistedRows: [] };
   return pageSampleFromTuple(page);
+}
+
+/** Three national homepage samples, resolved from published listing IDs. */
+export function getHomepageSample(): PageSample {
+  const rows = HOME_SAMPLE_BIDS.map(({ row, stateCode }) => ({
+    ...rowToBid(row),
+    stateCode,
+  }));
+  return {
+    rows,
+    openCount: rows.length,
+    shownCount: rows.length,
+    moreCount: 0,
+    statewideCount: 0,
+    localCount: rows.length,
+    localRows: rows,
+    statewideRows: [],
+    unlistedCount: 0,
+    unlistedRows: [],
+  };
 }
 
 export const countiesWithBids = (stateSlug: string = HOME_STATE_SLUG) =>
