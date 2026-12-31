@@ -134,6 +134,14 @@ export function liveListingStates(): State[] {
   return STATES.filter((s) => s.live && isListingStateSlug(s.slug));
 }
 
+/** Derived coverage label. DC is not a state, so 50 live states plus DC reads "50 states + DC". */
+export function liveCoverageLabel(states: readonly State[] = liveListingStates()): string {
+  const dcLive = states.some((s) => s.code === "DC");
+  const stateCount = states.filter((s) => s.code !== "DC").length;
+  const statesPart = `${stateCount} ${stateCount === 1 ? "state" : "states"}`;
+  return dcLive ? `${statesPart} + DC` : statesPart;
+}
+
 export function isLiveListingState(stateSlug: string): boolean {
   return getListingState(stateSlug)?.live === true;
 }

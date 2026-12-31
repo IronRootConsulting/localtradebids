@@ -22,7 +22,13 @@ import {
   statePath,
   stateTradePath,
 } from "@/data/listingStates";
-import { formatCountyName, jurisdictionSearchNoun, jurisdictionSectionHeading } from "@/lib/countyName";
+import {
+  formatCountyName,
+  jurisdictionSearchNoun,
+  jurisdictionSectionHeading,
+  listingPlaceHeading,
+  listingRegionDisplayName,
+} from "@/lib/countyName";
 import { listingSignupSearch } from "@/lib/listingSignup";
 import {
   breadcrumbLd,
@@ -101,7 +107,7 @@ export function stateIndexHead(stateSlug: string) {
   return pageHead({
     title: `${state.name} Government Bids | LocalTradeBids`,
     description:
-      `Public construction and property-services bids from government agencies in ${state.name}, listed by ${jurisdictionSearchNoun(state.slug)} and trade, with links to the official notice.`,
+      `Public construction and property-services bids from government agencies in ${listingRegionDisplayName(state.slug, state.name)}, listed by ${jurisdictionSearchNoun(state.slug)} and trade, with links to the official notice.`,
     path,
     jsonLd: [breadcrumbLd([{ name: "Home", path: "/" }, { name: state.name, path }])],
   });
@@ -118,7 +124,7 @@ export function StateIndexPage({ stateSlug }: { stateSlug: string }) {
           { name: state.name },
         ]}
       />
-      <PageIntro title={`Government bids in ${state.name}`}>
+      <PageIntro title={`Government bids in ${listingRegionDisplayName(state.slug, state.name)}`}>
         Browse by {jurisdictionSearchNoun(state.slug)} or trade. Each listing links to the official notice.
       </PageIntro>
       <OtherLiveStatesBar currentSlug={state.slug} />
@@ -132,7 +138,7 @@ export function StateIndexPage({ stateSlug }: { stateSlug: string }) {
                 params={{ state: state.slug, trade: t.slug }}
                 className="link"
               >
-                {t.name} bids across {state.name}
+                {t.name} bids across {listingRegionDisplayName(state.slug, state.name)}
               </Link>
             </li>
           ))}
@@ -221,7 +227,7 @@ export function CountyIndexPage({
         ]}
       />
       <h1 className="text-3xl font-bold tracking-tight text-brand">
-        Government bids {sample.statewideCount > 0 ? "for" : "in"} {formatCountyName(county.name)}, {state.name}
+        Government bids {sample.statewideCount > 0 ? "for" : "in"} {listingPlaceHeading(county.name, state.slug, state.name)}
       </h1>
       <p className="mt-3 max-w-3xl text-slate">
         {sample.statewideCount > 0
@@ -416,7 +422,7 @@ export function CountyTradeView({
         ]}
       />
       <h1 className="text-3xl font-bold tracking-tight text-brand">
-        {trade.name} bids {sample.statewideCount > 0 ? "for" : "in"} {formatCountyName(county.name)}, {state.name}
+        {trade.name} bids {sample.statewideCount > 0 ? "for" : "in"} {listingPlaceHeading(county.name, state.slug, state.name)}
       </h1>
       <p className="mt-3 max-w-3xl text-slate">
         {sample.statewideCount > 0

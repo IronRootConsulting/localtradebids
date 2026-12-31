@@ -15,6 +15,7 @@ import {
   countiesForStateSlug,
   isListingStateSlug,
   isLiveListingState,
+  liveCoverageLabel,
   liveListingStates,
 } from "@/data/listingStates";
 import { prerenderPaths } from "@/data/prerenderPages";
@@ -81,6 +82,7 @@ describe("District of Columbia listing region", () => {
     expect(isListingStateSlug(DC_SLUG)).toBe(true);
     expect(isLiveListingState(DC_SLUG)).toBe(true);
     expect(liveListingStates().some((s) => s.code === "DC")).toBe(true);
+    expect(liveCoverageLabel()).toBe("50 states + DC");
     expect(SIGNUP_STATES.find((s) => s.code === "DC")?.name).toBe("District of Columbia");
     expect(stateName("DC")).toBe("District of Columbia");
     expect(countiesForStateSlug(DC_SLUG)).toEqual([
@@ -101,7 +103,7 @@ describe("District of Columbia listing region", () => {
     expect(getPageSample(stateHomePageKey(DC_SLUG), DC_SLUG).openCount).toBe(0);
 
     render(<StateIndexPage stateSlug={DC_SLUG} />);
-    expect(screen.getByRole("heading", { name: "Government bids in District of Columbia" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Government bids in Washington, DC" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "By district" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Washington, DC" })).toBeTruthy();
     expect(screen.queryByText(/District of Columbia County/)).toBeNull();
@@ -113,10 +115,15 @@ describe("District of Columbia listing region", () => {
     render(<CountyIndexPage state={loaded.state} county={loaded.county} sample={loaded.sample} />);
     expect(
       screen.getByRole("heading", {
-        name: "Government bids in Washington, DC, District of Columbia",
+        name: "Government bids in Washington, DC",
       }),
     ).toBeTruthy();
-    expect(screen.getByText(/No open bids are listed for Washington, DC right now/)).toBeTruthy();
+    expect(
+      screen.getByText(
+        "No open bids are listed for Washington, DC right now. Get the free weekly sample, or check nearby Maryland or Virginia.",
+      ),
+    ).toBeTruthy();
+    expect(screen.queryByText(/nearby county/)).toBeNull();
     expect(screen.queryByText(/District of Columbia County/)).toBeNull();
     expect(requireLiveListingState(DC_SLUG).code).toBe("DC");
   });

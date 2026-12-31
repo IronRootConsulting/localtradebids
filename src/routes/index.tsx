@@ -8,7 +8,7 @@ import {
   hasPublicPage,
   loadHomepageSample,
 } from "@/data/helpers";
-import { countiesForStateSlug, liveListingStates } from "@/data/listingStates";
+import { countiesForStateSlug, liveCoverageLabel, liveListingStates } from "@/data/listingStates";
 import { indefiniteArticle, jurisdictionSearchNoun } from "@/lib/countyName";
 import { pageHead } from "@/lib/seo";
 import {
@@ -185,7 +185,7 @@ export function SearchCard() {
       </label>
       <button type="submit" className="btn-primary h-12">Search</button>
       <p className="sm:col-span-2 lg:col-span-4 text-sm text-slate">
-        Live in {liveStates.length} {liveStates.length === 1 ? "state" : "states"} —{" "}
+        Live in {liveCoverageLabel(liveStates)} —{" "}
         <Link to="/states/" className="link">see all states</Link>
         {upcomingCount > 0 ? (
           <>
@@ -204,7 +204,7 @@ export function SearchCard() {
         </p>
       ) : message === "out-of-state" ? (
         <p className="sm:col-span-2 lg:col-span-4 text-sm text-ink">
-          We currently list bids in {liveStates.length} {liveStates.length === 1 ? "state" : "states"}.{" "}
+          We currently list bids in {liveCoverageLabel(liveStates)}.{" "}
           <Link to="/states/" className="link">See all states</Link>
           {upcomingCount > 0 ? (
             <>

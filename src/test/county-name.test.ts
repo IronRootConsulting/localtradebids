@@ -152,10 +152,14 @@ describe("formatted names in SEO and empty-state copy", () => {
       expect(formatBidCountyLabel(name), name).toBe("Washington, DC");
     }
     expect(countyTitle("District of Columbia", "DC")).toBe(
-      "Washington, DC, DC Government Bids | LocalTradeBids",
+      "Washington, DC Government Bids | LocalTradeBids",
     );
+    expect(countyTitle("District of Columbia", "DC")).not.toContain("DC, DC");
     expect(countyTitle("District of Columbia", "DC")).not.toContain("District of Columbia County");
-    expect(noOpenBidsText("District of Columbia")).toContain("Washington, DC");
+    expect(noOpenBidsText("District of Columbia")).toBe(
+      "No open bids are listed for Washington, DC right now. Get the free weekly sample, or check nearby Maryland or Virginia.",
+    );
+    expect(noOpenBidsText("District of Columbia")).not.toContain("nearby county");
     expect(noOpenBidsText("District of Columbia")).not.toContain("District of Columbia County");
     expect(noOpenBidsText("District of Columbia County")).not.toContain("County");
   });

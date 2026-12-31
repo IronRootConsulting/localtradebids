@@ -13,7 +13,7 @@ import {
 import { TRADES } from "@/data/ltb";
 import { SIGNUP_COPY, fillCopy } from "@/data/signupCopy";
 import { SIGNUP_STATES, stateName } from "@/data/states";
-import { liveListingStates } from "@/data/listingStates";
+import { liveCoverageLabel, liveListingStates } from "@/data/listingStates";
 import {
   formatNameList,
   isSignupStateEnabled,
@@ -529,7 +529,7 @@ export function PreferencesForm({
                   ? fillCopy(SIGNUP_COPY.stateHelper, { stateName: placeName })
                   : (
                     <>
-                      Available in {liveStateCount} live states.{" "}
+                      Available in {liveCoverageLabel()}.{" "}
                       <Link to="/states/" className="link">See all states</Link>
                     </>
                   )}

@@ -90,3 +90,19 @@ export function jurisdictionSearchNoun(stateSlug: string): string {
 export function indefiniteArticle(word: string): "a" | "an" {
   return /^[aeiou]/i.test(word.trim()) ? "an" : "a";
 }
+
+/** Visible region name. DC reads as Washington, DC. */
+export function listingRegionDisplayName(stateSlug: string, stateName: string): string {
+  return stateSlug === DC_STATE_SLUG ? DC_DISPLAY_NAME : stateName;
+}
+
+/** County/district heading place. DC omits the repeated region name. */
+export function listingPlaceHeading(
+  countyName: string,
+  stateSlug: string,
+  stateName: string,
+): string {
+  const place = formatCountyName(countyName);
+  if (stateSlug === DC_STATE_SLUG) return place;
+  return `${place}, ${stateName}`;
+}
