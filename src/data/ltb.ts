@@ -24,6 +24,8 @@ export type Bid = {
   sourceUrl: string;
   /** Optional first-seen date (YYYY-MM-DD). Phase 3 exporter field; omitted on current rows. */
   firstSeen?: string;
+  /** USPS code, set on homepage sample rows so the table can show the state. */
+  stateCode?: string;
 };
 
 export const SAMPLE_BIDS_AS_OF = "2026-11-17";
@@ -485,6 +487,37 @@ export const PUBLIC_PAGES_AS_OF = "2026-12-31";
 
 /** Compact homepage sample (Florida "home" page). Full Florida bid pages load from florida.json. */
 export const HOME_PUBLIC_PAGE: PublicPage = [508,3,505,[["Septic Pump-Out Services","Hillsborough County","Hillsborough","sitework-heavy-civil","2027-01-29","https://hillsboroughcounty.bonfirehub.com/opportunities/268621","8b4e11f187c54144"],["GENERAL CONTRACTING SERVICES FOR ISLAMORADA FIRE STATION 19","Islamorada, Village of Islands","Monroe","commercial-general-contracting","2027-02-02","https://www.demandstar.com/app/limited/bids/562022/details","114e2b69356d14df"],["E4Y67","FDOT District 4","Broward","landscaping","2027-01-08","https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/lettings/2027/jan08/e4y67.pdf?sfvrsn=312c52a8_1","2e964d49c9986a10"]],0,386,3,0,122];
+
+/**
+ * National homepage samples, keyed by published opportunity IDs.
+ * Rows are copied from src/data/states/<slug>.json so the lean homepage bundle
+ * stays off the full bid files. Tests check these IDs still match the listings.
+ */
+export const HOME_SAMPLE_BIDS: {
+  id: string;
+  stateSlug: string;
+  stateCode: string;
+  row: PublicRow;
+}[] = [
+  {
+    id: "0eec4066fd139d8a",
+    stateSlug: "north-carolina",
+    stateCode: "NC",
+    row: ["Holden Street Drainage Improvements Project","City of Raleigh","Wake","sitework-heavy-civil","2027-02-04","https://evp.nc.gov/solicitations/details/?id=dcfdd156-eafe-f111-a2d0-001dd80fedb8","0eec4066fd139d8a"],
+  },
+  {
+    id: "453bac804ba839b0",
+    stateSlug: "ohio",
+    stateCode: "OH",
+    row: ["Mobility - Lane Avenue - North Star to Olentangy River Road","City of Columbus","Franklin","sitework-heavy-civil","2027-01-27","https://columbus.bonfirehub.com/opportunities/268802","453bac804ba839b0"],
+  },
+  {
+    id: "c1c97e0ef0183405",
+    stateSlug: "colorado",
+    stateCode: "CO",
+    row: ["RFP: Park Hill Park CM/GC","City and County of Denver","Denver","sitework-heavy-civil","2027-02-04","https://www.denvergov.org/Business/Contract-Administration/Bids/202687059","c1c97e0ef0183405"],
+  },
+];
 
 export type StateSummary = {
   openBids: number;
