@@ -1,5 +1,5 @@
 import {
-  FLORIDA_COUNTIES, HOME_PUBLIC_PAGE, HOME_SAMPLE_BIDS, PUBLIC_PAGE_KEYS, REGIONS, STATE_SUMMARIES, STATES, TRADES,
+  FLORIDA_COUNTIES, HOME_PUBLIC_PAGE, PUBLIC_PAGE_KEYS, REGIONS, STATE_SUMMARIES, STATES, TRADES,
   type Bid, type PublicPage, type PublicRow, type Region,
 } from "./ltb";
 import {
@@ -11,6 +11,7 @@ import {
   stateTradePath,
 } from "./listingStates";
 import { getLoadedPublicPage, getLoadedStatePages } from "./statePageCache";
+import { HOMEPAGE_SAMPLE_IDS } from "./homepage-samples";
 
 const PUBLIC_PAGE_KEY_SET = new Set(PUBLIC_PAGE_KEYS);
 
@@ -205,12 +206,111 @@ export function getPageSample(pageKey: string, stateSlug?: string): PageSample {
   return pageSampleFromTuple(page);
 }
 
-/** Three national homepage samples, resolved from published listing IDs. */
-export function getHomepageSample(): PageSample {
-  const rows = HOME_SAMPLE_BIDS.map(({ row, stateCode }) => ({
-    ...rowToBid(row),
-    stateCode,
-  }));
+export type HomepageSampleBid = Bid & { stateCode: string };
+
+export type HomepagePageSample = Omit<PageSample, "rows" | "localRows" | "statewideRows" | "unlistedRows"> & {
+  rows: HomepageSampleBid[];
+  localRows: HomepageSampleBid[];
+  statewideRows: HomepageSampleBid[];
+  unlistedRows: HomepageSampleBid[];
+};
+
+export type PublishedListing = {
+  id: string;
+  stateSlug: string;
+  stateCode: string;
+  row: PublicRow;
+};
+
+const HOMEPAGE_PREFERRED_TRADES = new Set(["sitework-heavy-civil", "commercial-general-contracting"]);
+const STATE_CODE_BY_SLUG = new Map(STATES.map((s) => [s.slug, s.code]));
+
+function publishedDueISO(due: string): string {
+  return /^\d{4}-\d{2}-\d{2}$/.test(due) ? due : "";
+}
+
+function isActivePublishedDue(due: string, asOf: string): boolean {
+  const iso = publishedDueISO(due);
+  return !iso || iso >= asOf;
+}
+
+function isCompletePublishedRow(row: PublicRow): boolean {
+  const [title, agency, county, trade, , url, id] = row;
+  return Boolean(id && title && agency && county && trade && url);
+}
+
+export function listingsFromStatePages(
+  stateSlug: string,
+  pages: Record<string, PublicPage>,
+): PublishedListing[] {
+  const stateCode = STATE_CODE_BY_SLUG.get(stateSlug) ?? "";
+  const seen = new Set<string>();
+  const listings: PublishedListing[] = [];
+  for (const page of Object.values(pages)) {
+    for (const row of page[3]) {
+      const id = row[6];
+      if (!id || seen.has(id)) continue;
+      seen.add(id);
+      listings.push({ id, stateSlug, stateCode, row });
+    }
+  }
+  return listings;
+}
+
+/** Published listings from whatever state JSON pages are already loaded. */
+export function listingsFromLoadedStates(
+  slugs: readonly string[] = LISTING_STATE_SLUGS,
+): PublishedListing[] {
+  const listings: PublishedListing[] = [];
+  for (const slug of slugs) {
+    const pages = getLoadedStatePages(slug);
+    if (pages) listings.push(...listingsFromStatePages(slug, pages));
+  }
+  return listings;
+}
+
+function listingIsUsable(listing: PublishedListing, asOf: string): boolean {
+  return isCompletePublishedRow(listing.row) && isActivePublishedDue(listing.row[4], asOf);
+}
+
+function fallbackRank(
+  listing: PublishedListing,
+  usedStates: ReadonlySet<string>,
+): [number, number, string, string] {
+  const differentState = usedStates.has(listing.stateSlug) ? 0 : 1;
+  const preferredTrade = HOMEPAGE_PREFERRED_TRADES.has(listing.row[3]) ? 1 : 0;
+  return [differentState, preferredTrade, listing.stateSlug, listing.id];
+}
+
+function compareFallbackRank(
+  a: [number, number, string, string],
+  b: [number, number, string, string],
+): number {
+  return b[0] - a[0] || b[1] - a[1] || a[2].localeCompare(b[2]) || a[3].localeCompare(b[3]);
+}
+
+function pickHomepageFallback(
+  listings: readonly PublishedListing[],
+  usedIds: ReadonlySet<string>,
+  usedStates: ReadonlySet<string>,
+  asOf: string,
+): PublishedListing | undefined {
+  let best: PublishedListing | undefined;
+  let bestRank: [number, number, string, string] | undefined;
+  for (const listing of listings) {
+    if (usedIds.has(listing.id) || !listingIsUsable(listing, asOf)) continue;
+    // Fallback rows must come from a different state than the samples already chosen.
+    if (usedStates.has(listing.stateSlug)) continue;
+    const rank = fallbackRank(listing, usedStates);
+    if (!bestRank || compareFallbackRank(rank, bestRank) < 0) {
+      best = listing;
+      bestRank = rank;
+    }
+  }
+  return best;
+}
+
+function homepageSampleFromRows(rows: HomepageSampleBid[]): HomepagePageSample {
   return {
     rows,
     openCount: rows.length,
@@ -223,6 +323,60 @@ export function getHomepageSample(): PageSample {
     unlistedCount: 0,
     unlistedRows: [],
   };
+}
+
+/**
+ * Look up homepage sample IDs in published listings. Present, active IDs are kept.
+ * A missing or past-due ID is replaced with another active bid from a different
+ * state, preferring sitework/civil or commercial GC. Unfilled slots are dropped.
+ */
+export function resolveHomepageSamples(
+  listings: readonly PublishedListing[],
+  asOf: string = BUILD_DATE_ISO,
+  sampleIds: readonly string[] = HOMEPAGE_SAMPLE_IDS,
+): HomepageSampleBid[] {
+  const byId = new Map<string, PublishedListing>();
+  for (const listing of listings) {
+    if (!byId.has(listing.id)) byId.set(listing.id, listing);
+  }
+
+  const resolved: Array<PublishedListing | null> = sampleIds.map((id) => {
+    const hit = byId.get(id);
+    return hit && listingIsUsable(hit, asOf) ? hit : null;
+  });
+
+  const usedIds = new Set(resolved.filter((row): row is PublishedListing => row !== null).map((row) => row.id));
+  const usedStates = new Set(
+    resolved.filter((row): row is PublishedListing => row !== null).map((row) => row.stateSlug),
+  );
+
+  for (let i = 0; i < resolved.length; i++) {
+    if (resolved[i]) continue;
+    const pick = pickHomepageFallback(listings, usedIds, usedStates, asOf);
+    if (!pick) continue;
+    resolved[i] = pick;
+    usedIds.add(pick.id);
+    usedStates.add(pick.stateSlug);
+  }
+
+  return resolved
+    .filter((row): row is PublishedListing => row !== null)
+    .map((listing) => ({ ...rowToBid(listing.row), stateCode: listing.stateCode }));
+}
+
+/** Resolve homepage samples from the published state pages already in memory. */
+export function getHomepageSample(
+  asOf: string = BUILD_DATE_ISO,
+  listings: readonly PublishedListing[] = listingsFromLoadedStates(),
+): HomepagePageSample {
+  return homepageSampleFromRows(resolveHomepageSamples(listings, asOf));
+}
+
+/** Load published state JSON, then resolve homepage samples by listing ID. */
+export async function loadHomepageSample(asOf: string = BUILD_DATE_ISO): Promise<HomepagePageSample> {
+  const { loadAllLiveStateData } = await import("./stateData");
+  await loadAllLiveStateData();
+  return getHomepageSample(asOf);
 }
 
 export const countiesWithBids = (stateSlug: string = HOME_STATE_SLUG) =>

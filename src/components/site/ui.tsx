@@ -195,7 +195,7 @@ export function BidTable({
   cols,
   caption,
 }: {
-  bids: Bid[];
+  bids: Array<Bid & { stateCode?: string }>;
   cols: BidTableCols;
   caption?: ReactNode;
 }) {
