@@ -68,6 +68,7 @@ export const SIGNUP_COPY = {
   promoLabel: "Promo code",
   promoHelper: "Optional. Promo codes work on monthly plans only.",
   promoPlaceholder: "",
+  continueWithoutCode: "Continue without code",
   detailsNotice:
     "We use these details to set up your subscription and send your bid emails. If you don't finish checkout, we may send you one reminder, and we delete your details after 90 days. See our Privacy Policy.",
   detailsNoticeLink: "Privacy Policy",

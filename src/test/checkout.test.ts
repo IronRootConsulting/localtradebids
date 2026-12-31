@@ -37,13 +37,15 @@ describe("checkout payload per plan", () => {
       name: contact.name,
       business: contact.business,
       client_reference_id: contact.clientReferenceId,
+      billing_interval: "month",
     });
     expect(payload.counties).toHaveLength(1);
     expect(payload).not.toHaveProperty("referrer_id");
+    expect(payload).not.toHaveProperty("referral_link_id");
     expect(payload).not.toHaveProperty("promo_code");
   });
 
-  it("trims and uppercases an optional promo code and still sends referrer_id", () => {
+  it("trims and uppercases an optional promo code and sends referral_link_id with referrer_id", () => {
     const payload = buildCheckoutPayload({
       plan: "local",
       state: "FL",
@@ -57,6 +59,8 @@ describe("checkout payload per plan", () => {
     });
     expect(payload.promo_code).toBe("LTB10");
     expect(payload.referrer_id).toBe("partner42");
+    expect(payload.referral_link_id).toBe("partner42");
+    expect(payload.billing_interval).toBe("month");
   });
 
   it("multi-county sends 1-5 ST:slug counties in one state", () => {
@@ -73,6 +77,7 @@ describe("checkout payload per plan", () => {
     expect(payload.states).toEqual(["GA"]);
     expect(payload.counties).toEqual(["GA:fulton", "GA:dekalb"]);
     expect(payload.referrer_id).toBe("partner42");
+    expect(payload.referral_link_id).toBe("partner42");
   });
 
   it("statewide and multi-state omit counties", () => {
@@ -190,7 +195,53 @@ describe("checkout URL allowlist and errors", () => {
     expect(network).toEqual({ ok: false, message: CHECKOUT_ERROR_GENERIC });
   });
 
-  it("shows a Worker JSON error message and does not treat it as a Stripe redirect", async () => {
+  it("keeps the promo object on a codes-on success and still requires a Stripe URL", async () => {
+    const promo = {
+      entered_code: "CREATORA",
+      discount_applied: true,
+      discount_source: "entered_code",
+      percent_off: 15,
+      discount_cents: 435,
+      credit_source: "entered_code",
+    };
+    const result = await startCheckout(
+      buildCheckoutPayload({
+        plan: "local",
+        state: "FL",
+        county: "collier",
+        counties: [],
+        states: [],
+        trades: ["roofing"],
+        ...contact,
+        promoCode: "CREATORA",
+      }),
+      {
+        fetchImpl: (async () =>
+          Response.json({
+            url: "https://checkout.stripe.com/c/pay/cs_promo",
+            promo,
+          })) as typeof fetch,
+      },
+    );
+    expect(result).toEqual({
+      ok: true,
+      url: "https://checkout.stripe.com/c/pay/cs_promo",
+      promo,
+    });
+  });
+
+  it.each([
+    ["promo_code_invalid", "That code isn't valid. Check the code, or continue without it."],
+    ["promo_code_annual", "Promo codes work on monthly plans only."],
+    [
+      "promo_code_returning",
+      "This code is only for new subscribers, meaning no paid LocalTradeBids subscription in the last 6 months.",
+    ],
+    [
+      "promo_code_check_unavailable",
+      "We couldn't check that code right now. Try again, or continue without it.",
+    ],
+  ] as const)("maps %s to a plain-English promo error", async (code, message) => {
     const payload = buildCheckoutPayload({
       plan: "local",
       state: "FL",
@@ -201,14 +252,25 @@ describe("checkout URL allowlist and errors", () => {
       ...contact,
       promoCode: "badcode",
     });
+    const status = code === "promo_code_check_unavailable" ? 503 : 400;
     const result = await startCheckout(payload, {
       fetchImpl: (async () =>
-        Response.json({ error: "That promo code is not valid." }, { status: 400 })) as typeof fetch,
+        Response.json(
+          {
+            code,
+            error: message,
+            field: "promo_code",
+            can_continue_without_code: true,
+          },
+          { status },
+        )) as typeof fetch,
     });
     expect(result).toEqual({
       ok: false,
-      message: "That promo code is not valid.",
+      message,
       workerError: true,
+      canContinueWithoutCode: true,
+      field: "promo_code",
     });
   });
 });

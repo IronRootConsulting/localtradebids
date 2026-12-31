@@ -2,9 +2,15 @@ import { SITE, type PlanKey } from "@/config/site";
 import { TRADES } from "@/data/ltb";
 import { splitList } from "@/lib/planArea";
 import {
+  BILLING_INTERVAL_MONTH,
+  BILLING_INTERVAL_REQUEST_FIELD,
   PROMO_CODE_REQUEST_FIELD,
+  REFERRAL_LINK_ID_REQUEST_FIELD,
   normalizePromoCode,
-  readWorkerErrorFromResponse,
+  promoErrorMessage,
+  readCheckoutPromo,
+  readWorkerErrorBodyFromResponse,
+  type CheckoutPromo,
 } from "@/lib/promoCode";
 
 export const CHECKOUT_URL_PREFIX = "https://checkout.stripe.com/";
@@ -29,11 +35,19 @@ export type CheckoutPayload = {
   client_reference_id: string;
   referrer_id?: string;
   promo_code?: string;
+  referral_link_id?: string;
+  billing_interval?: string;
 };
 
 export type CheckoutResult =
-  | { ok: true; url: string }
-  | { ok: false; message: string; workerError?: boolean };
+  | { ok: true; url: string; promo?: CheckoutPromo }
+  | {
+      ok: false;
+      message: string;
+      workerError?: boolean;
+      canContinueWithoutCode?: boolean;
+      field?: string;
+    };
 
 const ALL_TRADE_SLUGS = TRADES.map((t) => t.slug);
 
@@ -88,11 +102,15 @@ export function buildCheckoutPayload(input: {
   }
 
   const referrer = (input.referrerId ?? "").trim();
-  if (referrer) payload.referrer_id = referrer;
+  if (referrer) {
+    payload.referrer_id = referrer;
+    (payload as Record<string, unknown>)[REFERRAL_LINK_ID_REQUEST_FIELD] = referrer;
+  }
   const promo = normalizePromoCode(input.promoCode ?? "");
   if (promo) {
     (payload as Record<string, unknown>)[PROMO_CODE_REQUEST_FIELD] = promo;
   }
+  (payload as Record<string, unknown>)[BILLING_INTERVAL_REQUEST_FIELD] = BILLING_INTERVAL_MONTH;
   return payload;
 }
 
@@ -123,9 +141,16 @@ export async function startCheckout(
       body: JSON.stringify(payload),
     });
     if (response.status !== 200) {
-      const workerError = await readWorkerErrorFromResponse(response);
-      if (workerError) {
-        return { ok: false, message: workerError, workerError: true };
+      const workerBody = await readWorkerErrorBodyFromResponse(response);
+      const promoMessage = promoErrorMessage(workerBody);
+      if (promoMessage) {
+        return {
+          ok: false,
+          message: promoMessage,
+          workerError: true,
+          canContinueWithoutCode: workerBody?.can_continue_without_code === true,
+          field: workerBody?.field || PROMO_CODE_REQUEST_FIELD,
+        };
       }
       return { ok: false, message: checkoutErrorMessage(response.status, payload.plan_key) };
     }
@@ -142,7 +167,8 @@ export async function startCheckout(
     if (!isAllowedCheckoutUrl(url)) {
       return { ok: false, message: CHECKOUT_ERROR_GENERIC };
     }
-    return { ok: true, url };
+    const promo = readCheckoutPromo(body);
+    return promo ? { ok: true, url, promo } : { ok: true, url };
   } catch {
     return { ok: false, message: CHECKOUT_ERROR_GENERIC };
   }

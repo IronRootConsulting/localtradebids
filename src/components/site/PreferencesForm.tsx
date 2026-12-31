@@ -131,6 +131,7 @@ export function PreferencesForm({
   const [submitting, setSubmitting] = useState(false);
   const [checkoutError, setCheckoutError] = useState("");
   const [promoError, setPromoError] = useState("");
+  const [canContinueWithoutCode, setCanContinueWithoutCode] = useState(false);
   const [countyAdjacency, setCountyAdjacency] = useState<StateCountyAdjacency | null>(null);
 
   useLayoutEffect(() => {
@@ -208,9 +209,7 @@ export function PreferencesForm({
     if (el instanceof HTMLElement) el.focus();
   }
 
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setAttempted(true);
+  async function submitCheckout(code: string) {
     if (Object.keys(errors).length > 0 || !plan) {
       focusFirstError(errors);
       return;
@@ -251,6 +250,7 @@ export function PreferencesForm({
 
     setCheckoutError("");
     setPromoError("");
+    setCanContinueWithoutCode(false);
     setSubmitting(true);
     try {
       await submitPicksFn(picks);
@@ -266,12 +266,13 @@ export function PreferencesForm({
         business: picks.business,
         clientReferenceId: picks.ref,
         referrerId,
-        promoCode,
+        promoCode: code,
       });
       const result = await startCheckoutFn(payload);
       if (!result.ok) {
         if (result.workerError) {
           setPromoError(result.message);
+          setCanContinueWithoutCode(result.canContinueWithoutCode === true);
           const promoField = document.getElementById("prefs-promo");
           if (promoField instanceof HTMLElement) promoField.focus();
         } else {
@@ -297,6 +298,20 @@ export function PreferencesForm({
     } finally {
       setSubmitting(false);
     }
+  }
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setAttempted(true);
+    await submitCheckout(promoCode);
+  }
+
+  async function continueWithoutCode() {
+    setPromoCode("");
+    setPromoError("");
+    setCanContinueWithoutCode(false);
+    setAttempted(true);
+    await submitCheckout("");
   }
 
   const detailsNotice = SIGNUP_COPY.detailsNotice;
@@ -411,6 +426,18 @@ export function PreferencesForm({
               <p id="promo-error" className="field-error" role="alert">
                 {promoError}
               </p>
+            ) : null}
+            {canContinueWithoutCode ? (
+              <button
+                type="button"
+                className="btn-outline mt-2 w-fit"
+                disabled={submitting}
+                onClick={() => {
+                  void continueWithoutCode();
+                }}
+              >
+                {SIGNUP_COPY.continueWithoutCode}
+              </button>
             ) : null}
           </div>
           <p id="details-notice" className="field-help">

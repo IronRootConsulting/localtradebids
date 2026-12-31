@@ -8,7 +8,7 @@ import {
   isSignupStateEnabled,
   signupCountiesForState,
 } from "@/lib/listingSignup";
-import { FIELD_MAX, isValidEmail, normalizeName } from "@/lib/submitPicks";
+import { FIELD_MAX, generateRef, isValidEmail, normalizeName } from "@/lib/submitPicks";
 import {
   GRADUATE_ERROR_GENERIC,
   buildGraduatePayload,
@@ -31,7 +31,7 @@ export const GRADUATE_COPY = {
   stateLabel: "Home state",
   countyLabel: "Home county",
   tradesLabel: "Trades",
-  codeLabel: "Graduate code",
+  codeLabel: "Instructor code",
   submit: "Start 2 free months",
   success:
     "Your 2 free months of Local Area are set up. We did not ask for a card. Access ends after 2 months unless you choose a paid plan. We'll email you 7 days before the end to tell you it's ending.",
@@ -40,7 +40,8 @@ export const GRADUATE_COPY = {
   errorState: "Choose a state to continue.",
   errorCounty: "Choose a county to continue.",
   errorTrades: "Pick at least one trade to continue.",
-  errorCode: "Enter the graduate code from your instructor.",
+  errorCode: "Enter the code from your instructor.",
+  offerClosed: "This offer isn't open yet.",
 } as const;
 
 export const Route = createFileRoute("/graduate")({
@@ -73,6 +74,7 @@ export function GraduateForm({
   const [attempted, setAttempted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [codeError, setCodeError] = useState("");
+  const [emailError, setEmailError] = useState("");
   const [formError, setFormError] = useState("");
   const [done, setDone] = useState(false);
 
@@ -105,6 +107,7 @@ export function GraduateForm({
     event.preventDefault();
     setAttempted(true);
     setCodeError("");
+    setEmailError("");
     setFormError("");
     if (Object.keys(errors).length > 0) {
       const first = (
@@ -130,24 +133,31 @@ export function GraduateForm({
         county,
         trades,
         graduateCode,
+        clientReferenceId: generateRef(),
       });
       const result = await startGraduateFn(payload);
       if (!result.ok) {
-        if (result.workerError) {
+        const field = result.field;
+        if (field === "instructor_code" || field === "promo_code") {
           setCodeError(result.message);
-          const field = document.getElementById("grad-code");
-          if (field instanceof HTMLElement) field.focus();
+          const el = document.getElementById("grad-code");
+          if (el instanceof HTMLElement) el.focus();
+        } else if (field === "email") {
+          setEmailError(result.message);
+          const el = document.getElementById("grad-email");
+          if (el instanceof HTMLElement) el.focus();
         } else {
           setFormError(result.message);
         }
         return;
       }
-      if (result.url) {
-        if (redirectTo) redirectTo(result.url);
-        else window.location.assign(result.url);
+      if (result.card_required) {
+        setFormError(GRADUATE_ERROR_GENERIC);
         return;
       }
-      setDone(true);
+      if (redirectTo) redirectTo(result.url);
+      else window.location.assign(result.url);
+      return;
     } catch {
       setFormError(GRADUATE_ERROR_GENERIC);
     } finally {
@@ -200,12 +210,21 @@ export function GraduateForm({
           autoComplete="email"
           maxLength={FIELD_MAX}
           value={email}
-          aria-invalid={show && errors.email ? true : undefined}
-          onChange={(e) => setEmail(e.target.value)}
+          aria-invalid={emailError || (show && errors.email) ? true : undefined}
+          aria-describedby={emailError ? "grad-email-error" : undefined}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (emailError) setEmailError("");
+          }}
         />
-        {show && errors.email ? (
+        {show && errors.email && !emailError ? (
           <p className="field-error" role="alert">
             {errors.email}
+          </p>
+        ) : null}
+        {emailError ? (
+          <p id="grad-email-error" className="field-error" role="alert">
+            {emailError}
           </p>
         ) : null}
       </div>
@@ -295,7 +314,7 @@ export function GraduateForm({
           id="grad-code"
           className="field"
           type="text"
-          name="graduate_code"
+          name="instructor_code"
           autoComplete="off"
           autoCapitalize="characters"
           spellCheck={false}

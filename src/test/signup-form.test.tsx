@@ -281,12 +281,15 @@ describe("PreferencesForm resume prefill", () => {
       business: "Doe Roofing",
       client_reference_id: "ltb_newref000001",
       referrer_id: "partner42",
+      referral_link_id: "partner42",
+      billing_interval: "month",
     });
     expect(redirects[0]).toBe("https://checkout.stripe.com/c/pay/cs_test_123");
     expect(redirects[0]).not.toContain("buy.stripe.com");
     expect(redirects[0]).not.toContain("url@evil.test");
     expect(setItem).not.toHaveBeenCalled();
     expect(checkoutCalls[0]).not.toHaveProperty("promo_code");
+    expect(checkoutCalls[0]).toHaveProperty("billing_interval", "month");
   });
 
   it("sends a trimmed uppercase promo code and shows a Worker error next to the field", async () => {
@@ -298,7 +301,13 @@ describe("PreferencesForm resume prefill", () => {
         submitPicksFn={async () => {}}
         startCheckoutFn={async (payload) => {
           checkoutCalls.push(payload);
-          return { ok: false, message: "That promo code is not valid.", workerError: true };
+          return {
+            ok: false,
+            message: "That code isn't valid. Check the code, or continue without it.",
+            workerError: true,
+            canContinueWithoutCode: true,
+            field: "promo_code",
+          };
         }}
         redirectTo={(url) => redirects.push(url)}
       />,
@@ -311,10 +320,51 @@ describe("PreferencesForm resume prefill", () => {
     await vi.waitFor(() => expect(checkoutCalls).toHaveLength(1));
     expect(checkoutCalls[0]?.promo_code).toBe("LTB10");
     await vi.waitFor(() =>
-      expect(screen.getByRole("alert").textContent).toBe("That promo code is not valid."),
+      expect(screen.getByRole("alert").textContent).toBe(
+        "That code isn't valid. Check the code, or continue without it.",
+      ),
     );
     expect(screen.getByLabelText("Promo code").getAttribute("aria-invalid")).toBe("true");
+    expect(screen.getByRole("button", { name: SIGNUP_COPY.continueWithoutCode })).toBeTruthy();
     expect(redirects).toHaveLength(0);
+  });
+
+  it("clears the promo code and resubmits when Continue without code is clicked", async () => {
+    const checkoutCalls: { promo_code?: string }[] = [];
+    const redirects: string[] = [];
+    render(
+      <PreferencesForm
+        initialSearch={{ plan: "local", state: "FL", area: "collier", trades: "roofing" }}
+        submitPicksFn={async () => {}}
+        startCheckoutFn={async (payload) => {
+          checkoutCalls.push(payload);
+          if (payload.promo_code) {
+            return {
+              ok: false,
+              message: "That code isn't valid. Check the code, or continue without it.",
+              workerError: true,
+              canContinueWithoutCode: true,
+              field: "promo_code",
+            };
+          }
+          return { ok: true, url: "https://checkout.stripe.com/c/pay/cs_nocode" };
+        }}
+        redirectTo={(url) => redirects.push(url)}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Jane Doe" } });
+    fireEvent.change(screen.getByLabelText("Business name"), { target: { value: "Doe Roofing" } });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "jane@doeroofing.com" } });
+    fireEvent.change(screen.getByLabelText("Promo code"), { target: { value: "BADCODE" } });
+    fireEvent.click(screen.getByRole("button", { name: SIGNUP_COPY.submit }));
+    await vi.waitFor(() =>
+      expect(screen.getByRole("button", { name: SIGNUP_COPY.continueWithoutCode })).toBeTruthy(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: SIGNUP_COPY.continueWithoutCode }));
+    await vi.waitFor(() => expect(redirects).toEqual(["https://checkout.stripe.com/c/pay/cs_nocode"]));
+    expect(checkoutCalls).toHaveLength(2);
+    expect(checkoutCalls[1]).not.toHaveProperty("promo_code");
+    expect((screen.getByLabelText("Promo code") as HTMLInputElement).value).toBe("");
   });
 
   it("shows a friendly error and re-enables submit after a mocked 503", async () => {

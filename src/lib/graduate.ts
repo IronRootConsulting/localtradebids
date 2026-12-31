@@ -1,33 +1,49 @@
-import {
-  normalizePromoCode,
-  readWorkerErrorFromResponse,
-} from "@/lib/promoCode";
 import { isAllowedCheckoutUrl } from "@/lib/checkout";
-import { isValidEmail, normalizeEmail, normalizeName } from "@/lib/submitPicks";
+import {
+  graduateErrorMessage,
+  normalizePromoCode,
+  readWorkerErrorBodyFromResponse,
+} from "@/lib/promoCode";
+import {
+  generateRef,
+  isValidEmail,
+  normalizeEmail,
+  normalizeName,
+} from "@/lib/submitPicks";
 
-/** Graduate signup Worker endpoint.
- * TODO: the Worker owner will confirm this URL and the JSON field names. */
+/** Graduate checkout Worker endpoint. Returns 404 while the flag is off. */
 export const GRADUATE_ENDPOINT =
-  "https://ltb-checkout.ironrootconsulting.workers.dev/graduate";
+  "https://ltb-checkout.ironrootconsulting.workers.dev/graduate-checkout";
 
-/** JSON field for the instructor / graduate code. Worker owner will confirm. */
-export const GRADUATE_CODE_REQUEST_FIELD = "graduate_code";
+export const INSTRUCTOR_CODE_REQUEST_FIELD = "instructor_code";
 
 export const GRADUATE_ERROR_GENERIC =
   "We couldn't start the graduate offer right now. Please try again in a few minutes or contact us.";
 
+export const GRADUATE_OFFER_CLOSED = "This offer isn't open yet.";
+
 export type GraduatePayload = {
-  name: string;
+  instructor_code: string;
   email: string;
-  state: string;
-  county: string;
-  trades: string[];
-  graduate_code: string;
+  states: string[];
+  counties: string[];
+  trades?: string[];
+  name?: string;
+  client_reference_id: string;
+  plan_key: "local_area";
+};
+
+export type GraduateSuccess = {
+  url: string;
+  offer: string;
+  trial_days: number;
+  plan_key: string;
+  card_required: boolean;
 };
 
 export type GraduateResult =
-  | { ok: true; url?: string }
-  | { ok: false; message: string; workerError?: boolean };
+  | { ok: true; url: string; offer: string; trial_days: number; card_required: boolean }
+  | { ok: false; message: string; field?: string };
 
 export function buildGraduatePayload(input: {
   name: string;
@@ -36,17 +52,19 @@ export function buildGraduatePayload(input: {
   county: string;
   trades: string[];
   graduateCode: string;
+  clientReferenceId?: string;
 }): GraduatePayload {
   const payload: GraduatePayload = {
-    name: normalizeName(input.name),
+    instructor_code: normalizePromoCode(input.graduateCode),
     email: normalizeEmail(input.email),
-    state: input.state,
-    county: input.county,
-    trades: input.trades,
-    graduate_code: "",
+    states: [input.state],
+    counties: [`${input.state}:${input.county}`],
+    client_reference_id: input.clientReferenceId ?? generateRef(),
+    plan_key: "local_area",
   };
-  const code = normalizePromoCode(input.graduateCode);
-  (payload as Record<string, unknown>)[GRADUATE_CODE_REQUEST_FIELD] = code;
+  const name = normalizeName(input.name);
+  if (name) payload.name = name;
+  if (input.trades.length > 0) payload.trades = input.trades;
   return payload;
 }
 
@@ -68,6 +86,19 @@ export function graduateFormIsValid(input: {
   );
 }
 
+function readGraduateSuccess(body: unknown): GraduateSuccess | null {
+  if (!body || typeof body !== "object") return null;
+  const record = body as Record<string, unknown>;
+  if (typeof record["url"] !== "string") return null;
+  return {
+    url: record["url"],
+    offer: typeof record["offer"] === "string" ? record["offer"] : "",
+    trial_days: typeof record["trial_days"] === "number" ? record["trial_days"] : 0,
+    plan_key: typeof record["plan_key"] === "string" ? record["plan_key"] : "",
+    card_required: record["card_required"] === true,
+  };
+}
+
 export async function startGraduateSignup(
   payload: GraduatePayload,
   options: {
@@ -84,29 +115,29 @@ export async function startGraduateSignup(
       body: JSON.stringify(payload),
     });
     if (response.status !== 200) {
-      const workerError = await readWorkerErrorFromResponse(response);
-      if (workerError) {
-        return { ok: false, message: workerError, workerError: true };
-      }
-      return { ok: false, message: GRADUATE_ERROR_GENERIC };
+      const workerBody = await readWorkerErrorBodyFromResponse(response);
+      const mapped = graduateErrorMessage(response.status, workerBody);
+      return mapped.field
+        ? { ok: false, message: mapped.message, field: mapped.field }
+        : { ok: false, message: mapped.message };
     }
-    let body: unknown = null;
+    let body: unknown;
     try {
       body = await response.json();
     } catch {
-      return { ok: true };
+      return { ok: false, message: GRADUATE_ERROR_GENERIC };
     }
-    const url =
-      body && typeof body === "object" && "url" in body && typeof body.url === "string"
-        ? body.url
-        : "";
-    if (url) {
-      if (!isAllowedCheckoutUrl(url)) {
-        return { ok: false, message: GRADUATE_ERROR_GENERIC };
-      }
-      return { ok: true, url };
+    const success = readGraduateSuccess(body);
+    if (!success || success.offer !== "graduate" || !isAllowedCheckoutUrl(success.url)) {
+      return { ok: false, message: GRADUATE_ERROR_GENERIC };
     }
-    return { ok: true };
+    return {
+      ok: true,
+      url: success.url,
+      offer: success.offer,
+      trial_days: success.trial_days,
+      card_required: success.card_required,
+    };
   } catch {
     return { ok: false, message: GRADUATE_ERROR_GENERIC };
   }
