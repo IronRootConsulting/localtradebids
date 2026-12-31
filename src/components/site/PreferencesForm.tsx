@@ -12,7 +12,7 @@ import {
 } from "@/config/planCopy";
 import { TRADES } from "@/data/ltb";
 import { SIGNUP_COPY, fillCopy } from "@/data/signupCopy";
-import { USPS_STATES, stateName } from "@/data/states";
+import { SIGNUP_STATES, stateName } from "@/data/states";
 import { liveListingStates } from "@/data/listingStates";
 import {
   formatNameList,
@@ -518,7 +518,7 @@ export function PreferencesForm({
                 }}
               >
                 <option value="">Select a state</option>
-                {USPS_STATES.map((s) => (
+                {SIGNUP_STATES.map((s) => (
                   <option key={s.code} value={s.code} disabled={!isSignupStateEnabled(s.code)}>
                     {s.name}
                   </option>
@@ -636,7 +636,7 @@ export function PreferencesForm({
                 </p>
               ) : null}
               <div className="mt-2 grid max-h-64 gap-1 overflow-y-auto sm:grid-cols-2">
-                {USPS_STATES.map((s) => {
+                {SIGNUP_STATES.map((s) => {
                   const checked = states.includes(s.code);
                   const atMax = !checked && states.length >= MAX_MULTI_STATES;
                   const notConnected = !checked && !stateCanJoinSelection(states, s.code);

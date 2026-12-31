@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import { PageIntro } from "@/components/site/ui";
 import { TRADES } from "@/data/ltb";
-import { USPS_STATES } from "@/data/states";
+import { SIGNUP_STATES } from "@/data/states";
 import {
   isSignupStateEnabled,
   signupCountiesForState,
@@ -246,7 +246,7 @@ export function GraduateForm({
           }}
         >
           <option value="">Select a state</option>
-          {USPS_STATES.map((s) => (
+          {SIGNUP_STATES.map((s) => (
             <option key={s.code} value={s.code} disabled={!isSignupStateEnabled(s.code)}>
               {s.name}
             </option>

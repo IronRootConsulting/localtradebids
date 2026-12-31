@@ -388,6 +388,7 @@ export const STATES: State[] = [
   { slug: "colorado", name: "Colorado", code: "CO", live: true },
   { slug: "connecticut", name: "Connecticut", code: "CT", live: true },
   { slug: "delaware", name: "Delaware", code: "DE", live: true },
+  { slug: "district-of-columbia", name: "District of Columbia", code: "DC", live: true },
   { slug: "florida", name: "Florida", code: "FL", live: true },
   { slug: "georgia", name: "Georgia", code: "GA", live: true },
   { slug: "hawaii", name: "Hawaii", code: "HI", live: true },

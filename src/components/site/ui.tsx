@@ -5,7 +5,7 @@ import { formatDue } from "@/data/helpers";
 import { FLORIDA_COUNTIES, TRADES, type Bid } from "@/data/ltb";
 import { isUnlistedLabel, locationBadge } from "@/data/locationLabels";
 import { SAMPLE_STATES, isSampleStateCode } from "@/data/states";
-import { formatCountyName } from "@/lib/countyName";
+import { formatBidCountyLabel, formatCountyName } from "@/lib/countyName";
 import { PLAN_COPY } from "@/config/planCopy";
 
 export const SAMPLE_CONDITIONS =
@@ -232,14 +232,14 @@ export function BidTable({
                 {cols === "home" ? (
                   b.stateCode ? (
                     <td className="bid-field" data-label="Location">
-                      {`${b.county}, ${b.stateCode}`}
+                      {`${formatBidCountyLabel(b.county)}, ${b.stateCode}`}
                     </td>
                   ) : (
                     <td
                       className={isUnlistedLabel(b.county) ? "bid-field bid-unlisted-cell" : "bid-field"}
                       data-label="County"
                     >
-                      {b.county}
+                      {formatBidCountyLabel(b.county)}
                     </td>
                   )
                 ) : null}

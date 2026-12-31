@@ -22,7 +22,7 @@ const STATE_ADJACENCY = (stateAdjacencyFile as StateAdjacencyFile).adjacency;
 const cache = new Map<string, StateCountyAdjacency>();
 
 export function neighboringStates(code: string): string[] {
-  return (STATE_ADJACENCY[code] ?? []).filter((item) => item !== "DC");
+  return STATE_ADJACENCY[code] ?? [];
 }
 
 /** Multi-State requires a connected graph: a new state must border at least one pick. */

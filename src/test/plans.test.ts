@@ -19,7 +19,7 @@ import {
 import { nationalPublishedListingCount } from "@/lib/liveCounts";
 import { STATE_SUMMARIES } from "@/data/ltb";
 import { liveListingStates } from "@/data/listingStates";
-import { USPS_STATES } from "@/data/states";
+import { SIGNUP_STATES, USPS_STATES } from "@/data/states";
 import { readFileSync } from "node:fs";
 
 describe("national plans", () => {
@@ -89,9 +89,11 @@ describe("national plans", () => {
     expect(nationalPublishedListingCount()).toBeGreaterThan(0);
   });
 
-  it("signup states are the 50 USPS states, with no DC", () => {
+  it("USPS_STATES stays the 50 states; paid signup includes DC", () => {
     expect(USPS_STATES).toHaveLength(50);
     expect(USPS_STATES.some((s) => s.code === "DC")).toBe(false);
+    expect(SIGNUP_STATES).toHaveLength(51);
+    expect(SIGNUP_STATES.some((s) => s.code === "DC")).toBe(true);
   });
 
   it("posts checkout to the Worker endpoint, not Payment Links", () => {

@@ -82,17 +82,22 @@ describe("lean STATE_SUMMARIES", () => {
     for (const slug of LIVE) {
       const summary = STATE_SUMMARIES[slug];
       const data = readStateDataFile(slug);
-      expect(summary, slug).toBeTruthy();
-      expect(summary!.pageKeys.slice().sort()).toEqual(Object.keys(data.pages).sort());
-      expect(summary!.openBids).toBe(getPageSample(stateHomePageKey(slug), slug).openCount);
+      // Export fills STATE_SUMMARIES. Until then a live region with no bids may omit it.
+      if (!summary) {
+        expect(Object.keys(data.pages), slug).toEqual([]);
+        expect(getPageSample(stateHomePageKey(slug), slug).openCount, slug).toBe(0);
+        continue;
+      }
+      expect(summary.pageKeys.slice().sort()).toEqual(Object.keys(data.pages).sort());
+      expect(summary.openBids).toBe(getPageSample(stateHomePageKey(slug), slug).openCount);
       const tradeSlugs = new Set(["roofing","electrical","plumbing-hvac","sitework-heavy-civil","commercial-general-contracting","landscaping","painting","fire-life-safety"]);
       const counties = summary!.pageKeys.filter((k) => {
         if (slug === "florida") return k !== "home" && !k.includes("/") && !tradeSlugs.has(k);
         const parts = k.split("/");
         return parts.length === 2 && parts[0] === slug && !tradeSlugs.has(parts[1] ?? "");
       });
-      expect(summary!.countiesWithBids).toBe(counties.length);
-      expect(summary!.agencies).toBeGreaterThanOrEqual(0);
+      expect(summary.countiesWithBids).toBe(counties.length);
+      expect(summary.agencies).toBeGreaterThanOrEqual(0);
     }
   });
 

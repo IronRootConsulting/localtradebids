@@ -119,7 +119,7 @@ export function StateIndexPage({ stateSlug }: { stateSlug: string }) {
         ]}
       />
       <PageIntro title={`Government bids in ${state.name}`}>
-        Browse by {state.slug === "louisiana" ? "parish" : state.slug === "alaska" ? "borough or census area" : "county"} or trade. Each listing links to the official notice.
+        Browse by {jurisdictionSearchNoun(state.slug)} or trade. Each listing links to the official notice.
       </PageIntro>
       <OtherLiveStatesBar currentSlug={state.slug} />
       <section className="mt-8" aria-labelledby="trades">
@@ -323,7 +323,7 @@ export function StatewideTradeView({
         {trade.name} bids across {state.name}
       </h1>
       <p className="mt-3 max-w-3xl text-slate">
-        Public {trade.lc} bids from government agencies in {state.name}, listed by county.
+        Public {trade.lc} bids from government agencies in {state.name}, listed by {jurisdictionSearchNoun(state.slug)}.
       </p>
       <p className="mt-2 text-slate">{trade.scope}</p>
       <CountLine count={sample.openCount} updated={updated} qualifier={trade.lc} />

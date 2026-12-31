@@ -12,6 +12,7 @@ import {
 } from "./listingStates";
 import { getLoadedPublicPage, getLoadedStatePages } from "./statePageCache";
 import { HOMEPAGE_SAMPLE_IDS } from "./homepage-samples";
+import { formatCountyName } from "../lib/countyName";
 
 const PUBLIC_PAGE_KEY_SET = new Set(PUBLIC_PAGE_KEYS);
 
@@ -19,7 +20,7 @@ export const getCounty = (slug: string, stateSlug: string = HOME_STATE_SLUG) =>
   countiesForStateSlug(stateSlug).find((c) => c.slug === slug);
 export const getTrade = (slug: string) => TRADES.find((t) => t.slug === slug);
 export const getState = (slug: string) => STATES.find((s) => s.slug === slug);
-export const countyLabel = (name: string) => `${name} County`;
+export const countyLabel = (name: string) => formatCountyName(name);
 
 /** Calendar date in America/New_York at build / module-eval time (YYYY-MM-DD). */
 export function buildDateISO(now = new Date()): string {
