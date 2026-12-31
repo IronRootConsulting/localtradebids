@@ -1,17 +1,17 @@
 {
   "as_of": "2026-12-31",
-  "exported_rows": 6020,
-  "open": 522,
-  "statewide": 0,
-  "local": 397,
-  "unlisted": 125,
-  "page_count": 3707,
+  "exported_rows": 6122,
+  "open": 525,
+  "statewide": 1,
+  "local": 398,
+  "unlisted": 126,
+  "page_count": 3781,
   "per_trade": {
     "roofing": 14,
     "electrical": 36,
     "plumbing-hvac": 20,
-    "sitework-heavy-civil": 268,
-    "commercial-general-contracting": 137,
+    "sitework-heavy-civil": 270,
+    "commercial-general-contracting": 138,
     "painting": 7,
     "landscaping": 36,
     "fire-life-safety": 4,
@@ -40,8 +40,8 @@
     "south-carolina/fire-life-safety": 2,
     "north-carolina/roofing": 7,
     "north-carolina/electrical": 11,
-    "north-carolina/plumbing-hvac": 8,
-    "north-carolina/sitework-heavy-civil": 80,
+    "north-carolina/plumbing-hvac": 9,
+    "north-carolina/sitework-heavy-civil": 81,
     "north-carolina/commercial-general-contracting": 66,
     "north-carolina/painting": 3,
     "north-carolina/landscaping": 11,
@@ -53,8 +53,9 @@
     "tennessee/painting": 1,
     "tennessee/landscaping": 1,
     "mississippi/roofing": 1,
-    "mississippi/sitework-heavy-civil": 7,
-    "mississippi/commercial-general-contracting": 2,
+    "mississippi/plumbing-hvac": 1,
+    "mississippi/sitework-heavy-civil": 9,
+    "mississippi/commercial-general-contracting": 4,
     "mississippi/landscaping": 2,
     "delaware/roofing": 4,
     "delaware/electrical": 1,
@@ -71,9 +72,9 @@
     "maryland/fire-life-safety": 3,
     "virginia/roofing": 3,
     "virginia/electrical": 10,
-    "virginia/plumbing-hvac": 7,
-    "virginia/sitework-heavy-civil": 54,
-    "virginia/commercial-general-contracting": 18,
+    "virginia/plumbing-hvac": 8,
+    "virginia/sitework-heavy-civil": 59,
+    "virginia/commercial-general-contracting": 19,
     "virginia/landscaping": 4,
     "west-virginia/roofing": 2,
     "west-virginia/electrical": 1,
@@ -94,7 +95,7 @@
     "arkansas/landscaping": 3,
     "oklahoma/electrical": 1,
     "oklahoma/plumbing-hvac": 2,
-    "oklahoma/sitework-heavy-civil": 26,
+    "oklahoma/sitework-heavy-civil": 27,
     "oklahoma/commercial-general-contracting": 16,
     "oklahoma/landscaping": 4,
     "louisiana/roofing": 2,
@@ -102,7 +103,7 @@
     "louisiana/commercial-general-contracting": 13,
     "louisiana/landscaping": 5,
     "missouri/roofing": 2,
-    "missouri/electrical": 9,
+    "missouri/electrical": 10,
     "missouri/plumbing-hvac": 4,
     "missouri/sitework-heavy-civil": 81,
     "missouri/commercial-general-contracting": 23,
@@ -120,13 +121,13 @@
     "arizona/painting": 1,
     "arizona/landscaping": 5,
     "arizona/fire-life-safety": 3,
-    "california/roofing": 14,
-    "california/electrical": 59,
+    "california/roofing": 15,
+    "california/electrical": 62,
     "california/plumbing-hvac": 35,
-    "california/sitework-heavy-civil": 186,
-    "california/commercial-general-contracting": 141,
+    "california/sitework-heavy-civil": 194,
+    "california/commercial-general-contracting": 143,
     "california/painting": 9,
-    "california/landscaping": 35,
+    "california/landscaping": 36,
     "california/fire-life-safety": 14,
     "colorado/roofing": 7,
     "colorado/electrical": 8,
@@ -137,7 +138,7 @@
     "connecticut/roofing": 3,
     "connecticut/electrical": 17,
     "connecticut/plumbing-hvac": 7,
-    "connecticut/sitework-heavy-civil": 57,
+    "connecticut/sitework-heavy-civil": 58,
     "connecticut/commercial-general-contracting": 40,
     "connecticut/landscaping": 3,
     "connecticut/fire-life-safety": 1,
@@ -173,7 +174,7 @@
     "indiana/roofing": 5,
     "indiana/electrical": 3,
     "indiana/plumbing-hvac": 4,
-    "indiana/sitework-heavy-civil": 89,
+    "indiana/sitework-heavy-civil": 90,
     "indiana/commercial-general-contracting": 21,
     "indiana/painting": 1,
     "indiana/landscaping": 28,
@@ -195,18 +196,18 @@
     "maine/sitework-heavy-civil": 28,
     "maine/commercial-general-contracting": 7,
     "michigan/roofing": 9,
-    "michigan/electrical": 8,
+    "michigan/electrical": 9,
     "michigan/plumbing-hvac": 3,
     "michigan/sitework-heavy-civil": 40,
     "michigan/commercial-general-contracting": 22,
-    "michigan/landscaping": 4,
+    "michigan/landscaping": 5,
     "minnesota/roofing": 1,
     "minnesota/electrical": 8,
     "minnesota/plumbing-hvac": 4,
-    "minnesota/sitework-heavy-civil": 54,
+    "minnesota/sitework-heavy-civil": 55,
     "minnesota/commercial-general-contracting": 32,
     "minnesota/painting": 1,
-    "minnesota/landscaping": 7,
+    "minnesota/landscaping": 8,
     "minnesota/fire-life-safety": 1,
     "montana/electrical": 1,
     "montana/plumbing-hvac": 4,
@@ -214,9 +215,9 @@
     "montana/commercial-general-contracting": 8,
     "montana/landscaping": 1,
     "north-dakota/roofing": 2,
-    "north-dakota/electrical": 3,
+    "north-dakota/electrical": 4,
     "north-dakota/plumbing-hvac": 1,
-    "north-dakota/sitework-heavy-civil": 40,
+    "north-dakota/sitework-heavy-civil": 42,
     "north-dakota/commercial-general-contracting": 15,
     "north-dakota/painting": 1,
     "north-dakota/landscaping": 1,
@@ -236,7 +237,7 @@
     "new-jersey/roofing": 3,
     "new-jersey/electrical": 5,
     "new-jersey/plumbing-hvac": 6,
-    "new-jersey/sitework-heavy-civil": 55,
+    "new-jersey/sitework-heavy-civil": 58,
     "new-jersey/commercial-general-contracting": 25,
     "new-jersey/painting": 1,
     "new-jersey/landscaping": 3,
@@ -255,14 +256,14 @@
     "new-york/electrical": 43,
     "new-york/plumbing-hvac": 57,
     "new-york/sitework-heavy-civil": 202,
-    "new-york/commercial-general-contracting": 209,
+    "new-york/commercial-general-contracting": 210,
     "new-york/painting": 5,
     "new-york/landscaping": 17,
     "new-york/fire-life-safety": 4,
     "ohio/roofing": 3,
     "ohio/electrical": 4,
     "ohio/plumbing-hvac": 2,
-    "ohio/sitework-heavy-civil": 61,
+    "ohio/sitework-heavy-civil": 62,
     "ohio/commercial-general-contracting": 25,
     "ohio/painting": 1,
     "ohio/landscaping": 14,
@@ -276,7 +277,7 @@
     "oregon/fire-life-safety": 1,
     "pennsylvania/roofing": 8,
     "pennsylvania/electrical": 15,
-    "pennsylvania/plumbing-hvac": 11,
+    "pennsylvania/plumbing-hvac": 12,
     "pennsylvania/sitework-heavy-civil": 107,
     "pennsylvania/commercial-general-contracting": 65,
     "pennsylvania/painting": 1,
@@ -295,11 +296,11 @@
     "texas/roofing": 9,
     "texas/electrical": 28,
     "texas/plumbing-hvac": 15,
-    "texas/sitework-heavy-civil": 238,
+    "texas/sitework-heavy-civil": 239,
     "texas/commercial-general-contracting": 138,
     "texas/painting": 5,
     "texas/landscaping": 49,
-    "texas/fire-life-safety": 5,
+    "texas/fire-life-safety": 6,
     "utah/electrical": 5,
     "utah/plumbing-hvac": 5,
     "utah/sitework-heavy-civil": 27,
@@ -318,7 +319,7 @@
     "wisconsin/electrical": 4,
     "wisconsin/plumbing-hvac": 3,
     "wisconsin/sitework-heavy-civil": 57,
-    "wisconsin/commercial-general-contracting": 27,
+    "wisconsin/commercial-general-contracting": 29,
     "wisconsin/painting": 2,
     "wisconsin/landscaping": 6,
     "wisconsin/fire-life-safety": 1,
@@ -333,11 +334,11 @@
   "pages": [
     {
       "page_key": "home",
-      "open_count": 522,
+      "open_count": 525,
       "shown_count": 3,
-      "more_count": 519,
-      "statewide_count": 0,
-      "local_count": 397,
+      "more_count": 522,
+      "statewide_count": 1,
+      "local_count": 398,
       "local_rows": [
         {
           "opportunity_id": "10eca84f17525922",
@@ -353,15 +354,15 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 125,
+      "unlisted_count": 126,
       "unlisted_rows": []
     },
     {
       "page_key": "alachua",
-      "open_count": 5,
-      "shown_count": 2,
+      "open_count": 6,
+      "shown_count": 3,
       "more_count": 3,
-      "statewide_count": 0,
+      "statewide_count": 1,
       "local_count": 5,
       "local_rows": [
         {
@@ -371,6 +372,10 @@
         {
           "opportunity_id": "37a397d2467f23fb",
           "url": "https://gainesvillehousingfl.org/open-solicitation-bids"
+        },
+        {
+          "opportunity_id": "1e57822b59c00f75",
+          "url": "https://www.bidexpress.com/businesses/88473/home"
         }
       ],
       "statewide_rows": [],
@@ -378,11 +383,28 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "baker",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "bay",
-      "open_count": 9,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 6,
-      "statewide_count": 0,
+      "more_count": 7,
+      "statewide_count": 1,
       "local_count": 9,
       "local_rows": [
         {
@@ -404,10 +426,10 @@
     },
     {
       "page_key": "bradford",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
+      "more_count": 1,
+      "statewide_count": 1,
       "local_count": 1,
       "local_rows": [
         {
@@ -421,10 +443,10 @@
     },
     {
       "page_key": "brevard",
-      "open_count": 12,
+      "open_count": 13,
       "shown_count": 3,
-      "more_count": 9,
-      "statewide_count": 0,
+      "more_count": 10,
+      "statewide_count": 1,
       "local_count": 12,
       "local_rows": [
         {
@@ -446,10 +468,10 @@
     },
     {
       "page_key": "broward",
-      "open_count": 27,
+      "open_count": 28,
       "shown_count": 3,
-      "more_count": 24,
-      "statewide_count": 0,
+      "more_count": 25,
+      "statewide_count": 1,
       "local_count": 27,
       "local_rows": [
         {
@@ -470,11 +492,28 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "charlotte",
+      "page_key": "calhoun",
       "open_count": 1,
       "shown_count": 1,
       "more_count": 0,
-      "statewide_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "charlotte",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 1,
       "local_count": 1,
       "local_rows": [
         {
@@ -488,10 +527,10 @@
     },
     {
       "page_key": "citrus",
-      "open_count": 5,
-      "shown_count": 2,
+      "open_count": 6,
+      "shown_count": 3,
       "more_count": 3,
-      "statewide_count": 0,
+      "statewide_count": 1,
       "local_count": 5,
       "local_rows": [
         {
@@ -501,6 +540,10 @@
         {
           "opportunity_id": "09931ebf67f39927",
           "url": "https://procurement.opengov.com/portal/citrusfl/projects/318919"
+        },
+        {
+          "opportunity_id": "0667cec3e4e13e24",
+          "url": "https://www.crystalriverfl.org/bids.aspx?bidID=1"
         }
       ],
       "statewide_rows": [],
@@ -509,15 +552,19 @@
     },
     {
       "page_key": "clay",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
-      "statewide_count": 0,
+      "statewide_count": 1,
       "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "bb4ff3bf056b42b9",
           "url": "https://procurement.opengov.com/portal/claycounty/projects/328641"
+        },
+        {
+          "opportunity_id": "29a931ce90523f94",
+          "url": "https://procurement.opengov.com/portal/clayutility/projects/330190"
         }
       ],
       "statewide_rows": [],
@@ -526,10 +573,10 @@
     },
     {
       "page_key": "collier",
-      "open_count": 5,
-      "shown_count": 2,
+      "open_count": 6,
+      "shown_count": 3,
       "more_count": 3,
-      "statewide_count": 0,
+      "statewide_count": 1,
       "local_count": 5,
       "local_rows": [
         {
@@ -539,6 +586,10 @@
         {
           "opportunity_id": "320b86333985e77e",
           "url": "https://procurement.opengov.com/portal/collier-county-fl/projects/322917"
+        },
+        {
+          "opportunity_id": "ed1c1d9701d4b407",
+          "url": "https://procurement.opengov.com/portal/collier-county-fl/projects/322196"
         }
       ],
       "statewide_rows": [],
@@ -547,10 +598,10 @@
     },
     {
       "page_key": "columbia",
-      "open_count": 6,
+      "open_count": 7,
       "shown_count": 3,
-      "more_count": 3,
-      "statewide_count": 0,
+      "more_count": 4,
+      "statewide_count": 1,
       "local_count": 6,
       "local_rows": [
         {
@@ -571,11 +622,45 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "desoto",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "dixie",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "duval",
-      "open_count": 5,
-      "shown_count": 2,
+      "open_count": 6,
+      "shown_count": 3,
       "more_count": 3,
-      "statewide_count": 0,
+      "statewide_count": 1,
       "local_count": 5,
       "local_rows": [
         {
@@ -585,6 +670,10 @@
         {
           "opportunity_id": "61be2e992c63d396",
           "url": "https://procurement.opengov.com/portal/jaxportfl/projects/334499"
+        },
+        {
+          "opportunity_id": "29a931ce90523f94",
+          "url": "https://procurement.opengov.com/portal/clayutility/projects/330190"
         }
       ],
       "statewide_rows": [],
@@ -593,10 +682,10 @@
     },
     {
       "page_key": "escambia",
-      "open_count": 14,
+      "open_count": 15,
       "shown_count": 3,
-      "more_count": 11,
-      "statewide_count": 0,
+      "more_count": 12,
+      "statewide_count": 1,
       "local_count": 14,
       "local_rows": [
         {
@@ -618,15 +707,19 @@
     },
     {
       "page_key": "flagler",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
-      "statewide_count": 0,
+      "statewide_count": 1,
       "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "6a4a68c1504e26f6",
           "url": "https://procurement.opengov.com/portal/flaglerschools/projects/311599"
+        },
+        {
+          "opportunity_id": "e04009b10cd35512",
+          "url": "https://palmcoastgov.bonfirehub.com/opportunities/267421"
         }
       ],
       "statewide_rows": [],
@@ -635,10 +728,10 @@
     },
     {
       "page_key": "franklin",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 0,
+      "more_count": 2,
+      "statewide_count": 1,
       "local_count": 2,
       "local_rows": [
         {
@@ -651,11 +744,62 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "gulf",
+      "page_key": "gadsden",
       "open_count": 1,
       "shown_count": 1,
       "more_count": 0,
-      "statewide_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "gilchrist",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "glades",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "gulf",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 1,
       "local_count": 1,
       "local_rows": [
         {
@@ -668,11 +812,28 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "hardee",
+      "page_key": "hamilton",
       "open_count": 1,
       "shown_count": 1,
       "more_count": 0,
-      "statewide_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "hardee",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 1,
       "local_count": 1,
       "local_rows": [
         {
@@ -685,11 +846,28 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "hernando",
-      "open_count": 2,
+      "page_key": "hendry",
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 0,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "hernando",
+      "open_count": 3,
+      "shown_count": 1,
+      "more_count": 2,
+      "statewide_count": 1,
       "local_count": 2,
       "local_rows": [
         {
@@ -703,10 +881,10 @@
     },
     {
       "page_key": "highlands",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 0,
+      "more_count": 2,
+      "statewide_count": 1,
       "local_count": 2,
       "local_rows": [
         {
@@ -720,11 +898,11 @@
     },
     {
       "page_key": "hillsborough",
-      "open_count": 25,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 22,
-      "statewide_count": 0,
-      "local_count": 25,
+      "more_count": 24,
+      "statewide_count": 1,
+      "local_count": 26,
       "local_rows": [
         {
           "opportunity_id": "8b4e11f187c54144",
@@ -744,11 +922,28 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "holmes",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "indian-river",
-      "open_count": 7,
+      "open_count": 8,
       "shown_count": 3,
-      "more_count": 4,
-      "statewide_count": 0,
+      "more_count": 5,
+      "statewide_count": 1,
       "local_count": 7,
       "local_rows": [
         {
@@ -770,10 +965,10 @@
     },
     {
       "page_key": "jackson",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 0,
+      "more_count": 2,
+      "statewide_count": 1,
       "local_count": 2,
       "local_rows": [
         {
@@ -787,10 +982,10 @@
     },
     {
       "page_key": "jefferson",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 0,
+      "more_count": 2,
+      "statewide_count": 1,
       "local_count": 2,
       "local_rows": [
         {
@@ -803,11 +998,28 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "lafayette",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "lake",
-      "open_count": 11,
+      "open_count": 12,
       "shown_count": 3,
-      "more_count": 8,
-      "statewide_count": 0,
+      "more_count": 9,
+      "statewide_count": 1,
       "local_count": 11,
       "local_rows": [
         {
@@ -829,10 +1041,10 @@
     },
     {
       "page_key": "lee",
-      "open_count": 16,
+      "open_count": 17,
       "shown_count": 3,
-      "more_count": 13,
-      "statewide_count": 0,
+      "more_count": 14,
+      "statewide_count": 1,
       "local_count": 16,
       "local_rows": [
         {
@@ -854,10 +1066,10 @@
     },
     {
       "page_key": "leon",
-      "open_count": 4,
+      "open_count": 5,
       "shown_count": 2,
-      "more_count": 2,
-      "statewide_count": 0,
+      "more_count": 3,
+      "statewide_count": 1,
       "local_count": 4,
       "local_rows": [
         {
@@ -874,11 +1086,62 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "levy",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "liberty",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "madison",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "manatee",
-      "open_count": 7,
+      "open_count": 8,
       "shown_count": 3,
-      "more_count": 4,
-      "statewide_count": 0,
+      "more_count": 5,
+      "statewide_count": 1,
       "local_count": 7,
       "local_rows": [
         {
@@ -900,10 +1163,10 @@
     },
     {
       "page_key": "marion",
-      "open_count": 14,
+      "open_count": 15,
       "shown_count": 3,
-      "more_count": 11,
-      "statewide_count": 0,
+      "more_count": 12,
+      "statewide_count": 1,
       "local_count": 14,
       "local_rows": [
         {
@@ -925,15 +1188,19 @@
     },
     {
       "page_key": "martin",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
-      "statewide_count": 0,
+      "statewide_count": 1,
       "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "bd9de1e20c50d3ff",
           "url": "https://www.demandstar.com/app/agencies/florida/martin-county-purchasing/procurement-opportunities/cb5da01b-483b-42ca-aeb0-f27e5cf6e6d6/#RFB-3804-0-2027-KLB"
+        },
+        {
+          "opportunity_id": "9f18b36453f84c76",
+          "url": "https://www.hacfp.org/stuart_housing_authority/index.php"
         }
       ],
       "statewide_rows": [],
@@ -942,10 +1209,10 @@
     },
     {
       "page_key": "miami-dade",
-      "open_count": 31,
+      "open_count": 32,
       "shown_count": 3,
-      "more_count": 28,
-      "statewide_count": 0,
+      "more_count": 29,
+      "statewide_count": 1,
       "local_count": 31,
       "local_rows": [
         {
@@ -967,10 +1234,10 @@
     },
     {
       "page_key": "monroe",
-      "open_count": 15,
+      "open_count": 16,
       "shown_count": 3,
-      "more_count": 12,
-      "statewide_count": 0,
+      "more_count": 13,
+      "statewide_count": 1,
       "local_count": 15,
       "local_rows": [
         {
@@ -992,10 +1259,10 @@
     },
     {
       "page_key": "nassau",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
+      "more_count": 1,
+      "statewide_count": 1,
       "local_count": 1,
       "local_rows": [
         {
@@ -1009,10 +1276,10 @@
     },
     {
       "page_key": "okaloosa",
-      "open_count": 14,
+      "open_count": 15,
       "shown_count": 3,
-      "more_count": 11,
-      "statewide_count": 0,
+      "more_count": 12,
+      "statewide_count": 1,
       "local_count": 14,
       "local_rows": [
         {
@@ -1034,10 +1301,10 @@
     },
     {
       "page_key": "okeechobee",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 0,
+      "more_count": 2,
+      "statewide_count": 1,
       "local_count": 2,
       "local_rows": [
         {
@@ -1051,10 +1318,10 @@
     },
     {
       "page_key": "orange",
-      "open_count": 20,
+      "open_count": 21,
       "shown_count": 3,
-      "more_count": 17,
-      "statewide_count": 0,
+      "more_count": 18,
+      "statewide_count": 1,
       "local_count": 20,
       "local_rows": [
         {
@@ -1076,10 +1343,10 @@
     },
     {
       "page_key": "osceola",
-      "open_count": 7,
+      "open_count": 8,
       "shown_count": 3,
-      "more_count": 4,
-      "statewide_count": 0,
+      "more_count": 5,
+      "statewide_count": 1,
       "local_count": 7,
       "local_rows": [
         {
@@ -1101,10 +1368,10 @@
     },
     {
       "page_key": "palm-beach",
-      "open_count": 35,
+      "open_count": 36,
       "shown_count": 3,
-      "more_count": 32,
-      "statewide_count": 0,
+      "more_count": 33,
+      "statewide_count": 1,
       "local_count": 35,
       "local_rows": [
         {
@@ -1126,10 +1393,10 @@
     },
     {
       "page_key": "pasco",
-      "open_count": 5,
-      "shown_count": 2,
+      "open_count": 6,
+      "shown_count": 3,
       "more_count": 3,
-      "statewide_count": 0,
+      "statewide_count": 1,
       "local_count": 5,
       "local_rows": [
         {
@@ -1139,6 +1406,10 @@
         {
           "opportunity_id": "495d449802e036ba",
           "url": "https://pascocountyfl.bonfirehub.com/opportunities/265839"
+        },
+        {
+          "opportunity_id": "adc22e0aa0a02eff",
+          "url": "https://procurement.opengov.com/portal/zephyrhillsfl/projects/330855"
         }
       ],
       "statewide_rows": [],
@@ -1147,10 +1418,10 @@
     },
     {
       "page_key": "pinellas",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 0,
+      "more_count": 11,
+      "statewide_count": 1,
       "local_count": 13,
       "local_rows": [
         {
@@ -1172,10 +1443,10 @@
     },
     {
       "page_key": "polk",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
-      "statewide_count": 0,
+      "more_count": 11,
+      "statewide_count": 1,
       "local_count": 13,
       "local_rows": [
         {
@@ -1197,10 +1468,10 @@
     },
     {
       "page_key": "putnam",
-      "open_count": 9,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 6,
-      "statewide_count": 0,
+      "more_count": 7,
+      "statewide_count": 1,
       "local_count": 9,
       "local_rows": [
         {
@@ -1222,10 +1493,10 @@
     },
     {
       "page_key": "st-johns",
-      "open_count": 5,
-      "shown_count": 2,
+      "open_count": 6,
+      "shown_count": 3,
       "more_count": 3,
-      "statewide_count": 0,
+      "statewide_count": 1,
       "local_count": 5,
       "local_rows": [
         {
@@ -1235,6 +1506,10 @@
         {
           "opportunity_id": "a95d6534464b708d",
           "url": "https://www.demandstar.com/app/agencies/florida/st-johns-county-purchasing-department/procurement-opportunities/5a5c8611-ac18-4c9a-9614-284ee7adaf43/#SB-3177-0-2027-DF"
+        },
+        {
+          "opportunity_id": "7a4a2a8eb5b7a58d",
+          "url": "https://www.demandstar.com/app/agencies/florida/st-johns-county-purchasing-department/procurement-opportunities/5a5c8611-ac18-4c9a-9614-284ee7adaf43/#NO-2533-0-2027-AC"
         }
       ],
       "statewide_rows": [],
@@ -1243,10 +1518,10 @@
     },
     {
       "page_key": "st-lucie",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 0,
+      "more_count": 2,
+      "statewide_count": 1,
       "local_count": 2,
       "local_rows": [
         {
@@ -1260,10 +1535,10 @@
     },
     {
       "page_key": "santa-rosa",
-      "open_count": 16,
+      "open_count": 17,
       "shown_count": 3,
-      "more_count": 13,
-      "statewide_count": 0,
+      "more_count": 14,
+      "statewide_count": 1,
       "local_count": 16,
       "local_rows": [
         {
@@ -1285,10 +1560,10 @@
     },
     {
       "page_key": "sarasota",
-      "open_count": 7,
+      "open_count": 8,
       "shown_count": 3,
-      "more_count": 4,
-      "statewide_count": 0,
+      "more_count": 5,
+      "statewide_count": 1,
       "local_count": 7,
       "local_rows": [
         {
@@ -1310,10 +1585,10 @@
     },
     {
       "page_key": "seminole",
-      "open_count": 10,
+      "open_count": 11,
       "shown_count": 3,
-      "more_count": 7,
-      "statewide_count": 0,
+      "more_count": 8,
+      "statewide_count": 1,
       "local_count": 10,
       "local_rows": [
         {
@@ -1335,10 +1610,10 @@
     },
     {
       "page_key": "sumter",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
+      "more_count": 1,
+      "statewide_count": 1,
       "local_count": 1,
       "local_rows": [
         {
@@ -1352,10 +1627,10 @@
     },
     {
       "page_key": "suwannee",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
+      "more_count": 1,
+      "statewide_count": 1,
       "local_count": 1,
       "local_rows": [
         {
@@ -1369,10 +1644,10 @@
     },
     {
       "page_key": "taylor",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
+      "more_count": 1,
+      "statewide_count": 1,
       "local_count": 1,
       "local_rows": [
         {
@@ -1385,11 +1660,28 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "union",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "volusia",
-      "open_count": 21,
+      "open_count": 22,
       "shown_count": 3,
-      "more_count": 18,
-      "statewide_count": 0,
+      "more_count": 19,
+      "statewide_count": 1,
       "local_count": 21,
       "local_rows": [
         {
@@ -1410,11 +1702,28 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "wakulla",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "walton",
-      "open_count": 11,
+      "open_count": 12,
       "shown_count": 3,
-      "more_count": 8,
-      "statewide_count": 0,
+      "more_count": 9,
+      "statewide_count": 1,
       "local_count": 11,
       "local_rows": [
         {
@@ -1436,10 +1745,10 @@
     },
     {
       "page_key": "washington",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 0,
+      "more_count": 2,
+      "statewide_count": 1,
       "local_count": 2,
       "local_rows": [
         {
@@ -1528,10 +1837,10 @@
     },
     {
       "page_key": "sitework-heavy-civil",
-      "open_count": 268,
+      "open_count": 270,
       "shown_count": 3,
-      "more_count": 265,
-      "statewide_count": 0,
+      "more_count": 267,
+      "statewide_count": 1,
       "local_count": 204,
       "local_rows": [
         {
@@ -1548,16 +1857,16 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 64,
+      "unlisted_count": 65,
       "unlisted_rows": []
     },
     {
       "page_key": "commercial-general-contracting",
-      "open_count": 137,
+      "open_count": 138,
       "shown_count": 3,
-      "more_count": 134,
+      "more_count": 135,
       "statewide_count": 0,
-      "local_count": 100,
+      "local_count": 101,
       "local_rows": [
         {
           "opportunity_id": "10eca84f17525922",
@@ -1649,10 +1958,10 @@
     },
     {
       "page_key": "alachua/sitework-heavy-civil",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
+      "more_count": 1,
+      "statewide_count": 1,
       "local_count": 1,
       "local_rows": [
         {
@@ -1686,6 +1995,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "baker/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "bay/electrical",
       "open_count": 1,
       "shown_count": 1,
@@ -1704,10 +2030,10 @@
     },
     {
       "page_key": "bay/sitework-heavy-civil",
-      "open_count": 7,
+      "open_count": 8,
       "shown_count": 3,
-      "more_count": 4,
-      "statewide_count": 0,
+      "more_count": 5,
+      "statewide_count": 1,
       "local_count": 7,
       "local_rows": [
         {
@@ -1746,10 +2072,10 @@
     },
     {
       "page_key": "bradford/sitework-heavy-civil",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
+      "more_count": 1,
+      "statewide_count": 1,
       "local_count": 1,
       "local_rows": [
         {
@@ -1797,10 +2123,10 @@
     },
     {
       "page_key": "brevard/sitework-heavy-civil",
-      "open_count": 6,
+      "open_count": 7,
       "shown_count": 3,
-      "more_count": 3,
-      "statewide_count": 0,
+      "more_count": 4,
+      "statewide_count": 1,
       "local_count": 6,
       "local_rows": [
         {
@@ -1924,10 +2250,10 @@
     },
     {
       "page_key": "broward/sitework-heavy-civil",
-      "open_count": 15,
+      "open_count": 16,
       "shown_count": 3,
-      "more_count": 12,
-      "statewide_count": 0,
+      "more_count": 13,
+      "statewide_count": 1,
       "local_count": 15,
       "local_rows": [
         {
@@ -2003,6 +2329,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "calhoun/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "charlotte/electrical",
       "open_count": 1,
       "shown_count": 1,
@@ -2020,11 +2363,28 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "charlotte/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "citrus/sitework-heavy-civil",
-      "open_count": 4,
+      "open_count": 5,
       "shown_count": 2,
-      "more_count": 2,
-      "statewide_count": 0,
+      "more_count": 3,
+      "statewide_count": 1,
       "local_count": 4,
       "local_rows": [
         {
@@ -2059,15 +2419,19 @@
     },
     {
       "page_key": "clay/sitework-heavy-civil",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
-      "statewide_count": 0,
+      "statewide_count": 1,
       "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "bb4ff3bf056b42b9",
           "url": "https://procurement.opengov.com/portal/claycounty/projects/328641"
+        },
+        {
+          "opportunity_id": "29a931ce90523f94",
+          "url": "https://procurement.opengov.com/portal/clayutility/projects/330190"
         }
       ],
       "statewide_rows": [],
@@ -2093,15 +2457,19 @@
     },
     {
       "page_key": "collier/sitework-heavy-civil",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
-      "statewide_count": 0,
+      "statewide_count": 1,
       "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "320b86333985e77e",
           "url": "https://procurement.opengov.com/portal/collier-county-fl/projects/322917"
+        },
+        {
+          "opportunity_id": "ed1c1d9701d4b407",
+          "url": "https://procurement.opengov.com/portal/collier-county-fl/projects/322196"
         }
       ],
       "statewide_rows": [],
@@ -2144,15 +2512,19 @@
     },
     {
       "page_key": "columbia/sitework-heavy-civil",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
-      "statewide_count": 0,
+      "statewide_count": 1,
       "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "664f72dff5da1f7e",
           "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d2/lettings/2027/jan20/e22h5-r0.pdf?sfvrsn=84c0a3d8_1"
+        },
+        {
+          "opportunity_id": "cb0b0ff51a002369",
+          "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/contracts/d2/lettings/2027/jan20/d2-01-20-2027bsn.pdf?sfvrsn=7ed39671_1"
         }
       ],
       "statewide_rows": [],
@@ -2177,11 +2549,45 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "duval/sitework-heavy-civil",
-      "open_count": 2,
+      "page_key": "desoto/sitework-heavy-civil",
+      "open_count": 1,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 0,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "dixie/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "duval/sitework-heavy-civil",
+      "open_count": 3,
+      "shown_count": 1,
+      "more_count": 2,
+      "statewide_count": 1,
       "local_count": 2,
       "local_rows": [
         {
@@ -2246,10 +2652,10 @@
     },
     {
       "page_key": "escambia/sitework-heavy-civil",
-      "open_count": 4,
+      "open_count": 5,
       "shown_count": 2,
-      "more_count": 2,
-      "statewide_count": 0,
+      "more_count": 3,
+      "statewide_count": 1,
       "local_count": 4,
       "local_rows": [
         {
@@ -2356,10 +2762,10 @@
     },
     {
       "page_key": "flagler/sitework-heavy-civil",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
+      "more_count": 1,
+      "statewide_count": 1,
       "local_count": 1,
       "local_rows": [
         {
@@ -2390,10 +2796,10 @@
     },
     {
       "page_key": "franklin/sitework-heavy-civil",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
+      "more_count": 1,
+      "statewide_count": 1,
       "local_count": 1,
       "local_rows": [
         {
@@ -2406,11 +2812,62 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "gulf/sitework-heavy-civil",
+      "page_key": "gadsden/sitework-heavy-civil",
       "open_count": 1,
       "shown_count": 1,
       "more_count": 0,
-      "statewide_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "gilchrist/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "glades/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "gulf/sitework-heavy-civil",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 1,
       "local_count": 1,
       "local_rows": [
         {
@@ -2419,6 +2876,40 @@
         }
       ],
       "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "hamilton/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "hardee/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -2440,6 +2931,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "hendry/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "hernando/plumbing-hvac",
       "open_count": 1,
       "shown_count": 1,
@@ -2453,6 +2961,23 @@
         }
       ],
       "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "hernando/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -2492,10 +3017,10 @@
     },
     {
       "page_key": "highlands/sitework-heavy-civil",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
+      "more_count": 1,
+      "statewide_count": 1,
       "local_count": 1,
       "local_rows": [
         {
@@ -2526,10 +3051,10 @@
     },
     {
       "page_key": "hillsborough/sitework-heavy-civil",
-      "open_count": 12,
+      "open_count": 13,
       "shown_count": 3,
-      "more_count": 9,
-      "statewide_count": 0,
+      "more_count": 10,
+      "statewide_count": 1,
       "local_count": 12,
       "local_rows": [
         {
@@ -2551,11 +3076,11 @@
     },
     {
       "page_key": "hillsborough/commercial-general-contracting",
-      "open_count": 8,
+      "open_count": 9,
       "shown_count": 3,
-      "more_count": 5,
+      "more_count": 6,
       "statewide_count": 0,
-      "local_count": 8,
+      "local_count": 9,
       "local_rows": [
         {
           "opportunity_id": "d13a60dfa528f464",
@@ -2592,16 +3117,37 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "indian-river/sitework-heavy-civil",
-      "open_count": 3,
+      "page_key": "holmes/sitework-heavy-civil",
+      "open_count": 1,
       "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "indian-river/sitework-heavy-civil",
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
-      "statewide_count": 0,
+      "statewide_count": 1,
       "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "09f55dadba2ec894",
           "url": "https://indianriver.bonfirehub.com/opportunities/268758"
+        },
+        {
+          "opportunity_id": "ebde74331a346c2d",
+          "url": "https://indianriver.bonfirehub.com/opportunities/257782"
         }
       ],
       "statewide_rows": [],
@@ -2631,10 +3177,10 @@
     },
     {
       "page_key": "jackson/sitework-heavy-civil",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 0,
+      "more_count": 2,
+      "statewide_count": 1,
       "local_count": 2,
       "local_rows": [
         {
@@ -2648,10 +3194,10 @@
     },
     {
       "page_key": "jefferson/sitework-heavy-civil",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
+      "more_count": 1,
+      "statewide_count": 1,
       "local_count": 1,
       "local_rows": [
         {
@@ -2681,11 +3227,28 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "lafayette/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "lake/sitework-heavy-civil",
-      "open_count": 9,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 6,
-      "statewide_count": 0,
+      "more_count": 7,
+      "statewide_count": 1,
       "local_count": 9,
       "local_rows": [
         {
@@ -2741,10 +3304,10 @@
     },
     {
       "page_key": "lee/sitework-heavy-civil",
-      "open_count": 7,
+      "open_count": 8,
       "shown_count": 3,
-      "more_count": 4,
-      "statewide_count": 0,
+      "more_count": 5,
+      "statewide_count": 1,
       "local_count": 7,
       "local_rows": [
         {
@@ -2821,10 +3384,10 @@
     },
     {
       "page_key": "leon/sitework-heavy-civil",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
+      "more_count": 1,
+      "statewide_count": 1,
       "local_count": 1,
       "local_rows": [
         {
@@ -2850,6 +3413,57 @@
         }
       ],
       "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "levy/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "liberty/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "madison/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -2889,10 +3503,10 @@
     },
     {
       "page_key": "manatee/sitework-heavy-civil",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 0,
+      "more_count": 2,
+      "statewide_count": 1,
       "local_count": 2,
       "local_rows": [
         {
@@ -2957,10 +3571,10 @@
     },
     {
       "page_key": "marion/sitework-heavy-civil",
-      "open_count": 6,
+      "open_count": 7,
       "shown_count": 3,
-      "more_count": 3,
-      "statewide_count": 0,
+      "more_count": 4,
+      "statewide_count": 1,
       "local_count": 6,
       "local_rows": [
         {
@@ -3037,10 +3651,10 @@
     },
     {
       "page_key": "martin/sitework-heavy-civil",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
+      "more_count": 1,
+      "statewide_count": 1,
       "local_count": 1,
       "local_rows": [
         {
@@ -3122,10 +3736,10 @@
     },
     {
       "page_key": "miami-dade/sitework-heavy-civil",
-      "open_count": 20,
+      "open_count": 21,
       "shown_count": 3,
-      "more_count": 17,
-      "statewide_count": 0,
+      "more_count": 18,
+      "statewide_count": 1,
       "local_count": 20,
       "local_rows": [
         {
@@ -3202,10 +3816,10 @@
     },
     {
       "page_key": "monroe/sitework-heavy-civil",
-      "open_count": 9,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 6,
-      "statewide_count": 0,
+      "more_count": 7,
+      "statewide_count": 1,
       "local_count": 9,
       "local_rows": [
         {
@@ -3243,6 +3857,23 @@
         }
       ],
       "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "nassau/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -3299,15 +3930,19 @@
     },
     {
       "page_key": "okaloosa/sitework-heavy-civil",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
-      "statewide_count": 0,
+      "statewide_count": 1,
       "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "e9f09f12b5e16cdd",
           "url": "https://www.bidnetdirect.com/florida/solicitations/open-bids/Allapattah-Flood-Mitigation-Phase-1-D1/0000445691?purchasingGroupId=8408751&origin=1"
+        },
+        {
+          "opportunity_id": "895e9ac6da730954",
+          "url": "https://procurement.opengov.com/portal/myokaloosa/projects/318641"
         }
       ],
       "statewide_rows": [],
@@ -3375,10 +4010,10 @@
     },
     {
       "page_key": "okeechobee/sitework-heavy-civil",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 0,
+      "more_count": 2,
+      "statewide_count": 1,
       "local_count": 2,
       "local_rows": [
         {
@@ -3409,10 +4044,10 @@
     },
     {
       "page_key": "orange/sitework-heavy-civil",
-      "open_count": 12,
+      "open_count": 13,
       "shown_count": 3,
-      "more_count": 9,
-      "statewide_count": 0,
+      "more_count": 10,
+      "statewide_count": 1,
       "local_count": 12,
       "local_rows": [
         {
@@ -3519,10 +4154,10 @@
     },
     {
       "page_key": "osceola/sitework-heavy-civil",
-      "open_count": 5,
-      "shown_count": 2,
+      "open_count": 6,
+      "shown_count": 3,
       "more_count": 3,
-      "statewide_count": 0,
+      "statewide_count": 1,
       "local_count": 5,
       "local_rows": [
         {
@@ -3532,6 +4167,10 @@
         {
           "opportunity_id": "04bad924f112f6dc",
           "url": "https://procurement.opengov.com/portal/cfxway/projects/330011"
+        },
+        {
+          "opportunity_id": "96db0488e8ec834c",
+          "url": "https://procurement.opengov.com/portal/cfxway/projects/332054"
         }
       ],
       "statewide_rows": [],
@@ -3612,10 +4251,10 @@
     },
     {
       "page_key": "palm-beach/sitework-heavy-civil",
-      "open_count": 15,
+      "open_count": 16,
       "shown_count": 3,
-      "more_count": 12,
-      "statewide_count": 0,
+      "more_count": 13,
+      "statewide_count": 1,
       "local_count": 15,
       "local_rows": [
         {
@@ -3679,10 +4318,10 @@
     },
     {
       "page_key": "pasco/sitework-heavy-civil",
-      "open_count": 5,
-      "shown_count": 2,
+      "open_count": 6,
+      "shown_count": 3,
       "more_count": 3,
-      "statewide_count": 0,
+      "statewide_count": 1,
       "local_count": 5,
       "local_rows": [
         {
@@ -3692,6 +4331,10 @@
         {
           "opportunity_id": "495d449802e036ba",
           "url": "https://pascocountyfl.bonfirehub.com/opportunities/265839"
+        },
+        {
+          "opportunity_id": "adc22e0aa0a02eff",
+          "url": "https://procurement.opengov.com/portal/zephyrhillsfl/projects/330855"
         }
       ],
       "statewide_rows": [],
@@ -3734,10 +4377,10 @@
     },
     {
       "page_key": "pinellas/sitework-heavy-civil",
-      "open_count": 7,
+      "open_count": 8,
       "shown_count": 3,
-      "more_count": 4,
-      "statewide_count": 0,
+      "more_count": 5,
+      "statewide_count": 1,
       "local_count": 7,
       "local_rows": [
         {
@@ -3814,10 +4457,10 @@
     },
     {
       "page_key": "polk/sitework-heavy-civil",
-      "open_count": 6,
+      "open_count": 7,
       "shown_count": 3,
-      "more_count": 3,
-      "statewide_count": 0,
+      "more_count": 4,
+      "statewide_count": 1,
       "local_count": 6,
       "local_rows": [
         {
@@ -3894,10 +4537,10 @@
     },
     {
       "page_key": "putnam/sitework-heavy-civil",
-      "open_count": 5,
-      "shown_count": 2,
+      "open_count": 6,
+      "shown_count": 3,
       "more_count": 3,
-      "statewide_count": 0,
+      "statewide_count": 1,
       "local_count": 5,
       "local_rows": [
         {
@@ -3907,6 +4550,10 @@
         {
           "opportunity_id": "88d839f4032ed535",
           "url": "https://www.demandstar.com/app/limited/bids/561101/details"
+        },
+        {
+          "opportunity_id": "b9d01310918b6d99",
+          "url": "https://apps.putnam-fl.com/bocc/callForBidsViewer/main.php"
         }
       ],
       "statewide_rows": [],
@@ -3949,10 +4596,10 @@
     },
     {
       "page_key": "st-johns/sitework-heavy-civil",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 0,
+      "more_count": 2,
+      "statewide_count": 1,
       "local_count": 2,
       "local_rows": [
         {
@@ -4000,10 +4647,10 @@
     },
     {
       "page_key": "st-lucie/sitework-heavy-civil",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
+      "more_count": 1,
+      "statewide_count": 1,
       "local_count": 1,
       "local_rows": [
         {
@@ -4051,10 +4698,10 @@
     },
     {
       "page_key": "santa-rosa/sitework-heavy-civil",
-      "open_count": 7,
+      "open_count": 8,
       "shown_count": 3,
-      "more_count": 4,
-      "statewide_count": 0,
+      "more_count": 5,
+      "statewide_count": 1,
       "local_count": 7,
       "local_rows": [
         {
@@ -4131,10 +4778,10 @@
     },
     {
       "page_key": "sarasota/sitework-heavy-civil",
-      "open_count": 4,
+      "open_count": 5,
       "shown_count": 2,
-      "more_count": 2,
-      "statewide_count": 0,
+      "more_count": 3,
+      "statewide_count": 1,
       "local_count": 4,
       "local_rows": [
         {
@@ -4186,10 +4833,10 @@
     },
     {
       "page_key": "seminole/sitework-heavy-civil",
-      "open_count": 5,
-      "shown_count": 2,
+      "open_count": 6,
+      "shown_count": 3,
       "more_count": 3,
-      "statewide_count": 0,
+      "statewide_count": 1,
       "local_count": 5,
       "local_rows": [
         {
@@ -4199,6 +4846,10 @@
         {
           "opportunity_id": "4da6715fd995d9e0",
           "url": "https://procurement.opengov.com/portal/seminolefl/projects/327326"
+        },
+        {
+          "opportunity_id": "04bad924f112f6dc",
+          "url": "https://procurement.opengov.com/portal/cfxway/projects/330011"
         }
       ],
       "statewide_rows": [],
@@ -4241,10 +4892,10 @@
     },
     {
       "page_key": "sumter/sitework-heavy-civil",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
+      "more_count": 1,
+      "statewide_count": 1,
       "local_count": 1,
       "local_rows": [
         {
@@ -4253,6 +4904,23 @@
         }
       ],
       "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "suwannee/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -4275,10 +4943,10 @@
     },
     {
       "page_key": "taylor/sitework-heavy-civil",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
-      "statewide_count": 0,
+      "more_count": 1,
+      "statewide_count": 1,
       "local_count": 1,
       "local_rows": [
         {
@@ -4287,6 +4955,23 @@
         }
       ],
       "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "union/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -4326,10 +5011,10 @@
     },
     {
       "page_key": "volusia/sitework-heavy-civil",
-      "open_count": 9,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 6,
-      "statewide_count": 0,
+      "more_count": 7,
+      "statewide_count": 1,
       "local_count": 9,
       "local_rows": [
         {
@@ -4388,6 +5073,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "wakulla/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 1,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [
+        {
+          "opportunity_id": "baafddf0a622b8f0",
+          "url": "https://ftp.fdot.gov/public/folder/3vcrb2ir00ue-fj18ykuwa/Bid%20Items%20CSV"
+        }
+      ],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "walton/roofing",
       "open_count": 1,
       "shown_count": 1,
@@ -4423,10 +5125,10 @@
     },
     {
       "page_key": "walton/sitework-heavy-civil",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 0,
+      "more_count": 2,
+      "statewide_count": 1,
       "local_count": 2,
       "local_rows": [
         {
@@ -4491,10 +5193,10 @@
     },
     {
       "page_key": "washington/sitework-heavy-civil",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
-      "statewide_count": 0,
+      "more_count": 2,
+      "statewide_count": 1,
       "local_count": 2,
       "local_rows": [
         {
@@ -27379,11 +28081,11 @@
     },
     {
       "page_key": "north-carolina",
-      "open_count": 186,
+      "open_count": 188,
       "shown_count": 3,
-      "more_count": 183,
+      "more_count": 185,
       "statewide_count": 27,
-      "local_count": 151,
+      "local_count": 153,
       "local_rows": [
         {
           "opportunity_id": "40fed32bfc4930e1",
@@ -28083,24 +28785,25 @@
     },
     {
       "page_key": "north-carolina/dare",
-      "open_count": 27,
+      "open_count": 29,
       "shown_count": 3,
-      "more_count": 24,
+      "more_count": 26,
       "statewide_count": 27,
-      "local_count": 0,
-      "local_rows": [],
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "acb12dfdcd2464f6",
+          "url": "https://www.darenc.gov/departments/finance/purchasing/proposals-and-bid-requests"
+        },
+        {
+          "opportunity_id": "c8e95fe1ff284284",
+          "url": "https://www.darenc.gov/departments/finance/purchasing/proposals-and-bid-requests"
+        }
+      ],
       "statewide_rows": [
         {
           "opportunity_id": "935616d6dd19eb27",
           "url": "https://evp.nc.gov/solicitations/details/?id=0e2c1f8c-d0f3-f111-84eb-001dd80d92a5"
-        },
-        {
-          "opportunity_id": "0973b33948ae4205",
-          "url": "https://evp.nc.gov/solicitations/details/?id=a41417fa-31ef-f111-84e9-001dd80bcb64"
-        },
-        {
-          "opportunity_id": "3fda819957f957da",
-          "url": "https://evp.nc.gov/solicitations/details/?id=dbd3e075-c0f8-f111-a2d0-001dd80db495"
         }
       ],
       "unlisted_count": 0,
@@ -29970,23 +30673,23 @@
     },
     {
       "page_key": "north-carolina/plumbing-hvac",
-      "open_count": 8,
+      "open_count": 9,
       "shown_count": 3,
-      "more_count": 5,
+      "more_count": 6,
       "statewide_count": 2,
-      "local_count": 6,
+      "local_count": 7,
       "local_rows": [
         {
           "opportunity_id": "6e5e8515193435d2",
           "url": "https://evp.nc.gov/solicitations/details/?id=d610192c-7504-f211-b017-001dd80d92a5"
         },
         {
-          "opportunity_id": "2dbad627d08a73dc",
-          "url": "https://docs.google.com/document/d/155rgqkAP8Go7ZFkYIXG_cH9UgyvPf-oEwEHzK8zQnWE/edit?usp=drive_link"
+          "opportunity_id": "acb12dfdcd2464f6",
+          "url": "https://www.darenc.gov/departments/finance/purchasing/proposals-and-bid-requests"
         },
         {
-          "opportunity_id": "6f9da62c99fd14dc",
-          "url": "https://evp.nc.gov/solicitations/details/?id=d89a74f9-59fd-f111-a2d0-001dd803db57"
+          "opportunity_id": "2dbad627d08a73dc",
+          "url": "https://docs.google.com/document/d/155rgqkAP8Go7ZFkYIXG_cH9UgyvPf-oEwEHzK8zQnWE/edit?usp=drive_link"
         }
       ],
       "statewide_rows": [],
@@ -29995,11 +30698,11 @@
     },
     {
       "page_key": "north-carolina/sitework-heavy-civil",
-      "open_count": 80,
+      "open_count": 81,
       "shown_count": 3,
-      "more_count": 77,
+      "more_count": 78,
       "statewide_count": 13,
-      "local_count": 66,
+      "local_count": 67,
       "local_rows": [
         {
           "opportunity_id": "d4592ca9e45062f1",
@@ -32838,29 +33541,34 @@
     },
     {
       "page_key": "north-carolina/dare/plumbing-hvac",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 2,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
+      "local_count": 1,
+      "local_rows": [
         {
-          "opportunity_id": "3fda819957f957da",
-          "url": "https://evp.nc.gov/solicitations/details/?id=dbd3e075-c0f8-f111-a2d0-001dd80db495"
+          "opportunity_id": "acb12dfdcd2464f6",
+          "url": "https://www.darenc.gov/departments/finance/purchasing/proposals-and-bid-requests"
         }
       ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
     {
       "page_key": "north-carolina/dare/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
+      "more_count": 11,
       "statewide_count": 13,
-      "local_count": 0,
-      "local_rows": [],
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "c8e95fe1ff284284",
+          "url": "https://www.darenc.gov/departments/finance/purchasing/proposals-and-bid-requests"
+        }
+      ],
       "statewide_rows": [
         {
           "opportunity_id": "935616d6dd19eb27",
@@ -32869,10 +33577,6 @@
         {
           "opportunity_id": "0973b33948ae4205",
           "url": "https://evp.nc.gov/solicitations/details/?id=a41417fa-31ef-f111-84e9-001dd80bcb64"
-        },
-        {
-          "opportunity_id": "f44d83c2b8cc2e0f",
-          "url": "https://evp.nc.gov/solicitations/details/?id=15fb34ea-38fa-f111-a2d0-001dd803db57"
         }
       ],
       "unlisted_count": 0,
@@ -41020,11 +41724,11 @@
     },
     {
       "page_key": "mississippi",
-      "open_count": 12,
+      "open_count": 17,
       "shown_count": 3,
-      "more_count": 9,
+      "more_count": 14,
       "statewide_count": 0,
-      "local_count": 10,
+      "local_count": 15,
       "local_rows": [
         {
           "opportunity_id": "f1526790cd7e3c68",
@@ -41035,8 +41739,8 @@
           "url": "https://www.bidnetdirect.com/mississippi/solicitations/open-bids/2026-Roofing-Program/0000442033?purchasingGroupId=5611151&origin=2"
         },
         {
-          "opportunity_id": "1523cfd80b751cee",
-          "url": "https://www.longbeachmsbids.com/projects/public?status=bidding"
+          "opportunity_id": "5c059229c86a0387",
+          "url": "https://www.ms.gov/dfa/contract_bid_search/Search"
         }
       ],
       "statewide_rows": [],
@@ -41103,6 +41807,27 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "mississippi/madison",
+      "open_count": 5,
+      "shown_count": 2,
+      "more_count": 3,
+      "statewide_count": 0,
+      "local_count": 5,
+      "local_rows": [
+        {
+          "opportunity_id": "8cfc5a2b332eeb88",
+          "url": "https://www.ms.gov/dfa/contract_bid_search/Search"
+        },
+        {
+          "opportunity_id": "5c059229c86a0387",
+          "url": "https://www.ms.gov/dfa/contract_bid_search/Search"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "mississippi/neshoba",
       "open_count": 1,
       "shown_count": 1,
@@ -41137,12 +41862,29 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "mississippi/sitework-heavy-civil",
-      "open_count": 7,
-      "shown_count": 3,
-      "more_count": 4,
+      "page_key": "mississippi/plumbing-hvac",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
       "statewide_count": 0,
-      "local_count": 6,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "5c059229c86a0387",
+          "url": "https://www.ms.gov/dfa/contract_bid_search/Search"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "mississippi/sitework-heavy-civil",
+      "open_count": 9,
+      "shown_count": 3,
+      "more_count": 6,
+      "statewide_count": 0,
+      "local_count": 8,
       "local_rows": [
         {
           "opportunity_id": "121e9faa11c41ad5",
@@ -41163,15 +41905,19 @@
     },
     {
       "page_key": "mississippi/commercial-general-contracting",
-      "open_count": 2,
-      "shown_count": 1,
-      "more_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "f1526790cd7e3c68",
           "url": "https://www.neel-schafferplans.com/projects/21535/details/19787141-fy2027-rubber-removal-and-pavement-marking-rehabilitation"
+        },
+        {
+          "opportunity_id": "8cfc5a2b332eeb88",
+          "url": "https://www.ms.gov/dfa/contract_bid_search/Search"
         }
       ],
       "statewide_rows": [],
@@ -41278,6 +42024,57 @@
         {
           "opportunity_id": "ebb9de09e40c0e04",
           "url": "https://www.neel-schafferplans.com/projects/public?status=bidding"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "mississippi/madison/plumbing-hvac",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "5c059229c86a0387",
+          "url": "https://www.ms.gov/dfa/contract_bid_search/Search"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "mississippi/madison/sitework-heavy-civil",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "a57fc7fdb8cd5c0f",
+          "url": "https://www.ms.gov/dfa/contract_bid_search/Search"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "mississippi/madison/commercial-general-contracting",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "8cfc5a2b332eeb88",
+          "url": "https://www.ms.gov/dfa/contract_bid_search/Search"
         }
       ],
       "statewide_rows": [],
@@ -42208,11 +43005,11 @@
     },
     {
       "page_key": "virginia",
-      "open_count": 96,
+      "open_count": 103,
       "shown_count": 3,
-      "more_count": 93,
+      "more_count": 100,
       "statewide_count": 0,
-      "local_count": 66,
+      "local_count": 73,
       "local_rows": [
         {
           "opportunity_id": "60f9f7a7d47b207f",
@@ -42249,20 +43046,41 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "virginia/clarke",
-      "open_count": 4,
-      "shown_count": 2,
-      "more_count": 2,
+      "page_key": "virginia/bedford",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 1,
       "local_rows": [
+        {
+          "opportunity_id": "2c452ccd6b852a58",
+          "url": "https://www.bedfordcountyva.gov/government/departments-and-offices-e-n/finance/solicitations"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "virginia/clarke",
+      "open_count": 6,
+      "shown_count": 3,
+      "more_count": 3,
+      "statewide_count": 0,
+      "local_count": 6,
+      "local_rows": [
+        {
+          "opportunity_id": "92afc17f7f16f213",
+          "url": "https://www.clarkecounty.gov/business/procurement-notifications-bids-rfps"
+        },
         {
           "opportunity_id": "3d8ccecbde018652",
           "url": "https://www.berryvilleva.gov/bids.aspx?bidID=4"
         },
         {
-          "opportunity_id": "bc9353bc0dace061",
-          "url": "https://www.berryvilleva.gov/bids.aspx?bidID=7"
+          "opportunity_id": "029ab651823b65f7",
+          "url": "https://www.clarkecounty.gov/business/procurement-notifications-bids-rfps"
         }
       ],
       "statewide_rows": [],
@@ -42385,12 +43203,16 @@
     },
     {
       "page_key": "virginia/loudoun",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 4,
       "local_rows": [
+        {
+          "opportunity_id": "d2b055cfa527a45a",
+          "url": "https://www.leesburgva.gov/departments/finance/procurement/bid-board"
+        },
         {
           "opportunity_id": "3ca67f543cca580f",
           "url": "https://www.loudoun.gov/bids.aspx?bidID=1119"
@@ -42462,6 +43284,23 @@
         {
           "opportunity_id": "b334a8b497d15a98",
           "url": "https://pwcs.bonfirehub.com/opportunities/266674"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "virginia/roanoke",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "674b8ffb24242b5f",
+          "url": "https://www.westernvawater.org/doing-business-with-us/invitations-to-bid"
         }
       ],
       "statewide_rows": [],
@@ -42685,6 +43524,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "virginia/lexington-city",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "1e89a12a54d35aa6",
+          "url": "https://www.lexingtonva.gov/business/bids"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "virginia/poquoson-city",
       "open_count": 1,
       "shown_count": 1,
@@ -42804,23 +43660,23 @@
     },
     {
       "page_key": "virginia/plumbing-hvac",
-      "open_count": 7,
+      "open_count": 8,
       "shown_count": 3,
-      "more_count": 4,
+      "more_count": 5,
       "statewide_count": 0,
-      "local_count": 6,
+      "local_count": 7,
       "local_rows": [
         {
           "opportunity_id": "80443846c8fc2e2c",
           "url": "https://www.fredericksburgva.gov/bids.aspx?bidID=265"
         },
         {
-          "opportunity_id": "e8b7d9bcf5b768fe",
-          "url": "https://www.henrycountyva.gov/bids.aspx?bidID=83"
+          "opportunity_id": "92afc17f7f16f213",
+          "url": "https://www.clarkecounty.gov/business/procurement-notifications-bids-rfps"
         },
         {
-          "opportunity_id": "427ab6ba73a79f29",
-          "url": "https://www.salemva.gov/bids.aspx?bidID=99"
+          "opportunity_id": "e8b7d9bcf5b768fe",
+          "url": "https://www.henrycountyva.gov/bids.aspx?bidID=83"
         }
       ],
       "statewide_rows": [],
@@ -42829,11 +43685,11 @@
     },
     {
       "page_key": "virginia/sitework-heavy-civil",
-      "open_count": 54,
+      "open_count": 59,
       "shown_count": 3,
-      "more_count": 51,
+      "more_count": 56,
       "statewide_count": 0,
-      "local_count": 29,
+      "local_count": 34,
       "local_rows": [
         {
           "opportunity_id": "60f9f7a7d47b207f",
@@ -42854,11 +43710,11 @@
     },
     {
       "page_key": "virginia/commercial-general-contracting",
-      "open_count": 18,
+      "open_count": 19,
       "shown_count": 3,
-      "more_count": 15,
+      "more_count": 16,
       "statewide_count": 0,
-      "local_count": 14,
+      "local_count": 15,
       "local_rows": [
         {
           "opportunity_id": "b334a8b497d15a98",
@@ -42916,6 +43772,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "virginia/bedford/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "2c452ccd6b852a58",
+          "url": "https://www.bedfordcountyva.gov/government/departments-and-offices-e-n/finance/solicitations"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "virginia/clarke/roofing",
       "open_count": 1,
       "shown_count": 1,
@@ -42951,15 +43824,15 @@
     },
     {
       "page_key": "virginia/clarke/plumbing-hvac",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 1,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "bc9353bc0dace061",
-          "url": "https://www.berryvilleva.gov/bids.aspx?bidID=7"
+          "opportunity_id": "92afc17f7f16f213",
+          "url": "https://www.clarkecounty.gov/business/procurement-notifications-bids-rfps"
         }
       ],
       "statewide_rows": [],
@@ -42977,6 +43850,23 @@
         {
           "opportunity_id": "e80b56d4279d3883",
           "url": "https://www.berryvilleva.gov/bids.aspx?bidID=6"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "virginia/clarke/commercial-general-contracting",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "029ab651823b65f7",
+          "url": "https://www.clarkecounty.gov/business/procurement-notifications-bids-rfps"
         }
       ],
       "statewide_rows": [],
@@ -43223,15 +44113,15 @@
     },
     {
       "page_key": "virginia/loudoun/sitework-heavy-civil",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
         {
-          "opportunity_id": "27128ce10191da0a",
-          "url": "https://www.loudoun.gov/bids.aspx?bidID=1122"
+          "opportunity_id": "d2b055cfa527a45a",
+          "url": "https://www.leesburgva.gov/departments/finance/procurement/bid-board"
         }
       ],
       "statewide_rows": [],
@@ -43334,6 +44224,23 @@
         {
           "opportunity_id": "b334a8b497d15a98",
           "url": "https://pwcs.bonfirehub.com/opportunities/266674"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "virginia/roanoke/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "674b8ffb24242b5f",
+          "url": "https://www.westernvawater.org/doing-business-with-us/invitations-to-bid"
         }
       ],
       "statewide_rows": [],
@@ -43657,6 +44564,23 @@
         {
           "opportunity_id": "af7e169fa05e09e0",
           "url": "https://hopewellva.gov/bids.aspx?bidID=56"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "virginia/lexington-city/sitework-heavy-civil",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "1e89a12a54d35aa6",
+          "url": "https://www.lexingtonva.gov/business/bids"
         }
       ],
       "statewide_rows": [],
@@ -44696,11 +45620,11 @@
     },
     {
       "page_key": "oklahoma",
-      "open_count": 49,
+      "open_count": 50,
       "shown_count": 3,
-      "more_count": 46,
+      "more_count": 47,
       "statewide_count": 0,
-      "local_count": 15,
+      "local_count": 16,
       "local_rows": [
         {
           "opportunity_id": "af821a477b87feca",
@@ -44827,12 +45751,16 @@
     },
     {
       "page_key": "oklahoma/tulsa",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 4,
       "local_rows": [
+        {
+          "opportunity_id": "ade8af6b969315f1",
+          "url": "https://www.brokenarrowok.gov/business/bids-contracts"
+        },
         {
           "opportunity_id": "098d14f290413907",
           "url": "https://www.cityoftulsa.org/government/departments/finance/selling-to-the-city/bid-opportunities-and-results/ifb-27-521-composite-manhole-frames-and-covers-with-magnets/"
@@ -44878,23 +45806,23 @@
     },
     {
       "page_key": "oklahoma/sitework-heavy-civil",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
+      "more_count": 24,
       "statewide_count": 0,
-      "local_count": 9,
+      "local_count": 10,
       "local_rows": [
         {
           "opportunity_id": "af821a477b87feca",
           "url": "https://stillwaterok.gov/Bids.aspx"
         },
         {
-          "opportunity_id": "28684daea1091a08",
-          "url": "https://www.bidnetdirect.com/oklahoma/solicitations/open-bids/Clearwell-Improvements-Draper-Water-Treatment-Plant/0000441591?purchasingGroupId=93598201&origin=2"
+          "opportunity_id": "ade8af6b969315f1",
+          "url": "https://www.brokenarrowok.gov/business/bids-contracts"
         },
         {
-          "opportunity_id": "c4fc1ab322ba82c6",
-          "url": "https://www.bidnetdirect.com/oklahoma/solicitations/open-bids/Painted-Sky-Park/0000444860?purchasingGroupId=93598201&origin=2"
+          "opportunity_id": "28684daea1091a08",
+          "url": "https://www.bidnetdirect.com/oklahoma/solicitations/open-bids/Clearwell-Improvements-Draper-Water-Treatment-Plant/0000441591?purchasingGroupId=93598201&origin=2"
         }
       ],
       "statewide_rows": [],
@@ -45108,15 +46036,15 @@
     },
     {
       "page_key": "oklahoma/tulsa/sitework-heavy-civil",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
         {
-          "opportunity_id": "098d14f290413907",
-          "url": "https://www.cityoftulsa.org/government/departments/finance/selling-to-the-city/bid-opportunities-and-results/ifb-27-521-composite-manhole-frames-and-covers-with-magnets/"
+          "opportunity_id": "ade8af6b969315f1",
+          "url": "https://www.brokenarrowok.gov/business/bids-contracts"
         }
       ],
       "statewide_rows": [],
@@ -45362,11 +46290,11 @@
     },
     {
       "page_key": "missouri",
-      "open_count": 128,
+      "open_count": 129,
       "shown_count": 3,
-      "more_count": 125,
+      "more_count": 126,
       "statewide_count": 0,
-      "local_count": 64,
+      "local_count": 65,
       "local_rows": [
         {
           "opportunity_id": "a54ccc881e324fb5",
@@ -45624,11 +46552,11 @@
     },
     {
       "page_key": "missouri/st-louis",
-      "open_count": 27,
+      "open_count": 28,
       "shown_count": 3,
-      "more_count": 24,
+      "more_count": 25,
       "statewide_count": 0,
-      "local_count": 27,
+      "local_count": 28,
       "local_rows": [
         {
           "opportunity_id": "91973bb7af787561",
@@ -45700,11 +46628,11 @@
     },
     {
       "page_key": "missouri/electrical",
-      "open_count": 9,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 6,
+      "more_count": 7,
       "statewide_count": 0,
-      "local_count": 8,
+      "local_count": 9,
       "local_rows": [
         {
           "opportunity_id": "982302e0509bd97f",
@@ -46169,19 +47097,19 @@
     },
     {
       "page_key": "missouri/st-louis/electrical",
-      "open_count": 4,
+      "open_count": 5,
       "shown_count": 2,
-      "more_count": 2,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 5,
       "local_rows": [
         {
           "opportunity_id": "df428e1f08d9a84c",
           "url": "https://procurement.opengov.com/portal/pasadena/projects/329424"
         },
         {
-          "opportunity_id": "46f1c2ec218b9d37",
-          "url": "https://procurement.opengov.com/portal/pasadena/projects/289433"
+          "opportunity_id": "2e7c83cfa76a7bf9",
+          "url": "https://www.claytonmo.gov/government/bid-documents-rfp-rfq"
         }
       ],
       "statewide_rows": [],
@@ -47585,11 +48513,11 @@
     },
     {
       "page_key": "california",
-      "open_count": 493,
+      "open_count": 508,
       "shown_count": 3,
-      "more_count": 490,
+      "more_count": 505,
       "statewide_count": 0,
-      "local_count": 253,
+      "local_count": 268,
       "local_rows": [
         {
           "opportunity_id": "073c8ec39ffb5817",
@@ -47648,12 +48576,16 @@
     },
     {
       "page_key": "california/contra-costa",
-      "open_count": 2,
-      "shown_count": 1,
-      "more_count": 1,
+      "open_count": 5,
+      "shown_count": 2,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 5,
       "local_rows": [
+        {
+          "opportunity_id": "3b6a079b9dbb4a59",
+          "url": "https://www.brentwoodca.gov/government/projects-bids-rfps"
+        },
         {
           "opportunity_id": "dcb9f7c5dae705b6",
           "url": "https://ca-antioch.civicplus.com/bids.aspx?bidID=39"
@@ -47724,11 +48656,11 @@
     },
     {
       "page_key": "california/los-angeles",
-      "open_count": 62,
+      "open_count": 64,
       "shown_count": 3,
-      "more_count": 59,
+      "more_count": 61,
       "statewide_count": 0,
-      "local_count": 62,
+      "local_count": 64,
       "local_rows": [
         {
           "opportunity_id": "779c8e8d04416d48",
@@ -47741,6 +48673,23 @@
         {
           "opportunity_id": "7eba98e55832a14b",
           "url": "https://www.rampla.org/s/opportunity-details?id=006Ql00000qX2rYIAS"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "california/marin",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "59a6c9e83d9d0097",
+          "url": "https://www.novatofire.org/our-district/purchasing/itb-rfp-rfi-opportunities"
         }
       ],
       "statewide_rows": [],
@@ -47829,11 +48778,11 @@
     },
     {
       "page_key": "california/orange",
-      "open_count": 12,
+      "open_count": 13,
       "shown_count": 3,
-      "more_count": 9,
+      "more_count": 10,
       "statewide_count": 0,
-      "local_count": 12,
+      "local_count": 13,
       "local_rows": [
         {
           "opportunity_id": "6d77008beef78f9d",
@@ -47879,23 +48828,23 @@
     },
     {
       "page_key": "california/riverside",
-      "open_count": 8,
+      "open_count": 9,
       "shown_count": 3,
-      "more_count": 5,
+      "more_count": 6,
       "statewide_count": 0,
-      "local_count": 8,
+      "local_count": 9,
       "local_rows": [
         {
           "opportunity_id": "35e3abba1f090f1d",
           "url": "https://vendors.planetbids.com/portal/59999/bo/bo-detail/149507"
         },
         {
-          "opportunity_id": "e10c8f0f5f2877a0",
-          "url": "https://vendors.planetbids.com/portal/47688/portal-home"
+          "opportunity_id": "689abbdb905ae0c8",
+          "url": "https://www.cathedralcity.gov/business/bids-proposals"
         },
         {
-          "opportunity_id": "77759cc946d31c16",
-          "url": "https://vendors.planetbids.com/portal/39497/portal-home"
+          "opportunity_id": "e10c8f0f5f2877a0",
+          "url": "https://vendors.planetbids.com/portal/47688/portal-home"
         }
       ],
       "statewide_rows": [],
@@ -48046,11 +48995,11 @@
     },
     {
       "page_key": "california/san-mateo",
-      "open_count": 14,
+      "open_count": 17,
       "shown_count": 3,
-      "more_count": 11,
+      "more_count": 14,
       "statewide_count": 0,
-      "local_count": 14,
+      "local_count": 17,
       "local_rows": [
         {
           "opportunity_id": "6dbd5ddc382ea3e5",
@@ -48061,8 +49010,8 @@
           "url": "https://vendors.planetbids.com/portal/46991/bo/bo-detail/149364"
         },
         {
-          "opportunity_id": "474ff5e19cf87f67",
-          "url": "https://procurement.opengov.com/portal/ssf/projects/329647"
+          "opportunity_id": "a60462d8e9be64e9",
+          "url": "https://www.redwoodcity.org/business/bids-proposals"
         }
       ],
       "statewide_rows": [],
@@ -48163,11 +49112,11 @@
     },
     {
       "page_key": "california/solano",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "1f751e002538f64b",
@@ -48265,11 +49214,11 @@
     },
     {
       "page_key": "california/ventura",
-      "open_count": 6,
+      "open_count": 7,
       "shown_count": 3,
-      "more_count": 3,
+      "more_count": 4,
       "statewide_count": 0,
-      "local_count": 6,
+      "local_count": 7,
       "local_rows": [
         {
           "opportunity_id": "b5d5d99323215257",
@@ -48280,8 +49229,8 @@
           "url": "https://www.cityofventura.ca.gov/bids.aspx?bidID=421"
         },
         {
-          "opportunity_id": "f06a023b8ae6328b",
-          "url": "https://venturariverwd.com/doing-business"
+          "opportunity_id": "29b6a532cd4e7850",
+          "url": "https://www.simivalley.org/departments/administrative-services/support-services-purchasing/bids-proposals"
         }
       ],
       "statewide_rows": [],
@@ -48290,12 +49239,16 @@
     },
     {
       "page_key": "california/yolo",
-      "open_count": 6,
+      "open_count": 8,
       "shown_count": 3,
-      "more_count": 3,
+      "more_count": 5,
       "statewide_count": 0,
-      "local_count": 6,
+      "local_count": 8,
       "local_rows": [
+        {
+          "opportunity_id": "a5d867369f12e1ad",
+          "url": "https://www.cityofdavis.org/business/bids-rfp-s"
+        },
         {
           "opportunity_id": "344cff7f60401b59",
           "url": "https://procurement.opengov.com/portal/cityofwestsacramento/projects/288213"
@@ -48303,10 +49256,6 @@
         {
           "opportunity_id": "5757f5abd3d5cdac",
           "url": "https://www.ych.ca.gov/doing-business-with-us/"
-        },
-        {
-          "opportunity_id": "75a7290f240cbf6a",
-          "url": "https://procurement.opengov.com/portal/cityofwestsacramento/projects/310217"
         }
       ],
       "statewide_rows": [],
@@ -48315,11 +49264,11 @@
     },
     {
       "page_key": "california/roofing",
-      "open_count": 14,
+      "open_count": 15,
       "shown_count": 3,
-      "more_count": 11,
+      "more_count": 12,
       "statewide_count": 0,
-      "local_count": 8,
+      "local_count": 9,
       "local_rows": [
         {
           "opportunity_id": "8bda3a5f248692f5",
@@ -48330,8 +49279,8 @@
           "url": "https://www.bidnetdirect.com/public/supplier/solicitations/statewide/444274497294/abstract?purchasingGroupId=88020151&origin=1"
         },
         {
-          "opportunity_id": "eda1444735bb236c",
-          "url": "https://vendors.planetbids.com/portal/50139/bo/bo-detail/148398"
+          "opportunity_id": "ab4e4163017c2f02",
+          "url": "https://www.cityofwhittier.org/government/city-clerk/rfps-bids"
         }
       ],
       "statewide_rows": [],
@@ -48340,11 +49289,11 @@
     },
     {
       "page_key": "california/electrical",
-      "open_count": 59,
+      "open_count": 62,
       "shown_count": 3,
-      "more_count": 56,
+      "more_count": 59,
       "statewide_count": 0,
-      "local_count": 32,
+      "local_count": 35,
       "local_rows": [
         {
           "opportunity_id": "f45fb5d0ae292527",
@@ -48390,11 +49339,11 @@
     },
     {
       "page_key": "california/sitework-heavy-civil",
-      "open_count": 186,
+      "open_count": 194,
       "shown_count": 3,
-      "more_count": 183,
+      "more_count": 191,
       "statewide_count": 0,
-      "local_count": 103,
+      "local_count": 111,
       "local_rows": [
         {
           "opportunity_id": "073c8ec39ffb5817",
@@ -48415,11 +49364,11 @@
     },
     {
       "page_key": "california/commercial-general-contracting",
-      "open_count": 141,
+      "open_count": 143,
       "shown_count": 3,
-      "more_count": 138,
+      "more_count": 140,
       "statewide_count": 0,
-      "local_count": 73,
+      "local_count": 75,
       "local_rows": [
         {
           "opportunity_id": "067eac288f73d5f2",
@@ -48465,11 +49414,11 @@
     },
     {
       "page_key": "california/landscaping",
-      "open_count": 35,
+      "open_count": 36,
       "shown_count": 3,
-      "more_count": 32,
+      "more_count": 33,
       "statewide_count": 0,
-      "local_count": 16,
+      "local_count": 17,
       "local_rows": [
         {
           "opportunity_id": "dce0e5fdaee8715d",
@@ -48582,7 +49531,7 @@
       "unlisted_rows": []
     },
     {
-      "page_key": "california/contra-costa/sitework-heavy-civil",
+      "page_key": "california/contra-costa/electrical",
       "open_count": 1,
       "shown_count": 1,
       "more_count": 0,
@@ -48590,8 +49539,42 @@
       "local_count": 1,
       "local_rows": [
         {
-          "opportunity_id": "dcb9f7c5dae705b6",
-          "url": "https://ca-antioch.civicplus.com/bids.aspx?bidID=39"
+          "opportunity_id": "a9b88e5a70ade758",
+          "url": "https://www.brentwoodca.gov/government/projects-bids-rfps"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "california/contra-costa/sitework-heavy-civil",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "1e9f18853ee6f04c",
+          "url": "https://www.brentwoodca.gov/government/projects-bids-rfps"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "california/contra-costa/commercial-general-contracting",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "3b6a079b9dbb4a59",
+          "url": "https://www.brentwoodca.gov/government/projects-bids-rfps"
         }
       ],
       "statewide_rows": [],
@@ -48706,15 +49689,15 @@
     },
     {
       "page_key": "california/los-angeles/roofing",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 1,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "f226b56dfb66074a",
-          "url": "https://www.cityofinglewood.org/bids.aspx?bidID=13"
+          "opportunity_id": "ab4e4163017c2f02",
+          "url": "https://www.cityofwhittier.org/government/city-clerk/rfps-bids"
         }
       ],
       "statewide_rows": [],
@@ -48723,23 +49706,23 @@
     },
     {
       "page_key": "california/los-angeles/electrical",
-      "open_count": 7,
+      "open_count": 8,
       "shown_count": 3,
-      "more_count": 4,
+      "more_count": 5,
       "statewide_count": 0,
-      "local_count": 7,
+      "local_count": 8,
       "local_rows": [
         {
           "opportunity_id": "5559b2c91de27994",
           "url": "https://www.rampla.org/s/opportunity-details?id=006Ql00000nmazRIAQ"
         },
         {
-          "opportunity_id": "697b87f0869cec29",
-          "url": "https://pbsystem.planetbids.com/portal/14210/portal-home"
+          "opportunity_id": "c71c15e7d5ff0aa1",
+          "url": "https://www.cityofwhittier.org/government/city-clerk/rfps-bids"
         },
         {
-          "opportunity_id": "da3a4df2922e6237",
-          "url": "https://www.rampla.org/s/opportunity-details?id=006Ql00000qWlc9IAC"
+          "opportunity_id": "697b87f0869cec29",
+          "url": "https://pbsystem.planetbids.com/portal/14210/portal-home"
         }
       ],
       "statewide_rows": [],
@@ -48849,6 +49832,23 @@
         {
           "opportunity_id": "df16deae46cb7d49",
           "url": "https://procurement.opengov.com/portal/mtsac/projects/317791"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "california/marin/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "59a6c9e83d9d0097",
+          "url": "https://www.novatofire.org/our-district/purchasing/itb-rfp-rfi-opportunities"
         }
       ],
       "statewide_rows": [],
@@ -49044,11 +50044,11 @@
     },
     {
       "page_key": "california/orange/sitework-heavy-civil",
-      "open_count": 4,
+      "open_count": 5,
       "shown_count": 2,
-      "more_count": 2,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 5,
       "local_rows": [
         {
           "opportunity_id": "6d77008beef78f9d",
@@ -49150,19 +50150,19 @@
     },
     {
       "page_key": "california/riverside/sitework-heavy-civil",
-      "open_count": 4,
+      "open_count": 5,
       "shown_count": 2,
-      "more_count": 2,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 5,
       "local_rows": [
+        {
+          "opportunity_id": "689abbdb905ae0c8",
+          "url": "https://www.cathedralcity.gov/business/bids-proposals"
+        },
         {
           "opportunity_id": "77759cc946d31c16",
           "url": "https://vendors.planetbids.com/portal/39497/portal-home"
-        },
-        {
-          "opportunity_id": "76d847f6433655d2",
-          "url": "https://emwd.bonfirehub.com/opportunities/264289"
         }
       ],
       "statewide_rows": [],
@@ -49716,11 +50716,11 @@
     },
     {
       "page_key": "california/san-mateo/sitework-heavy-civil",
-      "open_count": 8,
+      "open_count": 11,
       "shown_count": 3,
-      "more_count": 5,
+      "more_count": 8,
       "statewide_count": 0,
-      "local_count": 8,
+      "local_count": 11,
       "local_rows": [
         {
           "opportunity_id": "6dbd5ddc382ea3e5",
@@ -49731,8 +50731,8 @@
           "url": "https://vendors.planetbids.com/portal/46991/bo/bo-detail/149364"
         },
         {
-          "opportunity_id": "9dc511dcba61d77c",
-          "url": "https://procurement.opengov.com/portal/ssf/projects/333206"
+          "opportunity_id": "a60462d8e9be64e9",
+          "url": "https://www.redwoodcity.org/business/bids-proposals"
         }
       ],
       "statewide_rows": [],
@@ -49939,6 +50939,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "california/solano/landscaping",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "d6508d910553eff9",
+          "url": "https://www.fairfield.ca.gov/our-city/advanced-components/list-detail-pages/rfp-posts-list"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "california/sutter/commercial-general-contracting",
       "open_count": 2,
       "shown_count": 1,
@@ -50076,11 +51093,11 @@
     },
     {
       "page_key": "california/ventura/commercial-general-contracting",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 1,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
         {
           "opportunity_id": "b5d5d99323215257",
@@ -50109,6 +51126,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "california/yolo/electrical",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "75b01dc48a21bb9c",
+          "url": "https://www.cityofdavis.org/business/bids-rfp-s"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "california/yolo/plumbing-hvac",
       "open_count": 2,
       "shown_count": 1,
@@ -50127,15 +51161,15 @@
     },
     {
       "page_key": "california/yolo/sitework-heavy-civil",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 1,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "e2adb10300f26b8e",
-          "url": "https://procurement.opengov.com/portal/cityofwestsacramento/projects/280171"
+          "opportunity_id": "a5d867369f12e1ad",
+          "url": "https://www.cityofdavis.org/business/bids-rfp-s"
         }
       ],
       "statewide_rows": [],
@@ -51222,14 +52256,14 @@
     },
     {
       "page_key": "connecticut",
-      "open_count": 128,
+      "open_count": 129,
       "shown_count": 3,
-      "more_count": 125,
+      "more_count": 126,
       "statewide_count": 0,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [],
-      "unlisted_count": 128,
+      "unlisted_count": 129,
       "unlisted_rows": [
         {
           "opportunity_id": "a1e5d50be42ffc62",
@@ -51314,14 +52348,14 @@
     },
     {
       "page_key": "connecticut/sitework-heavy-civil",
-      "open_count": 57,
+      "open_count": 58,
       "shown_count": 3,
-      "more_count": 54,
+      "more_count": 55,
       "statewide_count": 0,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [],
-      "unlisted_count": 57,
+      "unlisted_count": 58,
       "unlisted_rows": [
         {
           "opportunity_id": "ec8c5f7aed6032ee",
@@ -54136,11 +55170,11 @@
     },
     {
       "page_key": "indiana",
-      "open_count": 151,
+      "open_count": 152,
       "shown_count": 3,
-      "more_count": 148,
+      "more_count": 149,
       "statewide_count": 0,
-      "local_count": 9,
+      "local_count": 10,
       "local_rows": [
         {
           "opportunity_id": "6c57f37a3579cc3a",
@@ -54245,6 +55279,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "indiana/noble",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "2d1ec8cbe567f9f4",
+          "url": "https://www.kendallvillein.gov/bids/"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "indiana/pulaski",
       "open_count": 2,
       "shown_count": 1,
@@ -54323,11 +55374,11 @@
     },
     {
       "page_key": "indiana/sitework-heavy-civil",
-      "open_count": 89,
+      "open_count": 90,
       "shown_count": 3,
-      "more_count": 86,
+      "more_count": 87,
       "statewide_count": 0,
-      "local_count": 7,
+      "local_count": 8,
       "local_rows": [
         {
           "opportunity_id": "6c57f37a3579cc3a",
@@ -54510,6 +55561,23 @@
         {
           "opportunity_id": "8618ef0199cdb307",
           "url": "https://kennardin.gov/2027-street-resurfacing-bids.html"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "indiana/noble/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "2d1ec8cbe567f9f4",
+          "url": "https://www.kendallvillein.gov/bids/"
         }
       ],
       "statewide_rows": [],
@@ -56802,11 +57870,11 @@
     },
     {
       "page_key": "michigan",
-      "open_count": 86,
+      "open_count": 88,
       "shown_count": 3,
-      "more_count": 83,
+      "more_count": 85,
       "statewide_count": 0,
-      "local_count": 71,
+      "local_count": 73,
       "local_rows": [
         {
           "opportunity_id": "ae94967e7591e63e",
@@ -57018,23 +58086,23 @@
     },
     {
       "page_key": "michigan/macomb",
-      "open_count": 27,
+      "open_count": 28,
       "shown_count": 3,
-      "more_count": 24,
+      "more_count": 25,
       "statewide_count": 0,
-      "local_count": 27,
+      "local_count": 28,
       "local_rows": [
         {
           "opportunity_id": "ae94967e7591e63e",
           "url": "https://www.bidnetdirect.com/mitn/solicitations/open-bids/HVAC-On-Call-Services/0000447519?purchasingGroupId=8412351&origin=1"
         },
         {
-          "opportunity_id": "3ab7b2e73fcc1e5e",
-          "url": "https://www.macomb-mi.gov/bids.aspx?bidID=302"
+          "opportunity_id": "adee9fd9f78a4461",
+          "url": "https://www.shelbytwp.org/government/bid-opportunities"
         },
         {
-          "opportunity_id": "0ab7c3be9f8f2cde",
-          "url": "https://sterlingheights.gov/bids.aspx?bidID=651"
+          "opportunity_id": "3ab7b2e73fcc1e5e",
+          "url": "https://www.macomb-mi.gov/bids.aspx?bidID=302"
         }
       ],
       "statewide_rows": [],
@@ -57115,11 +58183,11 @@
     },
     {
       "page_key": "michigan/washtenaw",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 1,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
         {
           "opportunity_id": "e8c6e8370bae32d0",
@@ -57182,11 +58250,11 @@
     },
     {
       "page_key": "michigan/electrical",
-      "open_count": 8,
+      "open_count": 9,
       "shown_count": 3,
-      "more_count": 5,
+      "more_count": 6,
       "statewide_count": 0,
-      "local_count": 5,
+      "local_count": 6,
       "local_rows": [
         {
           "opportunity_id": "64368c3db74582bb",
@@ -57274,11 +58342,11 @@
     },
     {
       "page_key": "michigan/landscaping",
-      "open_count": 4,
+      "open_count": 5,
       "shown_count": 2,
-      "more_count": 2,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 5,
       "local_rows": [
         {
           "opportunity_id": "27923c7e53824ff6",
@@ -57634,15 +58702,15 @@
     },
     {
       "page_key": "michigan/macomb/landscaping",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
         {
-          "opportunity_id": "3ab7b2e73fcc1e5e",
-          "url": "https://www.macomb-mi.gov/bids.aspx?bidID=302"
+          "opportunity_id": "adee9fd9f78a4461",
+          "url": "https://www.shelbytwp.org/government/bid-opportunities"
         }
       ],
       "statewide_rows": [],
@@ -57786,6 +58854,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "michigan/washtenaw/electrical",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "ec0991c547bdf2f2",
+          "url": "https://www.sciotownshipmi.gov/community/requests-for-proposal"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "michigan/washtenaw/sitework-heavy-civil",
       "open_count": 1,
       "shown_count": 1,
@@ -57897,11 +58982,11 @@
     },
     {
       "page_key": "minnesota",
-      "open_count": 108,
+      "open_count": 110,
       "shown_count": 3,
-      "more_count": 105,
+      "more_count": 107,
       "statewide_count": 0,
-      "local_count": 65,
+      "local_count": 67,
       "local_rows": [
         {
           "opportunity_id": "70531123244a8dda",
@@ -57918,6 +59003,23 @@
       ],
       "statewide_rows": [],
       "unlisted_count": 43,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "minnesota/carver",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "8004dea06b96c11a",
+          "url": "https://www.carvercountymn.gov/government/requests-for-bids-and-proposals"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
       "unlisted_rows": []
     },
     {
@@ -58036,6 +59138,23 @@
         {
           "opportunity_id": "c27117bafa0fa43d",
           "url": "https://hopkinsmn.gov/bids.aspx?bidID=17"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "minnesota/lyon",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "8624faad23f4fd7f",
+          "url": "https://www.lyoncountymn.gov/departments/highway/bid-lettings"
         }
       ],
       "statewide_rows": [],
@@ -58281,11 +59400,11 @@
     },
     {
       "page_key": "minnesota/sitework-heavy-civil",
-      "open_count": 54,
+      "open_count": 55,
       "shown_count": 3,
-      "more_count": 51,
+      "more_count": 52,
       "statewide_count": 0,
-      "local_count": 37,
+      "local_count": 38,
       "local_rows": [
         {
           "opportunity_id": "70531123244a8dda",
@@ -58348,12 +59467,16 @@
     },
     {
       "page_key": "minnesota/landscaping",
-      "open_count": 7,
+      "open_count": 8,
       "shown_count": 3,
-      "more_count": 4,
+      "more_count": 5,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
+        {
+          "opportunity_id": "8004dea06b96c11a",
+          "url": "https://www.carvercountymn.gov/government/requests-for-bids-and-proposals"
+        },
         {
           "opportunity_id": "2f9c3764c5205dde",
           "url": "https://faribaultmn.gov/bids.aspx?bidID=33"
@@ -58365,12 +59488,7 @@
       ],
       "statewide_rows": [],
       "unlisted_count": 5,
-      "unlisted_rows": [
-        {
-          "opportunity_id": "18815a8083a34326",
-          "url": "https://mnbuys.bonfirehub.com/opportunities/268888"
-        }
-      ]
+      "unlisted_rows": []
     },
     {
       "page_key": "minnesota/fire-life-safety",
@@ -58388,6 +59506,23 @@
           "url": "https://mbid.ionwave.net/SourcingEvents.aspx?SourceType=1#bid=7654"
         }
       ]
+    },
+    {
+      "page_key": "minnesota/carver/landscaping",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "8004dea06b96c11a",
+          "url": "https://www.carvercountymn.gov/government/requests-for-bids-and-proposals"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
     },
     {
       "page_key": "minnesota/chippewa/sitework-heavy-civil",
@@ -58552,6 +59687,23 @@
         {
           "opportunity_id": "9b403d5bfc17a69f",
           "url": "https://www.bloomingtonmn.gov/fin/bids/dwan-golf-course-course-renovation-subcontractor-request-qualifications"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "minnesota/lyon/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "8624faad23f4fd7f",
+          "url": "https://www.lyoncountymn.gov/departments/highway/bid-lettings"
         }
       ],
       "statewide_rows": [],
@@ -59123,11 +60275,11 @@
     },
     {
       "page_key": "north-dakota",
-      "open_count": 63,
+      "open_count": 66,
       "shown_count": 3,
-      "more_count": 60,
+      "more_count": 63,
       "statewide_count": 0,
-      "local_count": 13,
+      "local_count": 16,
       "local_rows": [
         {
           "opportunity_id": "bac1f415476fc951",
@@ -59138,8 +60290,8 @@
           "url": "https://mckenziecountynd.gov/documents/mckp25002-grassy-butte-reconstruction/"
         },
         {
-          "opportunity_id": "835325f5184f9363",
-          "url": "https://fargond.bonfirehub.com/portal/?tab=openOpportunities"
+          "opportunity_id": "2cf43a9269aa5c52",
+          "url": "https://www.grandforksgov.com/business/bids-rfp"
         }
       ],
       "statewide_rows": [],
@@ -59174,6 +60326,23 @@
         {
           "opportunity_id": "439ef884b8c7265a",
           "url": "https://fargond.bonfirehub.com/opportunities/266410"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "north-dakota/grand-forks",
+      "open_count": 3,
+      "shown_count": 1,
+      "more_count": 2,
+      "statewide_count": 0,
+      "local_count": 3,
+      "local_rows": [
+        {
+          "opportunity_id": "2cf43a9269aa5c52",
+          "url": "https://www.grandforksgov.com/business/bids-rfp"
         }
       ],
       "statewide_rows": [],
@@ -59254,12 +60423,17 @@
     },
     {
       "page_key": "north-dakota/electrical",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 0,
-      "local_count": 0,
-      "local_rows": [],
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "2cf43a9269aa5c52",
+          "url": "https://www.grandforksgov.com/business/bids-rfp"
+        }
+      ],
       "statewide_rows": [],
       "unlisted_count": 3,
       "unlisted_rows": [
@@ -59288,11 +60462,11 @@
     },
     {
       "page_key": "north-dakota/sitework-heavy-civil",
-      "open_count": 40,
+      "open_count": 42,
       "shown_count": 3,
-      "more_count": 37,
+      "more_count": 39,
       "statewide_count": 0,
-      "local_count": 7,
+      "local_count": 9,
       "local_rows": [
         {
           "opportunity_id": "bac1f415476fc951",
@@ -59449,6 +60623,40 @@
         {
           "opportunity_id": "835325f5184f9363",
           "url": "https://fargond.bonfirehub.com/portal/?tab=openOpportunities"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "north-dakota/grand-forks/electrical",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "2cf43a9269aa5c52",
+          "url": "https://www.grandforksgov.com/business/bids-rfp"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "north-dakota/grand-forks/sitework-heavy-civil",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "f8f70dd263ae7451",
+          "url": "https://www.grandforksgov.com/business/bids-rfp"
         }
       ],
       "statewide_rows": [],
@@ -60504,11 +61712,11 @@
     },
     {
       "page_key": "new-jersey",
-      "open_count": 98,
+      "open_count": 101,
       "shown_count": 3,
-      "more_count": 95,
+      "more_count": 98,
       "statewide_count": 0,
-      "local_count": 76,
+      "local_count": 79,
       "local_rows": [
         {
           "opportunity_id": "3e6b89542d2691a9",
@@ -60613,23 +61821,23 @@
     },
     {
       "page_key": "new-jersey/essex",
-      "open_count": 11,
+      "open_count": 12,
       "shown_count": 3,
-      "more_count": 8,
+      "more_count": 9,
       "statewide_count": 0,
-      "local_count": 11,
+      "local_count": 12,
       "local_rows": [
         {
           "opportunity_id": "ca4e854bed9f246b",
           "url": "https://essexcountynjprocure.org/bids/view?rfp_session=20261221115836"
         },
         {
-          "opportunity_id": "0d9f5c77cd899e30",
-          "url": "https://www.bidnetdirect.com:443/new-jersey/solicitations/open-bids/Unit-Renovation-Repair-and-Miscellaneous-Work/0000447075?purchasingGroupId=8405151&origin=2"
+          "opportunity_id": "0739386dcb44c3f7",
+          "url": "https://www.maplewoodnj.gov/government/engineering/bids-rfps"
         },
         {
-          "opportunity_id": "0a45dafa093eef53",
-          "url": "https://orangenj.gov/bids.aspx?bidID=88"
+          "opportunity_id": "0d9f5c77cd899e30",
+          "url": "https://www.bidnetdirect.com:443/new-jersey/solicitations/open-bids/Unit-Renovation-Repair-and-Miscellaneous-Work/0000447075?purchasingGroupId=8405151&origin=2"
         }
       ],
       "statewide_rows": [],
@@ -60672,15 +61880,15 @@
     },
     {
       "page_key": "new-jersey/mercer",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
         {
-          "opportunity_id": "f88e4f9be68a137b",
-          "url": "https://princetonnj.gov/bids.aspx?bidID=152"
+          "opportunity_id": "1665d8296f5992ed",
+          "url": "https://www.mercercounty.org/departments/purchasing/bidding-opportunities"
         }
       ],
       "statewide_rows": [],
@@ -60689,11 +61897,11 @@
     },
     {
       "page_key": "new-jersey/middlesex",
-      "open_count": 9,
+      "open_count": 10,
       "shown_count": 3,
-      "more_count": 6,
+      "more_count": 7,
       "statewide_count": 0,
-      "local_count": 9,
+      "local_count": 10,
       "local_rows": [
         {
           "opportunity_id": "3e6b89542d2691a9",
@@ -60920,11 +62128,11 @@
     },
     {
       "page_key": "new-jersey/sitework-heavy-civil",
-      "open_count": 55,
+      "open_count": 58,
       "shown_count": 3,
-      "more_count": 52,
+      "more_count": 55,
       "statewide_count": 0,
-      "local_count": 36,
+      "local_count": 39,
       "local_rows": [
         {
           "opportunity_id": "3e6b89542d2691a9",
@@ -61161,23 +62369,23 @@
     },
     {
       "page_key": "new-jersey/essex/sitework-heavy-civil",
-      "open_count": 7,
+      "open_count": 8,
       "shown_count": 3,
-      "more_count": 4,
+      "more_count": 5,
       "statewide_count": 0,
-      "local_count": 7,
+      "local_count": 8,
       "local_rows": [
         {
           "opportunity_id": "ca4e854bed9f246b",
           "url": "https://essexcountynjprocure.org/bids/view?rfp_session=20261221115836"
         },
         {
-          "opportunity_id": "e77ebc237306710f",
-          "url": "https://www.bidnetdirect.com:443/new-jersey/solicitations/open-bids/Branch-Brook-Park-Manor-Sale-Partnership-Financing-or-Other-Transaction/0000446920?purchasingGroupId=8405151&origin=2"
+          "opportunity_id": "0739386dcb44c3f7",
+          "url": "https://www.maplewoodnj.gov/government/engineering/bids-rfps"
         },
         {
-          "opportunity_id": "0a45dafa093eef53",
-          "url": "https://orangenj.gov/bids.aspx?bidID=88"
+          "opportunity_id": "e77ebc237306710f",
+          "url": "https://www.bidnetdirect.com:443/new-jersey/solicitations/open-bids/Branch-Brook-Park-Manor-Sale-Partnership-Financing-or-Other-Transaction/0000446920?purchasingGroupId=8405151&origin=2"
         }
       ],
       "statewide_rows": [],
@@ -61291,6 +62499,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "new-jersey/mercer/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "1665d8296f5992ed",
+          "url": "https://www.mercercounty.org/departments/purchasing/bidding-opportunities"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "new-jersey/middlesex/roofing",
       "open_count": 2,
       "shown_count": 1,
@@ -61343,15 +62568,19 @@
     },
     {
       "page_key": "new-jersey/middlesex/sitework-heavy-civil",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 4,
       "local_rows": [
         {
           "opportunity_id": "3e6b89542d2691a9",
           "url": "https://www.eastbrunswick.org/bids.aspx?bidID=223"
+        },
+        {
+          "opportunity_id": "a4ae72c61db1c70d",
+          "url": "https://obmua.com/wp-content/uploads/2026/12/Redevelop-Well-No.-1-Contract-No.-W26-250-Advertisement-for-Bids.pdf"
         }
       ],
       "statewide_rows": [],
@@ -62428,11 +63657,11 @@
     },
     {
       "page_key": "new-york",
-      "open_count": 571,
+      "open_count": 572,
       "shown_count": 3,
-      "more_count": 568,
+      "more_count": 569,
       "statewide_count": 0,
-      "local_count": 72,
+      "local_count": 73,
       "local_rows": [
         {
           "opportunity_id": "9454e16d05524ee4",
@@ -62466,6 +63695,23 @@
         {
           "opportunity_id": "26e2be7cb4280112",
           "url": "https://www.portofalbany.us/procurement"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "new-york/broome",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "35a596cb4863bf5c",
+          "url": "https://www.binghamton-ny.gov/government/departments/purchasing/bids-rfps"
         }
       ],
       "statewide_rows": [],
@@ -62992,11 +64238,11 @@
     },
     {
       "page_key": "new-york/commercial-general-contracting",
-      "open_count": 209,
+      "open_count": 210,
       "shown_count": 3,
-      "more_count": 206,
+      "more_count": 207,
       "statewide_count": 0,
-      "local_count": 21,
+      "local_count": 22,
       "local_rows": [
         {
           "opportunity_id": "71bd596d9a1c70f1",
@@ -63111,6 +64357,23 @@
         {
           "opportunity_id": "26e2be7cb4280112",
           "url": "https://www.portofalbany.us/procurement"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "new-york/broome/commercial-general-contracting",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "35a596cb4863bf5c",
+          "url": "https://www.binghamton-ny.gov/government/departments/purchasing/bids-rfps"
         }
       ],
       "statewide_rows": [],
@@ -63840,11 +65103,11 @@
     },
     {
       "page_key": "ohio",
-      "open_count": 110,
+      "open_count": 111,
       "shown_count": 3,
-      "more_count": 107,
+      "more_count": 108,
       "statewide_count": 0,
-      "local_count": 75,
+      "local_count": 76,
       "local_rows": [
         {
           "opportunity_id": "e7d84fe9e551984d",
@@ -63882,19 +65145,19 @@
     },
     {
       "page_key": "ohio/butler",
-      "open_count": 4,
+      "open_count": 5,
       "shown_count": 2,
-      "more_count": 2,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 5,
       "local_rows": [
         {
           "opportunity_id": "e44845458ee8b4be",
           "url": "https://www.bidexpress.com/businesses/19640/home?agency=true"
         },
         {
-          "opportunity_id": "c41ae6ce47b70394",
-          "url": "https://www.bidexpress.com/businesses/19640/home?agency=true"
+          "opportunity_id": "0baf9894e05dd570",
+          "url": "https://www.westchesteroh.org/government/finance/requests-for-proposals-bids"
         }
       ],
       "statewide_rows": [],
@@ -64414,11 +65677,11 @@
     },
     {
       "page_key": "ohio/sitework-heavy-civil",
-      "open_count": 61,
+      "open_count": 62,
       "shown_count": 3,
-      "more_count": 58,
+      "more_count": 59,
       "statewide_count": 0,
-      "local_count": 45,
+      "local_count": 46,
       "local_rows": [
         {
           "opportunity_id": "ed358cacff03eee0",
@@ -64557,11 +65820,11 @@
     },
     {
       "page_key": "ohio/butler/sitework-heavy-civil",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "e44845458ee8b4be",
@@ -65892,11 +67155,11 @@
     },
     {
       "page_key": "pennsylvania",
-      "open_count": 221,
+      "open_count": 222,
       "shown_count": 3,
-      "more_count": 218,
+      "more_count": 219,
       "statewide_count": 0,
-      "local_count": 134,
+      "local_count": 135,
       "local_rows": [
         {
           "opportunity_id": "88725e214d0976cc",
@@ -65968,6 +67231,23 @@
         {
           "opportunity_id": "6f22e7c9469f0a17",
           "url": "https://forwardtwpbutlerco.us/2027-stone-bid-packet/"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "pennsylvania/centre",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "0a2fbd8df86dc126",
+          "url": "https://www.scasd.org/our-district/biddingproposal-opportunities/bidding-proposals-and-opportunities"
         }
       ],
       "statewide_rows": [],
@@ -66225,23 +67505,23 @@
     },
     {
       "page_key": "pennsylvania/plumbing-hvac",
-      "open_count": 11,
+      "open_count": 12,
       "shown_count": 3,
-      "more_count": 8,
+      "more_count": 9,
       "statewide_count": 0,
-      "local_count": 5,
+      "local_count": 6,
       "local_rows": [
         {
           "opportunity_id": "b20b2e68db5d472a",
           "url": "https://pennbid.bonfirehub.com/opportunities/268280"
         },
         {
-          "opportunity_id": "06bc879768cb1dc8",
-          "url": "https://www.buckscounty.gov/bids.aspx?bidID=15"
+          "opportunity_id": "0a2fbd8df86dc126",
+          "url": "https://www.scasd.org/our-district/biddingproposal-opportunities/bidding-proposals-and-opportunities"
         },
         {
-          "opportunity_id": "08badba64d598e66",
-          "url": "https://www.swarthmorepa.org/bids.aspx?bidID=7"
+          "opportunity_id": "06bc879768cb1dc8",
+          "url": "https://www.buckscounty.gov/bids.aspx?bidID=15"
         }
       ],
       "statewide_rows": [],
@@ -66470,6 +67750,23 @@
         {
           "opportunity_id": "6f22e7c9469f0a17",
           "url": "https://forwardtwpbutlerco.us/2027-stone-bid-packet/"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "pennsylvania/centre/plumbing-hvac",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "0a2fbd8df86dc126",
+          "url": "https://www.scasd.org/our-district/biddingproposal-opportunities/bidding-proposals-and-opportunities"
         }
       ],
       "statewide_rows": [],
@@ -67548,11 +68845,11 @@
     },
     {
       "page_key": "texas",
-      "open_count": 487,
+      "open_count": 489,
       "shown_count": 3,
-      "more_count": 484,
+      "more_count": 486,
       "statewide_count": 0,
-      "local_count": 201,
+      "local_count": 203,
       "local_rows": [
         {
           "opportunity_id": "7aed008b0767d3d4",
@@ -68251,15 +69548,19 @@
     },
     {
       "page_key": "texas/val-verde",
-      "open_count": 3,
-      "shown_count": 1,
-      "more_count": 2,
+      "open_count": 5,
+      "shown_count": 2,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 5,
       "local_rows": [
         {
           "opportunity_id": "3abe0051060be58e",
           "url": "https://sfdr-cisd.bonfirehub.com/opportunities/265232"
+        },
+        {
+          "opportunity_id": "64ee5985194f8fe2",
+          "url": "https://www.cityofdelrio.com/government/departments/purchasing/bid-postings"
         }
       ],
       "statewide_rows": [],
@@ -68419,11 +69720,11 @@
     },
     {
       "page_key": "texas/sitework-heavy-civil",
-      "open_count": 238,
+      "open_count": 239,
       "shown_count": 3,
-      "more_count": 235,
+      "more_count": 236,
       "statewide_count": 0,
-      "local_count": 109,
+      "local_count": 110,
       "local_rows": [
         {
           "opportunity_id": "031f046aac2dc5c0",
@@ -68515,11 +69816,11 @@
     },
     {
       "page_key": "texas/fire-life-safety",
-      "open_count": 5,
-      "shown_count": 2,
+      "open_count": 6,
+      "shown_count": 3,
       "more_count": 3,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "9672fe8e510a8517",
@@ -68528,6 +69829,10 @@
         {
           "opportunity_id": "7c205312fde415ed",
           "url": "https://azleisd.ionwave.net/SourcingEvents.aspx?SourceType=1"
+        },
+        {
+          "opportunity_id": "64ee5985194f8fe2",
+          "url": "https://www.cityofdelrio.com/government/departments/purchasing/bid-postings"
         }
       ],
       "statewide_rows": [],
@@ -69861,6 +71166,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "texas/val-verde/sitework-heavy-civil",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "a4e7eab30355290d",
+          "url": "https://www.cityofdelrio.com/government/departments/purchasing/bid-postings"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "texas/val-verde/commercial-general-contracting",
       "open_count": 2,
       "shown_count": 1,
@@ -69888,6 +71210,23 @@
         {
           "opportunity_id": "2a28c095f74e31ff",
           "url": "https://sfdr-cisd.bonfirehub.com/opportunities/264827"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "texas/val-verde/fire-life-safety",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "64ee5985194f8fe2",
+          "url": "https://www.cityofdelrio.com/government/departments/purchasing/bid-postings"
         }
       ],
       "statewide_rows": [],
@@ -71382,11 +72721,11 @@
     },
     {
       "page_key": "wisconsin",
-      "open_count": 103,
+      "open_count": 105,
       "shown_count": 3,
-      "more_count": 100,
+      "more_count": 102,
       "statewide_count": 0,
-      "local_count": 36,
+      "local_count": 38,
       "local_rows": [
         {
           "opportunity_id": "6a7483e6bbcb7858",
@@ -71581,6 +72920,23 @@
         {
           "opportunity_id": "e287fdb919392161",
           "url": "https://www.two-rivers.org/parksrec/page/neshotah-beach-concession-and-bathhouse-renovation-project"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "wisconsin/marathon",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "40ca322264a03f7a",
+          "url": "https://www.wausauwi.gov/about-wausau/request-for-proposals-rfp"
         }
       ],
       "statewide_rows": [],
@@ -71796,11 +73152,11 @@
     },
     {
       "page_key": "wisconsin/commercial-general-contracting",
-      "open_count": 27,
+      "open_count": 29,
       "shown_count": 3,
-      "more_count": 24,
+      "more_count": 26,
       "statewide_count": 0,
-      "local_count": 15,
+      "local_count": 17,
       "local_rows": [
         {
           "opportunity_id": "2c2dd3d176beea30",
@@ -72144,6 +73500,23 @@
         {
           "opportunity_id": "e287fdb919392161",
           "url": "https://www.two-rivers.org/parksrec/page/neshotah-beach-concession-and-bathhouse-renovation-project"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "wisconsin/marathon/commercial-general-contracting",
+      "open_count": 2,
+      "shown_count": 1,
+      "more_count": 1,
+      "statewide_count": 0,
+      "local_count": 2,
+      "local_rows": [
+        {
+          "opportunity_id": "40ca322264a03f7a",
+          "url": "https://www.wausauwi.gov/about-wausau/request-for-proposals-rfp"
         }
       ],
       "statewide_rows": [],
@@ -72778,34 +74151,50 @@
   "unconfirmed_bids": {
     "00a3e72c61ab0a40": true,
     "026f9b94675fbb13": true,
+    "029ab651823b65f7": true,
     "0540589b55f62a58": true,
     "05e8f002d28afef9": true,
     "0699957e94569d12": true,
     "07021d0220e350fa": true,
+    "0739386dcb44c3f7": true,
     "081a55110a05379a": true,
+    "0a2fbd8df86dc126": true,
+    "0baf9894e05dd570": true,
     "0cb2f6481de80c8b": true,
+    "0d04e6e093c95934": true,
     "114979f6b028772a": true,
     "1313e68860bd278a": true,
     "15fc3b11fe07130b": true,
+    "1665d8296f5992ed": true,
     "190543447c1906bd": true,
     "1a1cd774515d98cd": true,
     "1e70d581d1af3c53": true,
+    "1e89a12a54d35aa6": true,
+    "1e9f18853ee6f04c": true,
     "208967189e50f56f": true,
     "23fa0d039c136e31": true,
     "249e79324948ecc9": true,
     "25d4757ebb58d215": true,
     "279762bc063182b9": true,
     "2960afa0f4d06c10": true,
+    "29b6a532cd4e7850": true,
     "29bf5f642b21631f": true,
+    "2c452ccd6b852a58": true,
     "2ca0b04450a2c923": true,
+    "2cf43a9269aa5c52": true,
     "2d0aba336d22dc51": true,
+    "2d1ec8cbe567f9f4": true,
+    "2e7c83cfa76a7bf9": true,
     "2f76c79ad6f8f2ea": true,
     "2fabe24e03a1a861": true,
     "326f18cd7575ac8d": true,
     "33b45d502293586d": true,
+    "35a596cb4863bf5c": true,
     "366424908d1ec049": true,
     "38a09edd35d33e17": true,
+    "3b6a079b9dbb4a59": true,
     "3c5e6c3c5593dc3c": true,
+    "40ca322264a03f7a": true,
     "42684b195c9caafe": true,
     "434749db6115a471": true,
     "441e46769194c623": true,
@@ -72816,29 +74205,44 @@
     "4d1b7f2cf1ce2a58": true,
     "4eaa69b5b1cd3bdc": true,
     "51883f5847c109be": true,
+    "527fb7c1c99771fd": true,
     "533769898a97cb8b": true,
     "567663d110e20900": true,
     "58eb2d9f445cf2cb": true,
+    "59a6c9e83d9d0097": true,
+    "5c059229c86a0387": true,
     "5cbe47760b05b860": true,
     "5ce57981bc414a02": true,
     "5ff9307de0db67dc": true,
+    "638630a09931eefb": true,
+    "64ee5985194f8fe2": true,
     "6637fb2d48f83ca3": true,
+    "674b8ffb24242b5f": true,
+    "689abbdb905ae0c8": true,
     "697b87f0869cec29": true,
     "6b88d10d0472d189": true,
     "6becfaf5a91388e0": true,
     "6d1145fb787423d0": true,
     "6fa4e4b134a71ef4": true,
     "737a31e42f921e38": true,
+    "746a6bc49cf867e8": true,
+    "75b01dc48a21bb9c": true,
     "77759cc946d31c16": true,
     "780fe1dbb68f6a8c": true,
     "78d459f3ef1bfea4": true,
     "796bd6d6551a095b": true,
     "7babcd146b81c1b8": true,
     "7c205312fde415ed": true,
+    "8004dea06b96c11a": true,
+    "8186d0b8c6e8123e": true,
     "820c61df3793c858": true,
+    "8624faad23f4fd7f": true,
     "8afc6bac12faa380": true,
     "8ca3e8cf8b5954e8": true,
+    "8cfc5a2b332eeb88": true,
+    "8f41c5410b14b7c9": true,
     "9280a1410f422454": true,
+    "92afc17f7f16f213": true,
     "935ea6deaa353d97": true,
     "936c2a5f184ad70a": true,
     "940a0ee6779cdfd6": true,
@@ -72847,24 +74251,44 @@
     "9d23b27ae6cc2be1": true,
     "9fb4c4ae4921c5fc": true,
     "a46d2cdad05d1e8e": true,
+    "a4e7eab30355290d": true,
+    "a57fc7fdb8cd5c0f": true,
+    "a5d867369f12e1ad": true,
     "a5f9f0d0045ce780": true,
+    "a60462d8e9be64e9": true,
+    "a677b0a00b6e75f1": true,
     "a93d48a601ac9c44": true,
     "a971627bf33f7e66": true,
     "a9a4ed21a113a550": true,
+    "a9b88e5a70ade758": true,
+    "ab4e4163017c2f02": true,
+    "acb12dfdcd2464f6": true,
     "adaf03cff20a3bac": true,
+    "ade8af6b969315f1": true,
+    "adee9fd9f78a4461": true,
     "aee1346a6125b4fb": true,
     "af821a477b87feca": true,
     "afddeb4c7dbc9796": true,
     "b2964e42a186e3d7": true,
     "b3cb7469a11b82da": true,
+    "b44fd9b7e4f49523": true,
     "b58d63ecc1320faa": true,
     "b66dee70cd726eba": true,
+    "baafddf0a622b8f0": true,
     "be05599fafdad707": true,
     "c1ae9db6ab8aeca8": true,
+    "c20a8a5ad6207669": true,
     "c35e99bff26e7130": true,
     "c55c9ede4b34577d": true,
+    "c71c15e7d5ff0aa1": true,
+    "c8e95fe1ff284284": true,
+    "cc4168bd9a9e0062": true,
+    "cd7f9c710f84ee49": true,
     "d13f81a8d593535f": true,
+    "d2b055cfa527a45a": true,
     "d60a8a63aa77c32f": true,
+    "d6508d910553eff9": true,
+    "d6edab20970fc965": true,
     "dbaf650f7da8661f": true,
     "dc852cc92aad008c": true,
     "df2c29cc8d46664c": true,
@@ -72874,6 +74298,7 @@
     "e46dc35a67ec4e7c": true,
     "e51ced59bfa08a1c": true,
     "e6d42399791325cb": true,
+    "ec0991c547bdf2f2": true,
     "ed03c03166ee51dc": true,
     "ed6353c73e751317": true,
     "ed71acef573c0843": true,
@@ -72883,6 +74308,7 @@
     "f6f5d5d07a0dc327": true,
     "f71a96d9c2bcc1e3": true,
     "f7aea62bd4cb3ebf": true,
+    "f8f70dd263ae7451": true,
     "f923ec94f35a41a5": true,
     "fafb67b00217b470": true,
     "fe425722bb51fdcd": true,
@@ -72891,7 +74317,7 @@
   "state_files": {
     "src/data/states/florida.json": {
       "state": "florida",
-      "pages": 215,
+      "pages": 252,
       "asOf": "2026-12-31"
     },
     "src/data/states/georgia.json": {
@@ -72921,7 +74347,7 @@
     },
     "src/data/states/mississippi.json": {
       "state": "mississippi",
-      "pages": 15,
+      "pages": 20,
       "asOf": "2026-12-31"
     },
     "src/data/states/delaware.json": {
@@ -72936,7 +74362,7 @@
     },
     "src/data/states/virginia.json": {
       "state": "virginia",
-      "pages": 87,
+      "pages": 94,
       "asOf": "2026-12-31"
     },
     "src/data/states/west-virginia.json": {
@@ -72981,7 +74407,7 @@
     },
     "src/data/states/california.json": {
       "state": "california",
-      "pages": 134,
+      "pages": 140,
       "asOf": "2026-12-31"
     },
     "src/data/states/colorado.json": {
@@ -73016,7 +74442,7 @@
     },
     "src/data/states/indiana.json": {
       "state": "indiana",
-      "pages": 22,
+      "pages": 24,
       "asOf": "2026-12-31"
     },
     "src/data/states/kansas.json": {
@@ -73036,12 +74462,12 @@
     },
     "src/data/states/michigan.json": {
       "state": "michigan",
-      "pages": 59,
+      "pages": 60,
       "asOf": "2026-12-31"
     },
     "src/data/states/minnesota.json": {
       "state": "minnesota",
-      "pages": 50,
+      "pages": 54,
       "asOf": "2026-12-31"
     },
     "src/data/states/montana.json": {
@@ -73051,7 +74477,7 @@
     },
     "src/data/states/north-dakota.json": {
       "state": "north-dakota",
-      "pages": 23,
+      "pages": 26,
       "asOf": "2026-12-31"
     },
     "src/data/states/nebraska.json": {
@@ -73066,7 +74492,7 @@
     },
     "src/data/states/new-jersey.json": {
       "state": "new-jersey",
-      "pages": 60,
+      "pages": 61,
       "asOf": "2026-12-31"
     },
     "src/data/states/new-mexico.json": {
@@ -73081,7 +74507,7 @@
     },
     "src/data/states/new-york.json": {
       "state": "new-york",
-      "pages": 75,
+      "pages": 77,
       "asOf": "2026-12-31"
     },
     "src/data/states/ohio.json": {
@@ -73096,7 +74522,7 @@
     },
     "src/data/states/pennsylvania.json": {
       "state": "pennsylvania",
-      "pages": 50,
+      "pages": 52,
       "asOf": "2026-12-31"
     },
     "src/data/states/rhode-island.json": {
@@ -73111,7 +74537,7 @@
     },
     "src/data/states/texas.json": {
       "state": "texas",
-      "pages": 132,
+      "pages": 134,
       "asOf": "2026-12-31"
     },
     "src/data/states/utah.json": {
@@ -73131,7 +74557,7 @@
     },
     "src/data/states/wisconsin.json": {
       "state": "wisconsin",
-      "pages": 53,
+      "pages": 55,
       "asOf": "2026-12-31"
     },
     "src/data/states/wyoming.json": {
