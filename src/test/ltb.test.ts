@@ -974,8 +974,8 @@ describe("legal pages: More's public rev3.7.1 text (publish date November 17, 20
     expect(TERMS_HTML).toContain("<p>Last updated: " + TERMS_LAST_UPDATED + "</p>");
     // Privacy rev3.7.6 (More, Andrew 1:48 AM ET Nov 18): last updated Nov 18, effective stays Nov 17.
     // Privacy rev3.7.7 weekly-only (More, Dec 8, 2026): Last updated December 8, 2026.
-    expect(PRIVACY_HTML).toContain("Last updated: December 8, 2026");
-    expect(PRIVACY_HTML).toContain("<strong>Last updated:</strong> December 8, 2026");
+    expect(PRIVACY_HTML).toContain("Last updated: " + TERMS_LAST_UPDATED);
+    expect(PRIVACY_HTML).toContain("<strong>Last updated:</strong> " + TERMS_LAST_UPDATED);
     expect(PRIVACY_HTML).toContain(
       "with their reference number. If you signed up for the free sample while our sample form briefly asked for a trade and county, those answers are stored with your response; we don't use them to choose your sample. Google also",
     );
@@ -984,7 +984,8 @@ describe("legal pages: More's public rev3.7.1 text (publish date November 17, 20
       expect(h).not.toContain("[DATE OF PUBLICATION]");
       expect(h).not.toContain("[PLACEHOLDER");
     }
-    expect(TERMS_HTML).toContain("<strong>Last updated:</strong> " + TERMS_LAST_UPDATED + "</p>");
+    expect(TERMS_HTML).toContain("<strong>Last updated:</strong> " + TERMS_LAST_UPDATED + "\n");
+    expect(TERMS_HTML).toContain("<strong>Version:</strong> 4");
     expect(all.match(/\[(CONFIRM|PLACEHOLDER|PENDING|OPEN|DATE)[^\]]*\]/g)).toBeNull();
     expect(TERMS_HTML).toContain(
       "If your first bank payment fails or is returned, we won't send your bid emails and we'll cancel your subscription. You're welcome to sign up again with another payment method.",
@@ -1068,7 +1069,7 @@ describe("More preview wording (Andrew 5:52 PM ET Nov 17)", () => {
     // Go-live (More rev3.7.1 whole pages): the preview Terms 4.2 and the Privacy
     // test-mode sentence are gone.
     expect(TERMS_HTML).not.toContain(TERMS_42);
-    expect(TERMS_HTML).toContain("4.2 <strong>No introductory offers.</strong> We don't offer founders' or other introductory discounts.");
+    expect(TERMS_HTML).toContain("4.2 <strong>Discounts and free offers.</strong> We don't offer founders' discounts. We offer the promo codes, discounts and free offers described in section 4.9. Supply-house partners may receive a free office account under section 16. The quiet-area offer for paid subscribers is in section 4.8.");
     expect(PRIVACY_HTML).not.toContain(SIGNUP_USE);
     expect(PRIVACY_HTML).toContain(
       "<li>If you use our sign-up step: to set up your subscription and match your choices to your payment. If you don't finish checkout, we may send you one reminder to finish signing up (see section 6).</li>",

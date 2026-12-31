@@ -13,10 +13,12 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ComingSoonRouteImport } from './routes/coming-soon'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as GraduateRouteImport } from './routes/graduate'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as ManageRouteImport } from './routes/manage'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ReferralTermsRouteImport } from './routes/referral-terms'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as StatesRouteImport } from './routes/states'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -47,6 +49,11 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GraduateRoute = GraduateRouteImport.update({
+  id: '/graduate',
+  path: '/graduate',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HowItWorksRoute = HowItWorksRouteImport.update({
   id: '/how-it-works',
   path: '/how-it-works',
@@ -65,6 +72,11 @@ const PricingRoute = PricingRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReferralTermsRoute = ReferralTermsRouteImport.update({
+  id: '/referral-terms',
+  path: '/referral-terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SignupRoute = SignupRouteImport.update({
@@ -118,10 +130,12 @@ export interface FileRoutesByFullPath {
   '/coming-soon': typeof ComingSoonRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/graduate': typeof GraduateRoute
   '/how-it-works': typeof HowItWorksRoute
   '/manage': typeof ManageRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/referral-terms': typeof ReferralTermsRoute
   '/signup': typeof SignupRoute
   '/states': typeof StatesRoute
   '/terms': typeof TermsRoute
@@ -137,10 +151,12 @@ export interface FileRoutesByTo {
   '/coming-soon': typeof ComingSoonRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/graduate': typeof GraduateRoute
   '/how-it-works': typeof HowItWorksRoute
   '/manage': typeof ManageRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/referral-terms': typeof ReferralTermsRoute
   '/signup': typeof SignupRoute
   '/states': typeof StatesRoute
   '/terms': typeof TermsRoute
@@ -157,10 +173,12 @@ export interface FileRoutesById {
   '/coming-soon': typeof ComingSoonRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/graduate': typeof GraduateRoute
   '/how-it-works': typeof HowItWorksRoute
   '/manage': typeof ManageRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/referral-terms': typeof ReferralTermsRoute
   '/signup': typeof SignupRoute
   '/states': typeof StatesRoute
   '/terms': typeof TermsRoute
@@ -178,10 +196,12 @@ export interface FileRouteTypes {
     | '/coming-soon'
     | '/contact'
     | '/faq'
+    | '/graduate'
     | '/how-it-works'
     | '/manage'
     | '/pricing'
     | '/privacy'
+    | '/referral-terms'
     | '/signup'
     | '/states'
     | '/terms'
@@ -197,10 +217,12 @@ export interface FileRouteTypes {
     | '/coming-soon'
     | '/contact'
     | '/faq'
+    | '/graduate'
     | '/how-it-works'
     | '/manage'
     | '/pricing'
     | '/privacy'
+    | '/referral-terms'
     | '/signup'
     | '/states'
     | '/terms'
@@ -216,10 +238,12 @@ export interface FileRouteTypes {
     | '/coming-soon'
     | '/contact'
     | '/faq'
+    | '/graduate'
     | '/how-it-works'
     | '/manage'
     | '/pricing'
     | '/privacy'
+    | '/referral-terms'
     | '/signup'
     | '/states'
     | '/terms'
@@ -236,10 +260,12 @@ export interface RootRouteChildren {
   ComingSoonRoute: typeof ComingSoonRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
+  GraduateRoute: typeof GraduateRoute
   HowItWorksRoute: typeof HowItWorksRoute
   ManageRoute: typeof ManageRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
+  ReferralTermsRoute: typeof ReferralTermsRoute
   SignupRoute: typeof SignupRoute
   StatesRoute: typeof StatesRoute
   TermsRoute: typeof TermsRoute
@@ -281,6 +307,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/graduate': {
+      id: '/graduate'
+      path: '/graduate'
+      fullPath: '/graduate'
+      preLoaderRoute: typeof GraduateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/how-it-works': {
       id: '/how-it-works'
       path: '/how-it-works'
@@ -307,6 +340,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/referral-terms': {
+      id: '/referral-terms'
+      path: '/referral-terms'
+      fullPath: '/referral-terms'
+      preLoaderRoute: typeof ReferralTermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/signup': {
@@ -380,10 +420,12 @@ const rootRouteChildren: RootRouteChildren = {
   ComingSoonRoute: ComingSoonRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
+  GraduateRoute: GraduateRoute,
   HowItWorksRoute: HowItWorksRoute,
   ManageRoute: ManageRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
+  ReferralTermsRoute: ReferralTermsRoute,
   SignupRoute: SignupRoute,
   StatesRoute: StatesRoute,
   TermsRoute: TermsRoute,

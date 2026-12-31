@@ -24,12 +24,14 @@ export const STATIC_PRERENDER_PATHS = [
   "/how-it-works",
   "/pricing",
   "/privacy",
+  "/referral-terms",
   "/signup",
   "/states",
   "/terms",
   "/thank-you",
   "/manage",
   "/unsubscribe",
+  "/graduate",
 ] as const;
 
 function pageKeysForState(stateSlug: string): string[] {

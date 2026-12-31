@@ -23,7 +23,7 @@ export const SITE = {
   cloudflareBeaconToken: "e7f6d1677ea94e93b250059483f5bdc6",
   // Pages that never load the beacon (signup step, post-checkout page, and the
   // unsubscribe page, whose URL carries the unsubscribe token).
-  cloudflareBeaconExcludedPaths: ["/signup", "/thank-you", "/unsubscribe"],
+  cloudflareBeaconExcludedPaths: ["/signup", "/thank-you", "/unsubscribe", "/graduate"],
   // Sample-list unsubscribe endpoint: the Google Apps Script web app /exec URL that
   // Bede deploys (contract: /workspace/vincent/ltb-unsub-contract.md). Not a secret.
   // Deployed by Andrew 9:20 AM ET Nov 25, 2026 (via Bernard). Empty = /unsubscribe/
