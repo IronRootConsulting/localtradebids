@@ -472,8 +472,8 @@ export const REGIONS: Region[] = [
 
 // BEGIN PUBLIC PAGE INDEX (generated)
 // Source: precision:~/ltb/data/out/site/ltb_public_pages.json
-// sha256 a2ab666196fc348122e802a5217cb027752562769282121c14ac20bafc13fdcb; as_of 2026-12-31; generated_at 2026-12-31T21:01:33-05:00
-// 4142 pages, 6607 rows. Full bid tuples live in src/data/states/<slug>.json.
+// sha256 0689c32a937f7e00e0839f833819d47ab1d5c9e24c0f1e8179013cc2354b3612; as_of 2026-12-31; generated_at 2026-12-31T22:42:00-05:00
+// 4165 pages, 6645 rows. Full bid tuples live in src/data/states/<slug>.json.
 // Page key: county slug, trade slug, or county/trade. Missing key = 0 open bids.
 // Page: [open_count, shown_count, more_count, rows, statewide_count, local_count, local_shown(, statewide_shown, unlisted_count)]. Rows in Bede's order, never re-sorted.
 // rows = local_rows, then statewide_rows, then unlisted_rows; the last two elements are present only when the page has unlisted bids.
@@ -483,10 +483,10 @@ export const REGIONS: Region[] = [
 export type PublicRow = [string, string, string, string, string, string, string];
 export type PublicPage = [number, number, number, PublicRow[], number, number, number, number?, number?];
 export const PUBLIC_PAGES_AS_OF = "2026-12-31";
-export const PUBLIC_UNCONFIRMED_BIDS: Record<string, boolean> = {"00a3e72c61ab0a40":true,"026f9b94675fbb13":true,"029ab651823b65f7":true,"0540589b55f62a58":true,"05e8f002d28afef9":true,"0699957e94569d12":true,"07021d0220e350fa":true,"0739386dcb44c3f7":true,"081a55110a05379a":true,"0a2fbd8df86dc126":true,"0baf9894e05dd570":true,"0cb2f6481de80c8b":true,"1313e68860bd278a":true,"15fc3b11fe07130b":true,"1665d8296f5992ed":true,"190543447c1906bd":true,"1a1cd774515d98cd":true,"1e70d581d1af3c53":true,"1e89a12a54d35aa6":true,"1e9f18853ee6f04c":true,"208967189e50f56f":true,"23fa0d039c136e31":true,"249e79324948ecc9":true,"25d4757ebb58d215":true,"279762bc063182b9":true,"2960afa0f4d06c10":true,"29b6a532cd4e7850":true,"29bf5f642b21631f":true,"2c452ccd6b852a58":true,"2ca0b04450a2c923":true,"2cf43a9269aa5c52":true,"2d0aba336d22dc51":true,"2d1ec8cbe567f9f4":true,"2d91982b1ead40a4":true,"2e7c83cfa76a7bf9":true,"2f76c79ad6f8f2ea":true,"2fabe24e03a1a861":true,"326f18cd7575ac8d":true,"33b45d502293586d":true,"35a596cb4863bf5c":true,"366424908d1ec049":true,"370523d681bec4a8":true,"38a09edd35d33e17":true,"3b6a079b9dbb4a59":true,"3c5e6c3c5593dc3c":true,"40ca322264a03f7a":true,"42684b195c9caafe":true,"434749db6115a471":true,"441e46769194c623":true,"4520bc598d733be4":true,"459fc44120d3b916":true,"477b383dd9cb92a7":true,"4b5195dd2bcec1ae":true,"4d1b7f2cf1ce2a58":true,"4eaa69b5b1cd3bdc":true,"5184711e5fad2f09":true,"51883f5847c109be":true,"527fb7c1c99771fd":true,"533769898a97cb8b":true,"567663d110e20900":true,"58eb2d9f445cf2cb":true,"59a6c9e83d9d0097":true,"5c059229c86a0387":true,"5cbe47760b05b860":true,"5ce57981bc414a02":true,"5ff9307de0db67dc":true,"638630a09931eefb":true,"64ee5985194f8fe2":true,"6637fb2d48f83ca3":true,"674b8ffb24242b5f":true,"689abbdb905ae0c8":true,"697b87f0869cec29":true,"6a554e4744dd7a1d":true,"6b88d10d0472d189":true,"6becfaf5a91388e0":true,"6d1145fb787423d0":true,"6fa4e4b134a71ef4":true,"737a31e42f921e38":true,"746a6bc49cf867e8":true,"75b01dc48a21bb9c":true,"77759cc946d31c16":true,"780fe1dbb68f6a8c":true,"78d459f3ef1bfea4":true,"796bd6d6551a095b":true,"7b2dc6fc803c6474":true,"7babcd146b81c1b8":true,"7c205312fde415ed":true,"8004dea06b96c11a":true,"8186d0b8c6e8123e":true,"820c61df3793c858":true,"8564ba83cbb614e3":true,"8624faad23f4fd7f":true,"8afc6bac12faa380":true,"8cfc5a2b332eeb88":true,"8f41c5410b14b7c9":true,"9280a1410f422454":true,"92afc17f7f16f213":true,"935ea6deaa353d97":true,"936c2a5f184ad70a":true,"940a0ee6779cdfd6":true,"961fd9ad0905249d":true,"9672fe8e510a8517":true,"99857263bc36aac2":true,"9bf3013fad781048":true,"9d23b27ae6cc2be1":true,"9fb4c4ae4921c5fc":true,"a46d2cdad05d1e8e":true,"a4e7eab30355290d":true,"a57fc7fdb8cd5c0f":true,"a5d867369f12e1ad":true,"a5f9f0d0045ce780":true,"a60462d8e9be64e9":true,"a677b0a00b6e75f1":true,"a93d48a601ac9c44":true,"a971627bf33f7e66":true,"a9a4ed21a113a550":true,"a9b88e5a70ade758":true,"ab4e4163017c2f02":true,"acb12dfdcd2464f6":true,"adaf03cff20a3bac":true,"ade8af6b969315f1":true,"adee9fd9f78a4461":true,"aee1346a6125b4fb":true,"af821a477b87feca":true,"afddeb4c7dbc9796":true,"b2964e42a186e3d7":true,"b3cb7469a11b82da":true,"b44fd9b7e4f49523":true,"b58d63ecc1320faa":true,"b66dee70cd726eba":true,"baafddf0a622b8f0":true,"be05599fafdad707":true,"c1ae9db6ab8aeca8":true,"c20a8a5ad6207669":true,"c29d9d53bbe712ca":true,"c35e99bff26e7130":true,"c411f9703b935d37":true,"c55c9ede4b34577d":true,"c71c15e7d5ff0aa1":true,"c8e95fe1ff284284":true,"cc4168bd9a9e0062":true,"cd7f9c710f84ee49":true,"d13f81a8d593535f":true,"d2b055cfa527a45a":true,"d5b990e738bf8002":true,"d60a8a63aa77c32f":true,"d6508d910553eff9":true,"d6edab20970fc965":true,"dc852cc92aad008c":true,"ded86cfe97b5ca8b":true,"df2c29cc8d46664c":true,"e10c8f0f5f2877a0":true,"e1ca5f2cc1d349ff":true,"e285b18dc2a4520f":true,"e46dc35a67ec4e7c":true,"e4cda324ffb6565b":true,"e51ced59bfa08a1c":true,"e6a1648ea15e923b":true,"e6d42399791325cb":true,"e790e4762799cad3":true,"ec0991c547bdf2f2":true,"ed03c03166ee51dc":true,"ed6353c73e751317":true,"ed71acef573c0843":true,"edbb7691af27bf4e":true,"ee315f23a6655697":true,"f0cbe34380abb7e9":true,"f2b34cd2f2edca0c":true,"f6f5d5d07a0dc327":true,"f71a96d9c2bcc1e3":true,"f7aea62bd4cb3ebf":true,"f8f70dd263ae7451":true,"f923ec94f35a41a5":true,"fafb67b00217b470":true,"fd002de5f8f6f361":true,"fe425722bb51fdcd":true,"fee89cd04b9056cf":true};
+export const PUBLIC_UNCONFIRMED_BIDS: Record<string, boolean> = {"00a3e72c61ab0a40":true,"026f9b94675fbb13":true,"029ab651823b65f7":true,"0540589b55f62a58":true,"05e8f002d28afef9":true,"0699957e94569d12":true,"07021d0220e350fa":true,"0739386dcb44c3f7":true,"081a55110a05379a":true,"0a2fbd8df86dc126":true,"0baf9894e05dd570":true,"0cb2f6481de80c8b":true,"1313e68860bd278a":true,"15fc3b11fe07130b":true,"1665d8296f5992ed":true,"190543447c1906bd":true,"1a1cd774515d98cd":true,"1e70d581d1af3c53":true,"1e89a12a54d35aa6":true,"1e9f18853ee6f04c":true,"208967189e50f56f":true,"23fa0d039c136e31":true,"249e79324948ecc9":true,"25d4757ebb58d215":true,"26624e233f239e23":true,"279762bc063182b9":true,"2960afa0f4d06c10":true,"29b6a532cd4e7850":true,"29bf5f642b21631f":true,"2c452ccd6b852a58":true,"2ca0b04450a2c923":true,"2cf43a9269aa5c52":true,"2d0aba336d22dc51":true,"2d1ec8cbe567f9f4":true,"2d91982b1ead40a4":true,"2e7c83cfa76a7bf9":true,"2f76c79ad6f8f2ea":true,"2fabe24e03a1a861":true,"326f18cd7575ac8d":true,"33b45d502293586d":true,"35a596cb4863bf5c":true,"366424908d1ec049":true,"370523d681bec4a8":true,"38a09edd35d33e17":true,"3b6a079b9dbb4a59":true,"3c5e6c3c5593dc3c":true,"40ca322264a03f7a":true,"42684b195c9caafe":true,"434749db6115a471":true,"441e46769194c623":true,"4520bc598d733be4":true,"459fc44120d3b916":true,"477b383dd9cb92a7":true,"4b5195dd2bcec1ae":true,"4d1b7f2cf1ce2a58":true,"4eaa69b5b1cd3bdc":true,"5184711e5fad2f09":true,"51883f5847c109be":true,"527fb7c1c99771fd":true,"533769898a97cb8b":true,"567663d110e20900":true,"58eb2d9f445cf2cb":true,"59a6c9e83d9d0097":true,"5c059229c86a0387":true,"5cbe47760b05b860":true,"5ce57981bc414a02":true,"5ff9307de0db67dc":true,"638630a09931eefb":true,"64ee5985194f8fe2":true,"6637fb2d48f83ca3":true,"674b8ffb24242b5f":true,"689abbdb905ae0c8":true,"697b87f0869cec29":true,"6a554e4744dd7a1d":true,"6b88d10d0472d189":true,"6becfaf5a91388e0":true,"6d1145fb787423d0":true,"6fa4e4b134a71ef4":true,"737a31e42f921e38":true,"746a6bc49cf867e8":true,"75b01dc48a21bb9c":true,"77759cc946d31c16":true,"780fe1dbb68f6a8c":true,"78d459f3ef1bfea4":true,"796bd6d6551a095b":true,"7b2dc6fc803c6474":true,"7babcd146b81c1b8":true,"7c205312fde415ed":true,"8004dea06b96c11a":true,"80d676e248017f25":true,"8186d0b8c6e8123e":true,"820c61df3793c858":true,"8564ba83cbb614e3":true,"8624faad23f4fd7f":true,"8afc6bac12faa380":true,"8cfc5a2b332eeb88":true,"8f41c5410b14b7c9":true,"9280a1410f422454":true,"92afc17f7f16f213":true,"935ea6deaa353d97":true,"936c2a5f184ad70a":true,"940a0ee6779cdfd6":true,"961fd9ad0905249d":true,"9672fe8e510a8517":true,"99857263bc36aac2":true,"9bf3013fad781048":true,"9d23b27ae6cc2be1":true,"9fb4c4ae4921c5fc":true,"9fd5712b0645b30e":true,"a46d2cdad05d1e8e":true,"a4e7eab30355290d":true,"a57fc7fdb8cd5c0f":true,"a5d867369f12e1ad":true,"a5f9f0d0045ce780":true,"a60462d8e9be64e9":true,"a677b0a00b6e75f1":true,"a93d48a601ac9c44":true,"a971627bf33f7e66":true,"a9a4ed21a113a550":true,"a9b88e5a70ade758":true,"ab4e4163017c2f02":true,"acb12dfdcd2464f6":true,"adaf03cff20a3bac":true,"ade8af6b969315f1":true,"adee9fd9f78a4461":true,"aee1346a6125b4fb":true,"af821a477b87feca":true,"afddeb4c7dbc9796":true,"b2964e42a186e3d7":true,"b3cb7469a11b82da":true,"b44fd9b7e4f49523":true,"b58d63ecc1320faa":true,"b66dee70cd726eba":true,"baafddf0a622b8f0":true,"be05599fafdad707":true,"c1ae9db6ab8aeca8":true,"c20a8a5ad6207669":true,"c29d9d53bbe712ca":true,"c2c06a14b6455218":true,"c35e99bff26e7130":true,"c411f9703b935d37":true,"c55c9ede4b34577d":true,"c71c15e7d5ff0aa1":true,"c8e95fe1ff284284":true,"cc4168bd9a9e0062":true,"cd7f9c710f84ee49":true,"cd9d44339190805b":true,"d13f81a8d593535f":true,"d2b055cfa527a45a":true,"d5b990e738bf8002":true,"d60a8a63aa77c32f":true,"d6508d910553eff9":true,"d6edab20970fc965":true,"dc852cc92aad008c":true,"ded86cfe97b5ca8b":true,"df2c29cc8d46664c":true,"e10c8f0f5f2877a0":true,"e1ca5f2cc1d349ff":true,"e285b18dc2a4520f":true,"e46dc35a67ec4e7c":true,"e4cda324ffb6565b":true,"e51ced59bfa08a1c":true,"e6a1648ea15e923b":true,"e6d42399791325cb":true,"e790e4762799cad3":true,"ec0991c547bdf2f2":true,"ed03c03166ee51dc":true,"ed6353c73e751317":true,"ed71acef573c0843":true,"edbb7691af27bf4e":true,"ee315f23a6655697":true,"f0cbe34380abb7e9":true,"f0e51336fd54f0b3":true,"f2b34cd2f2edca0c":true,"f6f5d5d07a0dc327":true,"f71a96d9c2bcc1e3":true,"f7aea62bd4cb3ebf":true,"f8f70dd263ae7451":true,"f923ec94f35a41a5":true,"fafb67b00217b470":true,"fd002de5f8f6f361":true,"fe425722bb51fdcd":true,"fee89cd04b9056cf":true};
 
 /** Compact homepage sample (Florida "home" page). Full Florida bid pages load from florida.json. */
-export const HOME_PUBLIC_PAGE: PublicPage = [560,3,557,[["Fire Alarm System Inspection, Testing, Certification, Maintenance And Repair Services","Greater Orlando Aviation Authority (Orlando International Airport)","Orange","fire-life-safety","2027-02-02","https://procurement.opengov.com/portal/goaa/projects/333263","29535f97d675c776"],["CONSTRUCTION MANAGER AT RISK (CMAR) FOR JAIL REMEDIATION PROJECT","Jefferson County, Florida","Jefferson","commercial-general-contracting","2027-02-05","https://www.demandstar.com/app/limited/bids/561714/details","10eca84f17525922"],["Convention Center, E. Courtyard - Okeechobee Landscaping (RE-BID)","Palm Beach County Department of Airports","Palm Beach","landscaping","2027-02-11","https://procurement.opengov.com/portal/palmbeachcofl/projects/338027","eb943a98d5215eeb"]],1,420,3,0,139];
+export const HOME_PUBLIC_PAGE: PublicPage = [571,3,568,[["Fire Alarm System Inspection, Testing, Certification, Maintenance And Repair Services","Greater Orlando Aviation Authority (Orlando International Airport)","Orange","fire-life-safety","2027-02-02","https://procurement.opengov.com/portal/goaa/projects/333263","29535f97d675c776"],["CONSTRUCTION MANAGER AT RISK (CMAR) FOR JAIL REMEDIATION PROJECT","Jefferson County, Florida","Jefferson","commercial-general-contracting","2027-02-05","https://www.demandstar.com/app/limited/bids/561714/details","10eca84f17525922"],["Convention Center, E. Courtyard - Okeechobee Landscaping (RE-BID)","Palm Beach County Department of Airports","Palm Beach","landscaping","2027-02-11","https://procurement.opengov.com/portal/palmbeachcofl/projects/338027","eb943a98d5215eeb"]],1,428,3,0,142];
 
 export type StateSummary = {
   openBids: number;
@@ -498,9 +498,9 @@ export type StateSummary = {
 /** Lean per-state metadata for /, /states/, prerender, and navigation. No bid row arrays. */
 export const STATE_SUMMARIES: Record<string, StateSummary> = {
   "florida": {
-    "openBids": 560,
+    "openBids": 571,
     "countiesWithBids": 67,
-    "agencies": 144,
+    "agencies": 143,
     "pageKeys": [
       "alachua",
       "alachua/commercial-general-contracting",
@@ -533,6 +533,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "calhoun/sitework-heavy-civil",
       "charlotte",
       "charlotte/electrical",
+      "charlotte/landscaping",
       "charlotte/sitework-heavy-civil",
       "citrus",
       "citrus/commercial-general-contracting",
@@ -771,9 +772,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "georgia": {
-    "openBids": 321,
+    "openBids": 328,
     "countiesWithBids": 159,
-    "agencies": 150,
+    "agencies": 152,
     "pageKeys": [
       "georgia",
       "georgia/appling",
@@ -1613,7 +1614,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "alabama": {
-    "openBids": 75,
+    "openBids": 76,
     "countiesWithBids": 12,
     "agencies": 15,
     "pageKeys": [
@@ -1638,6 +1639,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "alabama/jefferson/sitework-heavy-civil",
       "alabama/landscaping",
       "alabama/lauderdale",
+      "alabama/lauderdale/landscaping",
       "alabama/lauderdale/painting",
       "alabama/lauderdale/sitework-heavy-civil",
       "alabama/lee",
@@ -1665,9 +1667,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "south-carolina": {
-    "openBids": 184,
+    "openBids": 189,
     "countiesWithBids": 46,
-    "agencies": 89,
+    "agencies": 90,
     "pageKeys": [
       "south-carolina",
       "south-carolina/abbeville",
@@ -2008,9 +2010,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "north-carolina": {
-    "openBids": 200,
+    "openBids": 204,
     "countiesWithBids": 100,
-    "agencies": 79,
+    "agencies": 81,
     "pageKeys": [
       "north-carolina",
       "north-carolina/alamance",
@@ -2631,7 +2633,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "tennessee": {
-    "openBids": 59,
+    "openBids": 61,
     "countiesWithBids": 95,
     "agencies": 21,
     "pageKeys": [
@@ -2856,12 +2858,17 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "mississippi": {
-    "openBids": 17,
-    "countiesWithBids": 5,
-    "agencies": 6,
+    "openBids": 23,
+    "countiesWithBids": 6,
+    "agencies": 7,
     "pageKeys": [
       "mississippi",
       "mississippi/commercial-general-contracting",
+      "mississippi/grenada",
+      "mississippi/grenada/commercial-general-contracting",
+      "mississippi/grenada/plumbing-hvac",
+      "mississippi/grenada/roofing",
+      "mississippi/grenada/sitework-heavy-civil",
       "mississippi/harrison",
       "mississippi/harrison/sitework-heavy-civil",
       "mississippi/hinds",
@@ -2899,9 +2906,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "maryland": {
-    "openBids": 84,
-    "countiesWithBids": 10,
-    "agencies": 14,
+    "openBids": 87,
+    "countiesWithBids": 11,
+    "agencies": 15,
     "pageKeys": [
       "maryland",
       "maryland/allegany",
@@ -2938,6 +2945,8 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "maryland/prince-george-s",
       "maryland/prince-george-s/commercial-general-contracting",
       "maryland/sitework-heavy-civil",
+      "maryland/talbot",
+      "maryland/talbot/landscaping",
       "maryland/washington",
       "maryland/washington/sitework-heavy-civil",
       "maryland/wicomico",
@@ -3073,7 +3082,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "kentucky": {
-    "openBids": 37,
+    "openBids": 38,
     "countiesWithBids": 5,
     "agencies": 10,
     "pageKeys": [
@@ -3101,12 +3110,16 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "arkansas": {
-    "openBids": 50,
-    "countiesWithBids": 4,
-    "agencies": 7,
+    "openBids": 52,
+    "countiesWithBids": 6,
+    "agencies": 9,
     "pageKeys": [
       "arkansas",
+      "arkansas/benton",
+      "arkansas/benton/sitework-heavy-civil",
       "arkansas/commercial-general-contracting",
+      "arkansas/craighead",
+      "arkansas/craighead/sitework-heavy-civil",
       "arkansas/electrical",
       "arkansas/garland",
       "arkansas/garland/electrical",
@@ -3245,7 +3258,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "alaska": {
-    "openBids": 35,
+    "openBids": 37,
     "countiesWithBids": 5,
     "agencies": 7,
     "pageKeys": [
@@ -3272,7 +3285,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "arizona": {
-    "openBids": 100,
+    "openBids": 102,
     "countiesWithBids": 12,
     "agencies": 24,
     "pageKeys": [
@@ -3315,6 +3328,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "arizona/pinal",
       "arizona/pinal/commercial-general-contracting",
       "arizona/pinal/landscaping",
+      "arizona/pinal/sitework-heavy-civil",
       "arizona/plumbing-hvac",
       "arizona/roofing",
       "arizona/sitework-heavy-civil",
@@ -3330,9 +3344,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "california": {
-    "openBids": 546,
+    "openBids": 560,
     "countiesWithBids": 35,
-    "agencies": 101,
+    "agencies": 102,
     "pageKeys": [
       "california",
       "california/alameda",
@@ -3488,7 +3502,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "colorado": {
-    "openBids": 101,
+    "openBids": 102,
     "countiesWithBids": 16,
     "agencies": 18,
     "pageKeys": [
@@ -3550,7 +3564,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "connecticut": {
-    "openBids": 132,
+    "openBids": 134,
     "countiesWithBids": 0,
     "agencies": 14,
     "pageKeys": [
@@ -3565,9 +3579,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "hawaii": {
-    "openBids": 79,
+    "openBids": 80,
     "countiesWithBids": 0,
-    "agencies": 7,
+    "agencies": 8,
     "pageKeys": [
       "hawaii",
       "hawaii/commercial-general-contracting",
@@ -3581,7 +3595,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "iowa": {
-    "openBids": 185,
+    "openBids": 186,
     "countiesWithBids": 12,
     "agencies": 18,
     "pageKeys": [
@@ -3631,7 +3645,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "idaho": {
-    "openBids": 58,
+    "openBids": 59,
     "countiesWithBids": 4,
     "agencies": 5,
     "pageKeys": [
@@ -3658,9 +3672,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "illinois": {
-    "openBids": 393,
+    "openBids": 397,
     "countiesWithBids": 20,
-    "agencies": 43,
+    "agencies": 42,
     "pageKeys": [
       "illinois",
       "illinois/boone",
@@ -3773,9 +3787,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "kansas": {
-    "openBids": 73,
+    "openBids": 76,
     "countiesWithBids": 16,
-    "agencies": 21,
+    "agencies": 22,
     "pageKeys": [
       "kansas",
       "kansas/atchison",
@@ -3832,9 +3846,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "massachusetts": {
-    "openBids": 408,
+    "openBids": 410,
     "countiesWithBids": 12,
-    "agencies": 38,
+    "agencies": 37,
     "pageKeys": [
       "massachusetts",
       "massachusetts/barnstable",
@@ -3861,6 +3875,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "massachusetts/middlesex",
       "massachusetts/middlesex/commercial-general-contracting",
       "massachusetts/middlesex/electrical",
+      "massachusetts/middlesex/landscaping",
       "massachusetts/middlesex/painting",
       "massachusetts/middlesex/roofing",
       "massachusetts/middlesex/sitework-heavy-civil",
@@ -3916,9 +3931,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "michigan": {
-    "openBids": 87,
+    "openBids": 88,
     "countiesWithBids": 19,
-    "agencies": 28,
+    "agencies": 29,
     "pageKeys": [
       "michigan",
       "michigan/alpena",
@@ -3977,6 +3992,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "michigan/washtenaw/electrical",
       "michigan/washtenaw/sitework-heavy-civil",
       "michigan/wayne",
+      "michigan/wayne/commercial-general-contracting",
       "michigan/wayne/electrical",
       "michigan/wayne/landscaping",
       "michigan/wayne/plumbing-hvac",
@@ -4053,7 +4069,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "montana": {
-    "openBids": 30,
+    "openBids": 33,
     "countiesWithBids": 3,
     "agencies": 6,
     "pageKeys": [
@@ -4063,6 +4079,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "montana/commercial-general-contracting",
       "montana/electrical",
       "montana/flathead",
+      "montana/flathead/commercial-general-contracting",
       "montana/flathead/sitework-heavy-civil",
       "montana/landscaping",
       "montana/plumbing-hvac",
@@ -4176,7 +4193,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "new-jersey": {
-    "openBids": 107,
+    "openBids": 109,
     "countiesWithBids": 16,
     "agencies": 38,
     "pageKeys": [
@@ -4304,7 +4321,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "new-york": {
-    "openBids": 572,
+    "openBids": 594,
     "countiesWithBids": 24,
     "agencies": 38,
     "pageKeys": [
@@ -4349,6 +4366,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "new-york/nassau/sitework-heavy-civil",
       "new-york/new-york",
       "new-york/new-york/electrical",
+      "new-york/new-york/sitework-heavy-civil",
       "new-york/niagara",
       "new-york/niagara/plumbing-hvac",
       "new-york/onondaga",
@@ -4385,9 +4403,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "ohio": {
-    "openBids": 113,
-    "countiesWithBids": 27,
-    "agencies": 39,
+    "openBids": 116,
+    "countiesWithBids": 28,
+    "agencies": 40,
     "pageKeys": [
       "ohio",
       "ohio/ashtabula",
@@ -4425,6 +4443,8 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "ohio/hamilton/sitework-heavy-civil",
       "ohio/highland",
       "ohio/highland/commercial-general-contracting",
+      "ohio/jackson",
+      "ohio/jackson/landscaping",
       "ohio/jefferson",
       "ohio/jefferson/sitework-heavy-civil",
       "ohio/lake",
@@ -4474,7 +4494,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "oregon": {
-    "openBids": 80,
+    "openBids": 82,
     "countiesWithBids": 11,
     "agencies": 21,
     "pageKeys": [
@@ -4518,7 +4538,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "pennsylvania": {
-    "openBids": 226,
+    "openBids": 229,
     "countiesWithBids": 16,
     "agencies": 21,
     "pageKeys": [
@@ -4568,6 +4588,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "pennsylvania/luzerne/commercial-general-contracting",
       "pennsylvania/painting",
       "pennsylvania/philadelphia",
+      "pennsylvania/philadelphia/commercial-general-contracting",
       "pennsylvania/philadelphia/sitework-heavy-civil",
       "pennsylvania/plumbing-hvac",
       "pennsylvania/roofing",
@@ -4582,7 +4603,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "rhode-island": {
-    "openBids": 15,
+    "openBids": 16,
     "countiesWithBids": 5,
     "agencies": 11,
     "pageKeys": [
@@ -4593,7 +4614,9 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
       "rhode-island/electrical",
       "rhode-island/kent",
       "rhode-island/kent/commercial-general-contracting",
+      "rhode-island/kent/landscaping",
       "rhode-island/kent/sitework-heavy-civil",
+      "rhode-island/landscaping",
       "rhode-island/newport",
       "rhode-island/newport/commercial-general-contracting",
       "rhode-island/newport/sitework-heavy-civil",
@@ -4636,7 +4659,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "texas": {
-    "openBids": 504,
+    "openBids": 526,
     "countiesWithBids": 41,
     "agencies": 87,
     "pageKeys": [
@@ -4785,7 +4808,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "utah": {
-    "openBids": 78,
+    "openBids": 80,
     "countiesWithBids": 5,
     "agencies": 9,
     "pageKeys": [
@@ -4890,7 +4913,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "wisconsin": {
-    "openBids": 106,
+    "openBids": 108,
     "countiesWithBids": 18,
     "agencies": 26,
     "pageKeys": [
@@ -4955,7 +4978,7 @@ export const STATE_SUMMARIES: Record<string, StateSummary> = {
     ]
   },
   "wyoming": {
-    "openBids": 41,
+    "openBids": 43,
     "countiesWithBids": 7,
     "agencies": 13,
     "pageKeys": [
