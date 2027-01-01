@@ -100,10 +100,13 @@ describe("District of Columbia listing region", () => {
     expect(paths).toContain("/district-of-columbia/trade/roofing");
   });
 
-  it("renders the DC route with zero bids and no County suffix", () => {
+  it("renders the DC route with a non-negative live bid count and no County suffix", () => {
     const data = readStateDataFile(DC_SLUG);
     expect(data.state).toBe(DC_SLUG);
-    expect(getPageSample(stateHomePageKey(DC_SLUG), DC_SLUG).openCount).toBe(0);
+
+    const homeSample = getPageSample(stateHomePageKey(DC_SLUG), DC_SLUG);
+    expect(Number.isInteger(homeSample.openCount)).toBe(true);
+    expect(homeSample.openCount).toBeGreaterThanOrEqual(0);
 
     render(<StateIndexPage stateSlug={DC_SLUG} />);
     expect(screen.getByRole("heading", { name: "Government bids in Washington, DC" })).toBeTruthy();
@@ -113,6 +116,45 @@ describe("District of Columbia listing region", () => {
     expect(screen.queryByText(/Washington, DC County/)).toBeNull();
     cleanup();
 
+    const loaded = loadCountyPage(DC_SLUG, DC_COUNTY.slug);
+    expect(Number.isInteger(loaded.sample.openCount)).toBe(true);
+    expect(loaded.sample.openCount).toBeGreaterThanOrEqual(0);
+    render(<CountyIndexPage state={loaded.state} county={loaded.county} sample={loaded.sample} />);
+    expect(
+      screen.getByRole("heading", {
+        name:
+          loaded.sample.statewideCount > 0
+            ? "Government bids for Washington, DC"
+            : "Government bids in Washington, DC",
+      }),
+    ).toBeTruthy();
+
+    const emptyCopy =
+      "No open bids are listed for Washington, DC right now. Get the free weekly sample, or check nearby Maryland or Virginia.";
+    if (loaded.sample.openCount === 0) {
+      expect(screen.getByText(emptyCopy)).toBeTruthy();
+      expect(screen.queryByRole("table")).toBeNull();
+    } else {
+      expect(screen.queryByText(emptyCopy)).toBeNull();
+      expect(screen.getByRole("table")).toBeTruthy();
+      expect(loaded.sample.rows.length).toBeGreaterThan(0);
+      for (const row of loaded.sample.rows) {
+        expect(screen.getAllByText(row.title).length).toBeGreaterThan(0);
+      }
+    }
+    expect(screen.queryByText(/nearby county/)).toBeNull();
+    expect(screen.queryByText(/District of Columbia County/)).toBeNull();
+    expect(requireLiveListingState(DC_SLUG).code).toBe("DC");
+  });
+
+  it("renders the DC empty state from a fixture with zero bids", () => {
+    const emptyPage: PublicPage = [0, 0, 0, [], 0, 0, 0];
+    registerStatePages(DC_SLUG, {
+      [stateHomePageKey(DC_SLUG)]: emptyPage,
+      [countyPageKey(DC_COUNTY.slug, DC_SLUG)]: emptyPage,
+    });
+
+    expect(getPageSample(stateHomePageKey(DC_SLUG), DC_SLUG).openCount).toBe(0);
     const loaded = loadCountyPage(DC_SLUG, DC_COUNTY.slug);
     expect(loaded.sample.openCount).toBe(0);
     render(<CountyIndexPage state={loaded.state} county={loaded.county} sample={loaded.sample} />);
@@ -126,9 +168,10 @@ describe("District of Columbia listing region", () => {
         "No open bids are listed for Washington, DC right now. Get the free weekly sample, or check nearby Maryland or Virginia.",
       ),
     ).toBeTruthy();
+    expect(screen.queryByRole("table")).toBeNull();
     expect(screen.queryByText(/nearby county/)).toBeNull();
     expect(screen.queryByText(/District of Columbia County/)).toBeNull();
-    expect(requireLiveListingState(DC_SLUG).code).toBe("DC");
+    expect(screen.getAllByText("Washington, DC").length).toBeGreaterThan(0);
   });
 
   it("accepts a fixture DC bid row without treating DC as a county", () => {
