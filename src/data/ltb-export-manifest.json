@@ -1,11 +1,11 @@
 {
   "as_of": "2026-12-31",
-  "exported_rows": 6645,
+  "exported_rows": 6668,
   "open": 571,
   "statewide": 1,
   "local": 428,
   "unlisted": 142,
-  "page_count": 4165,
+  "page_count": 4180,
   "per_trade": {
     "roofing": 16,
     "electrical": 42,
@@ -36,7 +36,7 @@
     "south-carolina/sitework-heavy-civil": 91,
     "south-carolina/commercial-general-contracting": 48,
     "south-carolina/painting": 5,
-    "south-carolina/landscaping": 13,
+    "south-carolina/landscaping": 14,
     "south-carolina/fire-life-safety": 2,
     "north-carolina/roofing": 7,
     "north-carolina/electrical": 13,
@@ -76,7 +76,7 @@
     "virginia/plumbing-hvac": 8,
     "virginia/sitework-heavy-civil": 69,
     "virginia/commercial-general-contracting": 17,
-    "virginia/landscaping": 4,
+    "virginia/landscaping": 5,
     "virginia/fire-life-safety": 2,
     "west-virginia/roofing": 1,
     "west-virginia/electrical": 1,
@@ -123,6 +123,7 @@
     "alaska/plumbing-hvac": 3,
     "alaska/sitework-heavy-civil": 12,
     "alaska/commercial-general-contracting": 10,
+    "alaska/landscaping": 1,
     "arizona/roofing": 5,
     "arizona/electrical": 5,
     "arizona/plumbing-hvac": 5,
@@ -144,13 +145,14 @@
     "colorado/plumbing-hvac": 4,
     "colorado/sitework-heavy-civil": 61,
     "colorado/commercial-general-contracting": 25,
+    "colorado/landscaping": 1,
     "colorado/fire-life-safety": 2,
     "connecticut/roofing": 4,
     "connecticut/electrical": 21,
     "connecticut/plumbing-hvac": 14,
     "connecticut/sitework-heavy-civil": 69,
     "connecticut/commercial-general-contracting": 38,
-    "connecticut/landscaping": 3,
+    "connecticut/landscaping": 6,
     "connecticut/fire-life-safety": 1,
     "hawaii/roofing": 1,
     "hawaii/electrical": 7,
@@ -173,15 +175,15 @@
     "idaho/sitework-heavy-civil": 37,
     "idaho/commercial-general-contracting": 7,
     "idaho/painting": 2,
-    "idaho/landscaping": 3,
+    "idaho/landscaping": 4,
     "idaho/fire-life-safety": 1,
     "illinois/roofing": 7,
-    "illinois/electrical": 34,
-    "illinois/plumbing-hvac": 18,
+    "illinois/electrical": 33,
+    "illinois/plumbing-hvac": 17,
     "illinois/sitework-heavy-civil": 246,
     "illinois/commercial-general-contracting": 84,
     "illinois/painting": 47,
-    "illinois/landscaping": 19,
+    "illinois/landscaping": 22,
     "illinois/fire-life-safety": 5,
     "indiana/roofing": 6,
     "indiana/electrical": 3,
@@ -203,17 +205,18 @@
     "massachusetts/sitework-heavy-civil": 227,
     "massachusetts/commercial-general-contracting": 92,
     "massachusetts/painting": 10,
-    "massachusetts/landscaping": 17,
+    "massachusetts/landscaping": 29,
     "massachusetts/fire-life-safety": 6,
     "maine/plumbing-hvac": 2,
     "maine/sitework-heavy-civil": 27,
     "maine/commercial-general-contracting": 7,
+    "maine/landscaping": 1,
     "michigan/roofing": 9,
     "michigan/electrical": 12,
     "michigan/plumbing-hvac": 4,
     "michigan/sitework-heavy-civil": 39,
     "michigan/commercial-general-contracting": 22,
-    "michigan/landscaping": 5,
+    "michigan/landscaping": 7,
     "minnesota/roofing": 1,
     "minnesota/electrical": 10,
     "minnesota/plumbing-hvac": 7,
@@ -226,7 +229,7 @@
     "montana/plumbing-hvac": 7,
     "montana/sitework-heavy-civil": 17,
     "montana/commercial-general-contracting": 10,
-    "montana/landscaping": 1,
+    "montana/landscaping": 2,
     "north-dakota/roofing": 1,
     "north-dakota/electrical": 8,
     "north-dakota/plumbing-hvac": 2,
@@ -253,7 +256,7 @@
     "new-jersey/sitework-heavy-civil": 63,
     "new-jersey/commercial-general-contracting": 25,
     "new-jersey/painting": 5,
-    "new-jersey/landscaping": 3,
+    "new-jersey/landscaping": 6,
     "new-mexico/roofing": 1,
     "new-mexico/electrical": 1,
     "new-mexico/plumbing-hvac": 2,
@@ -272,7 +275,7 @@
     "new-york/sitework-heavy-civil": 243,
     "new-york/commercial-general-contracting": 178,
     "new-york/painting": 6,
-    "new-york/landscaping": 22,
+    "new-york/landscaping": 23,
     "new-york/fire-life-safety": 7,
     "ohio/roofing": 3,
     "ohio/electrical": 5,
@@ -295,7 +298,7 @@
     "pennsylvania/sitework-heavy-civil": 122,
     "pennsylvania/commercial-general-contracting": 64,
     "pennsylvania/painting": 1,
-    "pennsylvania/landscaping": 14,
+    "pennsylvania/landscaping": 15,
     "pennsylvania/fire-life-safety": 2,
     "rhode-island/roofing": 2,
     "rhode-island/electrical": 1,
@@ -315,7 +318,7 @@
     "texas/sitework-heavy-civil": 278,
     "texas/commercial-general-contracting": 131,
     "texas/painting": 12,
-    "texas/landscaping": 51,
+    "texas/landscaping": 52,
     "texas/fire-life-safety": 7,
     "utah/electrical": 5,
     "utah/plumbing-hvac": 5,
@@ -347,7 +350,7 @@
     "wyoming/plumbing-hvac": 5,
     "wyoming/sitework-heavy-civil": 20,
     "wyoming/commercial-general-contracting": 11,
-    "wyoming/landscaping": 2,
+    "wyoming/landscaping": 3,
     "wyoming/fire-life-safety": 1,
     "district-of-columbia/commercial-general-contracting": 1
   },
@@ -7020,11 +7023,11 @@
     },
     {
       "page_key": "georgia/fulton",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
+      "more_count": 24,
       "statewide_count": 8,
-      "local_count": 18,
+      "local_count": 19,
       "local_rows": [
         {
           "opportunity_id": "cefedf807efaad74",
@@ -9373,16 +9376,12 @@
     },
     {
       "page_key": "georgia/wheeler",
-      "open_count": 41,
+      "open_count": 40,
       "shown_count": 3,
-      "more_count": 38,
+      "more_count": 37,
       "statewide_count": 8,
-      "local_count": 33,
+      "local_count": 32,
       "local_rows": [
-        {
-          "opportunity_id": "92de295ef68b7989",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-66098-NONST-2027-000000159&sourceSystemType=gpr20"
-        },
         {
           "opportunity_id": "50a85262c248d8fd",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=48400-eRFQC-002189-2027&sourceSystemType=jag"
@@ -9390,6 +9389,10 @@
         {
           "opportunity_id": "3e7ba3dbc20fd353",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-77023-NONST-2027-000000863&sourceSystemType=gpr20"
+        },
+        {
+          "opportunity_id": "9bdc7520152ffb58",
+          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-77050-NONST-2027-000000119&sourceSystemType=gpr20"
         }
       ],
       "statewide_rows": [],
@@ -9640,8 +9643,8 @@
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-65600-NONST-2027-000000271&sourceSystemType=gpr20"
         },
         {
-          "opportunity_id": "92de295ef68b7989",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-66098-NONST-2027-000000159&sourceSystemType=gpr20"
+          "opportunity_id": "165e49343a5d3b4c",
+          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-72600-NONST-2027-000000055&sourceSystemType=gpr20"
         }
       ],
       "statewide_rows": [],
@@ -14212,11 +14215,11 @@
     },
     {
       "page_key": "georgia/fulton/sitework-heavy-civil",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
+      "more_count": 11,
       "statewide_count": 3,
-      "local_count": 10,
+      "local_count": 11,
       "local_rows": [
         {
           "opportunity_id": "cefedf807efaad74",
@@ -20978,16 +20981,12 @@
     },
     {
       "page_key": "georgia/wheeler/sitework-heavy-civil",
-      "open_count": 19,
+      "open_count": 18,
       "shown_count": 3,
-      "more_count": 16,
+      "more_count": 15,
       "statewide_count": 3,
-      "local_count": 16,
+      "local_count": 15,
       "local_rows": [
-        {
-          "opportunity_id": "92de295ef68b7989",
-          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-66098-NONST-2027-000000159&sourceSystemType=gpr20"
-        },
         {
           "opportunity_id": "165e49343a5d3b4c",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-72600-NONST-2027-000000055&sourceSystemType=gpr20"
@@ -20995,6 +20994,10 @@
         {
           "opportunity_id": "b4968dcef8a1302f",
           "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-60550-NONST-2027-000000019&sourceSystemType=gpr20"
+        },
+        {
+          "opportunity_id": "44e084ec0ad0b279",
+          "url": "https://ssl.doas.state.ga.us/gpr/eventDetails?eSourceNumber=PE-66062-NONST-2027-000000543&sourceSystemType=gpr20"
         }
       ],
       "statewide_rows": [],
@@ -22378,11 +22381,11 @@
     },
     {
       "page_key": "south-carolina",
-      "open_count": 189,
+      "open_count": 190,
       "shown_count": 3,
-      "more_count": 186,
+      "more_count": 187,
       "statewide_count": 26,
-      "local_count": 159,
+      "local_count": 160,
       "local_rows": [
         {
           "opportunity_id": "53589706d1c8ceb9",
@@ -22480,12 +22483,17 @@
     },
     {
       "page_key": "south-carolina/anderson",
-      "open_count": 26,
+      "open_count": 27,
       "shown_count": 3,
-      "more_count": 23,
+      "more_count": 24,
       "statewide_count": 26,
-      "local_count": 0,
-      "local_rows": [],
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "942fa060875f0959",
+          "url": "https://scbo.sc.gov/online-edition?s=71050"
+        }
+      ],
       "statewide_rows": [
         {
           "opportunity_id": "25fdef60eb6a29d3",
@@ -22494,10 +22502,6 @@
         {
           "opportunity_id": "bd050a57f8626822",
           "url": "https://scbo.sc.gov/online-edition?s=70817"
-        },
-        {
-          "opportunity_id": "aad1a1d66ea8ff63",
-          "url": "https://scbo.sc.gov/online-edition?s=70620"
         }
       ],
       "unlisted_count": 0,
@@ -23714,23 +23718,23 @@
     },
     {
       "page_key": "south-carolina/landscaping",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
+      "more_count": 11,
       "statewide_count": 2,
-      "local_count": 11,
+      "local_count": 12,
       "local_rows": [
         {
           "opportunity_id": "1198bc036e8188ed",
           "url": "https://clemson.ionwave.net/SourcingEvents.aspx?SourceType=1#bid=6446"
         },
         {
-          "opportunity_id": "319bc05986dede31",
-          "url": "https://scbo.sc.gov/online-edition?s=70878"
+          "opportunity_id": "942fa060875f0959",
+          "url": "https://scbo.sc.gov/online-edition?s=71050"
         },
         {
-          "opportunity_id": "554961f7464ff00e",
-          "url": "https://scbo.sc.gov/online-edition?s=70725"
+          "opportunity_id": "319bc05986dede31",
+          "url": "https://scbo.sc.gov/online-edition?s=70878"
         }
       ],
       "statewide_rows": [],
@@ -24233,18 +24237,18 @@
     },
     {
       "page_key": "south-carolina/anderson/landscaping",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 2,
-      "local_count": 0,
-      "local_rows": [],
-      "statewide_rows": [
+      "local_count": 1,
+      "local_rows": [
         {
-          "opportunity_id": "930fe8ee1acb901e",
-          "url": "https://scbo.sc.gov/online-edition?s=70974"
+          "opportunity_id": "942fa060875f0959",
+          "url": "https://scbo.sc.gov/online-edition?s=71050"
         }
       ],
+      "statewide_rows": [],
       "unlisted_count": 0,
       "unlisted_rows": []
     },
@@ -47814,15 +47818,15 @@
     },
     {
       "page_key": "virginia",
-      "open_count": 109,
+      "open_count": 110,
       "shown_count": 3,
-      "more_count": 106,
+      "more_count": 107,
       "statewide_count": 0,
-      "local_count": 79,
+      "local_count": 80,
       "local_rows": [
         {
-          "opportunity_id": "60f9f7a7d47b207f",
-          "url": "https://procurement.opengov.com/portal/rva/projects/330913"
+          "opportunity_id": "93c0ce7b8322cb03",
+          "url": "https://procurement.opengov.com/portal/rvaschools/projects/329997"
         },
         {
           "opportunity_id": "76b7972b5530a11e",
@@ -48406,12 +48410,16 @@
     },
     {
       "page_key": "virginia/richmond-city",
-      "open_count": 6,
+      "open_count": 7,
       "shown_count": 3,
-      "more_count": 3,
+      "more_count": 4,
       "statewide_count": 0,
-      "local_count": 6,
+      "local_count": 7,
       "local_rows": [
+        {
+          "opportunity_id": "93c0ce7b8322cb03",
+          "url": "https://procurement.opengov.com/portal/rvaschools/projects/329997"
+        },
         {
           "opportunity_id": "60f9f7a7d47b207f",
           "url": "https://procurement.opengov.com/portal/rva/projects/330913"
@@ -48419,10 +48427,6 @@
         {
           "opportunity_id": "12bbe94d4c157fe3",
           "url": "https://procurement.opengov.com/portal/rva/projects/327291"
-        },
-        {
-          "opportunity_id": "94be64f2e83dc706",
-          "url": "https://procurement.opengov.com/portal/rva/projects/335171"
         }
       ],
       "statewide_rows": [],
@@ -48582,19 +48586,19 @@
     },
     {
       "page_key": "virginia/landscaping",
-      "open_count": 4,
+      "open_count": 5,
       "shown_count": 2,
-      "more_count": 2,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 5,
       "local_rows": [
+        {
+          "opportunity_id": "93c0ce7b8322cb03",
+          "url": "https://procurement.opengov.com/portal/rvaschools/projects/329997"
+        },
         {
           "opportunity_id": "8af3801cb934337c",
           "url": "https://procurement.opengov.com/portal/charlottesville/projects/312088"
-        },
-        {
-          "opportunity_id": "3e3517aae1d09938",
-          "url": "https://www.demandstar.com/app/limited/bids/559719/details"
         }
       ],
       "statewide_rows": [],
@@ -49572,6 +49576,23 @@
         {
           "opportunity_id": "94be64f2e83dc706",
           "url": "https://procurement.opengov.com/portal/rva/projects/335171"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "virginia/richmond-city/landscaping",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "93c0ce7b8322cb03",
+          "url": "https://procurement.opengov.com/portal/rvaschools/projects/329997"
         }
       ],
       "statewide_rows": [],
@@ -52540,9 +52561,9 @@
     },
     {
       "page_key": "alaska",
-      "open_count": 37,
+      "open_count": 38,
       "shown_count": 3,
-      "more_count": 34,
+      "more_count": 35,
       "statewide_count": 0,
       "local_count": 11,
       "local_rows": [
@@ -52560,7 +52581,7 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 26,
+      "unlisted_count": 27,
       "unlisted_rows": []
     },
     {
@@ -52763,6 +52784,23 @@
         {
           "opportunity_id": "49ea9dc9a3ebb05c",
           "url": "https://www.bidnetdirect.com/public/supplier/solicitations/statewide/444278168913/abstract?purchasingGroupId=845217101&origin=1"
+        }
+      ]
+    },
+    {
+      "page_key": "alaska/landscaping",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 0,
+      "local_rows": [],
+      "statewide_rows": [],
+      "unlisted_count": 1,
+      "unlisted_rows": [
+        {
+          "opportunity_id": "8f46cdcfea2aae5f",
+          "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226202"
         }
       ]
     },
@@ -56864,11 +56902,11 @@
     },
     {
       "page_key": "colorado",
-      "open_count": 102,
+      "open_count": 103,
       "shown_count": 3,
-      "more_count": 99,
+      "more_count": 100,
       "statewide_count": 0,
-      "local_count": 90,
+      "local_count": 91,
       "local_rows": [
         {
           "opportunity_id": "d6b13a59657e9d6b",
@@ -56879,8 +56917,8 @@
           "url": "https://www.bidnetdirect.com/colorado/solicitations/open-bids/NCS1-AVCF-Utility-Water-Lines-Replacement-CMS190689/0000447178?purchasingGroupId=8409951&origin=1"
         },
         {
-          "opportunity_id": "22a8004986155b48",
-          "url": "https://www.bidnetdirect.com/colorado/solicitations/open-bids/1250-H-Street-Standing-Seam-Roof-Repair-Coat/0000447412?purchasingGroupId=8409951&origin=1"
+          "opportunity_id": "0f4035364a90a961",
+          "url": "https://www.bidnetdirect.com/colorado/solicitations/open-bids/Snow-Pile-Loading-and-Hauling/0000447459?purchasingGroupId=8409951&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -56935,15 +56973,15 @@
     },
     {
       "page_key": "colorado/boulder",
-      "open_count": 8,
+      "open_count": 9,
       "shown_count": 3,
-      "more_count": 5,
+      "more_count": 6,
       "statewide_count": 0,
-      "local_count": 8,
+      "local_count": 9,
       "local_rows": [
         {
-          "opportunity_id": "3745e572338d7be2",
-          "url": "https://www.bidnetdirect.com/colorado/solicitations/open-bids/2027-SIDEWALK-REPAIR-AND-ADA-CURB-RAMP-RETROFIT-PROJECT/0000447088?purchasingGroupId=8409951&origin=1"
+          "opportunity_id": "0f4035364a90a961",
+          "url": "https://www.bidnetdirect.com/colorado/solicitations/open-bids/Snow-Pile-Loading-and-Hauling/0000447459?purchasingGroupId=8409951&origin=1"
         },
         {
           "opportunity_id": "9242aa2e06a30990",
@@ -57309,6 +57347,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "colorado/landscaping",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "0f4035364a90a961",
+          "url": "https://www.bidnetdirect.com/colorado/solicitations/open-bids/Snow-Pile-Loading-and-Hauling/0000447459?purchasingGroupId=8409951&origin=1"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "colorado/fire-life-safety",
       "open_count": 2,
       "shown_count": 1,
@@ -57577,6 +57632,23 @@
         {
           "opportunity_id": "9242aa2e06a30990",
           "url": "https://www.bidnetdirect.com/colorado/solicitations/open-bids/Boston-Avenue-Connection/0000446122?purchasingGroupId=8409951&origin=2"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "colorado/boulder/landscaping",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "0f4035364a90a961",
+          "url": "https://www.bidnetdirect.com/colorado/solicitations/open-bids/Snow-Pile-Loading-and-Hauling/0000447459?purchasingGroupId=8409951&origin=1"
         }
       ],
       "statewide_rows": [],
@@ -57899,14 +57971,14 @@
     },
     {
       "page_key": "connecticut",
-      "open_count": 134,
+      "open_count": 135,
       "shown_count": 3,
-      "more_count": 131,
+      "more_count": 132,
       "statewide_count": 0,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [],
-      "unlisted_count": 134,
+      "unlisted_count": 135,
       "unlisted_rows": [
         {
           "opportunity_id": "7a862637ae0d2d27",
@@ -58045,18 +58117,26 @@
     },
     {
       "page_key": "connecticut/landscaping",
-      "open_count": 3,
-      "shown_count": 1,
-      "more_count": 2,
+      "open_count": 6,
+      "shown_count": 3,
+      "more_count": 3,
       "statewide_count": 0,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [],
-      "unlisted_count": 3,
+      "unlisted_count": 6,
       "unlisted_rows": [
+        {
+          "opportunity_id": "9eb07446bb7243f0",
+          "url": "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/147189?customerid=51"
+        },
         {
           "opportunity_id": "d724c5c20b03761d",
           "url": "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/147184?customerid=51"
+        },
+        {
+          "opportunity_id": "117fe5e8ddd77314",
+          "url": "https://webprocure.proactiscloud.com/wp-web-public/en/#/bidboard/bid/147307?customerid=51"
         }
       ]
     },
@@ -59068,11 +59148,11 @@
     },
     {
       "page_key": "idaho",
-      "open_count": 59,
+      "open_count": 60,
       "shown_count": 3,
-      "more_count": 56,
+      "more_count": 57,
       "statewide_count": 0,
-      "local_count": 9,
+      "local_count": 10,
       "local_rows": [
         {
           "opportunity_id": "ec6e8b23662c004b",
@@ -59110,11 +59190,11 @@
     },
     {
       "page_key": "idaho/bonneville",
-      "open_count": 4,
+      "open_count": 5,
       "shown_count": 2,
-      "more_count": 2,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 5,
       "local_rows": [
         {
           "opportunity_id": "e7c107a27eca4f99",
@@ -59297,12 +59377,17 @@
     },
     {
       "page_key": "idaho/landscaping",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 0,
-      "local_count": 0,
-      "local_rows": [],
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "9ad6e21c0f7a2f14",
+          "url": "https://www.idahofallsidaho.gov/bids.aspx?bidID=548"
+        }
+      ],
       "statewide_rows": [],
       "unlisted_count": 3,
       "unlisted_rows": [
@@ -59415,6 +59500,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "idaho/bonneville/landscaping",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "9ad6e21c0f7a2f14",
+          "url": "https://www.idahofallsidaho.gov/bids.aspx?bidID=548"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "idaho/teton/sitework-heavy-civil",
       "open_count": 1,
       "shown_count": 1,
@@ -59450,11 +59552,11 @@
     },
     {
       "page_key": "illinois",
-      "open_count": 397,
+      "open_count": 399,
       "shown_count": 3,
-      "more_count": 394,
+      "more_count": 396,
       "statewide_count": 0,
-      "local_count": 156,
+      "local_count": 157,
       "local_rows": [
         {
           "opportunity_id": "058ce3c576f5e5c1",
@@ -59470,7 +59572,7 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 241,
+      "unlisted_count": 242,
       "unlisted_rows": []
     },
     {
@@ -59593,11 +59695,11 @@
     },
     {
       "page_key": "illinois/kane",
-      "open_count": 21,
+      "open_count": 22,
       "shown_count": 3,
-      "more_count": 18,
+      "more_count": 19,
       "statewide_count": 0,
-      "local_count": 21,
+      "local_count": 22,
       "local_rows": [
         {
           "opportunity_id": "79863c18b8f760e2",
@@ -59888,9 +59990,9 @@
     },
     {
       "page_key": "illinois/electrical",
-      "open_count": 34,
+      "open_count": 33,
       "shown_count": 3,
-      "more_count": 31,
+      "more_count": 30,
       "statewide_count": 0,
       "local_count": 14,
       "local_rows": [
@@ -59908,14 +60010,14 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 20,
+      "unlisted_count": 19,
       "unlisted_rows": []
     },
     {
       "page_key": "illinois/plumbing-hvac",
-      "open_count": 18,
+      "open_count": 17,
       "shown_count": 3,
-      "more_count": 15,
+      "more_count": 14,
       "statewide_count": 0,
       "local_count": 14,
       "local_rows": [
@@ -59933,7 +60035,7 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 4,
+      "unlisted_count": 3,
       "unlisted_rows": []
     },
     {
@@ -60014,11 +60116,11 @@
     },
     {
       "page_key": "illinois/landscaping",
-      "open_count": 19,
+      "open_count": 22,
       "shown_count": 3,
-      "more_count": 16,
+      "more_count": 19,
       "statewide_count": 0,
-      "local_count": 9,
+      "local_count": 10,
       "local_rows": [
         {
           "opportunity_id": "fb8fe01eacc0f134",
@@ -60034,7 +60136,7 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 10,
+      "unlisted_count": 12,
       "unlisted_rows": []
     },
     {
@@ -60470,11 +60572,11 @@
     },
     {
       "page_key": "illinois/kane/landscaping",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
         {
           "opportunity_id": "021d2ee754c24d55",
@@ -62350,11 +62452,11 @@
     },
     {
       "page_key": "massachusetts",
-      "open_count": 410,
+      "open_count": 422,
       "shown_count": 3,
-      "more_count": 407,
+      "more_count": 419,
       "statewide_count": 0,
-      "local_count": 95,
+      "local_count": 100,
       "local_rows": [
         {
           "opportunity_id": "7c764a006a2757da",
@@ -62370,7 +62472,7 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 315,
+      "unlisted_count": 322,
       "unlisted_rows": []
     },
     {
@@ -62421,11 +62523,11 @@
     },
     {
       "page_key": "massachusetts/bristol",
-      "open_count": 4,
+      "open_count": 5,
       "shown_count": 2,
-      "more_count": 2,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 4,
+      "local_count": 5,
       "local_rows": [
         {
           "opportunity_id": "5453bfb5bbc3df86",
@@ -62434,6 +62536,23 @@
         {
           "opportunity_id": "955d2c308c8c1796",
           "url": "https://www.bidnetdirect.com/massachusetts/solicitations/open-bids/On-Call-and-Emergency-Water-and-Sewer-Repairs/0000446844?purchasingGroupId=12556701&origin=2"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "massachusetts/dukes",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "6a6a5b86e336e90f",
+          "url": "https://www.oakbluffsma.gov/bids.aspx?bidID=110"
         }
       ],
       "statewide_rows": [],
@@ -62497,11 +62616,11 @@
     },
     {
       "page_key": "massachusetts/middlesex",
-      "open_count": 39,
+      "open_count": 40,
       "shown_count": 3,
-      "more_count": 36,
+      "more_count": 37,
       "statewide_count": 0,
-      "local_count": 39,
+      "local_count": 40,
       "local_rows": [
         {
           "opportunity_id": "7e22e625f9c0c836",
@@ -62593,12 +62712,16 @@
     },
     {
       "page_key": "massachusetts/suffolk",
-      "open_count": 3,
-      "shown_count": 1,
+      "open_count": 4,
+      "shown_count": 2,
       "more_count": 2,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 4,
       "local_rows": [
+        {
+          "opportunity_id": "178dad6ecff79013",
+          "url": "https://www.boston.gov/bid-listings"
+        },
         {
           "opportunity_id": "f82f1788dd1a48e6",
           "url": "https://www.boston.gov/bid-listings"
@@ -62610,11 +62733,11 @@
     },
     {
       "page_key": "massachusetts/worcester",
-      "open_count": 6,
+      "open_count": 7,
       "shown_count": 3,
-      "more_count": 3,
+      "more_count": 4,
       "statewide_count": 0,
-      "local_count": 6,
+      "local_count": 7,
       "local_rows": [
         {
           "opportunity_id": "9c21a16a0da95055",
@@ -62786,11 +62909,11 @@
     },
     {
       "page_key": "massachusetts/landscaping",
-      "open_count": 17,
+      "open_count": 29,
       "shown_count": 3,
-      "more_count": 14,
+      "more_count": 26,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 7,
       "local_rows": [
         {
           "opportunity_id": "7e22e625f9c0c836",
@@ -62799,16 +62922,15 @@
         {
           "opportunity_id": "9c21a16a0da95055",
           "url": "https://www.shrewsburyma.gov/bids.aspx?bidID=428"
+        },
+        {
+          "opportunity_id": "178dad6ecff79013",
+          "url": "https://www.boston.gov/bid-listings"
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 15,
-      "unlisted_rows": [
-        {
-          "opportunity_id": "2fe2e0be002f0455",
-          "url": "https://www.commbuys.com/bso/external/bidDetail.sda?docId=BD-27-1165-COSPD-COS01-136571&external=true&parentUrl=close"
-        }
-      ]
+      "unlisted_count": 22,
+      "unlisted_rows": []
     },
     {
       "page_key": "massachusetts/fire-life-safety",
@@ -62943,6 +63065,40 @@
         {
           "opportunity_id": "955d2c308c8c1796",
           "url": "https://www.bidnetdirect.com/massachusetts/solicitations/open-bids/On-Call-and-Emergency-Water-and-Sewer-Repairs/0000446844?purchasingGroupId=12556701&origin=2"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "massachusetts/bristol/landscaping",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "9a8ee0f4bc90105a",
+          "url": "https://www.cityofattleboro.us/bids.aspx?bidID=569"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "massachusetts/dukes/landscaping",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "6a6a5b86e336e90f",
+          "url": "https://www.oakbluffsma.gov/bids.aspx?bidID=110"
         }
       ],
       "statewide_rows": [],
@@ -63145,11 +63301,11 @@
     },
     {
       "page_key": "massachusetts/middlesex/landscaping",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 1,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
         {
           "opportunity_id": "7e22e625f9c0c836",
@@ -63339,6 +63495,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "massachusetts/suffolk/landscaping",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "178dad6ecff79013",
+          "url": "https://www.boston.gov/bid-listings"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "massachusetts/worcester/commercial-general-contracting",
       "open_count": 4,
       "shown_count": 2,
@@ -63378,11 +63551,11 @@
     },
     {
       "page_key": "massachusetts/worcester/landscaping",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 1,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
         {
           "opportunity_id": "9c21a16a0da95055",
@@ -63395,11 +63568,11 @@
     },
     {
       "page_key": "maine",
-      "open_count": 35,
+      "open_count": 36,
       "shown_count": 3,
-      "more_count": 32,
+      "more_count": 33,
       "statewide_count": 0,
-      "local_count": 13,
+      "local_count": 14,
       "local_rows": [
         {
           "opportunity_id": "79c3ad0045d9e002",
@@ -63475,15 +63648,15 @@
     },
     {
       "page_key": "maine/lincoln",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 1,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
         {
-          "opportunity_id": "6022b582da35d498",
-          "url": "https://www.damariscotta.maine.gov/bids.aspx?bidID=13"
+          "opportunity_id": "2238a9c60cd7cc5f",
+          "url": "https://www.damariscotta.maine.gov/bids.aspx?bidID=14"
         }
       ],
       "statewide_rows": [],
@@ -63609,6 +63782,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "maine/landscaping",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "2238a9c60cd7cc5f",
+          "url": "https://www.damariscotta.maine.gov/bids.aspx?bidID=14"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "maine/androscoggin/sitework-heavy-civil",
       "open_count": 2,
       "shown_count": 1,
@@ -63715,6 +63905,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "maine/lincoln/landscaping",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "2238a9c60cd7cc5f",
+          "url": "https://www.damariscotta.maine.gov/bids.aspx?bidID=14"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "maine/oxford/sitework-heavy-civil",
       "open_count": 1,
       "shown_count": 1,
@@ -63767,11 +63974,11 @@
     },
     {
       "page_key": "michigan",
-      "open_count": 88,
+      "open_count": 90,
       "shown_count": 3,
-      "more_count": 85,
+      "more_count": 87,
       "statewide_count": 0,
-      "local_count": 73,
+      "local_count": 75,
       "local_rows": [
         {
           "opportunity_id": "0579a80680637120",
@@ -64046,15 +64253,15 @@
     },
     {
       "page_key": "michigan/oakland",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
         {
-          "opportunity_id": "58a43cedaf838502",
-          "url": "https://procurement.opengov.com/portal/pontiac-mi/projects/319905"
+          "opportunity_id": "1bbc1c5c9f1e61ab",
+          "url": "https://procurement.opengov.com/portal/pontiac-mi/projects/335718"
         }
       ],
       "statewide_rows": [],
@@ -64114,11 +64321,11 @@
     },
     {
       "page_key": "michigan/wayne",
-      "open_count": 16,
+      "open_count": 17,
       "shown_count": 3,
-      "more_count": 13,
+      "more_count": 14,
       "statewide_count": 0,
-      "local_count": 16,
+      "local_count": 17,
       "local_rows": [
         {
           "opportunity_id": "da9f2ece3e0a79ca",
@@ -64260,12 +64467,16 @@
     },
     {
       "page_key": "michigan/landscaping",
-      "open_count": 5,
-      "shown_count": 2,
-      "more_count": 3,
+      "open_count": 7,
+      "shown_count": 3,
+      "more_count": 4,
       "statewide_count": 0,
-      "local_count": 5,
+      "local_count": 7,
       "local_rows": [
+        {
+          "opportunity_id": "1bbc1c5c9f1e61ab",
+          "url": "https://procurement.opengov.com/portal/pontiac-mi/projects/335718"
+        },
         {
           "opportunity_id": "27923c7e53824ff6",
           "url": "https://www.bidnetdirect.com/mitn/solicitations/open-bids/ITB-26-27-40-DDA-Downtown-Landscape-Maintenance-3-YR-Contract/0000446914?purchasingGroupId=8412351&origin=2"
@@ -64755,6 +64966,23 @@
       "unlisted_rows": []
     },
     {
+      "page_key": "michigan/oakland/landscaping",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "1bbc1c5c9f1e61ab",
+          "url": "https://procurement.opengov.com/portal/pontiac-mi/projects/335718"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
       "page_key": "michigan/st-clair/sitework-heavy-civil",
       "open_count": 1,
       "shown_count": 1,
@@ -64917,11 +65145,11 @@
     },
     {
       "page_key": "michigan/wayne/landscaping",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 1,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
         {
           "opportunity_id": "27923c7e53824ff6",
@@ -66111,9 +66339,9 @@
     },
     {
       "page_key": "montana",
-      "open_count": 33,
+      "open_count": 34,
       "shown_count": 3,
-      "more_count": 30,
+      "more_count": 31,
       "statewide_count": 0,
       "local_count": 9,
       "local_rows": [
@@ -66131,7 +66359,7 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 24,
+      "unlisted_count": 25,
       "unlisted_rows": []
     },
     {
@@ -66288,18 +66516,18 @@
     },
     {
       "page_key": "montana/landscaping",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 1,
       "statewide_count": 0,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [],
-      "unlisted_count": 1,
+      "unlisted_count": 2,
       "unlisted_rows": [
         {
-          "opportunity_id": "3cf5202c856cff59",
-          "url": "https://www.bidnetdirect.com/public/supplier/solicitations/statewide/444270556069/abstract?purchasingGroupId=845227701&origin=1"
+          "opportunity_id": "6b2b45d000150f0b",
+          "url": "https://www.bidnetdirect.com/public/supplier/solicitations/statewide/2731640882/abstract?purchasingGroupId=845227701&origin=1"
         }
       ]
     },
@@ -67939,11 +68167,11 @@
     },
     {
       "page_key": "new-jersey",
-      "open_count": 109,
+      "open_count": 112,
       "shown_count": 3,
-      "more_count": 106,
+      "more_count": 109,
       "statewide_count": 0,
-      "local_count": 85,
+      "local_count": 88,
       "local_rows": [
         {
           "opportunity_id": "3e6b89542d2691a9",
@@ -68048,23 +68276,23 @@
     },
     {
       "page_key": "new-jersey/essex",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
+      "more_count": 11,
       "statewide_count": 0,
-      "local_count": 13,
+      "local_count": 14,
       "local_rows": [
         {
           "opportunity_id": "ca4e854bed9f246b",
           "url": "https://essexcountynjprocure.org/bids/view?rfp_session=20261221115836"
         },
         {
-          "opportunity_id": "0739386dcb44c3f7",
-          "url": "https://www.maplewoodnj.gov/government/engineering/bids-rfps"
+          "opportunity_id": "397997712c04e9ba",
+          "url": "https://www.bellevillenj.org/bids.aspx?bidID=3"
         },
         {
-          "opportunity_id": "0d9f5c77cd899e30",
-          "url": "https://www.bidnetdirect.com:443/new-jersey/solicitations/open-bids/Unit-Renovation-Repair-and-Miscellaneous-Work/0000447075?purchasingGroupId=8405151&origin=2"
+          "opportunity_id": "0739386dcb44c3f7",
+          "url": "https://www.maplewoodnj.gov/government/engineering/bids-rfps"
         }
       ],
       "statewide_rows": [],
@@ -68203,11 +68431,11 @@
     },
     {
       "page_key": "new-jersey/ocean",
-      "open_count": 13,
+      "open_count": 14,
       "shown_count": 3,
-      "more_count": 10,
+      "more_count": 11,
       "statewide_count": 0,
-      "local_count": 13,
+      "local_count": 14,
       "local_rows": [
         {
           "opportunity_id": "f234600af25c5ec2",
@@ -68245,15 +68473,15 @@
     },
     {
       "page_key": "new-jersey/salem",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
         {
-          "opportunity_id": "25bb71a84c21fe01",
-          "url": "https://www.pennsville.org/bids.aspx?bidID=2"
+          "opportunity_id": "95bcc911f083b971",
+          "url": "https://pennsgrove-nj.org/request-for-bids-snow-removal-and-ice-control-services/"
         }
       ],
       "statewide_rows": [],
@@ -68435,15 +68663,23 @@
     },
     {
       "page_key": "new-jersey/landscaping",
-      "open_count": 3,
-      "shown_count": 1,
-      "more_count": 2,
+      "open_count": 6,
+      "shown_count": 3,
+      "more_count": 3,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 6,
       "local_rows": [
         {
-          "opportunity_id": "eecace3718c12610",
-          "url": "https://procurement.opengov.com/portal/oceancounty/projects/334073"
+          "opportunity_id": "ac82a3487fa08fec",
+          "url": "https://procurement.opengov.com/portal/oceancounty/projects/334939"
+        },
+        {
+          "opportunity_id": "397997712c04e9ba",
+          "url": "https://www.bellevillenj.org/bids.aspx?bidID=3"
+        },
+        {
+          "opportunity_id": "a1c7b713bf6769c2",
+          "url": "https://gloucestercountynj.gov/bids.aspx?bidID=691"
         }
       ],
       "statewide_rows": [],
@@ -68668,6 +68904,23 @@
         {
           "opportunity_id": "b5c62b274b5a7007",
           "url": "https://essexcountynjprocure.org/bids/view?rfp_session=20261216103817"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "new-jersey/essex/landscaping",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "397997712c04e9ba",
+          "url": "https://www.bellevillenj.org/bids.aspx?bidID=3"
         }
       ],
       "statewide_rows": [],
@@ -69036,15 +69289,15 @@
     },
     {
       "page_key": "new-jersey/ocean/landscaping",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 0,
-      "local_count": 2,
+      "local_count": 3,
       "local_rows": [
         {
-          "opportunity_id": "eecace3718c12610",
-          "url": "https://procurement.opengov.com/portal/oceancounty/projects/334073"
+          "opportunity_id": "ac82a3487fa08fec",
+          "url": "https://procurement.opengov.com/portal/oceancounty/projects/334939"
         }
       ],
       "statewide_rows": [],
@@ -69096,6 +69349,23 @@
         {
           "opportunity_id": "25bb71a84c21fe01",
           "url": "https://www.pennsville.org/bids.aspx?bidID=2"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "new-jersey/salem/landscaping",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "95bcc911f083b971",
+          "url": "https://pennsgrove-nj.org/request-for-bids-snow-removal-and-ice-control-services/"
         }
       ],
       "statewide_rows": [],
@@ -69955,11 +70225,11 @@
     },
     {
       "page_key": "new-york",
-      "open_count": 594,
+      "open_count": 595,
       "shown_count": 3,
-      "more_count": 591,
+      "more_count": 592,
       "statewide_count": 0,
-      "local_count": 67,
+      "local_count": 68,
       "local_rows": [
         {
           "opportunity_id": "9454e16d05524ee4",
@@ -70289,11 +70559,11 @@
     },
     {
       "page_key": "new-york/rensselaer",
-      "open_count": 6,
+      "open_count": 7,
       "shown_count": 3,
-      "more_count": 3,
+      "more_count": 4,
       "statewide_count": 0,
-      "local_count": 6,
+      "local_count": 7,
       "local_rows": [
         {
           "opportunity_id": "6ceec0ee3d8fdc17",
@@ -70304,8 +70574,8 @@
           "url": "https://renscony.gov/bids.aspx?bidID=312"
         },
         {
-          "opportunity_id": "5c1fa1d4afdcf6b1",
-          "url": "https://renscony.gov/bids.aspx?bidID=309"
+          "opportunity_id": "f6f9f8382379f005",
+          "url": "https://www.wynantskillufsd.org/bids_rfps/"
         }
       ],
       "statewide_rows": [],
@@ -70579,11 +70849,11 @@
     },
     {
       "page_key": "new-york/landscaping",
-      "open_count": 22,
+      "open_count": 23,
       "shown_count": 3,
-      "more_count": 19,
+      "more_count": 20,
       "statewide_count": 0,
-      "local_count": 3,
+      "local_count": 4,
       "local_rows": [
         {
           "opportunity_id": "6ceec0ee3d8fdc17",
@@ -70594,8 +70864,8 @@
           "url": "https://www.freeportny.gov/bids.aspx?bidID=846"
         },
         {
-          "opportunity_id": "6cae863533259d8d",
-          "url": "https://cityofglensfallsny.gov/bids.aspx?bidID=15"
+          "opportunity_id": "f6f9f8382379f005",
+          "url": "https://www.wynantskillufsd.org/bids_rfps/"
         }
       ],
       "statewide_rows": [],
@@ -71134,11 +71404,11 @@
     },
     {
       "page_key": "new-york/rensselaer/landscaping",
-      "open_count": 1,
+      "open_count": 2,
       "shown_count": 1,
-      "more_count": 0,
+      "more_count": 1,
       "statewide_count": 0,
-      "local_count": 1,
+      "local_count": 2,
       "local_rows": [
         {
           "opportunity_id": "6ceec0ee3d8fdc17",
@@ -73609,11 +73879,11 @@
     },
     {
       "page_key": "pennsylvania",
-      "open_count": 229,
+      "open_count": 230,
       "shown_count": 3,
-      "more_count": 226,
+      "more_count": 227,
       "statewide_count": 0,
-      "local_count": 141,
+      "local_count": 142,
       "local_rows": [
         {
           "opportunity_id": "88725e214d0976cc",
@@ -73655,11 +73925,11 @@
     },
     {
       "page_key": "pennsylvania/bucks",
-      "open_count": 5,
-      "shown_count": 2,
+      "open_count": 6,
+      "shown_count": 3,
       "more_count": 3,
       "statewide_count": 0,
-      "local_count": 5,
+      "local_count": 6,
       "local_rows": [
         {
           "opportunity_id": "06bc879768cb1dc8",
@@ -73668,6 +73938,10 @@
         {
           "opportunity_id": "1066432ec8372554",
           "url": "https://www.buckscounty.gov/bids.aspx?bidID=17"
+        },
+        {
+          "opportunity_id": "7e5d7aeaef13d8b6",
+          "url": "https://www.buckscounty.gov/bids.aspx?bidID=27"
         }
       ],
       "statewide_rows": [],
@@ -74072,11 +74346,11 @@
     },
     {
       "page_key": "pennsylvania/landscaping",
-      "open_count": 14,
+      "open_count": 15,
       "shown_count": 3,
-      "more_count": 11,
+      "more_count": 12,
       "statewide_count": 0,
-      "local_count": 8,
+      "local_count": 9,
       "local_rows": [
         {
           "opportunity_id": "88725e214d0976cc",
@@ -74225,6 +74499,23 @@
         {
           "opportunity_id": "7e5d7aeaef13d8b6",
           "url": "https://www.buckscounty.gov/bids.aspx?bidID=27"
+        }
+      ],
+      "statewide_rows": [],
+      "unlisted_count": 0,
+      "unlisted_rows": []
+    },
+    {
+      "page_key": "pennsylvania/bucks/landscaping",
+      "open_count": 1,
+      "shown_count": 1,
+      "more_count": 0,
+      "statewide_count": 0,
+      "local_count": 1,
+      "local_rows": [
+        {
+          "opportunity_id": "e615f6c8cc80b47e",
+          "url": "https://www.buckscounty.gov/bids.aspx?bidID=25"
         }
       ],
       "statewide_rows": [],
@@ -75498,9 +75789,9 @@
     },
     {
       "page_key": "texas",
-      "open_count": 526,
+      "open_count": 527,
       "shown_count": 3,
-      "more_count": 523,
+      "more_count": 524,
       "statewide_count": 0,
       "local_count": 218,
       "local_rows": [
@@ -75518,7 +75809,7 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 308,
+      "unlisted_count": 309,
       "unlisted_rows": []
     },
     {
@@ -76483,9 +76774,9 @@
     },
     {
       "page_key": "texas/landscaping",
-      "open_count": 51,
+      "open_count": 52,
       "shown_count": 3,
-      "more_count": 48,
+      "more_count": 49,
       "statewide_count": 0,
       "local_count": 22,
       "local_rows": [
@@ -76503,7 +76794,7 @@
         }
       ],
       "statewide_rows": [],
-      "unlisted_count": 29,
+      "unlisted_count": 30,
       "unlisted_rows": []
     },
     {
@@ -81031,14 +81322,14 @@
     },
     {
       "page_key": "wyoming/landscaping",
-      "open_count": 2,
+      "open_count": 3,
       "shown_count": 1,
-      "more_count": 1,
+      "more_count": 2,
       "statewide_count": 0,
       "local_count": 0,
       "local_rows": [],
       "statewide_rows": [],
-      "unlisted_count": 2,
+      "unlisted_count": 3,
       "unlisted_rows": [
         {
           "opportunity_id": "f58058ee13fdf4b0",
@@ -81518,7 +81809,7 @@
     },
     "src/data/states/virginia.json": {
       "state": "virginia",
-      "pages": 101,
+      "pages": 102,
       "asOf": "2026-12-31"
     },
     "src/data/states/west-virginia.json": {
@@ -81553,7 +81844,7 @@
     },
     "src/data/states/alaska.json": {
       "state": "alaska",
-      "pages": 20,
+      "pages": 21,
       "asOf": "2026-12-31"
     },
     "src/data/states/arizona.json": {
@@ -81568,7 +81859,7 @@
     },
     "src/data/states/colorado.json": {
       "state": "colorado",
-      "pages": 55,
+      "pages": 57,
       "asOf": "2026-12-31"
     },
     "src/data/states/connecticut.json": {
@@ -81588,7 +81879,7 @@
     },
     "src/data/states/idaho.json": {
       "state": "idaho",
-      "pages": 20,
+      "pages": 21,
       "asOf": "2026-12-31"
     },
     "src/data/states/illinois.json": {
@@ -81608,17 +81899,17 @@
     },
     "src/data/states/massachusetts.json": {
       "state": "massachusetts",
-      "pages": 51,
+      "pages": 55,
       "asOf": "2026-12-31"
     },
     "src/data/states/maine.json": {
       "state": "maine",
-      "pages": 20,
+      "pages": 22,
       "asOf": "2026-12-31"
     },
     "src/data/states/michigan.json": {
       "state": "michigan",
-      "pages": 63,
+      "pages": 64,
       "asOf": "2026-12-31"
     },
     "src/data/states/minnesota.json": {
@@ -81648,7 +81939,7 @@
     },
     "src/data/states/new-jersey.json": {
       "state": "new-jersey",
-      "pages": 63,
+      "pages": 65,
       "asOf": "2026-12-31"
     },
     "src/data/states/new-mexico.json": {
@@ -81678,7 +81969,7 @@
     },
     "src/data/states/pennsylvania.json": {
       "state": "pennsylvania",
-      "pages": 58,
+      "pages": 59,
       "asOf": "2026-12-31"
     },
     "src/data/states/rhode-island.json": {
